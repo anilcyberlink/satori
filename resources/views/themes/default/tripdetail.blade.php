@@ -396,556 +396,228 @@
                 <div class="print-itinerary-page-break" aria-hidden="true"></div>
 
                 <!-- ITINERARY -->
-                <section id="itinerary" class="scroll-mt-20 pt-9" aria-labelledby="itinerary-title">
-                    <div class="mb-4 flex items-center gap-3">
-                        <span class="h-7 w-2 shrink-0 bg-[var(--text-primary)]" aria-hidden="true"></span>
-                        <h2 id="itinerary-title" class="shrink-0 text-3xl font-bold capitalize leading-none tracking-tight text-[var(--text-primary)] sm:text-[33px]">
-                            ITINERARY
-                        </h2>
-                        <span class="h-px flex-1 bg-slate-300" aria-hidden="true"></span>
-                        <!-- EXPAND ALL -->
-                        <button type="button" id="itinerary-expand-all" class="inline-flex h-9 shrink-0 items-center justify-center rounded-[9px] bg-[var(--text-primary)] px-4 text-sm font-semibold text-white transition-all duration-200 hover:bg-[var(--teal-brand)] focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)] focus:ring-offset-2 sm:px-5 no-print" aria-expanded="false" aria-label="Expand all itinerary days">
-                            <span id="itinerary-expand-all-text">+ Expand All</span>
-                        </button>
-                        <span class="flex h-7 w-7 shrink-0 items-center justify-center text-[var(--text-primary)]" aria-hidden="true">
-                            <i class="fa-solid fa-mountain text-[22px]"></i>
-                        </span>
-                    </div>
-
-                    <!-- ITINERARY & SEASON SELECTORS -->
-                    <div class="mb-4 flex w-full flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-                        <!-- ITINERARY TABS -->
-                        <div id="itinerary-tabs" class="flex w-full min-w-0 items-center gap-1.5 overflow-x-auto rounded-[10px] bg-[#2D628F] p-2 sm:w-fit sm:gap-2 sm:px-[10px] sm:py-[10px]" role="tablist" aria-label="Itinerary versions"></div>
-                        <!-- SEASON TABS -->
-                        <div class="flex w-full shrink-0 items-center justify-center gap-2 sm:justify-start sm:gap-3 lg:w-fit" role="tablist" aria-label="Season selection">
-                            <!-- SUMMER -->
-                            <button type="button" id="season-tab-summer" class="season-tab flex h-[62px] w-[77px] shrink-0 flex-col items-center justify-center rounded-[9px] bg-[#2D628F] text-white transition-all duration-200" data-season="summer" role="tab" aria-selected="true">
-                                <svg class="mb-1 h-[24px] w-[24px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="4.5" fill="currentColor" />
-                                    <path d="M12 2V5M12 19V22M22 12H19M5 12H2M19.07 4.93L16.95 7.05M7.05 16.95L4.93 19.07M19.07 19.07L16.95 16.95M7.05 7.05L4.93 4.93" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-                                </svg>
-                                <span class="text-[11px] font-medium uppercase leading-none tracking-wide">
-                                    SUMMER
-                                </span>
+                @php
+                    $activeSeason = collect($multi_itinerary)
+                        ->filter(fn ($items) => count($items) > 0)
+                        ->keys()->first();
+                @endphp
+                @if ($activeSeason)
+                    <section id="itinerary" class="scroll-mt-20 pt-9" aria-labelledby="itinerary-title">
+                        <div class="mb-4 flex items-center gap-3">
+                            <span class="h-7 w-2 shrink-0 bg-[var(--text-primary)]" aria-hidden="true"></span>
+                            <h2 id="itinerary-title" class="shrink-0 text-3xl font-bold capitalize leading-none tracking-tight text-[var(--text-primary)] sm:text-[33px]">
+                                ITINERARY
+                            </h2>
+                            <span class="h-px flex-1 bg-slate-300" aria-hidden="true"></span>
+                            <!-- EXPAND ALL -->
+                            <button type="button" id="itinerary-expand-all" class="inline-flex h-9 shrink-0 items-center justify-center rounded-[9px] bg-[var(--text-primary)] px-4 text-sm font-semibold text-white transition-all duration-200 hover:bg-[var(--teal-brand)] focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)] focus:ring-offset-2 sm:px-5 no-print" aria-expanded="false" aria-label="Expand all itinerary days">
+                                <span id="itinerary-expand-all-text">+ Expand All</span>
                             </button>
-
-                            <!-- WINTER -->
-                            <button type="button" id="season-tab-winter" class="season-tab flex h-[62px] w-[77px] shrink-0 flex-col items-center justify-center rounded-[9px] bg-[#F1F7FA] text-[var(--figma-blue)] transition-all duration-200" data-season="winter" role="tab" aria-selected="false">
-                                <i class="fa-solid fa-snowflake text-[24px]"></i>
-                                <span class="text-[11px] font-medium uppercase leading-none tracking-wide">
-                                    WINTER
-                                </span>
-                            </button>
-
-                            <!-- AUTUMN -->
-                            <button type="button" id="season-tab-autumn" class="season-tab flex h-[62px] w-[77px] shrink-0 flex-col items-center justify-center rounded-[9px] bg-[#F1F7FA] text-[var(--figma-blue)] transition-all duration-200" data-season="autumn" role="tab" aria-selected="false">
-                                <i class="fa-solid fa-leaf mb-1 text-[23px]" aria-hidden="true"></i>
-                                <span class="text-[11px] font-medium uppercase leading-none tracking-wide">
-                                    AUTUMN
-                                </span>
-                            </button>
+                            <span class="flex h-7 w-7 shrink-0 items-center justify-center text-[var(--text-primary)]" aria-hidden="true">
+                                <i class="fa-solid fa-mountain text-[22px]"></i>
+                            </span>
                         </div>
-                    </div>
 
-                    <?php
-                    /* ITINERARY DATA
-                    | Structure:
-                    | season
-                    |   -> itinerary number
-                    |       -> itinerary days */
-                    $itineraries = [
-                        /* SUMMER- 3 itineraries */
-                        'summer' => [
-                            1 => [
-                                [
-                                    'day' => 'Day 01',
-                                    'date' => '20 March',
-                                    'title' => 'Arrival In Kathmandu Airport And Transfer To Hotel',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2000m / 20ft · 6 km / 2-3 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 02',
-                                    'date' => '21 March',
-                                    'title' => 'Preparation And Briefing In Kathmandu',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2000m / 20ft · 6 km / 2-3 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 03',
-                                    'date' => '22 March',
-                                    'title' => 'Drive To Syabrubesi (1460m/4790ft, 9hrs)',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2000m / 20ft · 6 km / 2-3 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 04',
-                                    'date' => '23 March',
-                                    'title' => 'Drive To Chinese Base Camp (4800m/15750ft, 2hrs)',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2000m / 20ft · 6 km / 2-3 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 05',
-                                    'date' => '24 March',
-                                    'title' => 'Trek To Middle Camp (5900m/17388ft, 6hrs)',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2000m / 20ft · 6 km / 2-3 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 06',
-                                    'date' => '25 March',
-                                    'title' => 'Trek To Advance Base Camp (5700m/18700ft, 7hrs)',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2000m / 20ft · 6 km / 2-3 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 07',
-                                    'date' => '26 March',
-                                    'title' => 'Free Day And Farewell Dinner In Kathmandu',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2000m / 20ft · 6 km / 2-3 hrs'
-                                ],
-                            ],
-
-                            2 => [
-                                [
-                                    'day' => 'Day 01',
-                                    'date' => '20 March',
-                                    'title' => 'Arrival In Kathmandu And Transfer To Hotel',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Hotel · 1400m · Airport Transfer'
-                                ],
-                                [
-                                    'day' => 'Day 02',
-                                    'date' => '21 March',
-                                    'title' => 'Kathmandu Sightseeing And Expedition Preparation',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast · Hotel · 1400m · Sightseeing / Briefing'
-                                ],
-                                [
-                                    'day' => 'Day 03',
-                                    'date' => '22 March',
-                                    'title' => 'Fly From Kathmandu To Lukla And Trek To Phakding',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2610m · 8 km / 3-4 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 04',
-                                    'date' => '23 March',
-                                    'title' => 'Trek From Phakding To Namche Bazaar',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 3440m · 10-12 km / 5-6 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 05',
-                                    'date' => '24 March',
-                                    'title' => 'Acclimatization Day At Namche Bazaar',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 3440m · Acclimatization'
-                                ],
-                                [
-                                    'day' => 'Day 06',
-                                    'date' => '25 March',
-                                    'title' => 'Trek From Namche Bazaar To Tengboche',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 3860m · 10 km / 5 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 07',
-                                    'date' => '26 March',
-                                    'title' => 'Trek From Tengboche To Dingboche',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 4410m · 11 km / 5-6 hrs'
-                                ],
-                            ],
-
-                            3 => [
-                                [
-                                    'day' => 'Day 01',
-                                    'date' => '20 March',
-                                    'title' => 'Arrival In Kathmandu And Expedition Orientation',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Hotel · 1400m · Orientation'
-                                ],
-                                [
-                                    'day' => 'Day 02',
-                                    'date' => '21 March',
-                                    'title' => 'Expedition Briefing And Equipment Preparation',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast · Hotel · 1400m · Equipment Check'
-                                ],
-                                [
-                                    'day' => 'Day 03',
-                                    'date' => '22 March',
-                                    'title' => 'Drive From Kathmandu To Base Camp',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2600m · 6-7 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 04',
-                                    'date' => '23 March',
-                                    'title' => 'Trek To High Camp',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · 4500m · 5-6 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 05',
-                                    'date' => '24 March',
-                                    'title' => 'Acclimatization And Climbing Practice',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · 5000m · Training'
-                                ],
-                                [
-                                    'day' => 'Day 06',
-                                    'date' => '25 March',
-                                    'title' => 'Summit Preparation And Final Equipment Check',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · 5500m · Preparation'
-                                ],
-                                [
-                                    'day' => 'Day 07',
-                                    'date' => '26 March',
-                                    'title' => 'Summit Attempt And Return To Camp',
-                                    'description' => 'Upon arrival at Tribhuvan International Airport in Kathmandu, you will be welcomed by our representative and transferred to your hotel. Kathmandu, the capital city of Nepal, sits at an elevation of approximately 1,350 meters (4,429 feet) above sea level. After checking in, you can rest and relax at the hotel or explore the nearby surroundings at your own pace. The day is kept easy to allow you to recover from your journey and prepare for the upcoming adventure.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · High Altitude · Summit Day'
-                                ],
-                            ],
-                        ],
-
-                        /* WINTER- 2 itineraries */
-                        'winter' => [
-                            1 => [
-                                [
-                                    'day' => 'Day 01',
-                                    'date' => '10 December',
-                                    'title' => 'Winter Arrival In Kathmandu And Hotel Transfer',
-                                    'description' => 'Winter season arrival and transfer to hotel.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Hotel · 1400m · Airport Transfer'
-                                ],
-                                [
-                                    'day' => 'Day 02',
-                                    'date' => '11 December',
-                                    'title' => 'Winter Expedition Preparation And Briefing',
-                                    'description' => 'Expedition briefing and winter equipment preparation.',
-                                    'details' => 'Breakfast · Hotel · 1400m · Equipment Check'
-                                ],
-                                [
-                                    'day' => 'Day 03',
-                                    'date' => '12 December',
-                                    'title' => 'Drive To Winter Base Camp',
-                                    'description' => 'Drive toward the base camp and prepare for high altitude.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2600m · 6-7 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 04',
-                                    'date' => '13 December',
-                                    'title' => 'Trek To High Camp',
-                                    'description' => 'Continue trekking toward the high camp.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · 4500m · 5-6 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 05',
-                                    'date' => '14 December',
-                                    'title' => 'Winter Acclimatization Day',
-                                    'description' => 'Acclimatization and preparation for colder conditions.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · 5000m · Acclimatization'
-                                ],
-                                [
-                                    'day' => 'Day 06',
-                                    'date' => '15 December',
-                                    'title' => 'Winter Summit Preparation',
-                                    'description' => 'Final preparation before the summit attempt.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · 5500m · Preparation'
-                                ],
-                            ],
-
-                            2 => [
-                                [
-                                    'day' => 'Day 01',
-                                    'date' => '10 December',
-                                    'title' => 'Winter Arrival And Expedition Orientation',
-                                    'description' => 'Arrival in Kathmandu and winter expedition orientation.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Hotel · 1400m · Orientation'
-                                ],
-                                [
-                                    'day' => 'Day 02',
-                                    'date' => '11 December',
-                                    'title' => 'Equipment Preparation And Safety Briefing',
-                                    'description' => 'Winter equipment inspection and safety briefing.',
-                                    'details' => 'Breakfast · Hotel · 1400m · Equipment Check'
-                                ],
-                                [
-                                    'day' => 'Day 03',
-                                    'date' => '12 December',
-                                    'title' => 'Journey To Base Camp',
-                                    'description' => 'Travel toward the winter base camp.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2600m · 6-7 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 04',
-                                    'date' => '13 December',
-                                    'title' => 'Trek To High Camp',
-                                    'description' => 'Trek through winter terrain toward high camp.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · 4500m · 5-6 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 05',
-                                    'date' => '14 December',
-                                    'title' => 'Acclimatization And Winter Climbing Practice',
-                                    'description' => 'Acclimatization and climbing practice.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · 5000m · Training'
-                                ],
-                            ],
-                        ],
-
-                        /* AUTUMN - 3 itineraries - Replace these with your actual Autumn plans. */
-                        'autumn' => [
-                            1 => [
-                                [
-                                    'day' => 'Day 01',
-                                    'date' => '15 September',
-                                    'title' => 'Arrival In Kathmandu And Autumn Expedition Briefing',
-                                    'description' => 'Arrival in Kathmandu and transfer to hotel.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Hotel · 1400m · Orientation'
-                                ],
-                                [
-                                    'day' => 'Day 02',
-                                    'date' => '16 September',
-                                    'title' => 'Expedition Preparation And Equipment Check',
-                                    'description' => 'Prepare equipment and complete expedition briefing.',
-                                    'details' => 'Breakfast · Hotel · 1400m · Equipment Check'
-                                ],
-                                [
-                                    'day' => 'Day 03',
-                                    'date' => '17 September',
-                                    'title' => 'Drive To Base Camp',
-                                    'description' => 'Drive toward the autumn base camp.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2600m · 6-7 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 04',
-                                    'date' => '18 September',
-                                    'title' => 'Trek To High Camp',
-                                    'description' => 'Trek toward high camp through autumn terrain.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · 4500m · 5-6 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 05',
-                                    'date' => '19 September',
-                                    'title' => 'Acclimatization Day',
-                                    'description' => 'Acclimatization and preparation for higher altitude.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · 5000m · Acclimatization'
-                                ],
-                            ],
-
-                            2 => [
-                                [
-                                    'day' => 'Day 01',
-                                    'date' => '15 September',
-                                    'title' => 'Autumn Arrival In Kathmandu',
-                                    'description' => 'Arrival and transfer to hotel.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Hotel · 1400m · Airport Transfer'
-                                ],
-                                [
-                                    'day' => 'Day 02',
-                                    'date' => '16 September',
-                                    'title' => 'Kathmandu Sightseeing And Preparation',
-                                    'description' => 'Sightseeing and expedition preparation.',
-                                    'details' => 'Breakfast · Hotel · 1400m · Sightseeing / Briefing'
-                                ],
-                                [
-                                    'day' => 'Day 03',
-                                    'date' => '17 September',
-                                    'title' => 'Fly To Lukla And Trek To Phakding',
-                                    'description' => 'Flight to Lukla followed by trek to Phakding.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2610m · 8 km / 3-4 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 04',
-                                    'date' => '18 September',
-                                    'title' => 'Trek To Namche Bazaar',
-                                    'description' => 'Trek through the autumn mountain trail.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 3440m · 10-12 km / 5-6 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 05',
-                                    'date' => '19 September',
-                                    'title' => 'Acclimatization At Namche Bazaar',
-                                    'description' => 'Rest and acclimatization.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 3440m · Acclimatization'
-                                ],
-                            ],
-
-                            3 => [
-                                [
-                                    'day' => 'Day 01',
-                                    'date' => '15 September',
-                                    'title' => 'Autumn Expedition Arrival And Orientation',
-                                    'description' => 'Arrival in Kathmandu and expedition orientation.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Hotel · 1400m · Orientation'
-                                ],
-                                [
-                                    'day' => 'Day 02',
-                                    'date' => '16 September',
-                                    'title' => 'Briefing And Equipment Preparation',
-                                    'description' => 'Complete expedition briefing and equipment preparation.',
-                                    'details' => 'Breakfast · Hotel · 1400m · Equipment Check'
-                                ],
-                                [
-                                    'day' => 'Day 03',
-                                    'date' => '17 September',
-                                    'title' => 'Drive To Base Camp',
-                                    'description' => 'Travel toward the autumn base camp.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Lodge · 2600m · 6-7 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 04',
-                                    'date' => '18 September',
-                                    'title' => 'Trek To High Camp',
-                                    'description' => 'Trek through the autumn mountain route.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · 4500m · 5-6 hrs'
-                                ],
-                                [
-                                    'day' => 'Day 05',
-                                    'date' => '19 September',
-                                    'title' => 'Acclimatization And Climbing Practice',
-                                    'description' => 'Acclimatization and climbing practice.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · 5000m · Training'
-                                ],
-                                [
-                                    'day' => 'Day 06',
-                                    'date' => '20 September',
-                                    'title' => 'Summit Preparation',
-                                    'description' => 'Final summit preparation and equipment inspection.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · 5500m · Preparation'
-                                ],
-                                [
-                                    'day' => 'Day 07',
-                                    'date' => '21 September',
-                                    'title' => 'Summit Attempt And Return',
-                                    'description' => 'Summit attempt followed by return to camp.',
-                                    'details' => 'Breakfast, Lunch, Dinner · Camp · High Altitude · Summit Day'
-                                ],
-                            ],
-                        ],
-                    ];
-                    ?>
-
-                    <!-- ITINERARY PANELS -->
-                    <?php foreach ($itineraries as $season => $seasonItineraries): ?>
-                        <div class="season-panel <?= $season !== 'summer' ? 'hidden' : '' ?>" data-season-panel="<?= $season ?>">
-                            <?php foreach ($seasonItineraries as $itineraryNumber => $itineraryItems): ?>
-                                <div id="<?= $season ?>-itinerary-panel-<?= $itineraryNumber ?>" class="itinerary-panel <?= $itineraryNumber !== 1 ? 'hidden' : '' ?>" data-itinerary-panel="<?= $itineraryNumber ?>" role="tabpanel">
-                                    <div class="overflow-hidden rounded-[5px] border border-slate-200 bg-white shadow-sm">
-                                        <!-- TABLE HEADER -->
-                                        <!-- <div class="grid grid-cols-[55px_95px_minmax(0,1fr)] gap-4 bg-[var(--header)] px-3 py-3 text-lg font-medium uppercase tracking-wide text-white sm:grid-cols-[65px_105px_minmax(0,1fr)] sm:px-4 sm:text-xl">
-                                            <span>DAY</span>
-                                            <span>DATE</span>
-                                            <span>DESCRIPTION</span>
-                                        </div> -->
-                                        <!-- ITINERARY TABLE HEADER  -->
-                                        <div class="relative grid grid-cols-[55px_95px_minmax(0,1fr)] gap-4 bg-[var(--header)] px-3 py-3 text-lg font-medium uppercase tracking-wide text-white sm:grid-cols-[65px_105px_minmax(0,1fr)] sm:px-4 sm:text-xl">
-                                            <span>DAY</span>
-                                            <span>DATE</span>
-                                            <span class="text-center">Description</span>
-                                            <!-- Print-only itinerary name -->
-                                            <span class="print-itinerary-name">
-                                                ITINERARY <?= htmlspecialchars((string) $itineraryNumber) ?>
+                        <!-- ITINERARY & SEASON SELECTORS -->
+                        <div class="mb-4 flex w-full flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+                            <!-- ITINERARY TABS -->
+                            <div id="itinerary-tabs" class="flex w-full min-w-0 items-center gap-1.5 overflow-x-auto rounded-[10px] bg-[#2D628F] p-2 sm:w-fit sm:gap-2 sm:px-[10px] sm:py-[10px]" role="tablist" aria-label="Itinerary versions"></div>
+                            <!-- SEASON TABS -->
+                            <div class="flex w-full shrink-0 items-center justify-center gap-2 sm:justify-start sm:gap-3 lg:w-fit" role="tablist" aria-label="Season selection">
+                                @foreach ([
+                                    'summer' => ['label' => 'Summer', 'icon' => 'fa-sun'],
+                                    'winter' => ['label' => 'Winter', 'icon' => 'fa-snowflake'],
+                                    'autumn' => ['label' => 'Autumn', 'icon' => 'fa-leaf'],
+                                ] as $season => $seasonData)
+                                    @if (!empty($multi_itinerary[$season]))
+                                        <button type="button"
+                                                id="season-tab-{{ $season }}"
+                                                class="season-tab flex h-[62px] w-[77px] shrink-0 flex-col items-center justify-center rounded-[9px] transition-all duration-200 {{ $activeSeason === $season ? 'bg-[#2D628F] text-white' : 'bg-[#F1F7FA] text-[var(--figma-blue)]' }}"
+                                                data-season="{{ $season }}"
+                                                role="tab"
+                                                aria-selected="{{ $activeSeason === $season ? 'true' : 'false' }}">
+                                            <i class="fa-solid {{ $seasonData['icon'] }} mb-1 text-[23px]"></i>
+                                            <span class="text-[11px] font-medium uppercase leading-none tracking-wide">
+                                                {{ $seasonData['label'] }}
                                             </span>
+                                        </button>
+                                    @endif
+                                @endforeach
+                            </div>
+                        </div>
+
+                        @foreach ($multi_itinerary as $season => $seasonItineraries)
+                            @if (count($seasonItineraries))
+                                <div class="season-panel {{ $season !== $activeSeason ? 'hidden' : '' }}"
+                                    data-season-panel="{{ $season }}">
+
+                                    @foreach ($seasonItineraries as $itineraryNumber => $itinerary)
+
+                                        <div id="{{ $season }}-itinerary-panel-{{ $itineraryNumber + 1 }}"
+                                            class="itinerary-panel {{ $itineraryNumber !== 0 ? 'hidden' : '' }}"
+                                            data-itinerary-panel="{{ $itineraryNumber + 1 }}"
+                                            role="tabpanel">
+
+                                            <div class="overflow-hidden rounded-[5px] border border-slate-200 bg-white shadow-sm">
+
+                                                <!-- TABLE HEADER -->
+
+                                                <div class="relative grid grid-cols-[55px_95px_minmax(0,1fr)] gap-4 bg-[var(--header)] px-3 py-3 text-lg font-medium uppercase tracking-wide text-white sm:grid-cols-[65px_105px_minmax(0,1fr)] sm:px-4 sm:text-xl">
+
+                                                    <span>DAY</span>
+                                                    <span>DATE</span>
+                                                    <span class="text-center">Description</span>
+
+                                                    <span class="print-itinerary-name">
+                                                        ITINERARY {{ $itineraryNumber + 1 }}
+                                                    </span>
+
+                                                </div>
+
+                                                <!-- TABLE ROWS -->
+
+                                                @foreach ($itinerary['days'] as $index => $item)
+
+                                                    @php
+                                                        $details = !empty($item['details'])
+                                                            ? explode(' · ', $item['details'])
+                                                            : [];
+
+                                                        $isOpen = $index === 0;
+                                                    @endphp
+
+                                                    <div class="itinerary-item border-t border-[#d6e8ee] bg-white">
+
+                                                        <!-- MAIN ROW -->
+
+                                                        <div class="grid grid-cols-[105px_minmax(0,1fr)] items-center gap-4 bg-[#f8fbfc] px-4 py-3.5 text-[var(--text-primary)] sm:grid-cols-[100px_140px_minmax(0,1fr)] sm:px-5 sm:py-4">
+
+                                                            <!-- DAY + DATE -->
+
+                                                            <div class="flex min-w-0 flex-col gap-1 sm:contents">
+
+                                                                <div class="text-[15px] font-semibold sm:text-[17px]">
+                                                                    {{ $item['day'] }}
+                                                                </div>
+
+                                                                <div class="text-[14px] font-semibold text-slate-600 sm:text-[17px] sm:text-[var(--text-primary)]">
+                                                                    {{ $item['date'] }}
+                                                                </div>
+
+                                                            </div>
+
+                                                            <!-- TITLE + ARROW -->
+
+                                                            <button type="button"
+                                                                    class="itinerary-toggle flex min-w-0 w-full items-center justify-between gap-3 text-left sm:gap-4"
+                                                                    aria-expanded="{{ $isOpen ? 'true' : 'false' }}">
+
+                                                                <span class="min-w-0 text-[15px] font-medium leading-snug text-[var(--text-primary)] sm:text-[17px]">
+                                                                    {{ $item['title'] }}
+                                                                </span>
+
+                                                                <i class="itinerary-arrow fa-solid fa-chevron-down shrink-0 text-sm text-[var(--teal-brand)] transition-transform duration-500 ease-in-out {{ $isOpen ? 'rotate-180' : '' }}"
+                                                                aria-hidden="true"></i>
+
+                                                            </button>
+
+                                                        </div>
+
+                                                        <!-- EXPANDED DETAILS -->
+
+                                                        <div class="itinerary-details overflow-hidden opacity-0 transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
+                                                            style="{{ $isOpen ? 'max-height:1000px;opacity:1;' : 'max-height:0;opacity:0;' }}">
+
+                                                            <div class="mx-4 mb-4 overflow-hidden border border-[#c7dfe8] bg-[#f4f9fb] sm:mx-5">
+
+                                                                <!-- META INFORMATION -->
+
+                                                                <div class="grid grid-cols-[1.4fr_1fr] border-b border-[#c7dfe8] bg-[#e5f2f7] sm:grid-cols-[1.35fr_0.9fr_0.9fr_0.85fr]">
+
+                                                                    @if (!empty($details[0] ?? null))
+                                                                        <div class="flex min-w-0 items-center justify-center gap-1.5 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base sm:gap-2">
+
+                                                                            <i class="fa-solid fa-utensils shrink-0 text-[var(--teal-brand)]"></i>
+
+                                                                            <span class="whitespace-nowrap">
+                                                                                {{ $details[0] }}
+                                                                            </span>
+
+                                                                        </div>
+                                                                    @endif
+
+                                                                    @if (!empty($details[1] ?? null))
+                                                                        <div class="flex min-w-0 items-center justify-center gap-1.5 border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:border-r sm:text-base sm:gap-2">
+
+                                                                            <i class="fa-solid fa-hotel shrink-0 text-[var(--teal-brand)]"></i>
+
+                                                                            <span class="whitespace-nowrap">
+                                                                                {{ $details[1] }}
+                                                                            </span>
+
+                                                                        </div>
+                                                                    @endif
+
+                                                                    @if (!empty($details[2] ?? null))
+                                                                        <div class="flex min-w-0 items-center justify-center gap-1.5 border-r border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base sm:gap-2">
+
+                                                                            <i class="fa-solid fa-mountain shrink-0 text-[var(--teal-brand)]"></i>
+
+                                                                            <span class="whitespace-nowrap">
+                                                                                {{ $details[2] }}
+                                                                            </span>
+
+                                                                        </div>
+                                                                    @endif
+
+                                                                    @if (!empty($details[3] ?? null))
+                                                                        <div class="flex min-w-0 items-center justify-center gap-1.5 px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base sm:gap-2">
+
+                                                                            <i class="fa-solid fa-person-walking shrink-0 text-[var(--teal-brand)]"></i>
+
+                                                                            <span class="whitespace-nowrap">
+                                                                                {{ $details[3] }}
+                                                                            </span>
+
+                                                                        </div>
+                                                                    @endif
+
+                                                                </div>
+
+                                                                <!-- DESCRIPTION -->
+
+                                                                @if (!empty($item['description']))
+                                                                    <div class="px-4 py-4 sm:px-5 sm:py-4">
+
+                                                                        <p class="text-[15px] font-normal leading-7 text-slate-700 sm:text-[16px]">
+                                                                            {{ $item['description'] }}
+                                                                        </p>
+
+                                                                    </div>
+                                                                @endif
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+
+                                                @endforeach
+
+                                            </div>
+
                                         </div>
 
-                                        <!-- TABLE ROWS -->
-                                        <?php foreach ($itineraryItems as $index => $item): ?>
-                                            <?php
-                                            $details = array_map('trim', explode('·', $item['details']));
-                                            $isOpen = $index === 0;
-                                            ?>
+                                    @endforeach
 
-                                            <div class="itinerary-item border-t border-[#d6e8ee] bg-white">
-                                                <!-- MAIN ROW -->
-                                                <div class="grid grid-cols-[105px_minmax(0,1fr)] items-center gap-4 bg-[#f8fbfc] px-4 py-3.5 text-[var(--text-primary)] sm:grid-cols-[100px_140px_minmax(0,1fr)] sm:px-5 sm:py-4">
-                                                    <!-- DAY + DATE -->
-                                                    <div class="flex min-w-0 flex-col gap-1 sm:contents">
-                                                        <!-- DAY -->
-                                                        <div class="text-[15px] font-semibold sm:text-[17px]">
-                                                            <?= htmlspecialchars($item['day']) ?>
-                                                        </div>
-                                                        <!-- DATE -->
-                                                        <div class="text-[14px] font-semibold text-slate-600 sm:text-[17px] sm:text-[var(--text-primary)]">
-                                                            <?= htmlspecialchars($item['date']) ?>
-                                                        </div>
-                                                    </div>
-
-                                                    <!-- TITLE + ARROW -->
-                                                    <button type="button" class="itinerary-toggle flex min-w-0 w-full items-center justify-between gap-3 text-left sm:gap-4" aria-expanded="<?= $isOpen ? 'true' : 'false' ?>">
-                                                        <span class="min-w-0 text-[15px] font-medium leading-snug text-[var(--text-primary)] sm:text-[17px]">
-                                                            <?= htmlspecialchars($item['title']) ?>
-                                                        </span>
-                                                        <i class="itinerary-arrow fa-solid fa-chevron-down shrink-0 text-sm text-[var(--teal-brand)] transition-transform duration-500 ease-in-out <?= $isOpen ? 'rotate-180' : '' ?>" aria-hidden="true"></i>
-                                                    </button>
-                                                </div>
-
-                                                <!-- EXPANDED DETAILS -->
-                                                <div class="itinerary-details overflow-hidden opacity-0 transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]" style="<?= $isOpen ? 'max-height:1000px;opacity:1;' : 'max-height:0;opacity:0;' ?>">
-                                                    <div class="mx-4 mb-4 overflow-hidden border border-[#c7dfe8] bg-[#f4f9fb] sm:mx-5">
-                                                        <!-- META INFORMATION -->
-                                                        <div class="grid grid-cols-[1.4fr_1fr] border-b border-[#c7dfe8] bg-[#e5f2f7] sm:grid-cols-[1.35fr_0.9fr_0.9fr_0.85fr]">
-                                                            <?php if (isset($details[0]) && $details[0] !== ''): ?>
-                                                                <div class="flex min-w-0 items-center justify-center gap-1.5 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base sm:gap-2">
-                                                                    <i class="fa-solid fa-utensils shrink-0 text-[var(--teal-brand)]" aria-hidden="true"></i>
-                                                                    <span class="whitespace-nowrap">
-                                                                        <?= htmlspecialchars($details[0]) ?>
-                                                                    </span>
-                                                                </div>
-                                                            <?php endif; ?>
-
-                                                            <?php if (isset($details[1]) && $details[1] !== ''): ?>
-                                                                <div class="flex min-w-0 items-center justify-center gap-1.5 border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:border-r sm:text-base sm:gap-2">
-                                                                    <i class="fa-solid fa-hotel shrink-0 text-[var(--teal-brand)]" aria-hidden="true"></i>
-                                                                    <span class="whitespace-nowrap">
-                                                                        <?= htmlspecialchars($details[1]) ?>
-                                                                    </span>
-                                                                </div>
-                                                            <?php endif; ?>
-
-                                                            <?php if (isset($details[2]) && $details[2] !== ''): ?>
-                                                                <div class="flex min-w-0 items-center justify-center gap-1.5 border-r border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base sm:gap-2">
-                                                                    <i class="fa-solid fa-mountain shrink-0 text-[var(--teal-brand)]" aria-hidden="true"></i>
-                                                                    <span class="whitespace-nowrap">
-                                                                        <?= htmlspecialchars($details[2]) ?>
-                                                                    </span>
-                                                                </div>
-                                                            <?php endif; ?>
-
-                                                            <?php if (isset($details[3]) && $details[3] !== ''): ?>
-                                                                <div class="flex min-w-0 items-center justify-center gap-1.5 px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base sm:gap-2">
-                                                                    <i class="fa-solid fa-person-walking shrink-0 text-[var(--teal-brand)]" aria-hidden="true"></i>
-                                                                    <span class="whitespace-nowrap">
-                                                                        <?= htmlspecialchars($details[3]) ?>
-                                                                    </span>
-                                                                </div>
-                                                            <?php endif; ?>
-                                                        </div>
-
-                                                        <!-- DESCRIPTION -->
-                                                        <?php if (!empty($item['description'])): ?>
-                                                            <div class="px-4 py-4 sm:px-5 sm:py-4">
-                                                                <p class="text-[15px] font-normal leading-7 text-slate-700 sm:text-[16px]">
-                                                                    <?= htmlspecialchars($item['description']) ?>
-                                                                </p>
-                                                            </div>
-                                                        <?php endif; ?>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        <?php endforeach; ?>
-                                    </div>
                                 </div>
-                            <?php endforeach; ?>
-                        </div>
-                    <?php endforeach; ?>
-                </section>
+
+                            @endif
+
+                        @endforeach
+
+                    </section>
+                @endif
 
                 <!-- PACKAGE OPTIONS -->
                 <section id="package-options" class="scroll-mt-20 pt-9" aria-labelledby="package-options-title">
@@ -989,10 +661,10 @@
                                     </p>
                                     <div class="mt-1 flex flex-wrap items-end gap-2">
                                         <span class="text-2xl text-black font-medium line-through sm:text-3xl">
-                                            ${{$full_board_services->price_1}}
+                                            ${{$full_board_services?->price_1}}
                                         </span>
                                         <strong class="text-2xl font-medium text-[var(--teal-brand)] sm:text-3xl">
-                                            ${{$full_board_services->price_2}}
+                                            ${{$full_board_services?->price_2}}
                                         </strong>
                                         <span class="mb-1 text-base font-normal capitalize text-[#464646] sm:text-[17px]">
                                             <span class="text-[var(--primary-dark)]"> Per Person</span>
@@ -1012,7 +684,7 @@
                             <!-- INTRODUCTION -->
                             <div class="space-y-3">
                                 <p class="mt-4 text-base leading-[1.8] text-black sm:text-[17px]">
-                                    {{ $full_board_services->description }}
+                                    {{ $full_board_services?->description }}
                                 </p>
                             </div>
                             <!-- PACKAGE DETAILS -->
@@ -1085,11 +757,11 @@
 
                                     <div class="mt-1 flex flex-wrap items-end gap-2">
                                         <span class="text-2xl font-medium text-black line-through sm:text-3xl">
-                                            ${{$base_camp_services->price_1}}
+                                            ${{$base_camp_services?->price_1}}
                                         </span>
 
                                         <strong class="text-2xl font-medium text-[var(--teal-brand)] sm:text-3xl">
-                                            ${{$base_camp_services->price_2}}
+                                            ${{$base_camp_services?->price_2}}
                                         </strong>
                                         <span class="mb-1 text-base font-normal text-[var(--teal-brand)] sm:text-[17px]">
                                             <span class="text-[var(--primary-dark)]">
@@ -1114,7 +786,7 @@
                             <!-- INTRODUCTION -->
                             <div class="space-y-3">
                                 <p class="mt-4 text-base leading-[1.8] text-black sm:text-[17px]">
-                                    {{ $base_camp_services->description }}
+                                    {{ $base_camp_services?->description }}
                                 </p>
                             </div>
 
