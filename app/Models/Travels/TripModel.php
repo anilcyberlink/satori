@@ -8,6 +8,7 @@ use App\Models\Travels\PackageService;
 use App\Models\Travels\PastTripModel;
 use App\Models\Traits\HasSeo;
 use App\Models\Destinations\DestinationModel;
+use App\Models\Travels\MultiItineraryModel;
 
 class TripModel extends Model
 {
@@ -109,6 +110,11 @@ class TripModel extends Model
     public function itineraries()
     {
         return $this->hasMany('App\Models\Travels\TripItineraryModel', 'trip_detail_id');
+    }
+
+    public function multiItineraries()
+    {
+        return $this->hasMany(MultiItineraryModel::class, 'trip_detail_id', 'id');
     }
 
     public function schedules()
