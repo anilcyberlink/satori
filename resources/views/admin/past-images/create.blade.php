@@ -33,9 +33,9 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-lg-3 control-label">Position</label>
+                            <label class="col-lg-3 control-label">Position / Description</label>
                             <div class="col-lg-8">
-                                <input type="text" name="position" class="form-control" placeholder="Position">
+                                <input type="text" name="position" class="form-control" placeholder="Position or Description">
                             </div>
                         </div>
                         <div class="form-group">
@@ -137,6 +137,12 @@
                                     @if ($image->name)
                                         <div class="caption">
                                             <h4>{{ $image->name }}</h4>
+                                            @if ($image->position)
+                                                <p>{{ $image->position }}</p>
+                                            @endif
+                                            @if ($image->country)
+                                                <p>{{ $image->country }}</p>
+                                            @endif
                                         </div>
                                     @endif
                                 </div>
@@ -179,6 +185,12 @@
                                     <a href="{{ route('pasttrip.image.edit',$image->id) }}" class="btn btn-xs btn-primary">Edit</a>
                                     <div class="caption">
                                         <h4>{{ $image->name }}</h4>
+                                        @if ($image->position)
+                                            <p>{{ $image->position }}</p>
+                                        @endif
+                                        @if ($image->country)
+                                            <p>{{ $image->country }}</p>
+                                        @endif
                                     </div>
                                 </div>
                             </div>

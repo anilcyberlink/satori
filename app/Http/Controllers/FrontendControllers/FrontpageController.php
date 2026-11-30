@@ -237,6 +237,7 @@ class FrontpageController extends Controller
         $photo_videos = TripGearModel::where('trip_detail_id', $data->id)->orderBy('ordering', 'asc')->get();
         $full_board_services = $data->fullBoardService()->first();
         $base_camp_services = $data->baseCampService()->first();
+        $past_trips = $data->pastTrips()->get();
         $multi_itinerary = $data->multiItineraries()
             ->where('itinerary_status', 1)
             ->orderBy('season', 'asc')
@@ -328,7 +329,17 @@ class FrontpageController extends Controller
         $reviews = TripReview::where('status', 1)->where('trip_id', $data->id)->get();
 
         // dd($data,$multi_itinerary);
-        return view('themes.default.tripdetail', compact('data', 'fullBoardIncludes', 'fullBoardExcludes', 'baseCampIncludes', 'baseCampExcludes', 'full_board_services', 'base_camp_services', 'highlights', 'milestones', 'similar_trips', 'schedules', 'faqs', 'photo_videos', 'multi_itinerary'));
+        return view('themes.default.tripdetail', compact('data', 'fullBoardIncludes', 'fullBoardExcludes', 'baseCampIncludes', 'baseCampExcludes', 'full_board_services', 'base_camp_services', 'highlights', 'milestones', 'similar_trips', 'schedules', 'faqs', 'photo_videos', 'multi_itinerary', 'past_trips'));
+    }
+
+    public function past_trip($trip_uri , $uri)
+    {
+        $trip = TripModel::where('uri', $trip_uri)->orWhere('trip_code', $trip_uri)->firstOrFail();
+        $data = $trip->pastTrips()->with('pastimages')->where('uri', $uri)->firstOrFail();
+        $pastImages = $data->pastimages->groupBy('category');
+
+        // dd($trip_uri, $uri, $trip, $data);
+        return view('themes.default.past-trips', compact('trip','data', 'pastImages'));
     }
 
     public function destination_list($uri)
