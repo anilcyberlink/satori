@@ -987,18 +987,16 @@
                     </div>
                     <!-- Links -->
                     <div class="space-y-3 px-3 py-5">
-                        <?php for ($year = 2016; $year >= 2010; $year--): ?>
-                            <a href="./package-details.php" class="flex min-h-[45px] items-center gap-4 border-r-[4px] border-r-[var(--teal-brand)] bg-white px-4 py-2.5 text-lg font-medium text-[var(--text-primary)] transition-colors duration-200 hover:bg-[#edf5f8]">
+                        @foreach ($past_trips as $row)
+                            <a href="{{ route('trip.pasttrip', ['trip_uri' => $data->uri, 'uri' => $row->uri]) }}" class="flex min-h-[45px] items-center gap-4 border-r-[4px] border-r-[var(--teal-brand)] bg-white px-4 py-2.5 text-lg font-medium text-[var(--text-primary)] transition-colors duration-200 hover:bg-[#edf5f8]">
                                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--figma-blue)] text-white">
                                     <i class="fa-solid fa-arrow-right text-xs"></i>
                                 </span>
-
                                 <span>
-                                    Everest South
-                                    <?= $year ?>
+                                    {{$row->title}}
                                 </span>
                             </a>
-                        <?php endfor; ?>
+                        @endforeach
                     </div>
                 </section>
 

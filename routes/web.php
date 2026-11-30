@@ -33,6 +33,7 @@ Route::redirect('/dashboard', '/admin/dashboard', 301);
 //================== Frontend Routes=================//
 // only used routes
 Route::get('trip/{uri}', 'FrontendControllers\FrontpageController@tripdetail')->name('trip.tripdetail');
+Route::get('past-trip/{trip_uri}/{uri}', 'FrontendControllers\FrontpageController@past_trip')->name('trip.pasttrip');
 Route::get('destination/{uri}', 'FrontendControllers\FrontpageController@destination_list')->name('destination-list');
 Route::get('trek/{uri}', 'FrontendControllers\FrontpageController@trip_list')->name('trekking-list');
 Route::get('expedition/{uri}', 'FrontendControllers\FrontpageController@trip_list')->name('expedition-list');

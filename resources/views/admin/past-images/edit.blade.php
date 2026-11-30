@@ -32,9 +32,9 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-lg-3 control-label">Position</label>
+                            <label class="col-lg-3 control-label">Position / Description</label>
                             <div class="col-lg-8">
-                                <input type="text" name="position" class="form-control" placeholder="Position" value="{{ old('position',$data->position) }}">
+                                <input type="text" name="position" class="form-control" placeholder="Position / Description" value="{{ old('position',$data->position) }}">
                             </div>
                         </div>
                         <div class="form-group">
