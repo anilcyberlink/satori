@@ -83,7 +83,7 @@
                     <label for="inputStandard" class="col-lg-2 control-label">Description</label>
                     <div class="col-lg-9">
                         <div class="bs-component">
-                            <textarea class="form-control my-editor" name="content" rows="12">{{ old('content', $data->content) }}</textarea>
+                            <textarea class="form-control my-editor" name="description" rows="12">{{  $data->description }}</textarea>
                         </div>
                     </div>
                 </div>

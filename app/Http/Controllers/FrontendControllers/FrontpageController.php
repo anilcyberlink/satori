@@ -138,7 +138,6 @@ class FrontpageController extends Controller
         return view('themes.default.' . $data['template'] . '', compact('data', 'posts', 'multiphotos', 'team_category', 'related_teams', 'packages', 'trips'));
     }
 
-
     public function pagedetail($uri)
     {
         if (!check_uri($uri)) {
@@ -213,6 +212,24 @@ class FrontpageController extends Controller
         return view('themes.default.' . $data['template'] . '', compact('data', 'data_child', 'associated_posts'));
     }
 
+    public function team_page()
+    {
+        $data = TeamCategory::with(['teams' => function ($query) {
+            $query->where('status', 1)->orderBy('ordering', 'asc');
+        }])->where('status', 1)->get();
+
+        // dd('test', $data);
+        return view('themes.default.team-list', compact('data'));
+    }
+    
+    public function team_detail($uri)
+    {
+        $data = TeamModel::with('certificates', 'extrainfos')->where('uri', $uri)->first();
+        $category = $data->teamCategory()->first();
+
+        // dd($data,$category);
+        return view('themes.default.team-detail', compact('data', 'category'));
+    }
 
     /***********************************
      ******** Root Navigation ***********
