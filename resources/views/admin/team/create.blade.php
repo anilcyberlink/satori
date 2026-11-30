@@ -128,7 +128,7 @@
                 }
             });
             $("#teamData").on('submit', function(e) {
-                // tinymce.triggerSave();
+                tinymce.triggerSave();
                 e.preventDefault();
                 let url = "{{ route('teams.store') }}";
                 let teamData = document.getElementById('teamData');
@@ -175,6 +175,7 @@
                 });
             });
         });
+
         $(document).ready(function() {
             $('#name').on('keyup', function() {
                 var team_name;

@@ -3,6 +3,7 @@
 namespace App\Models\Team;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Team\TeamModel;
 
 class TeamCategory extends Model
 {
@@ -20,6 +21,6 @@ class TeamCategory extends Model
 
     public function teams()
     {
-        return $this->hasMany('App\Models\Team\TeamModel', 'category');
+        return $this->hasMany(TeamModel::class, 'team_category', 'id');
     }
 }

@@ -8,7 +8,7 @@
     <main id="main-content" class="bg-white">
         {{-- Banner --}}
         <section class="relative h-[220px] sm:h-[260px] lg:h-[285px] overflow-hidden" aria-labelledby="about-page-title">
-            <img src="{{ $data->banner ? asset('uploads/banners/' . $data->banner) : asset('theme-assets/about-banner') }}"
+            <img src="{{ $data->banner ? asset('uploads/banners/' . $data->banner) : asset('theme-assets/about-banner.jpg') }}"
                 alt="{{ $data->title }}" width="1920" height="600" fetchpriority="high" decoding="async"
                 class="absolute inset-0 w-full h-full object-cover object-center">
             <div class="absolute inset-0 bg-gradient-to-t from-[#071c2d]/95 via-[#071c2d]/45 to-[#071c2d]/10"
@@ -62,7 +62,7 @@
                                         <div
                                             class="relative w-full h-[240px] overflow-hidden rounded-[8px] bg-[#a9a9a9] border border-slate-200">
                                             <img src="{{ $row->image ? asset('uploads/pastimages/' . $row->image) : asset('theme-assets/about-banner') }}"
-                                                alt="Staff profile" class="w-full h-full object-cover object-center"
+                                                alt="{{ $row->name }}" class="w-full h-full object-cover object-center"
                                                 loading="lazy" decoding="async" height="275" />
                                         </div>
                                     </a>

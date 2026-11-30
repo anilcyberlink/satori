@@ -68,13 +68,13 @@ class TeamController extends Controller
             'email' => 'nullable|email|max:255',
             'twitter_url' => 'nullable|max:500',
             'instagram_url' => 'nullable|max:500',
-            'content' => 'nullable|string',
+            'description' => 'nullable|string',
             'ordering' => 'nullable|integer|min:1',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10000',
         ]);
         $data = $request->all();
 
-        $baseUri = $request->uri;
+        $baseUri = Str::slug($request->uri);
         $uri = $baseUri;
         $counter = 1;
         while (TeamModel::where('uri', $uri)->exists()) {
@@ -205,6 +205,7 @@ class TeamController extends Controller
         $infos = $data->extrainfos()->get();
         $category = TeamCategory::get();
 
+        // dd($data);
         return view('admin.team.edit', compact('data', 'certificates', 'category','infos'));
     }
 
@@ -230,14 +231,14 @@ class TeamController extends Controller
             'email' => 'nullable|email|max:255',
             'twitter_url' => 'nullable|max:500',
             'instagram_url' => 'nullable|max:500',
-            'content' => 'nullable|string',
+            'description' => 'nullable|string',
             'ordering' => 'nullable|integer|min:1',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10000',
         ]);
         $result = TeamModel::find($id);
 
         $data = $request->all();
-        $baseUri = $request->uri;
+        $baseUri = Str::slug($request->uri);
         $uri = $baseUri;
         $counter = 1;
         while (TeamModel::where('uri', $uri)->where('id', '!=', $id)->exists()) {
@@ -265,6 +266,7 @@ class TeamController extends Controller
         }
         $data['ordering'] = $request->ordering ?: 1;
         $data['team_category'] = $request->category;
+        $data['description'] = $request->description;
         $data['show_in_home'] = $request->has('show_in_home') ? 1 : 0;
         $result->update($data);
         // SEO

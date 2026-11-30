@@ -32,13 +32,19 @@ Route::redirect('/dashboard', '/admin/dashboard', 301);
 
 //================== Frontend Routes=================//
 // only used routes
+//For Trips
 Route::get('trip/{uri}', 'FrontendControllers\FrontpageController@tripdetail')->name('trip.tripdetail');
 Route::get('past-trip/{trip_uri}/{uri}', 'FrontendControllers\FrontpageController@past_trip')->name('trip.pasttrip');
 Route::get('destination/{uri}', 'FrontendControllers\FrontpageController@destination_list')->name('destination-list');
 Route::get('trek/{uri}', 'FrontendControllers\FrontpageController@trip_list')->name('trekking-list');
 Route::get('expedition/{uri}', 'FrontendControllers\FrontpageController@trip_list')->name('expedition-list');
 
-// Till here
+//For other pages
+Route::get('team', 'FrontendControllers\FrontpageController@team_page')->name('page.team');
+Route::get('team/{uri}', 'FrontendControllers\FrontpageController@team_detail')->name('page.teamdetail');
+
+
+//only used routes Till here
 
 Route::post('subscribe', 'FrontendControllers\FrontpageController@subscribe')->name('subscribe');
 Route::get('/verify/{token}', 'FrontendControllers\FrontpageController@verifyUser')->name('verify-user');
@@ -46,7 +52,7 @@ Route::get('/contact-verify/{token}', 'FrontendControllers\FrontpageController@v
 
 // Normal Pages
 Route::get('blogs/{uri}', 'FrontendControllers\FrontpageController@pagedetail')->name('page.pagedetail');
-Route::get('team/{uri}', 'FrontendControllers\FrontpageController@pagedetail')->name('page.teamdetail');
+// Route::get('team/{uri}', 'FrontendControllers\FrontpageController@pagedetail')->name('page.teamdetail');
 Route::get('company/{uri}', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype_detail');
 
 Route::get('tours/{uri}', 'FrontendControllers\FrontpageController@trip_lists')->name('tour-list');

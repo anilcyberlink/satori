@@ -182,6 +182,11 @@
             });
             $("#teamData").on('submit', function(e) {
                 e.preventDefault();
+                
+                // Synchronize TinyMCE content with textarea
+                if (typeof tinymce !== 'undefined') {
+                    tinymce.triggerSave();
+                }
                 let team = '{{ $data->id }}';
                 let url = '{{ route('teams.update', ['team' => ':team']) }}';
                 url = url.replace(':team', team);
