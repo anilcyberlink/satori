@@ -22,6 +22,7 @@ class TeamModel extends Model
         'status',
         'ordering',
         'thumbnail',
+        'document',
         'show_in_home',
         'instagram_url',
         'twitter_url'

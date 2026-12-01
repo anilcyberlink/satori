@@ -254,6 +254,29 @@
                 }
             });
         });
+        
+        $('.documentdelete').on('click', function(e) {
+            e.preventDefault();
+
+            if (!confirm('Are you sure you want to delete this PDF?')) return false;
+
+            var csrf = $('meta[name="csrf-token"]').attr('content');
+            var id = $(this).attr('href').slice(1);
+
+            $.ajax({
+                type: 'DELETE',
+                url: "{{ url('documentdelete') }}/" + id,
+                data: {
+                    _token: csrf
+                },
+                success: function(data) {
+                    $('.document_id' + id).remove();
+                },
+                error: function(xhr) {
+                    alert('Error occurred while deleting PDF.');
+                }
+            });
+        });
 
         $(document).ready(function() {
             $('#name').on('keyup', function() {

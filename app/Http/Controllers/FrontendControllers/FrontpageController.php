@@ -224,11 +224,13 @@ class FrontpageController extends Controller
     
     public function team_detail($uri)
     {
-        $data = TeamModel::with('certificates', 'extrainfos')->where('uri', $uri)->first();
-        $category = $data->teamCategory()->first();
+        $data = TeamModel::with('certificates', 'extrainfos','teamCategory')->where('uri', $uri)->first();
+        $category = $data->teamCategory;
+        $images = $data->certificates->groupBy('type');
+        $summits = $data->extrainfos;
 
-        // dd($data,$category);
-        return view('themes.default.team-detail', compact('data', 'category'));
+        // dd($data, $category,$images,$summits);
+        return view('themes.default.team-detail', compact('data', 'category', 'images', 'summits'));
     }
 
     /***********************************

@@ -134,6 +134,7 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('delete_destategory_banner/{id}', 'AdminControllers\Destinations\DestinationCategoryController@deleteBanner')->name('delete.destcategory.banner');
 
     Route::delete('delete_teamcategory_thumb/{id}', 'AdminControllers\Teams\TeamCategoryController@delete_teamcategory_thumb');
+    Route::delete('documentdelete/{id}', 'AdminControllers\Teams\TeamController@documentdelete');
     Route::post('admin/teamcategory/status', 'AdminControllers\Teams\TeamCategoryController@updateStatus');
     Route::post('admin/teams/{id}/toggle-status', 'AdminControllers\Teams\TeamController@toggleStatus')->name('teams.toggleStatus');
     Route::delete('admin/certificates/{id}/{info_id}', 'AdminControllers\Teams\TeamController@certificatesdestroy')->name('certificates.destroy');

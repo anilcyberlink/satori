@@ -123,7 +123,7 @@
                         </h4>
                         <div class="hd_show_con" style="padding:14px 12px;">
                             <div id="xedit-demo">
-                                <input type="file" name="thumbnail" />
+                                <input type="file" name="thumbnail" accept="image/jpeg,image/png,image/webp"/>
                                 @if($data->thumbnail)
                                     <span class="thumb_id{{ $data->id }}" style="position:relative; display:inline-block; margin-bottom:10px;">
                                         <img src="{{ asset('uploads/team/' . $data->thumbnail) }}"
@@ -131,6 +131,38 @@
                                             style="max-width:150px; max-height:150px; display:block;">
                                         <a href="#{{ $data->id }}"
                                             class="thumbdelete"
+                                            style="position:absolute; top:5px; right:5px; width:22px; height:22px; line-height:20px; text-align:center; background:#d9534f; color:#fff; border-radius:50%; text-decoration:none; font-size:14px; font-weight:bold; z-index:10;">
+                                            ×
+                                        </a>
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sid_bvijay mb10"
+                        style="background:#fff; border:1px solid #e5e5e5; border-radius:4px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                        <h4 style="margin:0; padding:13px 12px; border-bottom:1px solid #e5e5e5; font-size:15px;">
+                            Upload PDF
+                        </h4>
+                        <div class="hd_show_con" style="padding:14px 12px;">
+                            <div>
+                                <input type="file" name="document" accept="application/pdf" />
+
+                                @if($data->document)
+                                    <span class="document_id{{ $data->id }}"
+                                        style="position:relative; display:inline-block; margin-top:10px; padding:12px; border:1px solid #e5e5e5; border-radius:4px;">
+
+                                        <a href="{{ asset('uploads/team/' . $data->document) }}"
+                                            target="_blank"
+                                            style="color:#d9534f; text-decoration:none;">
+                                            <i class="fa fa-file-pdf-o" style="font-size:30px;"></i>
+                                            <span style="display:block; margin-top:5px; font-size:13px;">
+                                                View {{ $data->document }}
+                                            </span>
+                                        </a>
+
+                                        <a href="#{{ $data->id }}"
+                                            class="documentdelete"
                                             style="position:absolute; top:5px; right:5px; width:22px; height:22px; line-height:20px; text-align:center; background:#d9534f; color:#fff; border-radius:50%; text-decoration:none; font-size:14px; font-weight:bold; z-index:10;">
                                             ×
                                         </a>

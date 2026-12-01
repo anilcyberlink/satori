@@ -71,6 +71,7 @@ class TeamController extends Controller
             'description' => 'nullable|string',
             'ordering' => 'nullable|integer|min:1',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10000',
+            'document' => 'nullable|mimes:pdf|max:2048',
         ]);
         $data = $request->all();
 
@@ -96,8 +97,22 @@ class TeamController extends Controller
             $thumbnail_picture->encode('webp', 85);
             $thumbnail_picture->save($destinationPath . '/' . $thumbnail_name);
         }
-
         $data['thumbnail'] = $thumbnail_name;
+
+        $document_name = '';
+        if ($request->hasFile('document')) {
+            $document_file = $request->file('document');
+
+            $originalName = pathinfo($document_file->getClientOriginalName(), PATHINFO_FILENAME);
+            $document_name = Str::slug($originalName) . '-' . Str::random(5) . '.pdf';
+
+            $destinationPath = public_path('uploads/team');
+            if (!file_exists($destinationPath)) {
+                mkdir($destinationPath, 0755, true);
+            }
+            $document_file->move($destinationPath, $document_name);
+        }
+        $data['document'] = $document_name;
         $data['ordering'] = $request->ordering ?: 1;
         $data['team_category'] = $request->category;
         $data['status'] = 1;
@@ -234,6 +249,7 @@ class TeamController extends Controller
             'description' => 'nullable|string',
             'ordering' => 'nullable|integer|min:1',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:10000',
+            'document' => 'nullable|mimes:pdf|max:2048',
         ]);
         $result = TeamModel::find($id);
 
@@ -263,6 +279,19 @@ class TeamController extends Controller
             $data['thumbnail'] = $thumbnail_name;
         } else {
             $data['thumbnail'] = $result->thumbnail;
+        }
+        // Upload PDF Document
+        if ($request->hasFile('document')) {
+            $documentFile = $request->file('document');
+            $originalName = pathinfo($documentFile->getClientOriginalName(), PATHINFO_FILENAME);
+            $documentName = Str::slug($originalName) . '-' . Str::random(5) . '.pdf';
+            $documentFile->move($destinationPath, $documentName);
+            if ($result->document && file_exists($destinationPath . '/' . $result->document)) {
+                unlink($destinationPath . '/' . $result->document);
+            }
+            $data['document'] = $documentName;
+        } else {
+            $data['document'] = $result->document;
         }
         $data['ordering'] = $request->ordering ?: 1;
         $data['team_category'] = $request->category;
@@ -406,5 +435,21 @@ class TeamController extends Controller
         $data->save();
 
         return response('Delete Successful.');
+    }
+
+    public function documentdelete($id)
+    {
+        $team = TeamModel::findOrFail($id);
+        $destinationPath = public_path('uploads/team');
+        if ($team->document && file_exists($destinationPath . '/' . $team->document)) {
+            unlink($destinationPath . '/' . $team->document);
+        }
+        $team->document = null;
+        $team->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'PDF deleted successfully.'
+        ]);
     }
 }

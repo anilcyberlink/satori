@@ -33,33 +33,41 @@
                 <aside class="lg:self-start lg:sticky lg:top-28 lg:self-start" aria-label="{{ $data->name }} contact information">
                     <!-- Profile Image -->
                     <div class="overflow-hidden rounded-[5px] bg-slate-100 border border-slate-200">
-                        <img src="{{ $data->thumbnail ? asset('uploads/team/'.$data->thumbnail) : asset('theme-assets/img/team/pasang-sherpa.webp')}}" alt="{{ $data->name }} - {{ $category->category }}" width="640" height="760" fetchpriority="high" decoding="async" class="w-full aspect-[4/4.7] object-cover object-center">
+                        <img src="{{ $data->thumbnail ? asset('uploads/team/'.$data->thumbnail) : asset('theme-assets/default-team.webp')}}" alt="{{ $data->name }} - {{ $category->category }}" width="640" height="760" fetchpriority="high" decoding="async" class="w-full aspect-[4/4.7] object-cover object-center">
                     </div>
                     <!-- Contact -->
                     <div class="mt-4 space-y-1 flex justify-between">
                         <div>
-                            <a class="flex items-center gap-2.5 text-black hover:text-[var(--teal-brand)] transition-colors">
-                                <i class="fa-solid fa-phone text-[var(--teal-brand)] text-base w-4 text-center" aria-hidden="true"></i>
-                                <span class="text-[20px] font-medium">
-                                    {{ $data->phone }}
-                                </span>
-                            </a>
-                            <a class="flex items-center gap-2.5 text-black hover:text-[var(--teal-brand)] transition-colors">
-                                <i class="fa-solid fa-envelope text-[var(--teal-brand)] text- w-4 base text-center"
-                                    aria-hidden="true"></i>
-                                <span class="text-[20px] font-medium break-all">
-                                    {{ $data->email }}
-                                </span>
-                            </a>
+                            @if($data->phone)
+                                <a class="flex items-center gap-2.5 text-black hover:text-[var(--teal-brand)] transition-colors">
+                                    <i class="fa-solid fa-phone text-[var(--teal-brand)] text-base w-4 text-center" aria-hidden="true"></i>
+                                    <span class="text-[20px] font-medium">
+                                        {{ $data->phone }}
+                                    </span>
+                                </a>
+                            @endif
+                            @if($data->email)
+                                <a class="flex items-center gap-2.5 text-black hover:text-[var(--teal-brand)] transition-colors">
+                                    <i class="fa-solid fa-envelope text-[var(--teal-brand)] text- w-4 base text-center"
+                                        aria-hidden="true"></i>
+                                    <span class="text-[20px] font-medium break-all">
+                                        {{ $data->email }}
+                                    </span>
+                                </a>
+                            @endif
                         </div>
                         <!-- Social -->
                         <div class="flex items-start gap-2">
-                            <a href="{{ $data->twitter_url }}" aria-label="X" class="w-10 h-10 rounded-full bg-[#12334a] text-white flex items-center justify-center hover:bg-[var(--teal-brand)] transition-colors">
-                                <i class="fa-brands fa-x-twitter text-xl" aria-hidden="true"></i>
-                            </a>
-                            <a href="{{ $data->instagram_url }}" aria-label="Instagram" class="w-10 h-10 rounded-full bg-[#12334a] text-white flex items-center justify-center hover:bg-[var(--teal-brand)] transition-colors">
-                                <i class="fa-brands fa-instagram text-2xl" aria-hidden="true"></i>
-                            </a>
+                            @if($data->twitter_url)
+                                <a href="{{ $data->twitter_url }}" aria-label="X" class="w-10 h-10 rounded-full bg-[#12334a] text-white flex items-center justify-center hover:bg-[var(--teal-brand)] transition-colors">
+                                    <i class="fa-brands fa-x-twitter text-xl" aria-hidden="true"></i>
+                                </a>
+                            @endif
+                            @if($data->instagram_url)
+                                <a href="{{ $data->instagram_url }}" aria-label="Instagram" class="w-10 h-10 rounded-full bg-[#12334a] text-white flex items-center justify-center hover:bg-[var(--teal-brand)] transition-colors">
+                                    <i class="fa-brands fa-instagram text-2xl" aria-hidden="true"></i>
+                                </a>
+                            @endif
                         </div>
                     </div>
                 </aside>
@@ -77,13 +85,15 @@
                             </p>
                         </div>
                         <!-- Download PDF -->
-                        <a download class="btn-join-group">
-                            <span> Download PDF </span>
-                            <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                <i class="fa-solid fa-arrow-right">
-                                </i>
-                            </span>
-                        </a>
+                        @if($data->document)
+                            <a href="{{ asset('uploads/team/'.$data->document) }}" target="_blank" class="btn-join-group">
+                                <span> Download PDF </span>
+                                <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
+                                    <i class="fa-solid fa-arrow-right">
+                                    </i>
+                                </span>
+                            </a>
+                        @endif
                     </div>
 
                     <!-- BIOGRAPHY -->
@@ -94,130 +104,84 @@
                     </div>
 
                     <!-- MOUNTAIN SUMMITS  -->
-                    <section class="mt-7" aria-labelledby="mountain-summits-title">
-                        <h2 id="mountain-summits-title" class="text-[var(--text-primary)] text-2xl sm:text-[25px] font-bold uppercase tracking-tight">
-                            MOUNTAIN SUMMITTED BY PASANG SHERPA
-                        </h2>
-                        <div
-                            class="mt-3 overflow-x-auto rounded-[4px]">
-                            <table class="w-full min-w-[620px] border-collapse">
-                                <thead>
-                                    <tr class="bg-[var(--header)] text-white">
-                                        <th scope="col" class="px-4 py-2.5 text-lg sm:text-xl font-medium uppercase text-left">
-                                            SN
-                                        </th>
-                                        <th scope="col" class="px-4 py-2.5 text-lg sm:text-xl font-medium uppercase text-left">
-                                            NAME OF MOUNTAIN
-                                        </th>
-                                        <th scope="col" class="px-4 py-2.5 text-lg sm:text-xl font-medium uppercase text-left">
-                                            SUBMITTED YEAR
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr class="bg-[#F2F8FA]">
-                                        <td class="px-4 py-2.5 text-base sm:text-[17px] font-medium text-[var(--text-primary)]">
-                                            01
-                                        </td>
-                                        <td class="px-4 py-2.5 text-base sm:text-[17px] font-medium text-[var(--text-primary)]">
-                                            Mt. Makalu (8485M) - Nepal
-                                        </td>
-                                        <td class="px-4 py-2.5 text-base sm:text-[17px] font-medium text-[var(--text-primary)]">
-                                            2001 - Summer Summit
-                                        </td>
-                                    </tr>
-                                    <tr class="bg-white">
-                                        <td class="px-4 py-2.5 text-base sm:text-[17px] font-medium text-[var(--text-primary)]">
-                                            02
-                                        </td>
-                                        <td class="px-4 py-2.5 text-base sm:text-[17px] font-medium text-[var(--text-primary)]">
-                                            Mount Everest (8848M) - Nepal
-                                        </td>
-                                        <td class="px-4 py-2.5 text-base sm:text-[17px] font-medium text-[var(--text-primary)]">
-                                            2005 - Summer Summit
-                                        </td>
-                                    </tr>
-                                    <tr class="bg-[#F2F8FA]">
-                                        <td class="px-4 py-2.5 text-base sm:text-[17px] font-medium text-[var(--text-primary)]">
-                                            03
-                                        </td>
-                                        <td class="px-4 py-2.5 text-base sm:text-[17px] font-medium text-[var(--text-primary)]">
-                                            Manaslu (8163M) - Nepal
-                                        </td>
-                                        <td class="px-4 py-2.5 text-base sm:text-[17px] font-medium text-[var(--text-primary)]">
-                                            2011 - Summer Summit
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </section>
+                    @if($summits->count() > 0)
+                        <section class="mt-7" aria-labelledby="mountain-summits-title">
+                            <h2 id="mountain-summits-title" class="text-[var(--text-primary)] text-2xl sm:text-[25px] font-bold uppercase tracking-tight">
+                                MOUNTAIN SUMMITTED BY {{ $data->name }}
+                            </h2>
+                            <div
+                                class="mt-3 overflow-x-auto rounded-[4px]">
+                                <table class="w-full min-w-[620px] border-collapse">
+                                    <thead>
+                                        <tr class="bg-[var(--header)] text-white">
+                                            <th scope="col" class="px-4 py-2.5 text-lg sm:text-xl font-medium uppercase text-left">
+                                                SN
+                                            </th>
+                                            <th scope="col" class="px-4 py-2.5 text-lg sm:text-xl font-medium uppercase text-left">
+                                                NAME OF MOUNTAIN
+                                            </th>
+                                            <th scope="col" class="px-4 py-2.5 text-lg sm:text-xl font-medium uppercase text-left">
+                                                SUBMITTED YEAR
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($summits as $summit)
+                                            <tr class="bg-[#F2F8FA]">
+                                                <td class="px-4 py-2.5 text-base sm:text-[17px] font-medium text-[var(--text-primary)]">
+                                                    {{ $loop->iteration }}
+                                                </td>
+                                                <td class="px-4 py-2.5 text-base sm:text-[17px] font-medium text-[var(--text-primary)]">
+                                                    {{$summit->title}}
+                                                </td>
+                                                <td class="px-4 py-2.5 text-base sm:text-[17px] font-medium text-[var(--text-primary)]">
+                                                    {{$summit->description}}
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    @endif
 
                     <!-- CERTIFICATION  -->
-                    <section class="mt-8" aria-labelledby="certification-title">
-                        <h2 id="certification-title" class="text-[var(--text-primary)] text-2xl sm:text-[25px] font-bold uppercase tracking-tight">
-                            CERTIFICATION
-                        </h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-4">
-                            <!-- MT EVEREST -->
-                            <button type="button" class="gallery-card group relative h-[194px] w-full overflow-hidden rounded-[5px] bg-white text-left" data-gallery-item data-gallery-group="experience-gallery" data-gallery-image="assets/img/team/pasang-certificate.webp" data-gallery-title="MT EVEREST" data-image="assets/img/team/pasang-certificate.webp" data-title="MT EVEREST">
-                                <img src="assets/img/team/pasang-certificate.webp" alt="Pasang Sherpa Mount Everest certification" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                <div class="absolute inset-0 bg-black/20"></div>
-                                <div class="absolute inset-x-0 bottom-0 flex items-center justify-center pb-7">
-                                    <span class="text-[20px] font-bold uppercase leading-none text-white drop-shadow-md">MT EVEREST</span>
-                                </div>
-                            </button>
-                            <!-- MT LHOTSE -->
-                            <button type="button" class="gallery-card group relative h-[194px] w-full overflow-hidden rounded-[5px] bg-white text-left" data-gallery-item data-gallery-group="experience-gallery" data-gallery-image="assets/img/team/pasang-certificate.webp" data-gallery-title="MT LHOTSE" data-image="assets/img/team/pasang-certificate.webp" data-title="MT LHOTSE">
-                                <img src="assets/img/team/pasang-certificate.webp" alt="Pasang Sherpa Mount Everest certification" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                <div class="absolute inset-0 bg-black/20"></div>
-                                <div class="absolute inset-x-0 bottom-0 flex items-center justify-center pb-7">
-                                    <span class="text-[20px] font-bold uppercase leading-none text-white drop-shadow-md">MT LHOTSE</span>
-                                </div>
-                            </button>
-                            <!-- MT ANNAPURNA -->
-                            <button type="button" class="gallery-card group relative h-[194px] w-full overflow-hidden rounded-[5px] bg-white text-left" data-gallery-item data-gallery-group="experience-gallery" data-gallery-image="assets/img/team/pasang-certificate.webp" data-gallery-title="MT ANNAPURNA" data-image="assets/img/team/pasang-certificate.webp" data-title="MT ANNAPURNA">
-                                <img src="assets/img/team/pasang-certificate.webp" alt="Pasang Sherpa Mount Everest certification" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                <div class="absolute inset-0 bg-black/20"></div>
-                                <div class="absolute inset-x-0 bottom-0 flex items-center justify-center pb-7">
-                                    <span class="text-[20px] font-bold uppercase leading-none text-white drop-shadow-md">MT ANNAPURNA</span>
-                                </div>
-                            </button>
-                        </div>
-                    </section>
+                    @if($images->has('certificate'))
+                        <section class="mt-8" aria-labelledby="certification-title">
+                            <h2 id="certification-title" class="text-[var(--text-primary)] text-2xl sm:text-[25px] font-bold uppercase tracking-tight">
+                                CERTIFICATION
+                            </h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-4">
+                                <!-- MT EVEREST -->
+                                @foreach($images->get('certificate') as $image)
+                                    <button type="button" class="gallery-card group relative h-[194px] w-full overflow-hidden rounded-[5px] bg-white text-left" data-gallery-item data-gallery-group="experience-gallery" data-gallery-image="{{ asset('uploads/team/' . $image->image) }}" data-gallery-title="{{ $image->title }}" data-image="{{ asset('uploads/team/' . $image->image) }}" data-title="{{ $image->title }}">
+                                        <img src="{{ asset('uploads/team/' . $image->image) }}" alt="{{ $image->title }}" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                        <div class="absolute inset-0 bg-black/20"></div>
+                                        <div class="absolute inset-x-0 bottom-0 flex items-center justify-center pb-7">
+                                            <span class="text-[20px] font-bold uppercase leading-none text-white drop-shadow-md">{{ $image->title }}</span>
+                                        </div>
+                                    </button>
+                                @endforeach
+                            </div>
+                        </section>
+                    @endif
 
                     <!-- PICTURES -->
-                    <section class="mt-8" aria-labelledby="pictures-title">
-                        <h2 id="pictures-title" class="text-[var(--text-primary)] text-2xl sm:text-[25px] font-bold uppercase tracking-tight">
-                            PICTURES OF PASANG SHERPA
-                        </h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
-                            <!-- PICTURE 1 -->
-                            <button type="button" class="gallery-card group relative h-[194px] w-full overflow-hidden rounded-[5px] bg-white text-left" data-gallery-item data-gallery-group="experience-gallery" data-gallery-image="assets/img/team/pasang-certificate.webp" data-gallery-title="MT ANNAPURNA" data-image="assets/img/team/pasang-certificate.webp" data-title="MT ANNAPURNA">
-                                <img src="assets/img/team/pasang-certificate.webp" alt="Pasang Sherpa" width="600" height="400" loading="lazy" decoding="async" class="h-[194px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
-                            </button>
-                            <!-- PICTURE 2 -->
-                            <button type="button" class="gallery-card group w-full overflow-hidden rounded-[4px] border border-slate-200 bg-white text-left shadow-sm" data-gallery-item data-gallery-group="experience-gallery" data-gallery-image="assets/img/team/pasang-certificate.webp" data-gallery-title="Pasang Sherpa" data-image="assets/img/team/pasang-certificate.webp" data-title="Pasang Sherpa">
-                                <img src="assets/img/team/pasang-certificate.webp" alt="Pasang Sherpa" width="600" height="400" loading="lazy" decoding="async" class="h-[194px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
-                            </button>
-                            <!-- PICTURE 3 -->
-                            <button type="button" class="gallery-card group w-full overflow-hidden rounded-[4px] border border-slate-200 bg-white text-left shadow-sm" data-gallery-item data-gallery-group="experience-gallery" data-gallery-image="assets/img/team/pasang-certificate.webp" data-gallery-title="Pasang Sherpa" data-image="assets/img/team/pasang-certificate.webp" data-title="Pasang Sherpa">
-                                <img src="assets/img/team/pasang-certificate.webp" alt="Pasang Sherpa" width="600" height="400" loading="lazy" decoding="async" class="h-[194px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
-                            </button>
-                            <!-- PICTURE 4 -->
-                            <button type="button" class="gallery-card group w-full overflow-hidden rounded-[4px] border border-slate-200 bg-white text-left shadow-sm" data-gallery-item data-gallery-group="experience-gallery" data-gallery-image="assets/img/team/pasang-certificate.webp" data-gallery-title="Pasang Sherpa" data-image="assets/img/team/pasang-certificate.webp" data-title="Pasang Sherpa">
-                                <img src="assets/img/team/pasang-certificate.webp" alt="Pasang Sherpa" width="600" height="400" loading="lazy" decoding="async" class="h-[194px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
-                            </button>
-                            <!-- PICTURE 5 -->
-                            <button type="button" class="gallery-card group w-full overflow-hidden rounded-[4px] border border-slate-200 bg-white text-left shadow-sm" data-gallery-item data-gallery-group="experience-gallery" data-gallery-image="assets/img/team/pasang-certificate.webp" data-gallery-title="Pasang Sherpa" data-image="assets/img/team/pasang-certificate.webp" data-title="Pasang Sherpa">
-                                <img src="assets/img/team/pasang-certificate.webp" alt="Pasang Sherpa" width="600" height="400" loading="lazy" decoding="async" class="h-[194px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
-                            </button>
-                            <!-- PICTURE 6 -->
-                            <button type="button" class="gallery-card group w-full overflow-hidden rounded-[4px] border border-slate-200 bg-white text-left shadow-sm" data-gallery-item data-gallery-group="experience-gallery" data-gallery-image="assets/img/team/pasang-certificate.webp" data-gallery-title="Pasang Sherpa" data-image="assets/img/team/pasang-certificate.webp" data-title="Pasang Sherpa">
-                                <img src="assets/img/team/pasang-certificate.webp" alt="Pasang Sherpa" width="600" height="400" loading="lazy" decoding="async" class="h-[194px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
-                            </button>
-                        </div>
-                    </section>
+                    @if($images->has('photos'))
+                        <section class="mt-8" aria-labelledby="pictures-title">
+                            <h2 id="pictures-title" class="text-[var(--text-primary)] text-2xl sm:text-[25px] font-bold uppercase tracking-tight">
+                                PICTURES OF {{ $data->name }}
+                            </h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+                                <!-- PICTURE 1 -->
+                                @foreach($images->get('photos') as $image)
+                                    <button type="button" class="gallery-card group relative h-[194px] w-full overflow-hidden rounded-[5px] bg-white text-left" data-gallery-item data-gallery-group="experience-gallery" data-gallery-image="{{ asset('uploads/team/' . $image->image) }}" data-gallery-title="{{ $image->title }}" data-image="{{ asset('uploads/team/' . $image->image) }}" data-title="{{ $image->title }}">
+                                        <img src="{{ asset('uploads/team/' . $image->image) }}" alt="{{ $image->title }}" width="600" height="400" loading="lazy" decoding="async" class="h-[194px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+                                    </button>
+                                @endforeach
+                            </div>
+                        </section>
+                    @endif
                     
                 </div>
             </div>

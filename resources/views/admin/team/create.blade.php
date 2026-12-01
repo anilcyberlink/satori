@@ -12,7 +12,7 @@
             <div class="container-fluid">
                 <footer>
                     <div id="publishing-action">
-                        <button type="submit" name="submit" class="btn btn-success" value="publish">
+                        <button type="submit" name="submit" id="publishBtn" class="btn btn-success" value="publish">
                             <i class="fa fa-check"></i> Publish
                         </button>
                     </div>
@@ -128,8 +128,18 @@
                 }
             });
             $("#teamData").on('submit', function(e) {
-                tinymce.triggerSave();
                 e.preventDefault();
+                
+                let btn = $('#publishBtn');
+                // Prevent multiple submissions
+                if (btn.prop('disabled')) return;
+                let originalBtnText = btn.html();
+
+                // Disable button and show loading
+                btn.prop('disabled', true)
+                    .html('<i class="fa fa-spinner fa-spin"></i> Publishing...');
+
+                tinymce.triggerSave();
                 let url = "{{ route('teams.store') }}";
                 let teamData = document.getElementById('teamData');
                 let data = new FormData(teamData);
@@ -171,6 +181,10 @@
                             icon: 'warning',
                             title: textStatus
                         })
+                    },
+                    complete: function() {
+                        // Re-enable button after request finishes
+                        btn.prop('disabled', false).html(originalBtnText);
                     }
                 });
             });
