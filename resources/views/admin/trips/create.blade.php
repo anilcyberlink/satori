@@ -433,4 +433,22 @@
 
         });
     </script>
+    <script>
+        let selectedActivity = null;
+        $(document).on('click', '.activity-radio', function() {
+            let currentRadio = this;
+
+            if (selectedActivity === currentRadio) {
+                // Clicking the already selected radio
+                setTimeout(function() {
+                    currentRadio.checked = false;
+                }, 0);
+
+                selectedActivity = null;
+            } else {
+                // Selecting another radio
+                selectedActivity = currentRadio;
+            }
+        });
+    </script>
 @endsection

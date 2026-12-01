@@ -286,8 +286,8 @@
                                                 <label class="option">
                                                     <input type="radio"
                                                         name="dest_cat_id"
-                                                        value="{{ $category->id }}"
-                                                        {{ old('dest_cat_id') == $category->id ? 'checked' : '' }}>
+                                                        class="activity-radio"
+                                                        value="{{ $category->id }}">
                                                     <span class="checkbox"></span>
                                                     {{ $category->title }}
                                                 </label>
@@ -307,66 +307,14 @@
                     <select class="form-control onchange-select" name="trip_type" required>
                         <option value="" selected disabled> Select Trip Type </option>
                         @foreach ($trip_type as $row)
-                            @if ($row->id != 3)
-                                <option value="{{ $row->id }}">{{ $row->trip_type }}</option>
-                            @else
-                                <option value="{{ $row->id }}">Tours</option>
-                            @endif
+                            <option value="{{ $row->id }}">{{ $row->trip_type }}</option>
                         @endforeach
                     </select>
                 </div>
             </div>
-            <?php /*
-            <div class="sid_bvijay mb10 onchange 1">
-                <h4> Regions </h4>
-                <div class="hd_show_con">
-                <div class=" has-feedback has-search">
-                  <input class="category-search form-control" type="text" placeholder="Search..">
-                  <span class="glyphicon glyphicon-search form-control-feedback"></span>
-                    </div>
-                    <div class="tab-content mb15">
-                        <div id="tab1" class="tab-pane active">
-                            @if ($regions->count() > 0)
-                                <ul class="ctgor category-list" style="height:200px">
-                                    @foreach ($regions as $row)
-                                        <li>
-                                            <label class="option">
-                                                <input type="checkbox" name="region[]" value="{{ $row->id }}" @if (is_array(old('region')) && in_array($row->id, old('region'))) checked @endif />
-                                                <span class="checkbox"></span> {{ $row->title }}
-                                            </label>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </div>
-           <div class="sid_bvijay mb10">
-            <h4> Trip Groups </h4>
-            <div class="hd_show_con">
-                <div class="tab-content mb15">
-                    <div id="tab1" class="tab-pane active">
-                        @if ($trip_groups->count() > 0)
-                            <ul class="ctgor">
-                                @foreach ($trip_groups as $row)
-                                    <li>
-                                        <label class="option">
-                                            <input type="checkbox" name="tripgroup[]" value="{{ $row->id }}" @if (is_array(old('tripgroup')) && in_array($row->id, old('tripgroup'))) checked @endif />
-                                            <span class="checkbox"></span> {{ $row->title }}
-                                        </label>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
-                    </div>
-                </div>
-            </div>
-        </div>
-            */
-            ?>
 
 
+            {{-- Trip Types Start--}}
             <div class="onchange 1">
                 <div class="sid_bvijay mb10">
                     <h4> Trekking </h4>
@@ -479,6 +427,8 @@
                     </div>
                 </div>
             </div>
+            {{--Trip Types  End--}}
+
             <div class="sid_bvijay mb10">
                 <h4> Ordering </h4>
                 <label class="field text">

@@ -729,6 +729,23 @@
         });
 
     </script>
+    <script>
+        let selectedActivity = document.querySelector('.activity-radio:checked');
+
+        $(document).on('click', '.activity-radio', function() {
+            let currentRadio = this;
+
+            if (selectedActivity === currentRadio) {
+                setTimeout(function() {
+                    currentRadio.checked = false;
+                }, 0);
+
+                selectedActivity = null;
+            } else {
+                selectedActivity = currentRadio;
+            }
+        });
+    </script>
 @endsection
 @section('additional-css')
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />

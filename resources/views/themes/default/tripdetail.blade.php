@@ -221,7 +221,7 @@
                                 </span>
                                 <div class="min-w-0">
                                     <h3 class="text-base font-bold capitalize tracking-wide text-[var(--teal-brand)] sm:text-[17px]">Culture</h3>
-                                    <p class="mt-0.5 text-base font-semibold capitalize text-[#535353] sm:text-[17px]">{{ $data->culture }}</p>
+                                    <p class="mt-0.5 text-base font-semibold capitalize text-[#535353] sm:text-[17px]">{{ $data->accommodation }}</p>
                                 </div>
                             </div>
 
