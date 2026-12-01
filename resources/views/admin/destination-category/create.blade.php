@@ -72,7 +72,7 @@
                     <div class="hd_show_con">
                         <div class="publice_edi">
                             Status:
-                            <a href="javascript:void(0);" data-toggle="collapse" data-target="#publish_1">
+                            <a data-toggle="collapse" data-target="#publish_1">
                                 Active
                             </a>
                         </div>
@@ -93,7 +93,7 @@
                     <h4>Destination</h4>
                     <label class="field">
                         <select name="destination_id" class="form-control" required>
-                            <option disabled hidden selected>Select Destination</option>
+                            <option value="" disabled hidden selected>Select Destination</option>
                             @foreach ($destinations as $destination)
                                 <option value="{{ $destination->id }}">
                                     {{ $destination->title }}

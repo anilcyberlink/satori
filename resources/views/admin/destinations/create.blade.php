@@ -18,7 +18,7 @@
                         <label for="inputStandard" class="col-lg-2 control-label">Title </label>
                         <div class="col-lg-9">
                             <div class="bs-component">
-                                <input type="text" id="title" name="title" class="form-control" />
+                                <input type="text" id="title" name="title" class="form-control" required/>
                                 <input type="hidden" id="uri" name="uri" value="" />
                             </div>
                         </div>

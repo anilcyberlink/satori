@@ -16,7 +16,7 @@
                                     <tr class="bg-light">
                                         <th class="">SN</th>
                                         <th class="">Title </th>
-                                        <!--<th class=""> Manage Banner </th>-->
+                                        <th class="">Status</th>
                                         <th class=""> Ordering </th>
                                         <th class="">Date</th>
                                         <th class="text-left">Action</th>
@@ -29,6 +29,13 @@
                                                 <td class="">{{ $loop->iteration }}</td>
                                                 <td class=""> <a
                                                         href="{{ url('admin/tour-trip' . '/' . $row->id) }}">{{ $row->title }}</a>
+                                                </td>
+                                                <td>
+                                                    @if ($row->status == 1)
+                                                        ON
+                                                    @else
+                                                        OFF
+                                                    @endif
                                                 </td>
                                                 <!--<td class=""><a href="{{ route('destination.page.index', $row->id) }}" title="Manage Banner"><i class="fa fa-file-image-o fa fa-2x" aria-hidden="true"></i></a></td>-->
                                                 <td> {{ $row->ordering }} </td>

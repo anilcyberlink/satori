@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\Traits\HasSeo;
 use App\Models\Banners\MultiBannerModel;
 use App\Models\Destinations\DestinationCategoryModel;
+use App\Models\Travels\TripModel;
 
 class DestinationModel extends Model
 {
@@ -15,8 +16,15 @@ class DestinationModel extends Model
 
     public function trips()
     {
-        return $this->belongsToMany('App\Models\Travels\TripModel', 'cl_trip_destination_rel', 'destination_id', 'trip_id');
+        return $this->hasMany(TripModel::class, 'destination_id', 'id');
     }
+    
+    // old
+    // public function trips()
+    // {
+    //     return $this->belongsToMany('App\Models\Travels\TripModel', 'cl_trip_destination_rel', 'destination_id', 'trip_id');
+    // }
+
     public function activities()
     {
         return $this->belongsToMany('App\Models\Travels\ActivityModel', 'destination_activity_rel', 'destination_id', 'activity_id');

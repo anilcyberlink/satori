@@ -13,7 +13,7 @@
             <!-- Input Fields -->
             <div class="panel">
                 <div class="panel-heading">
-                    <span class="panel-title">Edit Tour </span>
+                    <span class="panel-title">Edit Destination </span>
                 </div>
                 <div class="panel-body">
                     <div class="form-group">
@@ -21,7 +21,7 @@
                         <div class="col-lg-9">
                             <div class="bs-component">
                                 <input type="text" id="title" name="title" class="form-control"
-                                    value="{{ $data->title }}" />
+                                    value="{{ $data->title }}" required/>
                                 <input type="hidden" id="uri" name="uri" value="{{ $data->uri }}" />
                             </div>
                         </div>
@@ -63,12 +63,11 @@
 
                 <div class="sid_bvijay mb10">
                     <div class="hd_show_con">
-                        <div class="publice_edi">
-                            Status:
-                            <a href="javascript:void(0);" id="statusToggle">
-                                {{ $data->status == 1 ? 'Active' : 'Inactive' }}
-                            </a>
-                            <input type="hidden" name="status" id="statusInput" value={{ $data->status }}>
+                        <div class="">
+                            <label>Status:
+                                <input type="checkbox" name="status" value="1"
+                                    {{ old('status', $data->status) == 1 ? 'checked' : '' }}>
+                            </label>
                         </div>
                     </div>
                     <footer>

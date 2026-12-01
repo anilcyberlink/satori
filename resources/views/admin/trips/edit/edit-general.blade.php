@@ -260,58 +260,6 @@
     <div class="col-md-4">
         <div class="admin-form">
 
-            <?php /*
-     <div class="sid_bvijay mb10 ">
-        <h4> Regions </h4>
-        <div class="hd_show_con">
-         <div class=" has-feedback has-search">
-              <input class="category-search form-control" type="text" placeholder="Search..">
-              <span class="glyphicon glyphicon-search form-control-feedback"></span>
-            </div>
-            <div class="tab-content mb15">
-                <div id="tab1" class="tab-pane active">
-                    @if ($regions->count() > 0)
-                        <ul class="ctgor category-list" style="height:200px">
-                            @foreach ($regions as $row)
-                                <li>
-                                    <label class="option">
-                                        <input type="checkbox" name="region[]" value="{{ $row->id }}"
-                                            {{ in_array($row->id, $checked_regions) ? 'checked' : '' }}>
-                                        <span class="checkbox"></span> {{ $row->title }}
-                                    </label>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @endif
-                </div>
-            </div>
-        </div>
-    </div>
-     <div class="sid_bvijay mb10">
-            <h4> Trip Groups </h4>
-            <div class="hd_show_con">
-                <div class="tab-content mb15">
-                    <div id="tab1" class="tab-pane active">
-                        @if ($trip_groups->count() > 0)
-                            <ul class="ctgor">
-                                @foreach ($trip_groups as $row)
-                                    <li>
-                                        <label class="option">
-                                            <input type="checkbox" name="tripgroup[]" value="{{ $row->id }}"
-                                                {{ in_array($row->id, $checked_tripgroups) ? 'checked' : '' }}>
-                                            <span class="checkbox"></span> {{ $row->title }}
-                                        </label>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
-                    </div>
-                </div>
-            </div>
-        </div>
-        */
-            ?>
-
             <div class="sid_bvijay mb10">
                 <h4> Destinations </h4>
                 <div class="hd_show_con">
@@ -346,8 +294,8 @@
 
                                 @foreach ($destination->categories as $category)
                                     <label class="option" style="display: block;">
-                                        <input type="radio" name="dest_cat_id" value="{{ $category->id }}"
-                                            {{ old('dest_cat_id') == $category->id ? 'checked' : '' }}>
+                                        <input type="radio" class="activity-radio" name="dest_cat_id" value="{{ $category->id }}"
+                                            {{ $data->dest_cat_id == $category->id ? 'checked' : '' }}>
                                         <span class="checkbox"></span>
                                         {{ $category->title }}
                                     </label>
@@ -382,6 +330,8 @@
                     </select>
                 </div>
             </div>
+
+            {{-- Trip Types Start--}}
             <div class="sid_bvijay mb10 onchange 1">
                 <h4> Trekking </h4>
                 <div class="hd_show_con">
@@ -487,6 +437,7 @@
                     </div>
                 </div>
             </div>
+            {{--Trip Types  End--}}
 
             <div class="sid_bvijay mb10">
                 <h4> Trip Ordering </h4>
