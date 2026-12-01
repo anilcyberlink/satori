@@ -119,7 +119,18 @@
                         </h4>
                         <div class="hd_show_con" style="padding:14px 12px;">
                             <div id="xedit-demo">
-                                <input type="file" name="thumbnail" />
+                                <input type="file" name="thumbnail" accept="image/jpeg,image/png,image/webp" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sid_bvijay mb10"
+                        style="background:#fff; border:1px solid #e5e5e5; border-radius:4px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                        <h4 style="margin:0; padding:13px 12px; border-bottom:1px solid #e5e5e5; font-size:15px;">
+                            Upload Pdf
+                        </h4>
+                        <div class="hd_show_con" style="padding:14px 12px;">
+                            <div id="xedit-demo">
+                                <input type="file" name="document" accept="application/pdf"/>
                             </div>
                         </div>
                     </div>
