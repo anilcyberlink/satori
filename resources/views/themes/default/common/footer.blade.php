@@ -197,8 +197,8 @@
         </div>
         <!-- Bottom Copyright Row -->
         <div class="pt-6 sm:8 text-center space-y-1 text-sm sm:text-base font-medium text-white">
-            <p>Copyright © <?php echo date('Y'); ?>, SATORI ADVENTURES</p>
-            <p>All Rights Reserved <span class="hidden sm:inline">|</span> <br class="sm:hidden">
+            <p>{{ $setting->copyright_text }}</p>
+            <p>{{ $setting->footer_brief }} <span class="hidden sm:inline">|</span> <br class="sm:hidden">
                 Design &amp; Developed By
                 <a href="https://cyberlink.com.np/" class="hover:text-white/80" target="_blank">
                     Cyberlink Pvt. Ltd.

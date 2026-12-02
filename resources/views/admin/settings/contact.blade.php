@@ -29,8 +29,8 @@
                 <label for="inputStandard" class="col-lg-2 control-label">Mobile</label>
                 <div class="col-lg-8">
                     <div class="bs-component">
-                        <input type="text" id="inputStandard" name="fax" class="form-control" placeholder=""
-                            value="{{ $data->fax }}" />
+                        <input type="text" id="inputStandard" name="mobile" class="form-control" placeholder=""
+                            value="{{ $data->mobile }}" />
                     </div>
                 </div>
             </div>
@@ -38,8 +38,8 @@
                 <label for="inputStandard" class="col-lg-2 control-label">Whatsapp</label>
                 <div class="col-lg-8">
                     <div class="bs-component">
-                        <input type="text" id="inputStandard" name="usa_phone" class="form-control" placeholder=""
-                            value="{{ $data->usa_phone }}" />
+                        <input type="text" id="inputStandard" name="whatsapp" class="form-control" placeholder=""
+                            value="{{ $data->whatsapp }}" />
                     </div>
                 </div>
             </div>
@@ -90,24 +90,6 @@
                     <div class="bs-component">
                         <input type="text" class="form-control" id="contentEditor4" name="license_no"
                             value="{{ $data->license_no }}" />
-                    </div>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label class="col-lg-2 control-label" for="textArea2">Copyright Text</label>
-                <div class="col-lg-8">
-                    <div class="bs-component">
-                        <input class="form-control" id="contentEditor3" name="copyright_text"
-                            value="{{ $data->copyright_text }}" />
-                    </div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="inputStandard" class="col-lg-2 control-label">Footer Brief</label>
-                <div class="col-lg-8">
-                    <div class="bs-component">
-                        <textarea name="flight_brief" id="" class="form-control">{{ $data->flight_brief }}</textarea>
                     </div>
                 </div>
             </div>

@@ -72,6 +72,15 @@
                             </div>
                         </div>
                     </div>
+                    <div class="form-group">
+                        <label for="inputStandard" class="col-lg-3 control-label"> Brief</label>
+                        <div class="col-lg-8">
+                            <div class="bs-component">
+                                <textarea type="text" name="brief" class="form-control" placeholder="">
+                                </textarea>
+                            </div>
+                        </div>
+                    </div>
 
                     <div class="form-group">
                         <label class="col-lg-3 control-label" for="textArea3">Content </label>
