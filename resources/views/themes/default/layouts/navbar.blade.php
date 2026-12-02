@@ -124,18 +124,18 @@
                                         <div data-content-group="dest" data-content-id="{{ $des->uri }}" class="{{ $index === 0 ? '' : 'hidden' }} space-y-6">
                                             <!-- Destination Trips -->
                                             <div class="grid grid-cols-3 gap-y-4 gap-x-6 capitalize">
-                                                @foreach ($des->trips->take(9) as $trip)
-                                                    <a href="{{ route('trip.tripdetail',$trip->uri )}}"
+                                                @foreach ($des->categories->take(9) as $cat)
+                                                    <a href="{{ route('activity-listpage',$cat->uri) }}"
                                                         class="flex items-center gap-2 text-[19px] font-medium text-black hover:text-[var(--primary)]">
                                                         <span class="text-[var(--teal-brand)] font-bold">
                                                             <i class="fa-solid fa-arrow-right"></i>
                                                         </span>
-                                                        {{ $trip->trip_title }}
+                                                        {{ $cat->title }}
                                                     </a>
                                                 @endforeach
-                                                @if ($des->trips->isEmpty())
+                                                @if ($des->categories->isEmpty())
                                                     <p class="text-gray-500 col-span-3">
-                                                        No trips available for this destination.
+                                                        No data available for this destination.
                                                     </p>
                                                 @endif
                                             </div>

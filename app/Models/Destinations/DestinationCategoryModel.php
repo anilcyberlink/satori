@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\Traits\HasSeo;
 use App\Models\Banners\MultiBannerModel;
 use App\Models\Destinations\DestinationModel;
+use App\Models\Travels\TripModel;
 
 class DestinationCategoryModel extends Model
 {
@@ -23,5 +24,9 @@ class DestinationCategoryModel extends Model
     public function multiBanners()
     {
         return $this->morphMany(MultiBannerModel::class, 'bannerable');
+    }
+    public function trips()
+    {
+        return $this->hasMany(TripModel::class, 'dest_cat_id', 'id');
     }
 }
