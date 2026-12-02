@@ -59,6 +59,7 @@ use App\Models\Inquiry\TripFilmMakingModel;
 use App\Models\Inquiry\TripTailormadeModel;
 use App\Models\Travels\ActivityBannerModel;
 use App\Models\Destinations\DestinationModel;
+use App\Models\Destinations\DestinationCategoryModel;
 use App\Models\Destinations\DestinationBannerModel;
 use App\Models\Destinations\DestinationActivityrelModel;
 use App\Models\Posts\PostImageModel;
@@ -106,7 +107,9 @@ class FrontpageController extends Controller
         // $blog = PostTypeModel::where('id' , 33)->first();
         // $blogs = PostModel::where('post_type' , $blog->id)->latest()->take(3)->get();
         // $homebrief = HomeBriefModel::where('id',1)->first();
-        // dd($setting);
+
+        $test = DestinationModel::with('categories')->get();
+        // dd($test);
 
         return view('themes.default.frontpage', compact('banners'));
     }
@@ -364,12 +367,54 @@ class FrontpageController extends Controller
     public function destination_list($uri)
     {
         $data = DestinationModel::with('multiBanners')->where('uri', $uri)->firstOrFail();
-        $related = DestinationModel::where('uri', '!=', $uri)->orderBy('ordering', 'asc')->get();
-        $trips = $data->trips()->where('status', 1)->orderBy('ordering', 'asc')->paginate(8);
+        $related = DestinationModel::where('uri', '!=', $uri)->where('status', 1)->orderBy('ordering', 'asc')->get();
+        $types = $data->categories()->where('status', 1)->withCount(['trips' => function ($query) {
+            $query->where('status', 1);
+        }])->orderBy('ordering', 'asc')->paginate(8);
 
-        // dd($trips,$data);
-        return view('themes.default.tripcategory-list', compact('data', 'trips', 'related'));
+        // dd($types,$data);
+        return view('themes.default.tripcategory-list', compact('data', 'types', 'related'));
     }
+
+    public function activity_list($uri)
+    {
+        $data = DestinationCategoryModel::with('multiBanners')->where('uri', $uri)->firstOrFail();
+        $destination = DestinationModel::where('id', $data->destination_id)->firstOrFail();
+        $related = DestinationCategoryModel::where('destination_id', $data->destination_id)
+            ->where('id', '!=', $data->id)->where('status', 1)->orderBy('ordering', 'asc')->get();
+
+        $sort = request('sort', 'featured');
+        $tripsQuery = $data->trips()->where('status', 1);
+        switch ($sort) {
+            case 'price-low':
+                $tripsQuery->orderBy('price', 'asc');
+                break;
+
+            case 'price-high':
+                $tripsQuery->orderBy('price', 'desc');
+                break;
+
+            case 'name':
+                $tripsQuery->orderBy('trip_title', 'asc');
+                break;
+
+            default:
+                $tripsQuery->orderBy('ordering', 'asc');
+                $sort = 'featured';
+                break;
+        }
+
+        $trips = $tripsQuery->paginate(6)->appends(request()->query());
+
+        // dd($data);
+
+        if (request()->ajax()) {
+            return view('themes.default.layouts.trip-results', compact('trips'));
+        }
+
+        return view('themes.default.tripactivity-list', compact('data', 'trips', 'destination','related', 'sort'));
+    }
+
     public function trip_list($uri)
     {
         $data = ActivityModel::where('uri', $uri)->firstOrFail();

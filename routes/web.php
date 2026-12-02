@@ -36,6 +36,7 @@ Route::redirect('/dashboard', '/admin/dashboard', 301);
 Route::get('trip/{uri}', 'FrontendControllers\FrontpageController@tripdetail')->name('trip.tripdetail');
 Route::get('past-trip/{trip_uri}/{uri}', 'FrontendControllers\FrontpageController@past_trip')->name('trip.pasttrip');
 Route::get('destination/{uri}', 'FrontendControllers\FrontpageController@destination_list')->name('destination-list');
+Route::get('activity/{uri}', 'FrontendControllers\FrontpageController@activity_list')->name('activity-listpage');
 Route::get('trek/{uri}', 'FrontendControllers\FrontpageController@trip_list')->name('trekking-list');
 Route::get('expedition/{uri}', 'FrontendControllers\FrontpageController@trip_list')->name('expedition-list');
 
@@ -74,7 +75,7 @@ Route::get('booking-success', 'FrontendControllers\FrontpageController@showbooki
 // Route::get('page/{uri}.html', 'FrontendControllers\FrontpageController@tripdetail')->name('page.tripdetail');
 Route::get('/download-trip/{uri}', 'FrontendControllers\FrontpageController@downloadPdf')->name('trip.download');
 
-Route::get('activity/{uri}.html', 'FrontendControllers\FrontpageController@travellist')->name('page.activitydetail');
+// Route::get('activity/{uri}.html', 'FrontendControllers\FrontpageController@travellist')->name('page.activitydetail');
 Route::get('region/{uri}.html', 'FrontendControllers\FrontpageController@regionlist')->name('page.regionlist');
 // Route::get('tours', 'FrontendControllers\FrontpageController@destinationlist')->name('page.destinationlist');
 Route::get('/trips/search', 'FrontendControllers\FrontpageController@show_search_list')->name('trip.search');

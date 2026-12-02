@@ -17,7 +17,7 @@ class HeaderComposer
 
 	public function compose(View $view)
 	{
-        $view->with('destinations', DestinationModel::with('trips')->get());
+        $view->with('destinations', DestinationModel::with('categories')->where('status',1)->get());
         $view->with('trekking',ActivityModel::where('activity_parent','trekking')->with('trips')->orderBy('ordering','asc')->get());
         $view->with('expedition',ActivityModel::where('activity_parent','expedition')->with('trips')->orderBy('ordering','asc')->get());
 
