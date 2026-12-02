@@ -1,0 +1,126 @@
+@extends('themes.default.common.master')
+@section('title', $data->post_type)
+@section('meta_keyword', $data->meta_keyword)
+@section('meta_description', $data->meta_description)
+@section('thumbnail', $data->banner)
+@section('content')
+
+    <!-- <main id="main-content" class="satori-terms-page bg-white" aria-label="Message from Founder and Managing Director"> -->
+    <main id="main-content" class="satori-terms-page satori-message-page bg-white"
+        aria-label="Message from Founder and Managing Director">
+
+        <section class="bg-[#dceef5] py-10 sm:py-12 lg:py-14" aria-labelledby="founder-intro-title">
+            <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
+                <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
+                    <!-- Leadership message -->
+                    <div
+                        class="relative flex items-center overflow-hidden rounded-[6px] bg-white px-6 py-8 shadow-sm sm:px-8 sm:py-10">
+                        <div class="absolute left-0 top-0 h-full w-[4px] bg-[var(--figma-blue)]"></div>
+                        <div class="max-w-5xl">
+                            <h1 id="founder-intro-title"
+                                class="max-w-full text-2xl font-black capitalize leading-[1.1] tracking-[-0.01em] text-[var(--figma-navy)] sm:text-3xl">
+                                Few Words From {{ $data->brief }}
+                            </h1>
+                            <div class="mb-3 flex items-center gap-3">
+                                <span class="relative top-[3px] h-px w-6 shrink-0 bg-[var(--figma-blue)]"></span>
+                                <p
+                                    class="text-[10px] sm:text-[11px] font-bold capitalize tracking-[0.1em] text-[var(--figma-blue)] !mt-[6px]">
+                                    A Message From Our Leadership
+                                </p>
+                            </div>
+                            <div class="mt-6 h-px w-full bg-slate-200"></div>
+                            <p
+                                class="mt-6 max-w-full text-sm leading-[1.85] font-normal text-black text-justify sm:text-[15px] lg:text-base">
+                                
+                                {!! $data->content !!}
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Founder profile -->
+                    <div
+                        class="group relative min-h-[320px] overflow-hidden rounded-[6px] bg-slate-100 shadow-sm lg:h-full">
+                        <img src="{{ $data->banner ? asset('uploads/original/'.$data->banner) : asset('theme-assets/default-team.webp') }}"
+                            alt="{{ $data->associated_title }}" width="600"
+                            height="700" loading="eager" decoding="async"
+                            class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]">
+                        <div class="absolute bottom-0 left-0 right-0 bg-[var(--primary-dark)] p-3 px-4 sm:p-4 sm:px-5">
+                            <h2 class="font-bold tracking-tight text-white"
+                                style="color:white !important; font-size:28px !important;">
+                                {{ $data->associated_title }}
+                            </h2>
+                            <p class="font-medium tracking-[0.02em] text-white"
+                                style="color:white !important; font-size:15px !important; margin-top:0 !important;">
+                                {{ $data->brief }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        @if($posts->count() > 0)
+            <section class="relative bg-white py-8 sm:py-10 lg:py-14">
+                <div class="absolute top-0 left-0 w-full h-[25px] sm:h-[30px] lg:h-[35px] z-10 pointer-events-none bg-[#dceef5]"
+                    style="-webkit-mask: url('{{asset('theme-assets/img/background/decorative-design.webp')}}') center / 100% 100% no-repeat; mask: url('{{asset('theme-assets/img/background/decorative-design.webp')}} ') center / 100% 100% no-repeat;"
+                    aria-hidden="true">
+                </div>
+                <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+                    <div class="grid grid-cols-1 lg:grid-cols-[350px_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
+                        <aside class="lg:sticky lg:top-24 order-1" aria-label="Message navigation">
+                            <div class="w-full overflow-hidden rounded-[10px] border border-slate-200 bg-[#E2E2E2]">
+                                <!-- Header -->
+                                <div class="rounded-t-sm bg-[var(--figma-navy)] px-4 py-3">
+                                    <h2 class="text-center font-medium uppercase tracking-[0.08em] text-white"
+                                        style="color:white !important;font-size: 20px !important;">
+                                        IN THIS MESSAGE
+                                    </h2>
+                                </div>
+                                <!-- Links -->
+                                <nav aria-label="Message navigation" class="bg-[#E2E2E2]">
+                                    @foreach($posts as $row)
+                                        <a href="#{{ $row->uri }}"
+                                            class="message-toc-link group flex items-center justify-between border-b-2 border-slate-200 bg-white px-4 py-3 text-lg font-medium text-[var(--text-primary)] transition-all duration-200 hover:bg-[#f5f9fb] hover:text-[var(--teal-brand)]">
+                                            <span class="flex items-center gap-2">
+                                                <span
+                                                    class="flex h-4 w-4 items-center justify-center text-[var(--text-primary)] transition-all duration-200 group-hover:text-[var(--teal-brand)]">
+                                                    <i class="fa-solid fa-caret-right text-sm" aria-hidden="true"></i>
+                                                </span>
+                                                {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}. {{$row->post_title}}
+                                            </span>
+                                            <i class="fa-solid fa-chevron-right text-sm text-slate-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--teal-brand)]"
+                                                aria-hidden="true"></i>
+                                        </a>
+                                    @endforeach
+                                </nav>
+                            </div>
+                        </aside>
+                        <article class="order-2 min-w-0">
+                            @foreach($posts as $row)
+                                <section id="{{ $row->uri }}" class="scroll-mt-24" aria-labelledby="{{ $row->uri }}-title">
+                                    <div class="flex items-start gap-3">
+                                        <span
+                                            class="shrink-0 bg-[var(--primary)] px-1 py-1 text-2xl font-extrabold leading-none text-[var(--white)] sm:text-[28px]">
+                                            {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}
+                                        </span>
+                                        <div class="min-w-0 flex-1">
+                                            <h2 id="our-journey-title"
+                                                class="text-[var(--text-primary)] text-xl sm:text-2xl font-semibold uppercase">{{ $row->post_title }} </h2>
+                                            <div class="mt-2 space-y-4 text-black text-sm sm:text-base leading-7">
+                                                <p>{!! $row->post_content !!}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                            @endforeach
+                        </article>
+                    </div>
+                </div>
+            </section>
+        @endif
+
+    </main>
+
+@endsection
+
+@section('schema')
+@endsection
