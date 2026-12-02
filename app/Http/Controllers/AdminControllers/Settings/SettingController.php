@@ -64,6 +64,7 @@ class SettingController extends Controller
         $data->email_secondary = $request->email_secondary;
         $data->address = $request->address;
         $data->reg_no = $request->reg_no;
+        $data->po_box = $request->po_box;
         $data->license_no = $request->license_no;
         $data->google_map = $request->google_map;
         $data->facebook_link = $request->facebook_link;

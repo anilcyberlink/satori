@@ -113,7 +113,7 @@
                                 Request::segment(2) == 'legal-documents' ||
                                 Request::segment(2) == 'blogs' ||
                                 Request::segment(2) == 'our-team' ||
-                                Request::segment(2) == 'who-we-are')
+                                Request::segment(2) == 'why-us')
                             <a class="accordion-toggle menu-open">
                             @else
                                 <a class="accordion-toggle">
