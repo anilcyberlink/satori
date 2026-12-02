@@ -62,24 +62,6 @@
                     </div>
                 </div>
             </div>
-            <!--<div class="form-group">-->
-            <!--    <label for="inputStandard" class="col-lg-2 control-label">Skype Link</label>-->
-            <!--    <div class="col-lg-8">-->
-            <!--        <div class="bs-component">-->
-            <!--            <input type="text" id="inputStandard" name="skype" class="form-control"-->
-            <!--                   value="{{ $data->skype }}"/>-->
-            <!--        </div>-->
-            <!--    </div>-->
-            <!--</div>-->
-            <!--<div class="form-group">-->
-            <!--    <label for="inputStandard" class="col-lg-2 control-label">Trip Advisor Link</label>-->
-            <!--    <div class="col-lg-8">-->
-            <!--        <div class="bs-component">-->
-            <!--            <input type="text" id="inputStandard" name="link1" class="form-control"-->
-            <!--                   value="{{ $data->link1 }}"/>-->
-            <!--        </div>-->
-            <!--    </div>-->
-            <!--</div>-->
         </div>
     </div>
 </div>

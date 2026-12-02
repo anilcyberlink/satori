@@ -25,12 +25,14 @@
                         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden mega-menu-content">
                             <div class="p-6">
                                 <div class="grid grid-cols-5 gap-2">
-                                    <a href="./about.php" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 capitalize text-[var(--text-primary)] hover:text-[var(--primary)] font-meduim text-lg transition-all">
-                                        <svg class="w-4 h-4 text-[var(--primary)]" fill="currentColor" viewBox="0 0 24 24">
-                                            <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />
-                                        </svg>
-                                        About Us
-                                    </a>
+                                    @foreach ($navigations as $nav)
+                                        <a href="{{route('page.posttype_detail',$nav->uri)}}" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 capitalize text-[var(--text-primary)] hover:text-[var(--primary)] font-meduim text-lg transition-all">
+                                            <svg class="w-4 h-4 text-[var(--primary)]" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />
+                                            </svg>
+                                            {{ $nav->post_type }}
+                                        </a>
+                                    @endforeach
                                     <a href="./client-reviews.php" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 capitalize text-[var(--text-primary)] hover:text-[var(--primary)] font-meduim text-lg transition-all">
                                         <svg class="w-4 h-4 text-[var(--primary)]" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />

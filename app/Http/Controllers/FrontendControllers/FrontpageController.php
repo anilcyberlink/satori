@@ -108,37 +108,35 @@ class FrontpageController extends Controller
         // $blogs = PostModel::where('post_type' , $blog->id)->latest()->take(3)->get();
         // $homebrief = HomeBriefModel::where('id',1)->first();
 
-        $test = DestinationModel::with('categories')->get();
+        $test = PostTypeModel::where(['is_menu' => '1'])
+            ->orderBy('ordering', 'asc')
+            ->get();
         // dd($test);
 
         return view('themes.default.frontpage', compact('banners'));
     }
 
 
-    public function posttype(Request $request, $uri)
+    public function posttype($uri)
     {
-        if (!check_posttype_uri($uri)) {
-            abort(404);
-        }
-        $data = PostTypeModel::where('uri', $uri)->first();
-        $tmpl['template'] = 'page';
-        if ($tmpl['template']) {
-            $data['template'] = $data['template'];
-        }
-        $multiphotos = '';
-        if ($data) {
-            // $posts = PostModel::where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0'])->orderBy('post_order', 'asc')->paginate(16);
-            $query = PostModel::where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0'])->orderBy('post_order', 'asc');
+        $data = PostTypeModel::where('uri', $uri)->firstOrFail();
+        $data->template = $data->template ?: 'page';
+        $tmpl['template'] = $data->template;
+        $related = PostTypeModel::where('status', 1)->where('id', '!=', $data->id)->orderBy('ordering', 'asc')->get();
+        $posts = PostModel::with('associated_posts')->where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0'])->orderBy('post_order', 'asc')->get();
 
-            $posts = $query->paginate($data->uri === 'blogs' ? 10 : 6);
-            $multiphotos = PostImageModel::where('post_id', $posts->first()?->id)->latest()->get();
-        }
-        $team_category = TeamCategory::where(['team_parent' => '0', 'status' => 1])->get();
-        $related_teams =  TeamModel::all()->groupBy('category');
-        $packages = ActivityModel::where('activity_parent', 'package')->orderBy('ordering', 'asc')->get();
-        // dd($posts ,$data,$uri);
-        $trips = TripModel::where('status', '1')->get();
-        return view('themes.default.' . $data['template'] . '', compact('data', 'posts', 'multiphotos', 'team_category', 'related_teams', 'packages', 'trips'));
+        // dd($data, $posts);
+
+        // $query = PostModel::where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0'])->orderBy('post_order', 'asc');
+        // $posts = $query->paginate($data->uri === 'blogs' ? 10 : 6);
+        // $multiphotos = PostImageModel::where('post_id', $posts->first()?->id)->latest()->get();
+        // $team_category = TeamCategory::where(['team_parent' => '0', 'status' => 1])->get();
+        // $related_teams =  TeamModel::all()->groupBy('category');
+        // $packages = ActivityModel::where('activity_parent', 'package')->orderBy('ordering', 'asc')->get();
+        // $trips = TripModel::where('status', '1')->get();
+
+
+        return view('themes.default.' . $tmpl['template'] . '', compact('data','posts', 'related'));
     }
 
     public function pagedetail($uri)

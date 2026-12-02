@@ -43,6 +43,7 @@ Route::get('expedition/{uri}', 'FrontendControllers\FrontpageController@trip_lis
 //For other pages
 Route::get('team', 'FrontendControllers\FrontpageController@team_page')->name('page.team');
 Route::get('team/{uri}', 'FrontendControllers\FrontpageController@team_detail')->name('page.teamdetail');
+Route::get('page/{uri}', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype_detail');
 
 
 //only used routes Till here
@@ -54,7 +55,7 @@ Route::get('/contact-verify/{token}', 'FrontendControllers\FrontpageController@v
 // Normal Pages
 Route::get('blogs/{uri}', 'FrontendControllers\FrontpageController@pagedetail')->name('page.pagedetail');
 // Route::get('team/{uri}', 'FrontendControllers\FrontpageController@pagedetail')->name('page.teamdetail');
-Route::get('company/{uri}', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype_detail');
+// Route::get('company/{uri}', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype_detail');
 
 Route::get('tours/{uri}', 'FrontendControllers\FrontpageController@trip_lists')->name('tour-list');
 Route::get('reviews', 'FrontendControllers\FrontpageController@all_reviews')->name('reviews');
@@ -235,12 +236,6 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('delete_trip_thumb/{id}', 'AdminControllers\Travels\TripController@delete_trip_thumb');
     Route::delete('delete_trip_banner_thumb/{id}', 'AdminControllers\Travels\TripController@delete_trip_banner_thumb');
     Route::delete('delete_map_thumb/{id}', 'AdminControllers\Travels\TripController@delete_map_thumb');
-    // Route::delete('delete_activity_banner/{id}', 'AdminControllers\Travels\ActivityGroupController@delete_activity_banner');
-    Route::get('delete_worked_with/{id}', 'AdminControllers\Settings\SettingController@banner_destroy')->name('banner-destroy');
-    Route::get('delete_affililiated_with/{id}', 'AdminControllers\Settings\SettingController@mobile_banner_destroy')->name('mob-banner-destroy');
-    Route::get('delete_flight_photo/{id}', 'AdminControllers\Settings\SettingController@flight_photo_delete')->name('flight_photo_delete');
-    Route::get('delete-affiliated/{id}', 'AdminControllers\Settings\SettingController@affiliated_destory')->name('affiliated_destory');
-    Route::get('delete-affiliated_photo/{id}', 'AdminControllers\Settings\SettingController@affiliated_destory')->name('affiliated_photo_destory');
 
     // Multiplephoto post
 

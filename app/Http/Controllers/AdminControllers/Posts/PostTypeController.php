@@ -8,6 +8,7 @@ use App\Models\Posts\PostTypeModel;
 use App\Http\Controllers\Controller;
 use Intervention\Image\Facades\Image;
 use App\Services\SeoService;
+use Illuminate\Support\Facades\File;
 
 class PostTypeController extends Controller
 {
@@ -80,6 +81,15 @@ class PostTypeController extends Controller
 
             $destinationPath_medium = public_path('uploads/medium');
             $destinationOriginal = public_path('uploads/original');
+
+            // Create directories if they don't exist
+            if (!File::isDirectory($destinationPath_medium)) {
+                File::makeDirectory($destinationPath_medium, 0755, true);
+            }
+
+            if (!File::isDirectory($destinationOriginal)) {
+                File::makeDirectory($destinationOriginal, 0755, true);
+            }
 
             $product_picture = Image::make($file->getRealPath());
             $product_picture->resize($medium_width, $medium_height, function ($constraint) {
@@ -191,6 +201,7 @@ class PostTypeController extends Controller
         $data->is_footer = $request->is_footer;
         $data->content = $request->content;
         $data->associated_title = $request->associated_title;
+        $data->brief = $request->brief;
         $data->meta_keyword = $request->meta_keyword;
         $data->meta_description = $request->meta_description;
         $data->save();

@@ -31,7 +31,7 @@
             </span>
             <a class="flex items-center gap-2 hover:text-sky-300 transition-colors text-white whitespace-nowrap">
                 <i class="fa-brands fa-whatsapp text-base sm:text-2xl text-sky-400 flex-shrink-0 leading-none"></i>
-                <span>{{ $setting->fax }}</span>
+                <span>{{ $setting->whatsapp }}</span>
             </a>
         </div>
 
