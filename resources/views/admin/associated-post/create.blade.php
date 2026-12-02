@@ -38,7 +38,7 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="inputStandard" class="col-lg-2 control-label">detail</label>
+                        <label for="inputStandard" class="col-lg-2 control-label">Detail</label>
                         <div class="col-lg-9">
                             <div class="bs-component">
                                 <div class="bs-component">

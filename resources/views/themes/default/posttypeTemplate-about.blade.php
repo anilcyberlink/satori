@@ -2,7 +2,7 @@
 @section('title', $data->post_type)
 @section('meta_keyword', $data->meta_keyword)
 @section('meta_description', $data->meta_description)
-@section('thumbnail', $data->banner)
+@section('thumbnail', !empty($data->banner) ? asset('uploads/original/' . $data->banner) : asset('theme-assets/about-banner.jpg'))
 @section('content')
 
     <main id="main-content" class="bg-white" aria-label="About Satori Adventures">
@@ -149,7 +149,7 @@
                             @foreach ($posts[1]->associated_posts as  $row)
                                 <article class="bg-[#d7ebf3] rounded-md p-4 sm:p-5 border border-white">
                                     <h3 class="text-[var(--text-primary)] text-2xl sm:text-[25px] font-black uppercase">
-                                        {{ $loop->iteration }}. {{ $row->title }}
+                                        {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}. {{ $row->title }}
                                     </h3>
                                     <p class="mt-2 text-base sm:text-[17px] font-normal text-black text-justify leading-6">
                                         {!! $row->content !!}

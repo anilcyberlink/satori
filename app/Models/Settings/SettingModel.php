@@ -19,6 +19,7 @@ class SettingModel extends Model
         'email_primary',
         'email_secondary',
         'address',
+        'po_box',
         'reg_no',
         'license_no',
         'google_map',

@@ -45,15 +45,7 @@
         <!-- Mountain -->
         <div class="relative mt-4 w-full">
             @include('themes.default.layouts.footer_mountain')
-            <!-- <div class="absolute z-20 right-[4%] bottom-[-1.5rem] sm:right-[4%] sm:bottom-[-2.5rem] md:right-[5%] md:bottom-[-4rem] lg:right-[5%] lg:bottom-[-5rem]">
-                <a href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer" class="block">
-                    <div class="relative w-[55px] h-[55px] sm:w-[75px] sm:h-[75px] rounded-full bg-white overflow-hidden">
-                        <img src="./assets/img/background/tripadvisor.webp" alt="Recommended on TripAdvisor" class="absolute inset-0 w-full h-full object-contain p-1">
-                        <div class="absolute inset-[3px] rounded-full border-[3px] border-white [clip-path:inset(0_0_50%_0)] pointer-events-none z-10"></div>
-                        <div class="absolute inset-0 rounded-full border-[3px] border-[var(--primary)] [clip-path:inset(0_0_50%_0)] pointer-events-none z-20"></div>
-                    </div>
-                </a>
-            </div> -->
+
             <div class="absolute z-20 right-[5%] bottom-[-5.6rem] sm:right-[5%] sm:bottom-[-3rem] md:right-[6%] md:bottom-[-4.8rem] lg:right-[7%] lg:bottom-[-6.7rem]">
                 <a href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer" class="block transition-transform duration-300 hover:scale-105">
                     <div class="relative w-[96px] h-[96px] sm:w-[108px] sm:h-[108px] md:w-[118px] md:h-[118px] lg:w-[128px] lg:h-[128px] rounded-full overflow-hidden">
@@ -77,25 +69,22 @@
             <!-- <div class="grid grid-cols-1 sm:grid-cols-2 pb-6 lg:pb-8 lg:grid-cols-5 gap-y-10 lg:gap-x-10 xl:gap-x-14 justify-items-center lg:justify-items-stretch"> -->
             <div class="space-y-4 col-span-2 lg:col-span-2">
                 <h3 class="text-2xl md:text-[26px] font-semibold uppercase text-white tracking-wide leading-tight">
-                    SATORI ADVENTURES PVT. LTD.
+                    {{ $setting->site_name }}
                 </h3>
                 <div class="space-y-2 text-lg md:text-xl font-medium leading-relaxed">
                     <p class="flex items-start gap-3">
                         <svg class="w-5 h-5 fill-current shrink-0 mt-0.5" viewBox="0 0 24 24">
                             <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
                         </svg>
-                        <span>Naya Bazaar, Kathmandu, Nepal</span>
+                        <span>{{ $setting->address }}</span>
                     </p>
                     <p class="flex items-start gap-3">
                         <svg class="w-5 h-5 fill-current shrink-0 mt-0.5" viewBox="0 0 24 24">
                             <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
                         </svg>
                         <span>
-                            <a href="tel: +977-1-4965127">
-                                +977-1-4965127
-                            </a>
-                            <a href="tel: +977-1-4965127">
-                                | +977-1-4951250
+                            <a>
+                                {{ $setting->phone }}
                             </a>
                         </span>
                     </p>
@@ -104,8 +93,8 @@
                             <path d="M17 1H7C5.9 1 5 1.9 5 3v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 20H7V3h10v18zM12 21.5a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z" />
                         </svg>
                         <span>
-                            <a href="tel: +977-9851031006">
-                                +977-9851031006
+                            <a>
+                                {{ $setting->mobile }}
                             </a>
                         </span>
                     </p>
@@ -113,16 +102,15 @@
                         <svg class="w-5 h-5 fill-current shrink-0 mt-0.5" viewBox="0 0 24 24">
                             <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                         </svg>
-                        <a href="mailto:info@satoriadventure.com"
-                            class="hover:underline transition-all break-all">
-                            info@satoriadventure.com
+                        <a class="hover:underline transition-all break-all">
+                            {{ $setting->email_primary }}
                         </a>
                     </p>
                     <p class="flex items-start gap-3">
                         <svg class="w-5 h-5 fill-current shrink-0 mt-0.5" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M5 20.5h14c.55 0 1-.45 1-1v-.5c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v.5c0 .55.45 1 1 1Zm2-4h10c1.1 0 2-.9 2-2V7c0-2.21-1.79-4-4-4H9C6.79 3 5 4.79 5 7v7.5c0 1.1.9 2 2 2Zm1-9.5h8c.55 0 1 .45 1 1s-.45 1-1 1H8c-.55 0-1-.45-1-1s.45-1 1-1Zm1 3h6c.55 0 1 .45 1 1s-.45 1-1 1H9c-.55 0-1-.45-1-1s.45-1 1-1Z" />
                         </svg>
-                        <span>P. O. Box-21378</span>
+                        <span>P. O. Box- {{ $setting->po_box }}</span>
                     </p>
                 </div>
             </div>

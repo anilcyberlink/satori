@@ -75,6 +75,16 @@
             </div>
 
             <div class="form-group">
+                <label class="col-lg-2 control-label" for="textArea2">P. O. Box</label>
+                <div class="col-lg-8">
+                    <div class="bs-component">
+                        <input type="text" class="form-control" id="contentEditor4" name="po_box"
+                            value="{{ $data->po_box }}" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
                 <label class="col-lg-2 control-label" for="textArea2">Registration Number</label>
                 <div class="col-lg-8">
                     <div class="bs-component">
