@@ -7,7 +7,7 @@
 
     <!-- <main id="main-content" class="satori-terms-page bg-white" aria-label="Message from Founder and Managing Director"> -->
     <main id="main-content" class="satori-terms-page satori-message-page bg-white"
-        aria-label="Message from Founder and Managing Director">
+        aria-label="Satori Adventures {{ $data->post_type }} ">
 
         <section class="bg-[#dceef5] py-10 sm:py-12 lg:py-14" aria-labelledby="founder-intro-title">
             <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
@@ -96,22 +96,38 @@
                         </aside>
                         <article class="order-2 min-w-0">
                             @foreach($posts as $row)
-                                <section id="{{ $row->uri }}" class="scroll-mt-24" aria-labelledby="{{ $row->uri }}-title">
+                                <section id="{{ $row->uri }}" class="@if(!$loop->first)mt-12 sm:mt-14 pt-8 border-t border-slate-200 @endif scroll-mt-24"  aria-labelledby="{{ $row->uri }}-title">
                                     <div class="flex items-start gap-3">
-                                        <span
-                                            class="shrink-0 bg-[var(--primary)] px-1 py-1 text-2xl font-extrabold leading-none text-[var(--white)] sm:text-[28px]">
+                                        <span class="shrink-0 bg-[var(--primary)] px-1 py-1 text-2xl font-extrabold leading-none text-[var(--white)] sm:text-[28px]">
                                             {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}
                                         </span>
                                         <div class="min-w-0 flex-1">
-                                            <h2 id="our-journey-title"
-                                                class="text-[var(--text-primary)] text-xl sm:text-2xl font-semibold uppercase">{{ $row->post_title }} </h2>
+                                            <h2 id="{{ $row->post_title }}-title" class="text-[var(--text-primary)] text-xl sm:text-2xl font-semibold uppercase">{{ $row->post_title }}</h2>
                                             <div class="mt-2 space-y-4 text-black text-sm sm:text-base leading-7">
                                                 <p>{!! $row->post_content !!}</p>
+                                            </div>
+                                            <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                                @foreach ($row->associated_posts as $ass)
+                                                    <div class="border border-slate-200 rounded-[4px] bg-[#f7fbfd] p-4 text-center"><span class="text-[var(--figma-blue)] text-lg font-black">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                                        <h3 class="mt-2 text-[var(--figma-navy)] text-lg font-black uppercase">
+                                                            {{ $ass->title }}
+                                                        </h3>
+                                                    </div>
+                                                @endforeach
                                             </div>
                                         </div>
                                     </div>
                                 </section>
                             @endforeach
+                            <section class="mt-12 sm:mt-14" aria-labelledby="closing-title">
+                                <div class="relative overflow-hidden rounded-[4px] bg-[var(--figma-navy)] p-6 sm:p-8 lg:p-10">
+                                    <div class="absolute -right-12 -top-12 h-32 w-32 rounded-full border border-white/10" aria-hidden="true"></div>
+                                    <div class="absolute -right-5 -bottom-16 h-40 w-40 rounded-full border border-white/10" aria-hidden="true"></div>
+                                    <div class="relative">
+                                        {!! $setting->invitation !!}
+                                    </div>
+                                </div>
+                            </section>
                         </article>
                     </div>
                 </div>

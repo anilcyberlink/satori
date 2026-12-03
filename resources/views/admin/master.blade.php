@@ -111,8 +111,9 @@
                                 Request::segment(2) == 'postcategory' ||
                                 Request::segment(2) == 'about-us' ||
                                 Request::segment(2) == 'legal-documents' ||
-                                Request::segment(2) == 'blogs' ||
+                                Request::segment(2) == 'news-blogs' ||
                                 Request::segment(2) == 'our-team' ||
+                                Request::segment(2) == 'message-from-us' ||
                                 Request::segment(2) == 'why-us')
                             <a class="accordion-toggle menu-open">
                             @else
@@ -210,6 +211,25 @@
                         </ul>
                     </li>
 
+                    <li class="">
+                        @if (Request::segment(2) == 'blogs')
+                            <a class="accordion-toggle menu-open">
+                            @else
+                                <a class="accordion-toggle">
+                        @endif
+                        <span class="fa fa-archive"></span>
+                        <span class="sidebar-title"> Manage Blogs </span>
+                        <span class="caret"></span>
+                        </a>
+                        <ul class="nav sub-nav">
+                            <li class="{{ Request::segment(2) == 'blogs' ? 'active' : '' }}">
+                                <a href="{{ url('admin/blogs') }}">
+                                    <span class="fa fa fa-arrows-h"></span>
+                                    Blogs
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
                     <li class="">
                         @if (Request::segment(2) == 'teamcategory' || Request::segment(2) == 'teams')
                             <a class="accordion-toggle menu-open">

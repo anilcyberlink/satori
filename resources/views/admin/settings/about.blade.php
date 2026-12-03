@@ -60,6 +60,14 @@
                     </div>
                 </div>
             </div>
+            <div class="form-group">
+                <label for="inputStandard" class="col-lg-2 control-label">Invitation</label>
+                <div class="col-lg-8">
+                    <div class="bs-component">
+                        <textarea class="form-control my-editor" name="invitation" rows="7">{{ $data->invitation }}</textarea>
+                    </div>
+                </div>
+            </div>
 
         </div>
     </div>

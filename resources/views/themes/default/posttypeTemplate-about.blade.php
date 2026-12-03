@@ -5,11 +5,11 @@
 @section('thumbnail', !empty($data->banner) ? asset('uploads/original/' . $data->banner) : asset('theme-assets/about-banner.jpg'))
 @section('content')
 
-    <main id="main-content" class="bg-white" aria-label="About Satori Adventures">
+    <main id="main-content" class="bg-white" aria-label="Satori Adventures {{ $data->post_type }}">
 
-        <section class="relative h-[220px] sm:h-[260px] lg:h-[285px] overflow-hidden" aria-labelledby="about-page-title">
+        <section class="relative h-[220px] sm:h-[260px] lg:h-[285px] overflow-hidden" aria-labelledby="{{ $data->post_type }}-page-title">
             <img src="{{ $data->banner ? asset('uploads/original/' . $data->banner) : asset('theme-assets/about-banner.jpg')}}"
-                alt="Satori Adventures trekking team in the Himalayas" width="1920" height="600" fetchpriority="high"
+                alt="{{ $data->post_type }}" width="1920" height="600" fetchpriority="high"
                 decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">
             <div class="absolute inset-0 bg-gradient-to-t from-[#071c2d]/95 via-[#071c2d]/45 to-[#071c2d]/10"
                 aria-hidden="true"></div>

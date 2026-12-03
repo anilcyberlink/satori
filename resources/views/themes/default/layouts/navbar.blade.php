@@ -63,11 +63,11 @@
                                         </svg>
                                         Faqs
                                     </a>
-                                    <a href="./blogs.php" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 capitalize text-[var(--text-primary)] hover:text-[var(--primary)] font-meduim text-lg transition-all">
+                                    <a href="{{ route('page.blogs') }}" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 capitalize text-[var(--text-primary)] hover:text-[var(--primary)] font-meduim text-lg transition-all">
                                         <svg class="w-4 h-4 text-[var(--primary)]" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />
                                         </svg>
-                                        News & Events
+                                        News & Blogs 
                                     </a>
                                     <a href="{{ route('page.team') }}" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 capitalize text-[var(--text-primary)] hover:text-[var(--primary)] font-meduim text-lg transition-all">
                                         <svg class="w-4 h-4 text-[var(--primary)]" fill="currentColor" viewBox="0 0 24 24">
