@@ -107,14 +107,41 @@ class FrontpageController extends Controller
     }
 
 
-    public function posttype($uri)
+    public function posttype(Request $request, $uri)
     {
         $data = PostTypeModel::where('uri', $uri)->firstOrFail();
         $data->template = $data->template ?: 'page';
         $tmpl['template'] = $data->template;
         $related = PostTypeModel::where('status', 1)->where('id', '!=', $data->id)->orderBy('ordering', 'asc')->get();
-        $posts = PostModel::with('associated_posts')->where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0'])->orderBy('post_order', 'asc')->get();
-        $blogs = PostModel::with('associated_posts')->where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0'])->orderBy('post_order', 'asc')->paginate(4);
+        // $posts = PostModel::with('associated_posts')->where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0'])->orderBy('post_order', 'asc')->get();
+
+        $postsQuery = PostModel::with('associated_posts')->where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0']);
+        $sort = $request->get('sort', 'default');
+        if ($data->template === 'posttypeTemplate-faqs') {
+            if ($request->filled('q')) {
+                $search = $request->q;
+                $postsQuery->where(function ($q) use ($search) {
+                    $q->where('post_title', 'LIKE', "%{$search}%")->orWhere('sub_title', 'LIKE', "%{$search}%")->orWhere('uri', 'LIKE', "%{$search}%");
+                });
+            }
+            switch ($sort) {
+                case 'newest':
+                    $postsQuery->orderByDesc('created_at')->orderByDesc('id');
+                    break;
+                case 'oldest':
+                    $postsQuery->orderBy('created_at')->orderBy('id');
+                    break;
+                case 'az':
+                    $postsQuery->orderBy('post_title', 'asc');
+                    break;
+                default:
+                    $postsQuery->orderBy('post_order', 'asc');
+                    break;
+            }
+            $posts = $postsQuery->paginate(9)->withQueryString();
+        } else {
+            $posts = $postsQuery->orderBy('post_order', 'asc')->get();
+        }
 
         // dd($data, $posts);
 
@@ -127,16 +154,20 @@ class FrontpageController extends Controller
         // $trips = TripModel::where('status', '1')->get();
 
 
-        return view('themes.default.' . $tmpl['template'] . '', compact('data', 'posts', 'blogs', 'related'));
+        return view('themes.default.' . $tmpl['template'] . '', compact('data', 'posts', 'sort','related'));
     }
 
-    public function pagedetail($uri)
+    public function pagedetail($parentUri,$uri)
     {
         if (!check_uri($uri)) {
             abort(404);
         }
+
         $data['template'] = 'single';
         $data = PostModel::where('uri', $uri)->orWhere('page_key', $uri)->first();
+        
+        // dd($parentUri,$data);
+
         $associated_posts = array();
         if ($data) {
             $associated_posts = AssociatedPostModel::where('post_id', $data['id'])->paginate(12);
@@ -165,7 +196,6 @@ class FrontpageController extends Controller
         $review = TripReview::where('status', '1')->orderBy('id', 'desc')->paginate(5);
         $setting = SettingModel::where('id', 1)->first();
 
-        // dd($data);
         return view('themes.default.' . $data['template'] . '', compact(
             'data',
             'blog_child',

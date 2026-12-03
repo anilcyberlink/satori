@@ -46,6 +46,7 @@ Route::get('team/{uri}', 'FrontendControllers\FrontpageController@team_detail')-
 Route::get('blogs', 'FrontendControllers\FrontpageController@blog_page')->name('page.blogs');
 Route::get('blog/{uri}', 'FrontendControllers\FrontpageController@blog_detail')->name('page.blogdetail');
 Route::get('page/{uri}', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype_detail');
+Route::get('page/{parentUri}/{uri}', 'FrontendControllers\FrontpageController@pagedetail')->name('page.pagedetail');
 
 
 //only used routes Till here

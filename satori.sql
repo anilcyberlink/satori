@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 02, 2026 at 10:09 AM
+-- Generation Time: Dec 03, 2026 at 01:07 PM
 -- Server version: 10.11.19-MariaDB
 -- PHP Version: 8.3.37
 
@@ -66,7 +66,12 @@ INSERT INTO `cl_associated_posts` (`id`, `post_id`, `title`, `brief`, `content`,
 (3, 1, 'OUR VALUES', NULL, '<p><span>Deliver safe, well-organized Himalayan adventures that create lasting personal growth and local impact.</span></p>', NULL, 3, 'OUR-VALUES', '1796198843574', NULL, '2026-12-02 08:07:23', '2026-12-02 08:07:23'),
 (4, 2, 'QUALITY OF SERVICE', NULL, '<p><span>Satori Adventures firmly believes in providing the highest quality of service in trekking, trekking peak climbing, High mountain expedition, mountain Bike Riding. We don\'t believe in compromising quality and can still provide a memorable life changing experience at a reasonable cost. The price we charge our customers always matches each individual customer\'s requirements and, therefore, varies accordingly. But our budgets will not compromise safety and security. We always provide a challenging experience to our customers but can provide appropriately comfortable conditions without any stress even at the most physically top rated adventures.</span></p>', NULL, 4, 'QUALITY-OF-SERVICE', '1796199195988', NULL, '2026-12-02 08:13:15', '2026-12-02 08:13:15'),
 (5, 2, 'CUSTOMER SATISFACTION', NULL, '<p>bsbsb</p>', NULL, 5, 'CUSTOMER-SATISFACTION', '1796199237852', NULL, '2026-12-02 08:13:57', '2026-12-02 08:13:57'),
-(6, 3, 'Satori Adventures established in Kathmandu; first guided 6000m programs launched.', '2001', NULL, NULL, 6, 'Satori-Adventures-established-in-Kathmandu-first-guided-6000m-programs-launched', '1796199409620', NULL, '2026-12-02 08:16:49', '2026-12-02 08:16:49');
+(6, 3, 'Satori Adventures established in Kathmandu; first guided 6000m programs launched.', '2001', NULL, NULL, 6, 'Satori-Adventures-established-in-Kathmandu-first-guided-6000m-programs-launched', '1796199409620', NULL, '2026-12-02 08:16:49', '2026-12-02 08:16:49'),
+(7, 4, 'SAFETY FRAMEWORK', NULL, NULL, NULL, 7, 'SAFETY-FRAMEWORK', '1796208997979', NULL, '2026-12-02 10:56:37', '2026-12-02 10:56:37'),
+(8, 4, 'SOLID LOGISTICS', NULL, NULL, NULL, 8, 'SOLID-LOGISTICS', '1796209005902', NULL, '2026-12-02 10:56:45', '2026-12-02 10:56:45'),
+(9, 4, 'SHERPA LEADERSHIP', NULL, '<p><span>Seasoned guides and local Sherpa expertise with extensive Himalayan experience.</span></p>', NULL, 9, 'SHERPA-LEADERSHIP', '1796209022649', NULL, '2026-12-02 10:57:02', '2026-12-02 10:57:02'),
+(10, 4, 'RESPONSIBLE TRAVEl', NULL, '<p><span>Respectful tourism practices that support local communities, nature and responsible travel.</span></p>', NULL, 10, '-RESPONSIBLE-TRAVEl', '1796209045509', NULL, '2026-12-02 10:57:25', '2026-12-02 10:57:25'),
+(11, 8, 'Wilderness First Aid', NULL, NULL, NULL, 11, 'Wilderness-First-Aid', '1796277702831', NULL, '2026-12-03 06:01:42', '2026-12-03 06:01:42');
 
 -- --------------------------------------------------------
 
@@ -87,6 +92,45 @@ CREATE TABLE `cl_banner` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cl_blogs`
+--
+
+CREATE TABLE `cl_blogs` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `title` varchar(191) NOT NULL,
+  `uri` varchar(191) NOT NULL,
+  `is_featured` tinyint(1) NOT NULL DEFAULT 0,
+  `status` tinyint(1) NOT NULL DEFAULT 0,
+  `sub_title` varchar(255) DEFAULT NULL,
+  `associated_title` varchar(255) DEFAULT NULL,
+  `brief` text DEFAULT NULL,
+  `description` longtext DEFAULT NULL,
+  `banner` varchar(191) DEFAULT NULL,
+  `thumbnail` varchar(191) DEFAULT NULL,
+  `blog_order` int(11) NOT NULL DEFAULT 0,
+  `blog_date` varchar(191) DEFAULT NULL,
+  `blog_writer` varchar(191) DEFAULT NULL,
+  `blog_type` varchar(100) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `cl_blogs`
+--
+
+INSERT INTO `cl_blogs` (`id`, `title`, `uri`, `is_featured`, `status`, `sub_title`, `associated_title`, `brief`, `description`, `banner`, `thumbnail`, `blog_order`, `blog_date`, `blog_writer`, `blog_type`, `created_at`, `updated_at`) VALUES
+(1, 'Blog 1', 'blog-1', 0, 1, 'Veritatis commodi ob', 'Ullam et et sunt adi', 'Blanditiis non eum d', '<p>b xbgdfgbdfg</p>', 'banner-jyuZD.webp', NULL, 23, '2000-01-26', 'Cum aliquip dicta co', 'Qui nostrum cumque v', '2026-12-03 07:48:15', '2026-12-03 08:31:50'),
+(4, 'Testss', 'testss', 0, 1, NULL, NULL, NULL, NULL, NULL, NULL, 1, '2026-12-03', NULL, NULL, '2026-12-03 08:36:35', '2026-12-03 08:36:35'),
+(5, 'gbgbrt', 'gbgbrt', 0, 1, NULL, NULL, NULL, NULL, NULL, NULL, 29, '2026-12-03', NULL, NULL, '2026-12-03 08:36:46', '2026-12-03 10:17:09'),
+(6, 'tere liye', 'tere-liye', 0, 1, NULL, NULL, NULL, NULL, NULL, NULL, 30, '2026-12-03', NULL, NULL, '2026-12-03 10:03:41', '2026-12-03 10:03:41'),
+(7, 'Mere liye', 'mere-liye', 0, 1, NULL, NULL, NULL, NULL, NULL, NULL, 31, '2026-12-03', NULL, NULL, '2026-12-03 10:03:50', '2026-12-03 10:03:50'),
+(8, 'paata nahi kiske liye', 'paata-nahi-kiske-liye', 0, 1, NULL, NULL, NULL, NULL, NULL, NULL, 32, '2026-12-03', NULL, NULL, '2026-12-03 10:04:07', '2026-12-03 10:04:07'),
+(9, 'Rare High-Altitude Rescue in Dhaulagiri 2026', 'rare-high-altitude-rescue-in-dhaulagiri-2026', 1, 1, NULL, 'A remarkable high-altitude rescue operation in the Dhaulagiri region of Nepal.', 'Mountaineering in the Himalayas represents some of the most challenging, rewarding and awe-inspiring adventures in the world. The Dhaulagiri region of Nepal is renowned for its dramatic landscapes, demanding terrain and high-altitude environment.', '<p class=\"mt-5 text-sm sm:text-base lg:text-[17px] text-black leading-[1.9] text-justify\">The recent high-altitude rescue operation in the Dhaulagiri region once again demonstrated the importance of preparation, experienced mountain professionals and coordinated rescue support during challenging Himalayan expeditions.</p>\r\n<p class=\"mt-5 text-sm sm:text-base lg:text-[17px] text-black leading-[1.9] text-justify\">High-altitude expeditions require careful planning because weather conditions, altitude, terrain and rapidly changing mountain environments can create unexpected challenges. Experienced guides and support teams play a critical role in ensuring that expedition members can respond safely when circumstances change.</p>\r\n<p class=\"mt-5 text-sm sm:text-base lg:text-[17px] text-black leading-[1.9] text-justify\">Dhaulagiri is one of Nepal\'s most spectacular mountain regions. Its combination of remote valleys, glaciers, high mountain passes and challenging climbing routes attracts experienced mountaineers from around the world.</p>\r\n<p class=\"mt-5 text-sm sm:text-base lg:text-[17px] text-black leading-[1.9] text-justify\">The rescue highlighted the importance of maintaining strong communication between expedition teams, local guides and rescue professionals. In high-altitude environments, timely decision making and appropriate preparation can make a significant difference during an emergency.</p>\r\n<p class=\"mt-5 text-sm sm:text-base lg:text-[17px] text-black leading-[1.9] text-justify\">Satori Adventures continues to emphasize responsible adventure travel, professional mountain leadership and careful expedition planning. Our team works to ensure that every journey is organized with attention to safety, logistics and the unique requirements of each Himalayan destination.</p>\r\n<p class=\"mt-5 text-sm sm:text-base lg:text-[17px] text-black leading-[1.9] text-justify\">The experience also reminds us that mountain travel is about more than reaching a destination. It is about respecting the environment, understanding the mountain and working together as a team throughout the journey.</p>\r\n<p class=\"mt-5 text-sm sm:text-base lg:text-[17px] text-black leading-[1.9] text-justify\">As Himalayan adventure continues to attract travelers from around the world, responsible planning and experienced local support remain essential for creating meaningful and memorable journeys.</p>', 'banner-taj-0PYl2.webp', NULL, 33, '2026-12-03', 'Satori', 'Travel', '2026-12-03 10:19:02', '2026-12-03 10:46:33');
 
 -- --------------------------------------------------------
 
@@ -412,9 +456,18 @@ CREATE TABLE `cl_posts` (
 --
 
 INSERT INTO `cl_posts` (`id`, `post_date`, `post_author`, `author`, `template`, `template_child`, `post_title`, `sub_title`, `post_content`, `post_excerpt`, `uri`, `page_key`, `post_type`, `post_category`, `post_parent`, `post_order`, `page_banner`, `page_thumbnail`, `page_video`, `meta_keyword`, `meta_description`, `associated_title`, `external_link`, `post_tags`, `status`, `published`, `is_active`, `is_draft`, `is_trashed`, `show_in_home`, `is_password_protected`, `comment`, `visiter`, `lang`, `created_at`, `updated_at`) VALUES
-(1, '2026-12-02 01:21:29', 1, NULL, 'single', NULL, 'OUR MISSION, VISION & VALUES', NULL, NULL, NULL, 'our-mission-vision-values', '1796197003561', 1, 0, 0, 1, NULL, '', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', NULL, 'en', '2026-12-02 07:36:43', '2026-12-02 07:36:43'),
+(1, '2026-12-03 12:18:07', NULL, NULL, 'single', NULL, 'OUR MISSION, VISION & VALUES', NULL, NULL, NULL, 'our-mission-vision-values', '1796197003561', 1, NULL, 0, 1, NULL, '', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', NULL, 'en', '2026-12-02 07:36:43', '2026-12-03 06:33:13'),
 (2, '2026-12-02 01:54:23', NULL, NULL, 'single', NULL, 'SATORI PHILOSOPHY', NULL, '<p><span>The word \"Satori\" in the Zen Buddhist tradition refers to a flash of sudden awareness, or individual enlightenment and is considered a “first step”</span></p>', NULL, 'satori-philosophy', '1796197093956', 1, NULL, 0, 2, NULL, '', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', NULL, 'en', '2026-12-02 07:38:13', '2026-12-02 08:09:37'),
-(3, '2026-12-02 02:00:02', NULL, NULL, 'single', NULL, 'MILESTONES', NULL, '<p><span>The word \"Satori\" in the Zen Buddhist tradition refers to a flash of sudden awareness, or individual enlightenment and represents our philosophy of creating meaningful experiences through adventure.</span></p>', NULL, 'milestones', '1796197126630', 1, NULL, 0, 3, NULL, '', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', NULL, 'en', '2026-12-02 07:38:46', '2026-12-02 08:15:30');
+(3, '2026-12-03 12:18:21', NULL, NULL, 'single', NULL, 'MILESTONES', NULL, '<p><span>The word \"Satori\" in the Zen Buddhist tradition refers to a flash of sudden awareness, or individual enlightenment and represents our philosophy of creating meaningful experiences through adventure.</span></p>', NULL, 'milestones', '1796197126630', 1, NULL, 0, 3, NULL, '', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', NULL, 'en', '2026-12-02 07:38:46', '2026-12-03 06:33:27'),
+(4, '2026-12-02 04:39:16', 1, NULL, 'single', NULL, 'REASON TO TRAVEL WITH US', NULL, NULL, NULL, 'reason-to-travel-with-us', '1796208872743', 2, 0, 0, 4, NULL, '', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', NULL, 'en', '2026-12-02 10:54:32', '2026-12-02 10:54:32'),
+(5, '2026-12-02 04:53:19', NULL, NULL, 'single', NULL, 'PERSONALIZED & PROFESSIONAL SERVICE', NULL, '<p><span>Your vacation and adventures are an important part of your life, as they allow you the time to recuperate your body and mind, experience new things in life and perhaps test your mental and physical limits. We understand that you want your adventures and vacations to be focal points of your life, experiences that will change your life and provide challenging, inspirational, educational and spiritual experiences that will last forever. We are here to help you to fulfill your dreams and make your adventure unforgettable. Everyone at Satori is focused to make your holiday stress free, relaxing and a life changing experience.</span></p>', NULL, 'personalized-professional-service', '1796208911821', 2, NULL, 0, 5, 'banner-Lofv3.webp', 'banner-taj-J3l6S.webp', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', NULL, 'en', '2026-12-02 10:55:11', '2026-12-02 11:08:52'),
+(6, '2026-12-02 04:40:13', 1, NULL, 'single', NULL, 'LOCAL EXPERTS FOR HIMALAYAN EXPERIENCE', NULL, '<p><span>Satori Adventures firmly believes in providing the highest quality of service in trekking, trekking peak climbing, High mountain expedition, mountain Bike Riding. We don\'t believe in compromising quality and can still provide a memorable life changing experience at a reasonable cost. The price we charge our customers always matches each individual customer\'s requirements and, therefore, varies accordingly. But our budgets will not compromise safety and security. We always provide a challenging experience to our customers but can provide appropriately comfortable conditions without any stress even at the most physically top rated adventures.</span></p>', NULL, 'local-experts-for-himalayan-experience', '1796208932677', 2, 0, 0, 6, NULL, '', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', NULL, 'en', '2026-12-02 10:55:32', '2026-12-02 10:55:32'),
+(7, '2026-12-02 05:38:26', 1, NULL, 'single', NULL, 'Our Journey', NULL, '<p>It is with great excitement and pride that I introduce Satori Adventures for all your adventure travel needs in the Himalaya. For the past ten years I lead a company that provided the best travel and adventure services in Nepal and the surrounding region. During this time frame we became a leader in Nepal not only for providing expedition services on 8,000 meter peaks, but for trekking and peak climbing.</p>\r\n<p>I have recently taken this experience and expertise to a new level by creating Satori Adventures. At Satori Adventures we will follow an organizational culture based on fundamental ethical human values and promoting strong and uncompromising commitment to our clients, employees and environmental sustainability. We will offer friendly, comprehensive, reliable, safe and the best service available at competitive rates.</p>', NULL, 'our-journey', '1796212448549', 3, 0, 0, 7, NULL, '', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', NULL, 'en', '2026-12-02 11:54:08', '2026-12-02 11:54:08'),
+(8, '2026-12-02 05:43:28', NULL, NULL, 'single', NULL, 'Experience', NULL, '<p><span>We will continue to provide tourism services and specialize in guided trekking and expedition tours. Our ability to be flexible and provide custom adventures, along with our experience and the best quality of employees make us a leader in the adventure travel business and our knowledge of the history, religion, culture, economy and politics combined with our flexibility of being able to provide English, Nepali, German, French and Italian speaking guides separates us from other guide services.</span></p>', NULL, 'experience', '1796212474846', 3, NULL, 0, 8, NULL, '', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', NULL, 'en', '2026-12-02 11:54:34', '2026-12-02 11:58:34'),
+(9, '2026-12-03 04:44:29', NULL, NULL, 'single', NULL, 'Doc 1', 'Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering', NULL, NULL, 'doc-1', '1796295568822', 5, NULL, 0, 9, NULL, 'default-team-emrWN.webp', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', NULL, 'en', '2026-12-03 10:59:28', '2026-12-03 11:04:44'),
+(10, '2026-12-03 05:33:09', NULL, NULL, 'template-faqs', NULL, 'Faq1', 'Trekking', NULL, NULL, 'faq1', '1796296823746', 6, NULL, 0, 10, NULL, '', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', 12, 'en', '2026-12-03 11:20:23', '2026-12-03 12:04:48'),
+(11, '2026-12-03 05:19:57', 1, NULL, 'single', NULL, 'AM I CONSIDERED A TREKKER OR A CLIMBER?', NULL, NULL, NULL, 'am-i-considered-a-trekker-or-a-climber', '1796297749973', 6, 0, 0, 11, NULL, '', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', NULL, 'en', '2026-12-03 11:35:49', '2026-12-03 11:35:49'),
+(12, '2026-12-03 05:33:13', NULL, NULL, 'template-faqs', NULL, 'WILL SATORI ADVENTURES BE THE BEST HOLIDAY PLANNER FOR ME?', NULL, NULL, NULL, 'will-satori-adventures-be-the-best-holiday-planner-for-me', '1796297778798', 6, NULL, 0, 12, NULL, '', NULL, NULL, NULL, NULL, NULL, NULL, '1', '1', '1', '0', '0', '0', '0', '0', NULL, 'en', '2026-12-03 11:36:18', '2026-12-03 11:48:19');
 
 -- --------------------------------------------------------
 
@@ -467,7 +520,11 @@ CREATE TABLE `cl_post_type` (
 --
 
 INSERT INTO `cl_post_type` (`id`, `post_type`, `uri`, `content`, `banner`, `template`, `ordering`, `is_menu`, `is_footer`, `status`, `associated_title`, `brief`, `meta_keyword`, `meta_description`, `created_at`, `updated_at`) VALUES
-(1, 'About us', 'about-us', '<p class=\"text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify\">Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan and Northern India. We offer innovative adventures ranging from the life changing experience of the Everest Base Camp trek, to classic climbs of majestic Himalayan peaks like Ama Dablam, Pumori and the remote Mera Peak.</p>\r\n<p class=\"mt-4 text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify\">The word \"Satori\" in the Zen Buddhist tradition refers to a flash of sudden awareness, or individual enlightenment and is considered a \"first step\" or embarkation toward nirvana. Satori Adventures assists in this individual and group enlightenment by providing our clients with the best possible experiences in some of the most amazing locations in Himalayas. This may take place by foot or on a mountain bike to remote and amazingly beautiful wilderness areas of Dhaulagiri, Manaslu, Makalu and Kanchenjunga to the rarely visited wilderness of Langtang, Dolpo and to the magic and mystique of the Kingdom of Upper Mustang.</p>\r\n<p class=\"mt-4 text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify\">Satori Adventures (P) Ltd is an independent local company with its own distinguished hallmark and with overseas agents. It is reputed mountaineering, travel and trekking agency in Nepal who has earned its own fame in organizing Nepal adventure and Nepal expedition ventures out of its quality with the international standards and local professionals. The quality and professionalism of our team is apparent with our previous records and numbers of positive feedbacks in the Tripadvisor given by our esteemed clients.</p>', 'banner-m0ITp.webp', 'posttypeTemplate-about', 1, '1', '0', '1', 'SATORI ADVENTURES FIRMLY BELIEVES IN PROVIDING THE HIGHEST QUALITY OF SERVICE IN TREKKING', 'WELCOME TO SATORI ADVENTURES', NULL, NULL, '2026-12-02 06:48:15', '2026-12-02 07:12:10');
+(1, 'About us', 'about-us', '<p class=\"text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify\">Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan and Northern India. We offer innovative adventures ranging from the life changing experience of the Everest Base Camp trek, to classic climbs of majestic Himalayan peaks like Ama Dablam, Pumori and the remote Mera Peak.</p>\r\n<p class=\"mt-4 text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify\">The word \"Satori\" in the Zen Buddhist tradition refers to a flash of sudden awareness, or individual enlightenment and is considered a \"first step\" or embarkation toward nirvana. Satori Adventures assists in this individual and group enlightenment by providing our clients with the best possible experiences in some of the most amazing locations in Himalayas. This may take place by foot or on a mountain bike to remote and amazingly beautiful wilderness areas of Dhaulagiri, Manaslu, Makalu and Kanchenjunga to the rarely visited wilderness of Langtang, Dolpo and to the magic and mystique of the Kingdom of Upper Mustang.</p>\r\n<p class=\"mt-4 text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify\">Satori Adventures (P) Ltd is an independent local company with its own distinguished hallmark and with overseas agents. It is reputed mountaineering, travel and trekking agency in Nepal who has earned its own fame in organizing Nepal adventure and Nepal expedition ventures out of its quality with the international standards and local professionals. The quality and professionalism of our team is apparent with our previous records and numbers of positive feedbacks in the Tripadvisor given by our esteemed clients.</p>', 'banner-m0ITp.webp', 'posttypeTemplate-about', 1, '1', '0', '1', 'SATORI ADVENTURES FIRMLY BELIEVES IN PROVIDING THE HIGHEST QUALITY OF SERVICE IN TREKKING', 'WELCOME TO SATORI ADVENTURES', NULL, NULL, '2026-12-02 06:48:15', '2026-12-02 07:12:10'),
+(2, 'Why Us', 'why-us', NULL, '', 'posttypeTemplate-why-us', 2, '1', '0', '1', 'Satori Adventures firmly believes in providing the highest quality of service in trekking', NULL, NULL, NULL, '2026-12-02 10:50:38', '2026-12-02 11:16:10'),
+(3, 'Message From Us', 'message-from-us', '<p><span>Welcome to Satori Adventures. Our purpose is simple: to create safe, authentic, responsible and unforgettable experiences across the Himalaya while exceeding the expectations of every traveller we serve. Our purpose is simple: to create safe, authentic, responsible and unforgettable experiences across the Himalaya while exceeding the expectations of every traveller we serve. Welcome to Satori Adventures. Our purpose is simple: to create safe, authentic, responsible and unforgettable experiences across the Himalaya while exceeding the expectations of every traveller we serve. Our purpose is simple: to create safe, authentic, responsible and unforgettable experiences across the Himalaya while exceeding the expectations of every traveller we serve.</span></p>', 'default-team-XRc1Q.webp', 'posttypeTemplate-msg-from-us', 3, '1', '0', '1', 'Rishi Ram Bhandari', 'Founder & Managing Director', NULL, NULL, '2026-12-02 11:35:44', '2026-12-02 11:40:48'),
+(5, 'Legal Documents', 'legal-documents', NULL, '', 'posttypeTemplate-documents', 4, '1', '0', '1', 'Satori Adventures firmly believes in providing the highest quality of service in trekking', NULL, NULL, NULL, '2026-12-03 10:53:01', '2026-12-03 11:00:03'),
+(6, 'FAQs', 'faqs', NULL, '', 'posttypeTemplate-faqs', 5, '1', '0', '1', 'Satori Adventures firmly believes in providing the highest quality of service in trekking', NULL, NULL, NULL, '2026-12-03 11:10:57', '2026-12-03 11:27:03');
 
 -- --------------------------------------------------------
 
@@ -746,6 +803,7 @@ CREATE TABLE `cl_settings` (
   `email_primary` varchar(191) DEFAULT NULL,
   `email_secondary` varchar(191) DEFAULT NULL,
   `address` longtext DEFAULT NULL,
+  `po_box` varchar(191) DEFAULT NULL,
   `reg_no` varchar(191) DEFAULT NULL,
   `license_no` varchar(191) DEFAULT NULL,
   `support` varchar(191) DEFAULT NULL,
@@ -765,6 +823,7 @@ CREATE TABLE `cl_settings` (
   `google_map2` text DEFAULT NULL,
   `copyright_text` text DEFAULT NULL,
   `footer_brief` text DEFAULT NULL,
+  `invitation` longtext DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -773,8 +832,8 @@ CREATE TABLE `cl_settings` (
 -- Dumping data for table `cl_settings`
 --
 
-INSERT INTO `cl_settings` (`id`, `site_name`, `logo`, `phone`, `mobile`, `whatsapp`, `email_primary`, `email_secondary`, `address`, `reg_no`, `license_no`, `support`, `experience`, `referals`, `overseas`, `facebook_link`, `linkedin_link`, `youtube_link`, `twitter_link`, `google_plus`, `instagram_link`, `tiktok_link`, `meta_key`, `meta_description`, `google_map`, `google_map2`, `copyright_text`, `footer_brief`, `created_at`, `updated_at`) VALUES
-(1, 'Satori', NULL, '9800000000 , 9700000000', '999888888', '987654310', 'info@satoriadventure.com', 'test@gmail.com', 'Kathmandu, Nepal', '140946/072/073', '1981/072', '1200+', '15+ yrs', '60%', 'Nepal, Tibet, Bhutan, India', 'https://www.facebook.com/', 'https://www.linkedin.com/in/', 'https://www.youtube.com/', 'https://x.com', 'https://instagram.com/', 'https://www.instagram.com/', 'https://www.tiktok.com/', NULL, NULL, NULL, NULL, 'Copyright © 2026, Satori', 'All Rights Reserved | Design & Developed By Cyberlink Pvt. Ltd.', NULL, '2026-12-02 09:08:37');
+INSERT INTO `cl_settings` (`id`, `site_name`, `logo`, `phone`, `mobile`, `whatsapp`, `email_primary`, `email_secondary`, `address`, `po_box`, `reg_no`, `license_no`, `support`, `experience`, `referals`, `overseas`, `facebook_link`, `linkedin_link`, `youtube_link`, `twitter_link`, `google_plus`, `instagram_link`, `tiktok_link`, `meta_key`, `meta_description`, `google_map`, `google_map2`, `copyright_text`, `footer_brief`, `invitation`, `created_at`, `updated_at`) VALUES
+(1, 'SATORI ADVENTURES PVT. LTD.', NULL, '9800000000 , 9700000000', '999888888', '987654310', 'info@satoriadventure.com', 'test@gmail.com', 'Naya Bazaar, Kathmandu, Nepal', '21378', '140946/072/073', '1981/072', '1200+', '15+ yrs', '60%', 'Nepal, Tibet, Bhutan, India', 'https://www.facebook.com/', 'https://www.linkedin.com/in/', 'https://www.youtube.com/', 'https://x.com', 'https://instagram.com/', 'https://www.instagram.com/', 'https://www.tiktok.com/', NULL, NULL, NULL, NULL, 'Copyright © 2026, Satori', 'All Rights Reserved', '<p class=\"!text-white text-sm font-semibold tracking-[0.18em]\">A Personal Invitation</p>\r\n<h2 id=\"closing-title\" class=\"mt-2 !text-white text-xl sm:text-2xl lg:text-3xl font-black uppercase\">I LOOK FORWARD TO WELCOMING YOU TO NEPAL</h2>\r\n<div class=\"mt-4 space-y-3 !text-white text-sm sm:text-base leading-7\">\r\n<p class=\"!text-white\">We would welcome the opportunity to provide service to you and in doing so; we will not only meet, but also exceed your expectations through our dedicated and specialized staff.</p>\r\n<p class=\"!text-white\">Nepal is a unique travel environment and too many people visiting Nepal, and in particularly experiencing awe of Mt Everest combined with cultural and spiritual journey, has been a life changing experience. We would like nothing more than to make it reality for our clients.</p>\r\n<p class=\"!text-white\">We welcome any inquiries on your interests in travel and adventure in Nepal. Feel free to contact us via our office in Kathmandu, or through our partner agencies in selected counties. Please feel free to contact us any time with no obligation.</p>\r\n</div>\r\n<div class=\"mt-7 pt-5 border-t border-white/15\">\r\n<p class=\"!text-white text-sm\">Thank you</p>\r\n<p class=\"!mt-1 !text-white text-2xl sm:text-3xl font-black\">Rishi Bhandari</p>\r\n<p class=\"!mt-1 !text-white text-sm font-bold capitalize tracking-wide\">Founder &amp; Managing Director · Satori Adventures Pvt. Ltd.</p>\r\n</div>', NULL, '2026-12-03 06:10:07');
 
 -- --------------------------------------------------------
 
@@ -1322,7 +1381,7 @@ INSERT INTO `cl_trip_details` (`id`, `trip_title`, `sub_title`, `duration`, `des
 (325, 'Aliqua Doloribus vo', 'Veniam enim laborum', 'Sunt et esse commod', NULL, NULL, NULL, 'Harum magni eiusmod', 'Commodo ut doloribus', '26', 'Sapiente id exercit', 'Incidunt maxime in', 'Sed sed neque nesciu', 'Quis et perferendis', NULL, 'Harding Phelps', 2, 'NULL', '', 'Et unde esse incidun', 'Optio anim beatae n', '', NULL, NULL, '3', NULL, 'optio-anim-ipsum-co', 29, '822491902-1788935652', 'Nostrud tempore fug', NULL, 'Hic distinctio Qui', '', 'Eaque nisi maxime be', '', 'Qui qui qui obcaecat', '', 0, 0, '1', '0', 1, '02-May-2022', '03-Mar-1997', '789', NULL, '2026-09-09 06:34:12', '2026-09-09 06:34:12'),
 (326, 'test tour', NULL, 'Quos voluptatem rec', 15, 1, NULL, 'Harum fugiat placeat', 'Aute ducimus id par', '18', 'Eos ad tempore err', 'Laborum Fugit volu', 'Ipsum quae cillum in', 'Aut fugiat non rem o', NULL, 'Courtney Lowery', 1, NULL, '', 'Laboriosam sint ven', 'Voluptatem sint tem', '', NULL, NULL, '3', NULL, 'test-tour', 264, NULL, NULL, NULL, NULL, '', 'Pariatur Maxime sed', '', 'Sed dolorem sint vol', '', 23, 0, '1', '0', 0, NULL, '13-Dec-1999', '867', NULL, '2026-09-09 06:58:28', '2026-12-02 06:15:23'),
 (330, 'test package', 'Duis officia esse il', 'Deserunt vitae nostr', NULL, NULL, 'Autem rerum deleniti', 'Amet sed ipsum eli', 'Deserunt incididunt', '4', 'Dolor aliquam simili', 'Iusto dolore placeat', 'Quo maxime dolores i', 'Voluptas aliqua Acc', NULL, 'Malcolm Davis', 1, NULL, '', 'Ullam eum distinctio', 'Consequat Magni do', '', NULL, NULL, '4', NULL, 'test-package', 60, NULL, 'Et voluptatibus adip', NULL, 'Do fugit corrupti', '', 'Et quos id similique', '', 'Voluptas sit odio i', '', 0, 0, '1', '0', 0, '02-Nov-2018', '21-Nov-1984', '644', NULL, '2026-09-13 08:01:13', '2026-09-13 08:48:24'),
-(331, 'fbdfbb df b', NULL, NULL, NULL, NULL, 'asdfv', '4250m', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, '', NULL, NULL, '', NULL, NULL, '', NULL, 'test-slug', 265, NULL, NULL, NULL, NULL, '', NULL, '', NULL, '', 0, 0, '1', '0', 0, '02-Nov-2018', '03-Mar-1997', NULL, NULL, '2026-09-20 08:53:55', '2026-09-20 10:44:40');
+(331, 'fbdfbb df b', NULL, NULL, NULL, NULL, 'asdfv', '4250m', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, NULL, '', NULL, NULL, '', NULL, NULL, '', NULL, 'test-slug', 265, NULL, NULL, NULL, NULL, '', NULL, '', NULL, '', 0, 0, '1', '1', 0, '02-Nov-2018', '03-Mar-1997', NULL, NULL, '2026-09-20 08:53:55', '2026-12-03 08:17:51');
 
 -- --------------------------------------------------------
 
@@ -3666,7 +3725,8 @@ CREATE TABLE `seo_meta` (
 --
 
 INSERT INTO `seo_meta` (`id`, `seoable_id`, `seoable_type`, `meta_title`, `meta_description`, `og_title`, `og_description`, `og_image`, `og_image_alt`, `canonical_url`, `robots`, `schema_type`, `schema_data`, `focus_keyword`, `in_sitemap`, `sitemap_priority`, `change_frequency`, `created_at`, `updated_at`) VALUES
-(1, 6, 'App\\Models\\Travels\\PastTripModel', 'Qui quas aut sint ut', 'Autem in veniam vel', 'Vero quasi magna sit', 'Magna minim a assume', NULL, 'In reprehenderit ut', 'Quo proident reicie', 'noindex,nofollow', 'web_page', NULL, 'Sed dolorem sed id q', 1, 1.0, 'weekly', '2026-09-23 05:12:32', '2026-09-23 05:12:32');
+(1, 6, 'App\\Models\\Travels\\PastTripModel', 'Qui quas aut sint ut', 'Autem in veniam vel', 'Vero quasi magna sit', 'Magna minim a assume', NULL, 'In reprehenderit ut', 'Quo proident reicie', 'noindex,nofollow', 'web_page', NULL, 'Sed dolorem sed id q', 1, 1.0, 'weekly', '2026-09-23 05:12:32', '2026-09-23 05:12:32'),
+(2, 1, 'App\\Models\\Blogs\\BlogModel', 'Repudiandae quia nec', 'Vel ducimus quas of', 'In in consectetur d', 'Illum laboris moles', NULL, 'Proident molestias', 'Id velit est praes', 'index,follow', 'article', NULL, 'Velit totam ipsa co', 1, 1.0, 'daily', '2026-12-03 07:48:15', '2026-12-03 07:48:15');
 
 -- --------------------------------------------------------
 
@@ -3919,6 +3979,17 @@ ALTER TABLE `cl_associated_posts`
 --
 ALTER TABLE `cl_banner`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `cl_blogs`
+--
+ALTER TABLE `cl_blogs`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `cl_blogs_uri_unique` (`uri`),
+  ADD KEY `cl_blogs_status_index` (`status`),
+  ADD KEY `cl_blogs_featured_index` (`is_featured`),
+  ADD KEY `cl_blogs_order_index` (`blog_order`),
+  ADD KEY `cl_blogs_type_index` (`blog_type`);
 
 --
 -- Indexes for table `cl_cost_excludes`
@@ -4313,13 +4384,19 @@ ALTER TABLE `activity_banner`
 -- AUTO_INCREMENT for table `cl_associated_posts`
 --
 ALTER TABLE `cl_associated_posts`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `cl_banner`
 --
 ALTER TABLE `cl_banner`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `cl_blogs`
+--
+ALTER TABLE `cl_blogs`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `cl_cost_excludes`
@@ -4385,7 +4462,7 @@ ALTER TABLE `cl_past_trip_images`
 -- AUTO_INCREMENT for table `cl_posts`
 --
 ALTER TABLE `cl_posts`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `cl_post_categories`
@@ -4397,7 +4474,7 @@ ALTER TABLE `cl_post_categories`
 -- AUTO_INCREMENT for table `cl_post_type`
 --
 ALTER TABLE `cl_post_type`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `cl_related_trip_rel`
@@ -4631,7 +4708,7 @@ ALTER TABLE `related_activity_rel`
 -- AUTO_INCREMENT for table `seo_meta`
 --
 ALTER TABLE `seo_meta`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `subscribers`
