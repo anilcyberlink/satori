@@ -35,7 +35,8 @@ class SettingModel extends Model
         'referals',
         'overseas',
         'copyright_text',
-        'footer_brief'
+        'footer_brief',
+        'invitation'
     ];
 
 }

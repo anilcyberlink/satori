@@ -41,8 +41,10 @@ Route::get('trek/{uri}', 'FrontendControllers\FrontpageController@trip_list')->n
 Route::get('expedition/{uri}', 'FrontendControllers\FrontpageController@trip_list')->name('expedition-list');
 
 //For other pages
-Route::get('team', 'FrontendControllers\FrontpageController@team_page')->name('page.team');
+Route::get('teams', 'FrontendControllers\FrontpageController@team_page')->name('page.team');
 Route::get('team/{uri}', 'FrontendControllers\FrontpageController@team_detail')->name('page.teamdetail');
+Route::get('blogs', 'FrontendControllers\FrontpageController@blog_page')->name('page.blogs');
+Route::get('blog/{uri}', 'FrontendControllers\FrontpageController@blog_detail')->name('page.blogdetail');
 Route::get('page/{uri}', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype_detail');
 
 
@@ -53,7 +55,7 @@ Route::get('/verify/{token}', 'FrontendControllers\FrontpageController@verifyUse
 Route::get('/contact-verify/{token}', 'FrontendControllers\FrontpageController@verifyContact')->name('verify-contact');
 
 // Normal Pages
-Route::get('blogs/{uri}', 'FrontendControllers\FrontpageController@pagedetail')->name('page.pagedetail');
+// Route::get('blogs/{uri}', 'FrontendControllers\FrontpageController@pagedetail')->name('page.pagedetail');
 // Route::get('team/{uri}', 'FrontendControllers\FrontpageController@pagedetail')->name('page.teamdetail');
 // Route::get('company/{uri}', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype_detail');
 
@@ -112,6 +114,7 @@ Route::middleware(['auth'])->group(function () {
     Route::resources([
         'admin/user' => 'AdminControllers\Members\UserController',
         'admin/banner' => 'AdminControllers\Banners\BannerController',
+        'admin/blogs' => 'AdminControllers\Blogs\BlogController',
         'admin/postcategory' => 'AdminControllers\Posts\PostCategoryController',
         'admin/settings' => 'AdminControllers\Settings\SettingController',
         'admin/trip' => 'AdminControllers\Travels\TripController',
@@ -141,7 +144,12 @@ Route::middleware(['auth'])->group(function () {
     Route::post('admin/teams/{id}/toggle-status', 'AdminControllers\Teams\TeamController@toggleStatus')->name('teams.toggleStatus');
     Route::delete('admin/certificates/{id}/{info_id}', 'AdminControllers\Teams\TeamController@certificatesdestroy')->name('certificates.destroy');
     Route::delete('admin/teams/{id}/extrainfos/{info_id}', 'AdminControllers\Teams\TeamController@extrainfosdestroy')->name('extrainfos.destroy');
-
+    
+    Route::delete('admin/blogs/{blog}/image/{type}', [
+        \App\Http\Controllers\AdminControllers\Blogs\BlogController::class,
+        'removeImage'
+    ])->name('blogs.image.delete');
+    Route::put('admin/blogs/featured/{id}', [\App\Http\Controllers\AdminControllers\Blogs\BlogController::class, 'featured'])->name('admin.blogfeatured');
 
     // For all trips Only for Developer
     Route::get('admin/alltrips', 'AdminControllers\Travels\TripController@alltrips')->name('admin.trip.all');

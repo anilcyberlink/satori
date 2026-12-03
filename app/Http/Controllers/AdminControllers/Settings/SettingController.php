@@ -79,6 +79,7 @@ class SettingController extends Controller
         $data->overseas = $request->overseas;
         $data->copyright_text = $request->copyright_text;
         $data->footer_brief = $request->footer_brief;
+        $data->invitation = $request->invitation;
 
         if ($data->save()) {
             $this->seoService->save($data, $request);

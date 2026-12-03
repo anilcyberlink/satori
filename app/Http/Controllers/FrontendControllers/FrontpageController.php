@@ -2,25 +2,18 @@
 
 namespace App\Http\Controllers\FrontendControllers;
 
-use App\Models\Inquiry\Emergency;
-use App\Models\Inquiry\Insurance;
 use App\Models\Team\TeamCategory;
 use Newsletter;
 use App\Mail\BookTrip;
 use App\Mail\AdminContactMail;
-use App\Mail\SendMail;
 use App\Model\Contact;
-use App\Mail\VerifyMail;
 use App\Mail\SendInquiry;
 use App\Model\Subscriber;
 use App\Model\TripReview;
 use App\Model\VerifyUser;
-use App\Model\TripBooking;
 use Illuminate\Support\Str;
 use App\Model\VerifyContact;
 use Illuminate\Http\Request;
-use App\Mail\BookingComplete;
-use App\Mail\SendMailContact;
 use App\Mail\AdminBookingMail;
 use App\Mail\EnrollmentMail;
 use App\Mail\AdminInquiryMail;
@@ -41,7 +34,6 @@ use App\Models\Inquiry\BookingModel;
 use App\Models\Inquiry\TripBookingTraveler;
 use App\Models\Inquiry\SuggestionModel;
 use Illuminate\Support\Facades\Mail;
-use App\Models\Inquiry\FlightDetails;
 use App\Models\Settings\SettingModel;
 use App\Models\Travels\ActivityModel;
 use App\Models\Travels\TripGearModel;
@@ -49,9 +41,6 @@ use App\Models\Cost\CostExcludesModel;
 use App\Models\Cost\CostIncludesModel;
 use App\Models\Inquiry\CustomizeModel;
 use App\Models\Travels\TripGroupModel;
-use App\Models\Posts\PostCategoryModel;
-use Illuminate\Support\Facades\Session;
-use App\Models\HomeBrief\HomeBriefModel;
 use App\Models\Inquiry\TripInquiryModel;
 use App\Models\Posts\AssociatedPostModel;
 use Illuminate\Support\Facades\Validator;
@@ -67,6 +56,7 @@ use Illuminate\Support\Facades\Log;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
+use App\Models\Blogs\BlogModel;
 
 /******************* Sangam starts *****************/
 
@@ -124,6 +114,7 @@ class FrontpageController extends Controller
         $tmpl['template'] = $data->template;
         $related = PostTypeModel::where('status', 1)->where('id', '!=', $data->id)->orderBy('ordering', 'asc')->get();
         $posts = PostModel::with('associated_posts')->where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0'])->orderBy('post_order', 'asc')->get();
+        $blogs = PostModel::with('associated_posts')->where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0'])->orderBy('post_order', 'asc')->paginate(4);
 
         // dd($data, $posts);
 
@@ -136,7 +127,7 @@ class FrontpageController extends Controller
         // $trips = TripModel::where('status', '1')->get();
 
 
-        return view('themes.default.' . $tmpl['template'] . '', compact('data','posts', 'related'));
+        return view('themes.default.' . $tmpl['template'] . '', compact('data', 'posts', 'blogs', 'related'));
     }
 
     public function pagedetail($uri)
@@ -213,6 +204,75 @@ class FrontpageController extends Controller
         return view('themes.default.' . $data['template'] . '', compact('data', 'data_child', 'associated_posts'));
     }
 
+    public function blog_page(Request $request)
+    {
+        $query = BlogModel::where('status', 1);
+        // Search by title, brief or blog type
+        if ($request->filled('q')) {
+            $search = $request->q;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'LIKE', "%{$search}%")
+                    ->orWhere('brief', 'LIKE', "%{$search}%")
+                    ->orWhere('blog_type', 'LIKE', "%{$search}%");
+            });
+        }
+        // Sorting
+        $sort = $request->get('sort', 'default');
+        switch ($sort) {
+            case 'newest':
+                $query->orderByDesc('blog_date')->orderByDesc('id');
+                break;
+            case 'oldest':
+                $query->orderBy('blog_date')->orderBy('id');
+                break;
+            case 'az':
+                $query->orderBy('title', 'asc');
+                break;
+            default:
+                $query->orderByDesc('blog_date')->orderByDesc('id');
+                break;
+        }
+        // Featured blog
+        $featured = (clone $query)->where('is_featured', 1)->first();
+
+        if (!$featured) {
+            $featured = (clone $query)->reorder()->orderByDesc('blog_date')->first();
+        }
+        // Recent blogs: latest 3, excluding featured
+        $recentQuery = clone $query;
+        if ($featured) {
+            $recentQuery->where('id', '!=', $featured->id);
+        }
+        $recent = $recentQuery->take(3)->get();
+        
+        $excludedIds = collect([$featured?->id])->merge($recent->pluck('id'))->filter()->values()->all();
+        $blogsQuery = clone $query;
+
+        if (!empty($excludedIds)) {
+            $blogsQuery->whereNotIn('id', $excludedIds);
+        }
+        $blogs = $blogsQuery->paginate(6)->withQueryString();
+        
+        $related = PostTypeModel::where('status', 1)->take(7)->orderBy('ordering', 'asc')->get();
+
+
+        return view('themes.default.blog-list', compact(
+            'featured',
+            'recent',
+            'blogs',
+            'related',
+            'sort'
+        ));
+    }
+
+    public function blog_detail($uri)
+    {
+        $data = BlogModel::where('uri', $uri)->where('status', 1)->firstOrFail();
+        $related = BlogModel::where('status', 1)->where('uri', '!=', $uri)->orderByDesc('blog_date')->take(3)->get();
+
+        return view('themes.default.blog-detail', compact('data', 'related'));
+    }
+
     public function team_page()
     {
         $data = TeamCategory::with(['teams' => function ($query) {
@@ -222,10 +282,10 @@ class FrontpageController extends Controller
         // dd('test', $data);
         return view('themes.default.team-list', compact('data'));
     }
-    
+
     public function team_detail($uri)
     {
-        $data = TeamModel::with('certificates', 'extrainfos','teamCategory')->where('uri', $uri)->first();
+        $data = TeamModel::with('certificates', 'extrainfos', 'teamCategory')->where('uri', $uri)->first();
         $category = $data->teamCategory;
         $images = $data->certificates->groupBy('type');
         $summits = $data->extrainfos;
@@ -352,14 +412,14 @@ class FrontpageController extends Controller
         return view('themes.default.tripdetail', compact('data', 'fullBoardIncludes', 'fullBoardExcludes', 'baseCampIncludes', 'baseCampExcludes', 'full_board_services', 'base_camp_services', 'highlights', 'milestones', 'similar_trips', 'schedules', 'faqs', 'photo_videos', 'multi_itinerary', 'past_trips'));
     }
 
-    public function past_trip($trip_uri , $uri)
+    public function past_trip($trip_uri, $uri)
     {
         $trip = TripModel::where('uri', $trip_uri)->orWhere('trip_code', $trip_uri)->firstOrFail();
         $data = $trip->pastTrips()->with('pastimages')->where('uri', $uri)->firstOrFail();
         $pastImages = $data->pastimages->groupBy('category');
 
         // dd($trip_uri, $uri, $trip, $data);
-        return view('themes.default.past-trips', compact('trip','data', 'pastImages'));
+        return view('themes.default.past-trips', compact('trip', 'data', 'pastImages'));
     }
 
     public function destination_list($uri)
@@ -410,7 +470,7 @@ class FrontpageController extends Controller
             return view('themes.default.layouts.trip-results', compact('trips'));
         }
 
-        return view('themes.default.tripactivity-list', compact('data', 'trips', 'destination','related', 'sort'));
+        return view('themes.default.tripactivity-list', compact('data', 'trips', 'destination', 'related', 'sort'));
     }
 
     public function trip_list($uri)

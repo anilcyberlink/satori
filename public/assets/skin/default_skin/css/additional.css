@@ -106,3 +106,41 @@ span.panel-controls {
 .destination-categories {
     padding: 5px 0;
 }
+/* blog */
+.blog-image-preview {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.blog-image-preview img {
+    width: 100%;
+    max-height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.delete-blog-image {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    z-index: 10;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 50%;
+    background: #dc3545;
+    color: #fff;
+    font-size: 20px;
+    line-height: 24px;
+    text-align: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+.delete-blog-image:hover {
+    background: #a71d2a;
+}
+
+/* blog */
