@@ -109,6 +109,8 @@
                     <li class="">
                         @if (Request::segment(2) == 'posttype' ||
                                 Request::segment(2) == 'postcategory' ||
+                                Request::segment(2) == 'faqs' ||
+                                Request::segment(2) == 'terms-conditions' ||
                                 Request::segment(2) == 'about-us' ||
                                 Request::segment(2) == 'legal-documents' ||
                                 Request::segment(2) == 'news-blogs' ||

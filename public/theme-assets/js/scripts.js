@@ -2357,79 +2357,157 @@ document.addEventListener("DOMContentLoaded", function () {
       updateToggleAllButton();
     });
   });
+
   // TOC NAVIGATION
-  tocLinks.forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      event.preventDefault();
-      const targetId = this.dataset.faqTarget;
-      if (!targetId) {
-        return;
-      }
-      const target = faqPage.querySelector("#" + targetId);
-      if (!target) {
-        return;
-      }
-      if (target.querySelector(".faq-question")) {
-        openFaq(target);
-      }
-      /* Keep master button state synchronized. */
-      updateToggleAllButton();
-      /* Smooth scroll.*/
-      const offset = 90;
-      const targetPosition =
-        target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({
-        top: targetPosition,
-        behavior: "smooth",
-      });
-      /* Active TOC state */
-      tocLinks.forEach(function (toc) {
-        toc.classList.remove("bg-white", "text-[#006f9d]");
-
-        const icon = toc.querySelector(".faq-toc-icon");
-        if (icon) {
-          icon.classList.remove("text-white");
-        }
-      });
-
-      this.classList.add("bg-white", "text-[#006f9d]");
-
-      const activeIcon = this.querySelector(".faq-toc-icon");
-      if (activeIcon) {
-        activeIcon.classList.add("text-white");
-      }
-    });
-  });
-  // TOC INTERSECTION OBSERVER
-  const tocObserver = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) {
-          return;
-        }
-        const id = entry.target.id;
+    function setActiveToc(targetId) {
         tocLinks.forEach(function (link) {
-          const isActive = link.dataset.faqTarget === id;
-          const icon = link.querySelector(".faq-toc-icon");
+            const isActive = link.dataset.faqTarget === targetId;
+            const icon = link.querySelector(".faq-toc-icon");
 
-          link.classList.toggle("bg-[var(--teal-brand)]", isActive);
-          link.classList.toggle("text-white", isActive);
+            link.classList.toggle("bg-[var(--teal-brand)]", isActive);
+            link.classList.toggle("text-white", isActive);
+            link.classList.toggle("bg-[#F2F8FA]", !isActive);
 
-          if (icon) {
-            icon.classList.toggle("text-white", isActive);
-            icon.classList.toggle("text-[var(--text-primary)]", !isActive);
-          }
+            if (icon) {
+                icon.classList.toggle("text-white", isActive);
+                icon.classList.toggle("text-[var(--text-primary)]", !isActive);
+            }
         });
-      });
-    },
+    }
 
-    {
-      rootMargin: "-100px 0px -55% 0px",
-    },
-  );
-  faqItems.forEach(function (item) {
-    tocObserver.observe(item);
-  });
+    tocLinks.forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            const targetId = this.dataset.faqTarget;
+            if (!targetId) return;
+
+            const target = document.getElementById(targetId);
+            if (!target) return;
+
+            // Open selected FAQ
+            const question = target.querySelector(".faq-question");
+
+            if (question) {
+                openFaq(target);
+            }
+
+            // Update active sidebar
+            setActiveToc(targetId);
+
+            // Update Open All / Close All
+            updateToggleAllButton();
+
+            // Smooth scroll to FAQ
+            const offset = 90;
+            const targetPosition =
+                target.getBoundingClientRect().top + window.scrollY - offset;
+
+            window.scrollTo({
+                top: targetPosition,
+                behavior: "smooth"
+            });
+        });
+    });
+
+    // TOC INTERSECTION OBSERVER
+    const tocObserver = new IntersectionObserver(
+        function (entries) {
+            const visibleEntries = entries
+                .filter(function (entry) {
+                    return entry.isIntersecting;
+                })
+                .sort(function (a, b) {
+                    return b.intersectionRatio - a.intersectionRatio;
+                });
+
+            if (visibleEntries.length > 0) {
+                setActiveToc(visibleEntries[0].target.id);
+            }
+        },
+        {
+            rootMargin: "-100px 0px -55% 0px",
+            threshold: [0, 0.25, 0.5, 0.75, 1]
+        }
+    );
+
+    faqItems.forEach(function (item) {
+        tocObserver.observe(item);
+    });
+
+  // TOC NAVIGATION
+  // tocLinks.forEach(function (link) {
+  //   link.addEventListener("click", function (event) {
+  //     event.preventDefault();
+  //     const targetId = this.dataset.faqTarget;
+  //     if (!targetId) {
+  //       return;
+  //     }
+  //     const target = faqPage.querySelector("#" + targetId);
+  //     if (!target) {
+  //       return;
+  //     }
+  //     if (target.querySelector(".faq-question")) {
+  //       openFaq(target);
+  //     }
+  //     /* Keep master button state synchronized. */
+  //     updateToggleAllButton();
+  //     /* Smooth scroll.*/
+  //     const offset = 90;
+  //     const targetPosition =
+  //       target.getBoundingClientRect().top + window.scrollY - offset;
+  //     window.scrollTo({
+  //       top: targetPosition,
+  //       behavior: "smooth",
+  //     });
+  //     /* Active TOC state */
+  //     tocLinks.forEach(function (toc) {
+  //       toc.classList.remove("bg-white", "text-[#006f9d]");
+
+  //       const icon = toc.querySelector(".faq-toc-icon");
+  //       if (icon) {
+  //         icon.classList.remove("text-white");
+  //       }
+  //     });
+
+  //     this.classList.add("bg-white", "text-[#006f9d]");
+
+  //     const activeIcon = this.querySelector(".faq-toc-icon");
+  //     if (activeIcon) {
+  //       activeIcon.classList.add("text-white");
+  //     }
+  //   });
+  // });
+  // // TOC INTERSECTION OBSERVER
+  // const tocObserver = new IntersectionObserver(
+  //   function (entries) {
+  //     entries.forEach(function (entry) {
+  //       if (!entry.isIntersecting) {
+  //         return;
+  //       }
+  //       const id = entry.target.id;
+  //       tocLinks.forEach(function (link) {
+  //         const isActive = link.dataset.faqTarget === id;
+  //         const icon = link.querySelector(".faq-toc-icon");
+
+  //         link.classList.toggle("bg-[var(--teal-brand)]", isActive);
+  //         link.classList.toggle("text-white", isActive);
+
+  //         if (icon) {
+  //           icon.classList.toggle("text-white", isActive);
+  //           icon.classList.toggle("text-[var(--text-primary)]", !isActive);
+  //         }
+  //       });
+  //     });
+  //   },
+
+  //   {
+  //     rootMargin: "-100px 0px -55% 0px",
+  //   },
+  // );
+  // faqItems.forEach(function (item) {
+  //   tocObserver.observe(item);
+  // });
   // RELATED FAQ FILTER
   function filterRelatedFaqs() {
     const search = relatedSearch

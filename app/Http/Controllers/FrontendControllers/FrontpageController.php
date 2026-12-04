@@ -162,55 +162,33 @@ class FrontpageController extends Controller
         if (!check_uri($uri)) {
             abort(404);
         }
-
-        $data['template'] = 'single';
         $data = PostModel::where('uri', $uri)->orWhere('page_key', $uri)->first();
-        
-        // dd($parentUri,$data);
-
-        $associated_posts = array();
-        if ($data) {
-            $associated_posts = AssociatedPostModel::where('post_id', $data['id'])->paginate(12);
-        }
-
-        if ($data['template']) {
-            $data['template'] = $data['template'];
-        }
-        if ($data->id) {
-            $data->visiter = $data->visiter + 1;
-            $data->save();
-        }
         $post_type = PostTypeModel::where('id', $data['post_type'])->first();
+        $associated_posts = AssociatedPostModel::where('post_id', $data['id'])->get();
+        
         $data_child = PostModel::where('post_parent', $data['id'])->orderBy('post_order', 'desc')->paginate(9);
         $related = PostModel::where('post_type', $data['post_type'])->where('uri', '!=', $data->uri)->where('post_parent', '=', 0)->orderBy('post_order', 'asc')->take('4')->get();
         $related_child = PostModel::where('post_parent', $data['post_parent'])->orderBy('post_order', 'desc')->take(5)->get();
         $multiphotos = PostImageModel::where('post_id', $data['id'])->orderBy('id', 'desc')->get();
         $terms_policy = PostModel::where(['post_type' => '16', 'status' => '1', 'post_parent' => '0'])->get();
-
-        $sidebar = PostModel::where('post_type', $data['post_type'])->where(['post_parent' => '0', 'status' => '1'])->where('id', '!=', '120')->get();
-
-        $blog_child = PostModel::where(['post_type' => $data['post_type'], 'post_parent' => '122'])->paginate(2);
         $team = TeamModel::all();
         $faq =  AssociatedPostModel::where('post_id', '130')->get();
 
         $review = TripReview::where('status', '1')->orderBy('id', 'desc')->paginate(5);
         $setting = SettingModel::where('id', 1)->first();
 
-        return view('themes.default.' . $data['template'] . '', compact(
-            'data',
-            'blog_child',
-            'review',
-            'related_child',
-            'faq',
-            'related',
-            'team',
-            'associated_posts',
-            'post_type',
-            'terms_policy',
-            'sidebar',
-            'data_child',
-            'setting',
-            'multiphotos'
+        $data->template = $data->template ?: 'single';
+        $tmpl['template'] = $data->template;
+
+        if ($data->id) {
+            $data->visiter = $data->visiter + 1;
+            $data->save();
+        }
+
+        // dd($post_type,$data ,$associated_posts);
+
+        return view('themes.default.' . $tmpl['template'] . '', compact(
+            'data', 'post_type', 'associated_posts','related'
         ));
     }
 
