@@ -1,7 +1,7 @@
 @extends('admin.master')
 @section('title', 'Banner')
 @section('breadcrumb')
-    <a href="admin/banner/create" class="btn btn-primary btn-sm">Create</a>
+    {{-- <a href="admin/banner/create" class="btn btn-primary btn-sm">Create</a> --}}
 @endsection
 @section('content')
     <section id="" class="table-layout animated fadeIn">
@@ -20,7 +20,7 @@
                                             <th class="">SN</th>
                                             <th class="">Title</th>
                                             <th class="">Image/ Video</th>
-                                            <th class="">Created at</th>
+                                            <th class="">Video link</th>
                                             <th class="text-center">Action</th>
                                         </tr>
                                     </thead>
@@ -43,13 +43,15 @@
                                                                 width="200" />
                                                         @endif
                                                     </td>
-                                                    <td class="">{{ ucfirst($row->created_at) }}</td>
+                                                    <td class="">
+                                                        https://youtu.be/<strong>{{ $row->youtube_link }}</strong>
+                                                    </td>
                                                     <td class="text-center">
                                                         <a href="{{ url('admin/banner/' . $row->id . '/edit') }}">Edit</a>
-                                                        |
+                                                        {{-- |
                                                         <span class="trash"><a href="#{{$row->id}}" class="btn-delete">
                                                                 Delete
-                                                            </a></span>
+                                                            </a></span> --}}
                                                     </td>
                                                 </tr>
                                             @endforeach

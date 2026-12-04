@@ -5,15 +5,24 @@
 @section('content')
 
     <main>
+
+        <!--  1. BANNER SECTION -->
         <section class="relative min-h-[80svh] md:min-h-[85vh] lg:min-h-[85vh] overflow-hidden bg-slate-900">
             <div id="hero-bg"
                 class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 z-0 opacity-100"
-                style="background-image: url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80');">
+                style="background-image: url('{{ $banner->picture ? asset('uploads/banners/' . $banner->picture) : asset('theme-assets/about-banner.jpg') }}');">
             </div>
-            <video id="hero-video" class="hidden absolute inset-0 w-full h-full object-cover z-0" autoplay muted loop
-                playsinline>
-                <source src="{{asset('theme-assets/video/hero-video.mp4')}}" type="video/mp4">
-            </video>
+            @if (!empty($banner->youtube_link))
+                <iframe id="hero-video" class="hero-youtube-bg"
+                    src="https://www.youtube.com/embed/{{ $banner->youtube_link }}?autoplay=1&mute=1&loop=1&playlist={{ $banner->youtube_link }}&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3"
+                    title="Hero Background" frameborder="0" allow="autoplay; encrypted-media">
+                </iframe>
+            @else
+                <video id="hero-video" class="hidden absolute inset-0 w-full h-full object-cover z-0" autoplay muted loop
+                    playsinline>
+                    <source src="{{ asset('theme-assets/video/hero-video.mp4') }}" type="video/mp4">
+                </video>
+            @endif
             <div class="hero-top-vignette absolute top-0 left-0 right-0 h-56 z-10 pointer-events-none"></div>
             <div class="hero-bottom-vignette absolute bottom-0 left-0 right-0 h-80 z-10 pointer-events-none"></div>
             <div class="relative z-10"></div>
@@ -24,19 +33,17 @@
                         <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-0 md:gap-6">
                             <div class="space-y-1 flex-1 p-4 sm:p-5 md:p-4">
                                 <span id="hero-tag"
-                                    class="block text-[15px] sm:text-[18px] md:text-[20px] lg:text-[23px] font-semibold font-black uppercase tracking-wider text-[var(--figma-navy)]">TRENDING
-                                    EXPEDITION</span>
+                                    class="block text-[15px] sm:text-[18px] md:text-[20px] lg:text-[23px] font-semibold font-black uppercase tracking-wider text-[var(--figma-navy)]">{{ $banner->title }}</span>
                                 <h1 id="hero-title"
                                     class="text-xl sm:text-2xl md:text-2xl lg:text-[34px] font-bold text-[var(--teal-brand)] leading-tight tracking-tight">
-                                    MERA PEAK CLIMBING</h1>
+                                    {{ $banner->sub_title }}</h1>
                                 <p id="hero-desc"
                                     class="text-xs sm:text-sm md:text-[17px] text-black font-medium leading-relaxed max-w-5xl">
-                                    Mera Peak climbing is one of the more comfortable and quickest mountains for Peak
-                                    climbing in Nepal.</p>
+                                    {{ $banner->caption }}</p>
                             </div>
-                            <a href="./join-a-group.php"
+                            <a href="{{ $banner->link }}" target="_blank"
                                 class="hero-explore-btn shrink-0 md:w-auto justify-center md:justify-start"
-                                aria-label="Explore Mera Peak Climbing">
+                                aria-label="{{ $banner->sub_title }}">
                                 <span class="hero-explore-icon" aria-hidden="true">
                                     <i class="fa-solid fa-chevron-right"></i>
                                 </span>
@@ -47,6 +54,7 @@
                 </div>
             </div>
         </section>
+
         <!--  2. WELCOME TO SATORI ADVENTURES SECTION -->
         <section class="py-2 sm:py-4 md:py-6 lg:py-8 bg-white relative">
             <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
@@ -54,10 +62,10 @@
                     <div class="flex items-center gap-6 w-full lg:w-1/2">
                         <div class="hidden sm:block text-[20px] font-bold vertical-experience-text shrink-0 pr-4 py-2">
                             <span class="text-[var(--teal-brand)]">
-                                SINCE 2010 -
+                                SINCE {{ $setting->establish }} -
                             </span>
                             <span class="text-[#222222]">
-                                15 YEARS OF EXPERIENCE
+                                {{ $setting->experience }} OF EXPERIENCE
                             </span>
                         </div>
                         <!-- Trust & Recognition Grid -->
@@ -66,9 +74,9 @@
                             <div class="text-center">
                                 <div
                                     class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
-                                    <img src="assets/img/trust/best-price-guarantee.webp" alt="Best Price Guarantee"
-                                        width="125" height="100" loading="lazy" decoding="async"
-                                        class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
+                                    <img src="{{ asset('theme-assets/img/trust/best-price-guarantee.webp') }}"
+                                        alt="Best Price Guarantee" width="125" height="100" loading="lazy"
+                                        decoding="async" class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
                                 </div>
                                 <span
                                     class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
@@ -81,9 +89,9 @@
                             <div class="text-center">
                                 <div
                                     class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
-                                    <img src="assets/img/trust/expert-travel-team.webp" alt="Expert Travel Team"
-                                        width="125" height="100" loading="lazy" decoding="async"
-                                        class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
+                                    <img src="{{ asset('theme-assets/img/trust/expert-travel-team.webp') }}"
+                                        alt="Expert Travel Team" width="125" height="100" loading="lazy"
+                                        decoding="async" class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
                                 </div>
                                 <span
                                     class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
@@ -96,7 +104,7 @@
                             <div class="text-center">
                                 <div
                                     class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
-                                    <img src="assets/img/trust/tripadvisor-recommended.webp"
+                                    <img src="{{ asset('theme-assets/img/trust/tripadvisor-recommended.webp') }}"
                                         alt="Recommended on Tripadvisor" width="125" height="100" loading="lazy"
                                         decoding="async" class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
                                 </div>
@@ -111,8 +119,8 @@
                             <div class="text-center">
                                 <div
                                     class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
-                                    <img src="assets/img/trust/media-coverage.webp" alt="Media Coverage" width="125"
-                                        height="100" loading="lazy" decoding="async"
+                                    <img src="{{ asset('theme-assets/img/trust/media-coverage.webp') }}"
+                                        alt="Media Coverage" width="125" height="100" loading="lazy" decoding="async"
                                         class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
                                 </div>
                                 <span
@@ -126,9 +134,9 @@
                             <div class="text-center">
                                 <div
                                     class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
-                                    <img src="assets/img/trust/client-satisfaction.webp" alt="Client Satisfaction"
-                                        width="125" height="100" loading="lazy" decoding="async"
-                                        class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
+                                    <img src="{{ asset('theme-assets/img/trust/client-satisfaction.webp') }}"
+                                        alt="Client Satisfaction" width="125" height="100" loading="lazy"
+                                        decoding="async" class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
                                 </div>
                                 <span
                                     class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
@@ -141,8 +149,9 @@
                             <div class="text-center">
                                 <div
                                     class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
-                                    <img src="assets/img/trust/petit-fute-featured.webp" alt="Featured on Petit Futé"
-                                        width="125" height="100" loading="lazy" decoding="async"
+                                    <img src="{{ asset('theme-assets/img/trust/petit-fute-featured.webp') }}"
+                                        alt="Featured on Petit Futé" width="125" height="100" loading="lazy"
+                                        decoding="async"
                                         class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
                                 </div>
                                 <span
@@ -156,26 +165,18 @@
                     <div class="w-full lg:w-1/2 space-y-6">
                         <div class="space-y-1">
                             <h2 class="text-xl lg:text-[35px] font-black text-slate-900 uppercase">
-                                WELCOME TO
+                                {{ $about->brief }}
                             </h2>
                             <h2
                                 class="text-3xl lg:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight">
-                                SATORI ADVENTURES
                             </h2>
                         </div>
-                        <p class="text-black font-normal text-base md:text-base leading-relaxed text-justify">
-                            Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking,
-                            hiking and adventure holidays in Nepal, Tibet, Bhutan and Northern India. We offer innovative
-                            adventures ranging from the life changing experience of the Everest Base Camp.
-                        </p>
-                        <p class="text-black font-normal text-base md:text-base leading-relaxed text-justify">
-                            The word "Satori" in the Zen Buddhist tradition refers to a flash of sudden awareness, or
-                            individual enlightenment and is considered a "first step" or embarkation towards nirvana. Satori
-                            refers to a deep, abiding insight in which someone sees and understands the true nature of the
-                            universe and of reality itself.
-                        </p>
+                        <div
+                            class="about-preview text-black font-normal text-base md:text-base leading-relaxed text-justify">
+                            {!! $about->content !!}
+                        </div>
                         <div class="pt-1 pb-4">
-                            <a href="./about.php" class="btn-view-more">
+                            <a href="{{ route('page.posttype_detail', $about->uri) }}" class="btn-view-more">
                                 <span>VIEW MORE </span>
                                 <span
                                     class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
@@ -188,367 +189,685 @@
                 </div>
             </div>
         </section>
+
         <!-- 3. 8000M MOUNTAIN EXPEDITION SECTION -->
         <section class="expedition-8000">
             <!-- MOUNTAIN TRANSITION -->
             <div class="about-8000-mountain hidden md:block" aria-hidden="true">
-                <img src="assets/img/background/mountain-bg.webp" alt="Decorative Mountain">
+                <img src="{{ asset('theme-assets/img/background/mountain-bg.webp') }}" alt="Decorative Mountain">
             </div>
             <!-- 8000M TOP WHITE AREA -->
-            <div class="expedition-8000-top">
-                <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-                    <!-- SECTION HEADER -->
-                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-                        <div class="space-y-2 border-l-8 border-[var(--teal-brand)] pl-4">
-                            <h2
-                                class="text-2xl md:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight">
-                                8000M MOUNTAIN EXPEDITION
-                            </h2>
-                            <p class="text-[17px] md:text-[17px] text-black font-normal">
-                                Perfect for climbers seeking group adventure, shared costs & guided support
-                            </p>
+            @if ($eighters)
+                <div class="expedition-8000-top">
+                    <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+                        <!-- SECTION HEADER -->
+                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                            <div class="space-y-2 border-l-8 border-[var(--teal-brand)] pl-4">
+                                <h2
+                                    class="text-2xl md:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight">
+                                    {{ $eighters->title }}
+                                </h2>
+                                <p class="text-[17px] md:text-[17px] text-black font-normal">
+                                    {{ $eighters->sub_title }}
+                                </p>
+                            </div>
+                            <a href="{{ route('expedition-list', $eighters->uri) }}" class="btn-join-group">
+                                <span>
+                                    VIEW MORE
+                                </span>
+                                <span
+                                    class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </span>
+                            </a>
                         </div>
-                        <a href="./8000-region.php" class="btn-join-group">
-                            <span>
-                                VIEW MORE
-                            </span>
-                            <span
-                                class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </span>
-                        </a>
-                    </div>
 
-                    <!-- FIRST 6 CARDS -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <?php for ($i = 0; $i < 6; $i++) {
-                            @include('themes.default.layouts.expedition_card');
-                        } ?>
-                    </div>
+                        <!-- FIRST 6 CARDS -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            @foreach ($eighters->trips->take(3) as $row)
+                                <div
+                                    class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
+                                    <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
+                                        <div class="relative aspect-[1.78/1] w-full overflow-hidden">
+                                            <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
+                                                alt="{{ $row->thumbnail_alt }}"
+                                                class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                        </div>
+                                        <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                            <h3
+                                                class="break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
+                                                {{ $row->trip_title }}
+                                            </h3>
+                                            <div
+                                                class="text-[clamp(11px,5.65cqw,17px)] font-semibold leading-[1.35] text-black">
+                                                <div class="flex min-w-0 items-center justify-between gap-[1.2cqw]">
+                                                    <div class="flex min-w-0 flex-1 items-center gap-[0.8cqw]">
+                                                        <span class="shrink-0 text-[var(--teal-brand)]">
+                                                            <i class="fa-solid fa-mountain"></i>
+                                                        </span>
+                                                        <span class="min-w-0 break-words">{{ $row->max_altitude }}m</span>
+                                                    </div>
+                                                    <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500"
+                                                        aria-label="4 out of 5 stars">
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
+                                                    <div class="flex shrink-0 items-center gap-[0.8cqw]">
+                                                        <span class="shrink-0 text-[var(--teal-brand)]">
+                                                            <i class="fa-solid fa-stopwatch"></i>
+                                                        </span>
+                                                        <span class="whitespace-nowrap">{{ $row->duration }} Days</span>
+                                                    </div>
+                                                    <div class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
+                                                        <span
+                                                            class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">$
+                                                            {{ $row->starting_price }}</span>
+                                                        <span>
+                                                            <span
+                                                                class="text-[var(--text-red)]">{{ $row->price }}</span>
+                                                            <span class="text-[var(--primary-dark)]"> per person</span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
+                                                    <div class="flex min-w-0 items-center gap-[0.8cqw]">
+                                                        <span class="shrink-0 text-[var(--teal-brand)]">
+                                                            <i class="fa-solid fa-calendar-days"></i>
+                                                        </span>
+                                                        <span class="whitespace-nowrap">2027-03-18</span>
+                                                    </div>
+                                                    {{-- <span class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
+                                                        Confirmed: 4 | Remaining: 2
+                                                    </span> --}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
 
+                    </div>
                 </div>
-            </div>
-
+            @endif
             <!-- BLUE MOUNTAIN TRANSITION -->
             <div class="mountain-transition-7000">
                 <div class="mountain-transition-bg"></div>
                 <div class="relative z-10">
                     <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-                        <!-- THIRD ROW OF 8000M CARDS -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            <?php for ($i = 0; $i < 3; $i++) {
-                                @include('themes.default.layouts.expedition_card');
-                            } ?>
-                        </div>
+                        @if ($eighters)
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                @foreach ($eighters->trips->skip(3)->take(3) as $row)
+                                    <div
+                                        class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
+                                        <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
+                                            <div class="relative aspect-[1.78/1] w-full overflow-hidden">
+                                                <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
+                                                    alt="{{ $row->thumbnail_alt }}"
+                                                    class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                            </div>
+                                            <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                                <h3
+                                                    class="break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
+                                                    {{ $row->trip_title }}
+                                                </h3>
+                                                <div
+                                                    class="text-[clamp(11px,5.65cqw,17px)] font-semibold leading-[1.35] text-black">
+                                                    <div class="flex min-w-0 items-center justify-between gap-[1.2cqw]">
+                                                        <div class="flex min-w-0 flex-1 items-center gap-[0.8cqw]">
+                                                            <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                <i class="fa-solid fa-mountain"></i>
+                                                            </span>
+                                                            <span
+                                                                class="min-w-0 break-words">{{ $row->max_altitude }}m</span>
+                                                        </div>
+                                                        <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500"
+                                                            aria-label="4 out of 5 stars">
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-solid fa-star"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
+                                                        <div class="flex shrink-0 items-center gap-[0.8cqw]">
+                                                            <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                <i class="fa-solid fa-stopwatch"></i>
+                                                            </span>
+                                                            <span class="whitespace-nowrap">{{ $row->duration }}
+                                                                Days</span>
+                                                        </div>
+                                                        <div
+                                                            class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
+                                                            <span
+                                                                class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">$
+                                                                {{ $row->starting_price }}</span>
+                                                            <span>
+                                                                <span
+                                                                    class="text-[var(--text-red)]">{{ $row->price }}</span>
+                                                                <span class="text-[var(--primary-dark)]"> per person</span>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
+                                                        <div class="flex min-w-0 items-center gap-[0.8cqw]">
+                                                            <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                <i class="fa-solid fa-calendar-days"></i>
+                                                            </span>
+                                                            <span class="whitespace-nowrap">2027-03-18</span>
+                                                        </div>
+                                                        {{-- <span class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
+                                                            Confirmed: 4 | Remaining: 2
+                                                        </span> --}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
                         <!-- 7000M TITLE -->
-                        <div class="seven-thousand-heading">
-                            <h2>
-                                7000M MOUNTAIN EXPEDITION
+                        @if ($seveners)
+                            <div class="seven-thousand-heading">
+                                <h2>
+                                    {{ $seveners->title }}
+                                </h2>
+                                <p>
+                                    {{ $seveners->sub_title }}
+                                </p>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 7000M MOUNTAIN EXPEDITION -->
+        <!-- WHITE CARD AREA BELOW WAVE -->
+        @if ($seveners)
+            <section class="expedition-7000-cards">
+                <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        @foreach ($seveners->trips->take(6) as $row)
+                            <div
+                                class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
+                                <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
+                                    <div class="relative aspect-[1.78/1] w-full overflow-hidden">
+                                        <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
+                                            alt="{{ $row->thumbnail_alt }}"
+                                            class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                    </div>
+                                    <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                        <h3
+                                            class="break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
+                                            {{ $row->trip_title }}
+                                        </h3>
+                                        <div
+                                            class="text-[clamp(11px,5.65cqw,17px)] font-semibold leading-[1.35] text-black">
+                                            <div class="flex min-w-0 items-center justify-between gap-[1.2cqw]">
+                                                <div class="flex min-w-0 flex-1 items-center gap-[0.8cqw]">
+                                                    <span class="shrink-0 text-[var(--teal-brand)]">
+                                                        <i class="fa-solid fa-mountain"></i>
+                                                    </span>
+                                                    <span class="min-w-0 break-words">{{ $row->max_altitude }}m</span>
+                                                </div>
+                                                <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500"
+                                                    aria-label="4 out of 5 stars">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
+                                                <div class="flex shrink-0 items-center gap-[0.8cqw]">
+                                                    <span class="shrink-0 text-[var(--teal-brand)]">
+                                                        <i class="fa-solid fa-stopwatch"></i>
+                                                    </span>
+                                                    <span class="whitespace-nowrap">{{ $row->duration }} Days</span>
+                                                </div>
+                                                <div class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
+                                                    <span
+                                                        class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">$
+                                                        {{ $row->starting_price }}</span>
+                                                    <span>
+                                                        <span class="text-[var(--text-red)]">{{ $row->price }}</span>
+                                                        <span class="text-[var(--primary-dark)]"> per person</span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
+                                                <div class="flex min-w-0 items-center gap-[0.8cqw]">
+                                                    <span class="shrink-0 text-[var(--teal-brand)]">
+                                                        <i class="fa-solid fa-calendar-days"></i>
+                                                    </span>
+                                                    <span class="whitespace-nowrap">2027-03-18</span>
+                                                </div>
+                                                {{-- <span class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
+                                                    Confirmed: 4 | Remaining: 2
+                                                </span> --}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                    <div class="flex justify-center pt-10">
+                        <a href="{{ route('expedition-list', $seveners->uri) }}" class="btn-join-group">
+                            <span class="uppercase">
+                                VIEW MORE
+                            </span>
+                            <span
+                                class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
+                                <i class="fa-solid fa-arrow-right">
+                                </i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        @endif
+
+        <!-- MOUNTAIN TRANSITION -->
+        @if ($sixers)
+            <!-- 5. 6000M MOUNTAIN EXPEDITION SECTION -->
+            <section class="relative bg-white py-6 sm:py-8 md:py-10 lg:py-12">
+                <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
+                    <!-- SECTION HEADER -->
+                    <div class="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                        <!-- Navigation Buttons -->
+                        <div class="order-2 flex items-center gap-2 md:order-1 z-10">
+                            <button type="button"
+                                class="expedition-prev flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-lg font-bold text-slate-700 shadow-sm transition-all duration-300 hover:border-[var(--teal-brand)] hover:bg-slate-100 hover:text-[var(--teal-brand)] disabled:cursor-not-allowed disabled:opacity-40"
+                                aria-label="Previous mountain expeditions">
+                                <i class="fa-solid fa-chevron-left">
+                                </i>
+                            </button>
+                            <button type="button"
+                                class="expedition-next flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-lg font-bold text-slate-700 shadow-sm transition-all duration-300 hover:border-[var(--teal-brand)] hover:bg-slate-100 hover:text-[var(--teal-brand)] disabled:cursor-not-allowed disabled:opacity-40"
+                                aria-label="Next mountain expeditions">
+                                <i class="fa-solid fa-chevron-right">
+                                </i>
+                            </button>
+                        </div>
+                        <!-- Section Heading -->
+                        <div class="order-1 space-y-1 border-r-8 border-[var(--brown-brand)] pr-4 text-right md:order-2">
+                            <h2
+                                class="text-2xl font-bold uppercase tracking-tight text-[var(--brown-brand)] md:text-[42px]">
+                                {{ $sixers->title }}
                             </h2>
-                            <p>
-                                Perfect for climbers seeking group adventure, shared costs & guided support
+                            <p class="text-[17px] font-normal text-[var(--brown-brand)] md:text-[17px]">
+                                {{ $sixers->sub_title }}
                             </p>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
-        <!-- 4. 7000M MOUNTAIN EXPEDITION -->
-        <!-- WHITE CARD AREA BELOW WAVE -->
-        <section class="expedition-7000-cards">
-            <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- CHULU WEST CLIMBING -->
-                    <?php for ($i = 0; $i < 6; $i++) {
-                        @include('themes.default.layouts.expedition_card');
-                    } ?>
-                </div>
-                <div class="flex justify-center pt-10">
-                    <a href="./8000-region.php" class="btn-join-group">
-                        <span class="uppercase">
-                            VIEW MORE
-                        </span>
-                        <span
-                            class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                            <i class="fa-solid fa-arrow-right">
-                            </i>
-                        </span>
-                    </a>
-                </div>
-            </div>
-        </section>
-        <!-- MOUNTAIN TRANSITION -->
-
-        <!-- 5. 6000M MOUNTAIN EXPEDITION SECTION -->
-        <section class="relative bg-white py-6 sm:py-8 md:py-10 lg:py-12">
-            <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
-                <!-- SECTION HEADER -->
-                <div class="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                    <!-- Navigation Buttons -->
-                    <div class="order-2 flex items-center gap-2 md:order-1 z-10">
-                        <button type="button"
-                            class="expedition-prev flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-lg font-bold text-slate-700 shadow-sm transition-all duration-300 hover:border-[var(--teal-brand)] hover:bg-slate-100 hover:text-[var(--teal-brand)] disabled:cursor-not-allowed disabled:opacity-40"
-                            aria-label="Previous mountain expeditions">
-                            <i class="fa-solid fa-chevron-left">
-                            </i>
-                        </button>
-                        <button type="button"
-                            class="expedition-next flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-lg font-bold text-slate-700 shadow-sm transition-all duration-300 hover:border-[var(--teal-brand)] hover:bg-slate-100 hover:text-[var(--teal-brand)] disabled:cursor-not-allowed disabled:opacity-40"
-                            aria-label="Next mountain expeditions">
-                            <i class="fa-solid fa-chevron-right">
-                            </i>
-                        </button>
+                    <!-- SWIPER  -->
+                    <div class="swiper expedition-swiper overflow-hidden">
+                        <div class="swiper-wrapper">
+                            @foreach ($sixers->trips as $row)
+                                <div class="swiper-slide h-auto">
+                                    <div
+                                        class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
+                                        <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
+                                            <div class="relative aspect-[1.78/1] w-full overflow-hidden">
+                                                <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
+                                                    alt="{{ $row->thumbnail_alt }}"
+                                                    class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                            </div>
+                                            <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                                <h3
+                                                    class="break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
+                                                    {{ $row->trip_title }}
+                                                </h3>
+                                                <div
+                                                    class="text-[clamp(11px,5.65cqw,17px)] font-semibold leading-[1.35] text-black">
+                                                    <div class="flex min-w-0 items-center justify-between gap-[1.2cqw]">
+                                                        <div class="flex min-w-0 flex-1 items-center gap-[0.8cqw]">
+                                                            <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                <i class="fa-solid fa-mountain"></i>
+                                                            </span>
+                                                            <span
+                                                                class="min-w-0 break-words">{{ $row->max_altitude }}m</span>
+                                                        </div>
+                                                        <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500"
+                                                            aria-label="4 out of 5 stars">
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-solid fa-star"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
+                                                        <div class="flex shrink-0 items-center gap-[0.8cqw]">
+                                                            <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                <i class="fa-solid fa-stopwatch"></i>
+                                                            </span>
+                                                            <span class="whitespace-nowrap">{{ $row->duration }}
+                                                                Days</span>
+                                                        </div>
+                                                        <div
+                                                            class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
+                                                            <span
+                                                                class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">$
+                                                                {{ $row->starting_price }}</span>
+                                                            <span>
+                                                                <span
+                                                                    class="text-[var(--text-red)]">{{ $row->price }}</span>
+                                                                <span class="text-[var(--primary-dark)]"> per person</span>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
+                                                        <div class="flex min-w-0 items-center gap-[0.8cqw]">
+                                                            <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                <i class="fa-solid fa-calendar-days"></i>
+                                                            </span>
+                                                            <span class="whitespace-nowrap">2027-03-18</span>
+                                                        </div>
+                                                        {{-- <span class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
+                                                    Confirmed: 4 | Remaining: 2
+                                                </span> --}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
-                    <!-- Section Heading -->
-                    <div class="order-1 space-y-1 border-r-8 border-[var(--brown-brand)] pr-4 text-right md:order-2">
-                        <h2 class="text-2xl font-bold uppercase tracking-tight text-[var(--brown-brand)] md:text-[42px]">
-                            6000M MOUNTAIN EXPEDITION
+                    <!-- View More -->
+                    <div class="flex justify-center pt-10">
+                        <a href="{{ route('expedition-list', $sixers->uri) }}" class="btn-join-group">
+                            <span class="uppercase">
+                                VIEW MORE
+                            </span>
+                            <span
+                                class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
+                                <i class="fa-solid fa-arrow-right">
+                                </i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        @endif
+
+        <!-- 6. TREKKING REGIONS SECTION (Clear Text-Only Overlays) -->
+        @if($trekking->count() > 0)
+            <section class="py-8 text-white relative">
+                <div
+                    class="absolute left-0 right-0 top-[80px] sm:top-[-100px] md:top-[-150px] lg:top-[-220px] pointer-events-none -z-10">
+                    <img src="{{ asset('theme-assets/img/background/trekking-in-nepal.webp') }}" alt="TREKKING REGIONS" aria-hidden="true"
+                        width="1200" height="250" loading="lazy" decoding="async"
+                        class="w-full h-full object-cover object-center">
+                </div>
+                <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 relative z-10">
+                    <div class="space-y-1 border-l-8 border-[var(--brown-brand)] pl-4 mb-28 sm:mb-44">
+                        <h2 class="text-3xl md:text-[42px] font-bold text-[var(--brown-brand)] uppercase tracking-tight">
+                            TREKKING REGIONS
                         </h2>
                         <p class="text-[17px] font-normal text-[var(--brown-brand)] md:text-[17px]">
-                            Perfect for climbers seeking group adventure, shared costs & guided support
+                            Explore the Himalayan Adventures
                         </p>
                     </div>
-                </div>
-                <!-- SWIPER  -->
-                <div class="swiper expedition-swiper overflow-hidden">
-                    <div class="swiper-wrapper">
-                        <?php for ($i = 0; $i < 12; $i++) { ?>
-                        <div class="swiper-slide h-auto">
-                            @include('themes.default.layouts.expedition_card')
-                        </div>
-                        <?php } ?>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        <!-- Left Tall Vertical Card -->
+                        @foreach($trekking as $row)
+                            @if($loop->first)
+                                <div
+                                    class="lg:col-span-1 lg:row-span-2 min-h-[500px] rounded-[10px] overflow-hidden relative group region-card">
+                                    <a href="{{ route('trekking-list',$row->uri) }}" aria-label="Explore the Everest Region trekking destinations">
+                                        <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
+                                            alt="Mount Everest region and Himalayan landscape in Nepal"
+                                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                        <div class="region-card-overlay absolute inset-0 flex items-end p-8">
+                                            <h3 class="text-2xl font-semibold uppercase text-white tracking-wider">
+                                                {{$row->title}}
+                                            </h3>
+                                        </div>
+                                    </a>
+                                </div>
+                            @else
+                                <!-- Dhaulagiri Region -->
+                                <div class="h-60 rounded-[10px] overflow-hidden relative group region-card">
+                                    <a href="{{ route('trekking-list',$row->uri) }}" aria-label="Explore the Dhaulagiri Region trekking destinations">
+                                        <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
+                                            alt="Dhaulagiri Region" width="800" height="500" loading="lazy" decoding="async"
+                                            class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
+                                        <div class="region-card-overlay absolute inset-0 flex items-end p-4">
+                                            <h3 class="text-2xl font-semibold uppercase text-white tracking-wider">
+                                                {{$row->title}}
+                                            </h3>
+                                        </div>
+                                    </a>
+                                </div>
+                            @endif
+                        @endforeach
                     </div>
                 </div>
-                <!-- View More -->
-                <div class="flex justify-center pt-10">
-                    <a href="./8000-region.php" class="btn-join-group">
-                        <span class="uppercase">
-                            VIEW MORE
-                        </span>
-                        <span
-                            class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                            <i class="fa-solid fa-arrow-right">
-                            </i>
-                        </span>
-                    </a>
-                </div>
-            </div>
-        </section>
-        <!-- 6. TREKKING REGIONS SECTION (Clear Text-Only Overlays) -->
-        <section class="py-8 text-white relative">
-            <!-- <div class="absolute left-0 right-0 top-[80px] sm:top-[-220px] pointer-events-none -z-10">
-                <img src="assets/img/background/trekking-in-nepal.webp" alt="TREKKING REGIONS" aria-hidden="true" width="1200" height="250" loading="lazy" decoding="async" class="w-full h-full object-cover object-center">
-            </div> -->
-            <div
-                class="absolute left-0 right-0 top-[80px] sm:top-[-100px] md:top-[-150px] lg:top-[-220px] pointer-events-none -z-10">
-                <img src="assets/img/background/trekking-in-nepal.webp" alt="TREKKING REGIONS" aria-hidden="true"
-                    width="1200" height="250" loading="lazy" decoding="async"
-                    class="w-full h-full object-cover object-center">
-            </div>
-            <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 relative z-10">
-                <div class="space-y-1 border-l-8 border-[var(--brown-brand)] pl-4 mb-28 sm:mb-44">
-                    <h2 class="text-3xl md:text-[42px] font-bold text-[var(--brown-brand)] uppercase tracking-tight">
-                        TREKKING REGIONS
-                    </h2>
-                    <p class="text-[17px] font-normal text-[var(--brown-brand)] md:text-[17px]">
-                        Explore the Himalayan Adventures
-                    </p>
-                </div>
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                    <!-- Left Tall Vertical Card -->
-                    <div
-                        class="lg:col-span-1 lg:row-span-2 min-h-[500px] rounded-[10px] overflow-hidden relative group region-card">
-                        <a href="./everest-region.php" aria-label="Explore the Everest Region trekking destinations">
-                            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80"
-                                alt="Mount Everest region and Himalayan landscape in Nepal"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            <div class="region-card-overlay absolute inset-0 flex items-end p-8">
-                                <h3 class="text-2xl font-semibold uppercase text-white tracking-wider">
-                                    EVEREST REGION
-                                </h3>
-                            </div>
-                        </a>
-                    </div>
-                    <!-- Dhaulagiri Region -->
-                    <div class="h-60 rounded-[10px] overflow-hidden relative group region-card">
-                        <a href="./everest-region.php" aria-label="Explore the Dhaulagiri Region trekking destinations">
-                            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80"
-                                alt="Dhaulagiri Region" width="800" height="500" loading="lazy" decoding="async"
-                                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
-                            <div class="region-card-overlay absolute inset-0 flex items-end p-4">
-                                <h3 class="text-2xl font-semibold uppercase text-white tracking-wider">
-                                    DHAULAGIRI REGION
-                                </h3>
-                            </div>
-                        </a>
-                    </div>
-                    <!-- Makalu Region -->
-                    <div class="h-60 rounded-[10px] overflow-hidden relative group region-card">
-                        <a href="./everest-region.php" aria-label="Explore the Everest Region trekking destinations">
-                            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80"
-                                alt="Himalayan Mountain Expedition" width="800" height="500" loading="lazy"
-                                decoding="async"
-                                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
-                            <div class="region-card-overlay absolute inset-0 flex items-end p-4">
-                                <h3 class="text-2xl font-semibold uppercase text-white tracking-wider">
-                                    MAKALU REGION
-                                </h3>
-                            </div>
-                        </a>
-                    </div>
-                    <!-- Mustang Region -->
-                    <div class="h-60 rounded-[10px] overflow-hidden relative group region-card">
-                        <a href="./everest-region.php" aria-label="Explore the Everest Region trekking destinations">
-                            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
-                                alt="Naya Kanga Peak Climbing" width="800" height="500" loading="lazy"
-                                decoding="async"
-                                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
-                            <div class="region-card-overlay absolute inset-0 flex items-end p-4">
-                                <h3 class="text-2xl font-semibold uppercase text-white tracking-wider">
-                                    MUSTANG REGION
-                                </h3>
-                            </div>
-                        </a>
-                    </div>
-                    <!-- Langtang Region -->
-                    <div class="h-60 rounded-[10px] overflow-hidden relative group region-card">
-                        <a href="./everest-region.php" aria-label="Explore the Everest Region trekking destinations">
-                            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80"
-                                alt="Himalayan Mountain Expedition" width="800" height="500" loading="lazy"
-                                decoding="async"
-                                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
-                            <div class="region-card-overlay absolute inset-0 flex items-end p-4">
-                                <h3 class="text-2xl font-semibold uppercase text-white tracking-wider">
-                                    LANGTANG REGION
-                                </h3>
-                            </div>
-                        </a>
-                    </div>
-                    <!-- Dolpa Region -->
-                    <div class="h-60 rounded-[10px] overflow-hidden relative group region-card">
-                        <a href="./everest-region.php" aria-label="Explore the Everest Region trekking destinations">
-                            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80"
-                                alt="Himalayan Mountain Expedition" width="800" height="500" loading="lazy"
-                                decoding="async"
-                                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
-                            <div class="region-card-overlay absolute inset-0 flex items-end p-4">
-                                <h3 class="text-2xl font-semibold uppercase text-white tracking-wider">
-                                    DOLPA REGION
-                                </h3>
-                            </div>
-                        </a>
-                    </div>
-                    <!-- Manaslu Region -->
-                    <div class="h-60 rounded-[10px] overflow-hidden relative group region-card">
-                        <a href="./everest-region.php" aria-label="Explore the Everest Region trekking destinations">
-                            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80"
-                                alt="Himalayan Mountain Expedition" width="800" height="500" loading="lazy"
-                                decoding="async"
-                                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
-                            <div class="region-card-overlay absolute inset-0 flex items-end p-4">
-                                <h3 class="text-2xl font-semibold uppercase text-white tracking-wider">
-                                    MANASLU REGION
-                                </h3>
-                            </div>
-                        </a>
-                    </div>
-                    <!-- Dolpa Region -->
-                    <div class="h-60 rounded-[10px] overflow-hidden relative group region-card">
-                        <a href="./everest-region.php" aria-label="Explore the Everest Region trekking destinations">
-                            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80"
-                                alt="Himalayan Mountain Expedition" width="800" height="500" loading="lazy"
-                                decoding="async"
-                                class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
-                            <div class="region-card-overlay absolute inset-0 flex items-end p-4">
-                                <h3 class="text-2xl font-semibold uppercase text-white tracking-wider">
-                                    DOLPA REGION
-                                </h3>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+            </section>
+        @endif
+
         <!-- 7. FEATURED TREKS SECTION -->
-        <section class="py-6 sm:py-8 md:py-10 lg:py-12 bg-white relative">
-            <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-                <div class="text-center mb-12">
-                    <div class="inline-flex items-center justify-center gap-4">
-                        <svg class="w-9 h-9 text-[var(--primary)] fill-current" viewBox="0 0 24 24">
-                            <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />
-                        </svg>
-                        <h2 class="text-3xl md:text-[42px] font-bold text-[var(--primary)] uppercase tracking-tight">
-                            FEATURED TREKS
-                        </h2>
-                        <svg class="w-9 h-9 text-[var(--primary)] fill-current" viewBox="0 0 24 24">
-                            <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- Card 1 -->
-                    <?php for ($i = 0; $i < 3; $i++) {
-                        @include('themes.default.layouts.expedition_card');
-                    } ?>
-                </div>
-                <div class="flex justify-center pt-10">
-                    <a href="./8000-region.php" class="btn-join-group">
-                        <span class="uppercase">
-                            VIEW MORE
-                        </span>
-                        <span
-                            class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                            <i class="fa-solid fa-arrow-right">
-                            </i>
-                        </span>
-                    </a>
-                </div>
-            </div>
-        </section>
-        <!-- 8. TOUR IN NEPAL SECTION -->
-        <section class="py-16 relative overflow-hidden tour-nepal-section">
-            <div class="absolute inset-0 -top-32 bg-cover bg-center pointer-events-none opacity-[0.4]"
-                style="background-image: url('assets/img/background/tour-in-nepal-new.jpg');"></div>
-            <!-- <div class="absolute inset-0 -top-32 bg-cover bg-center pointer-events-none opacity-[0.4]" style="background-image: url('assets/img/background/tour-in-nepal.webp');"></div> -->
-            <!-- <div class="tour-nepal-flags"></div> -->
-            <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 relative z-10">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-                    <div class="hidden md:block">
-                    </div>
-                    <div class="flex items-center gap-6 self-end">
-                        <div class="text-right">
-                            <!-- Heading and Subtitle -->
-                            <div class="space-y-1 border-r-8 border-[var(--brown-brand)] pr-4">
-                                <h2
-                                    class="text-3xl md:text-[42px] font-bold text-[var(--brown-brand)] uppercase tracking-tight">
-                                    TOUR IN NEPAL
-                                </h2>
-                                <p class="text-[17px] font-normal text-[var(--brown-brand)] md:text-[17px]">
-                                    Explore the Rich Cultural Experience
-                                </p>
-                            </div>
-                            <!-- VIEW MORE Button - No Right Border -->
-                            <a href="./nepal.php" class="btn-join-group mt-6">
-                                <span class="uppercase">
-                                    VIEW MORE
-                                </span>
-                                <span
-                                    class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                    <i class="fa-solid fa-arrow-right">
-                                    </i>
-                                </span>
-                            </a>
+        @if($featured->count() > 0)
+            <section class="py-6 sm:py-8 md:py-10 lg:py-12 bg-white relative">
+                <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+                    <div class="text-center mb-12">
+                        <div class="inline-flex items-center justify-center gap-4">
+                            <svg class="w-9 h-9 text-[var(--primary)] fill-current" viewBox="0 0 24 24">
+                                <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />
+                            </svg>
+                            <h2 class="text-3xl md:text-[42px] font-bold text-[var(--primary)] uppercase tracking-tight">
+                                FEATURED TREKS
+                            </h2>
+                            <svg class="w-9 h-9 text-[var(--primary)] fill-current" viewBox="0 0 24 24">
+                                <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />
+                            </svg>
                         </div>
                     </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        @foreach ($featured as $row)
+                            <div class="swiper-slide h-auto">
+                                <div
+                                    class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
+                                    <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
+                                        <div class="relative aspect-[1.78/1] w-full overflow-hidden">
+                                            <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
+                                                alt="{{ $row->thumbnail_alt }}"
+                                                class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                        </div>
+                                        <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                            <h3
+                                                class="break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
+                                                {{ $row->trip_title }}
+                                            </h3>
+                                            <div
+                                                class="text-[clamp(11px,5.65cqw,17px)] font-semibold leading-[1.35] text-black">
+                                                <div class="flex min-w-0 items-center justify-between gap-[1.2cqw]">
+                                                    <div class="flex min-w-0 flex-1 items-center gap-[0.8cqw]">
+                                                        <span class="shrink-0 text-[var(--teal-brand)]">
+                                                            <i class="fa-solid fa-mountain"></i>
+                                                        </span>
+                                                        <span
+                                                            class="min-w-0 break-words">{{ $row->max_altitude }}m</span>
+                                                    </div>
+                                                    <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500"
+                                                        aria-label="4 out of 5 stars">
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                        <i class="fa-solid fa-star"></i>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
+                                                    <div class="flex shrink-0 items-center gap-[0.8cqw]">
+                                                        <span class="shrink-0 text-[var(--teal-brand)]">
+                                                            <i class="fa-solid fa-stopwatch"></i>
+                                                        </span>
+                                                        <span class="whitespace-nowrap">{{ $row->duration }}
+                                                            Days</span>
+                                                    </div>
+                                                    <div
+                                                        class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
+                                                        <span
+                                                            class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">$
+                                                            {{ $row->starting_price }}</span>
+                                                        <span>
+                                                            <span
+                                                                class="text-[var(--text-red)]">{{ $row->price }}</span>
+                                                            <span class="text-[var(--primary-dark)]"> per person</span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div
+                                                    class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
+                                                    <div class="flex min-w-0 items-center gap-[0.8cqw]">
+                                                        <span class="shrink-0 text-[var(--teal-brand)]">
+                                                            <i class="fa-solid fa-calendar-days"></i>
+                                                        </span>
+                                                        <span class="whitespace-nowrap">2027-03-18</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- Card 1 -->
-                    <?php for ($i = 0; $i < 3; $i++) {
-                        @include('themes.default.layouts.expedition_card');
-                    } ?>
+            </section>
+        @endif
+
+        <!-- 8. TOUR IN NEPAL SECTION -->
+        @if($destination)
+            <section class="py-16 relative overflow-hidden tour-nepal-section">
+                <div class="absolute inset-0 -top-32 bg-cover bg-center pointer-events-none opacity-[0.4]"
+                    style="background-image: url('{{ asset('theme-assets/img/background/tour-in-nepal-new.jpg')}}');"></div>
+                <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 relative z-10">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                        <div class="hidden md:block">
+                        </div>
+                        <div class="flex items-center gap-6 self-end">
+                            <div class="text-right">
+                                <!-- Heading and Subtitle -->
+                                <div class="space-y-1 border-r-8 border-[var(--brown-brand)] pr-4">
+                                    <h2
+                                        class="text-3xl md:text-[42px] font-bold text-[var(--brown-brand)] uppercase tracking-tight">
+                                        TOUR IN {{ $destination->title }}
+                                    </h2>
+                                    <p class="text-[17px] font-normal text-[var(--brown-brand)] md:text-[17px]">
+                                        {{ $destination->brief }}
+                                    </p>
+                                </div>
+                                <!-- VIEW MORE Button - No Right Border -->
+                                <a href="{{ route('destination-list',$destination->uri) }}" class="btn-join-group mt-6">
+                                    <span class="uppercase">
+                                        VIEW MORE
+                                    </span>
+                                    <span
+                                        class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
+                                        <i class="fa-solid fa-arrow-right">
+                                        </i>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        @if($tours->isNotEmpty())
+                            @foreach ($tours as $row)
+                                <div class="swiper-slide h-auto">
+                                    <div
+                                        class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
+                                        <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
+                                            <div class="relative aspect-[1.78/1] w-full overflow-hidden">
+                                                <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
+                                                    alt="{{ $row->thumbnail_alt }}"
+                                                    class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                            </div>
+                                            <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                                <h3
+                                                    class="break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
+                                                    {{ $row->trip_title }}
+                                                </h3>
+                                                <div
+                                                    class="text-[clamp(11px,5.65cqw,17px)] font-semibold leading-[1.35] text-black">
+                                                    <div class="flex min-w-0 items-center justify-between gap-[1.2cqw]">
+                                                        <div class="flex min-w-0 flex-1 items-center gap-[0.8cqw]">
+                                                            <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                <i class="fa-solid fa-mountain"></i>
+                                                            </span>
+                                                            <span
+                                                                class="min-w-0 break-words">{{ $row->max_altitude }}m</span>
+                                                        </div>
+                                                        <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500"
+                                                            aria-label="4 out of 5 stars">
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-solid fa-star"></i>
+                                                            <i class="fa-solid fa-star"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
+                                                        <div class="flex shrink-0 items-center gap-[0.8cqw]">
+                                                            <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                <i class="fa-solid fa-stopwatch"></i>
+                                                            </span>
+                                                            <span class="whitespace-nowrap">{{ $row->duration }}
+                                                                Days</span>
+                                                        </div>
+                                                        <div
+                                                            class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
+                                                            <span
+                                                                class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">$
+                                                                {{ $row->starting_price }}</span>
+                                                            <span>
+                                                                <span
+                                                                    class="text-[var(--text-red)]">{{ $row->price }}</span>
+                                                                <span class="text-[var(--primary-dark)]"> per person</span>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
+                                                        <div class="flex min-w-0 items-center gap-[0.8cqw]">
+                                                            <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                <i class="fa-solid fa-calendar-days"></i>
+                                                            </span>
+                                                            <span class="whitespace-nowrap">2027-03-18</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            @endforeach
+                        @endif
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        @endif
 
         <!-- 9. WHAT OUR CLIENT SAYS SECTION -->
         <section class="py-16 bg-white relative">
@@ -1077,6 +1396,7 @@
         </section>
 
         @include('themes.default.layouts.review_modal')
+
         <!-- 10. SATORI EXPERIENCE SECTION -->
         <section id="satori-experience" class="relative py-16">
             <!-- Background Image -->
@@ -1150,8 +1470,8 @@
                                         </span>
                                         <!-- Video Label -->
                                         <!-- <span class="absolute bottom-3 left-3 right-3 bg-[var(--region-dark)]/85 backdrop-blur-md rounded-md px-3 py-2 text-white text-[11px] sm:text-xs font-bold text-left">
-                                              Q&A EVEREST | LHOTSE Spring 2026
-                                         </span> -->
+                                                          Q&A EVEREST | LHOTSE Spring 2026
+                                                     </span> -->
                                     </div>
                                 </button>
                                 <!-- TEXT BELOW CARD -->
@@ -1313,48 +1633,48 @@
                     </div>
 
                     <!-- <div class="experience-panel hidden" data-panel="gallery">
-                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-                            <div class="flex flex-col">
-                                <button type="button" class="gallery-card group" data-image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1400&q=90" data-title="Himalayan Adventure">
-                                    <div class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
-                                        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=85" alt="Himalayan Adventure" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                    </div>
-                                </button>
+                                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                                        <div class="flex flex-col">
+                                            <button type="button" class="gallery-card group" data-image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1400&q=90" data-title="Himalayan Adventure">
+                                                <div class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
+                                                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=85" alt="Himalayan Adventure" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                                </div>
+                                            </button>
 
-                                <div class="mt-3 px-1 text-center">
-                                    <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                        Q&A EVEREST | LHOTSE Spring 2026
-                                    </h3>
-                                </div>
-                            </div>
-                            <div class="flex flex-col">
-                                <button type="button" class="gallery-card group" data-image="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1400&q=90" data-title="Mountain Expedition">
-                                    <div class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
-                                        <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=900&q=85" alt="Mountain Expedition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                    </div>
-                                </button>
+                                            <div class="mt-3 px-1 text-center">
+                                                <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
+                                                    Q&A EVEREST | LHOTSE Spring 2026
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-col">
+                                            <button type="button" class="gallery-card group" data-image="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1400&q=90" data-title="Mountain Expedition">
+                                                <div class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
+                                                    <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=900&q=85" alt="Mountain Expedition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                                </div>
+                                            </button>
 
-                                <div class="mt-3 px-1 text-center">
-                                    <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                        Q&A EVEREST | LHOTSE Spring 2026
-                                    </h3>
-                                </div>
-                            </div>
-                            <div class="flex flex-col">
-                                <button type="button" class="gallery-card group" data-image="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=90" data-title="Nepal Himalayas">
-                                    <div class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
-                                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=85" alt="Nepal Himalayas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                    </div>
-                                </button>
+                                            <div class="mt-3 px-1 text-center">
+                                                <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
+                                                    Q&A EVEREST | LHOTSE Spring 2026
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-col">
+                                            <button type="button" class="gallery-card group" data-image="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=90" data-title="Nepal Himalayas">
+                                                <div class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
+                                                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=85" alt="Nepal Himalayas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                                </div>
+                                            </button>
 
-                                <div class="mt-3 px-1 text-center">
-                                    <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                        Q&A EVEREST | LHOTSE Spring 2026
-                                    </h3>
-                                </div>
-                            </div>
-                        </div>
-                    </div> -->
+                                            <div class="mt-3 px-1 text-center">
+                                                <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
+                                                    Q&A EVEREST | LHOTSE Spring 2026
+                                                </h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> -->
                     <div class="experience-panel hidden" data-panel="gallery">
                         <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
                             <!-- IMAGE 1 -->
@@ -1467,6 +1787,7 @@
         <!--  IMAGE MODAL  -->
 
         @include('themes.default.layouts.gallery_image_model')
+
         <!-- 11. SATORI SUMMITS EVENTS SECTION -->
         <section class="py-6 sm:py-8 md:py-10 lg:py-12 bg-white relative overflow-hidden">
             <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
@@ -1865,6 +2186,7 @@
                 </div>
             </div>
         </div>
+
         <!-- 12. LATEST NEWS & BLOGS + FAQ SECTION -->
         <section class="relative bg-blog-blue py-6 sm:py-8 md:py-10 lg:py-12 text-white sm:py-14 lg:py-16">
             <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
@@ -2102,6 +2424,7 @@
             </div>
         </section>
     </main>
+
     <script>
         const reviewToggleButtons = document.querySelectorAll('.review-toggle');
         const reviewContents = document.querySelectorAll('.review-content');
@@ -2132,16 +2455,16 @@
         const reviewDetailsButtons = document.querySelectorAll('.review-details-btn');
 
         const googleLogo = `<svg
-    class="h-7 w-7"
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-label="Google review">
-    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-    </svg>`;
+            class="h-7 w-7"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Google review">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>`;
 
         reviewDetailsButtons.forEach(button => {
             button.addEventListener('click', () => {
@@ -2214,6 +2537,5 @@
             }
         });
     </script>
-
 
 @stop

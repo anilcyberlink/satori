@@ -6,7 +6,7 @@
             <a href="{{ route('trip.tripdetail', $trip->uri) }}" class="block">
                 <div class="relative aspect-[1.78/1] w-full overflow-hidden">
                     <img src="{{ $trip->thumbnail ? asset('uploads/thumbnails/' . $trip->thumbnail) : asset('themes-assets/thumbnail.jpg') }}"
-                        alt="{{ $trip->trip_title }}"
+                        alt="{{ $trip->thumbnail_alt }}"
                         class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                 </div>
                 <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">

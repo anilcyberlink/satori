@@ -7,6 +7,15 @@
         <div class="panel-body">
 
             <div class="form-group">
+                <label class="col-lg-2 control-label" for="textArea2">Established</label>
+                <div class="col-lg-8">
+                    <div class="bs-component">
+                        <input class="form-control" id="contentEditor3" name="establish"
+                            value="{{ $data->establish }}" />
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
                 <label class="col-lg-2 control-label" for="textArea2">Summits Supported</label>
                 <div class="col-lg-8">
                     <div class="bs-component">

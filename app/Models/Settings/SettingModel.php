@@ -30,6 +30,7 @@ class SettingModel extends Model
         'youtube_link',
         'instagram_link',
         'tiktok_link',
+        'establish',
         'support',
         'experience',
         'referals',

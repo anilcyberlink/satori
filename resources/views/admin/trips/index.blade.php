@@ -23,7 +23,7 @@
                                     <th style="width:5%;"> SN </th>
                                     <th style="width:40%;">Trip Title</th>
                                     <th style="width:10%;" class="text-center">Visiter</th>
-                                    <th style="width:10%;">Best Seller?</th>
+                                    <th style="width:10%;">Featured?</th>
                                     <th style="width:10%;">Category</th>
                                     <th style="width:10%;">Past Trips</th>
                                     {{-- <th style="width:10%;">Luxury Trip?</th> --}}
