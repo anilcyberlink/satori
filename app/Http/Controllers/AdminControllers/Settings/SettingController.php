@@ -73,6 +73,7 @@ class SettingController extends Controller
         $data->youtube_link = $request->youtube_link;
         $data->instagram_link = $request->instagram_link;
         $data->tiktok_link = $request->tiktok_link;
+        $data->establish = $request->establish;
         $data->support = $request->support;
         $data->experience = $request->experience;
         $data->referals = $request->referals;

@@ -69,11 +69,32 @@ class FrontpageController extends Controller
 {
     public function index()
     {
-        $des = ActivityModel::where('activity_parent', 'trekking')->with('trips')->orderBy('ordering', 'asc')->get();
-        // dd($des);
-        $setting = SettingModel::first();
-        $banners = BannerModel::all();
-        $expedition = ActivityModel::where(['activity_parent' => 'expedition', 'status' => '1'])->orderBy('ordering', 'asc')->get();
+        $banner = BannerModel::first();
+        $about = PostTypeModel::where('id' , 1)->first();
+        $expeditions = ActivityModel::with('trips')->where(['activity_parent' => 'expedition', 'status' => '1'])->orderBy('ordering', 'asc')->get();
+        $eighters = $expeditions[0] ?? null;
+        $seveners = $expeditions[1] ?? null;
+        $sixers = $expeditions[2] ?? null;
+        $trekking = ActivityModel::with('trips')->where(['activity_parent' => 'trekking', 'status' => '1'])->orderBy('ordering', 'asc')->get();
+        $featured = TripModel::where('trip_of_the_month', '1')
+            ->whereHas('activities', function ($query) {
+                $query->where('activity_parent', 'trekking')->where('status', 1);
+            })->orderBy('ordering', 'asc')->take(6)->get();
+
+        $destination = DestinationModel::with('categories')->where('status', 1)->first();
+        $tours = collect();
+        if ($destination) {
+            $tours = TripModel::where('trip_of_the_month', '1')->where('destination_id', $destination->id)
+                ->whereHas('activities', function ($query) {
+                    $query->where('activity_parent', 'expedition')->where('status', 1);
+                })->orderBy('ordering', 'asc')->take(6)->get();
+        }
+        // dd($tours,$nepal);
+
+
+        return view('themes.default.frontpage', compact('banner', 'about', 'eighters', 'seveners', 'sixers', 'trekking', 'featured', 'destination', 'tours'));
+
+
         $trekking = ActivityModel::where(['activity_parent' => 'trekking', 'status' => '1'])->orderBy('ordering', 'asc')->get();
         $activities =  ActivityModel::where(['activity_parent' => 'activity', 'status' => '1'])->orderBy('ordering', 'asc')->get();
         // $allActivities = collect()->merge($expedition)->merge($trekking)->merge($activities);
@@ -103,7 +124,7 @@ class FrontpageController extends Controller
             ->get();
         // dd($test);
 
-        return view('themes.default.frontpage', compact('banners'));
+        return view('themes.default.frontpage', compact('banner','about','expedition'));
     }
 
 

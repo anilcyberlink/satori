@@ -143,6 +143,7 @@ class BannerController extends Controller
             $data->video = $user_name;
         }
         $data->title = $request->title;
+        $data->sub_title = $request->sub_title;
         $data->picture_alt = $request->picture_alt;
         $data->caption = $request->caption;
         $data->link = $request->link;

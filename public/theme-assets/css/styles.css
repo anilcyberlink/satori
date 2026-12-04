@@ -2546,3 +2546,34 @@ a.svg-link path[fill]:not([fill="none"]) {
 .equipment-toc-link.active * {
   color: #ffffff !important;
 }
+
+/* Added by anil for front page*/
+.hero-youtube-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  min-width: 177.78vh;
+  min-height: 56.25vw;
+  transform: translate(-50%, -50%);
+  border: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.about-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  overflow: hidden;
+}
+
+.about-preview p {
+  margin-bottom: 12px;
+}
+
+.about-preview p:last-child {
+  margin-bottom: 0;
+}
+
+/* till here */
