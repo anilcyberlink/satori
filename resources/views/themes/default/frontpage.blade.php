@@ -1381,7 +1381,7 @@
                     </div>
                 </div>
                 <div class="flex justify-center pt-10">
-                    <a href="./client-reviews.php" class="btn-join-group">
+                    <a href="" class="btn-join-group">
                         <span class="uppercase">
                             VIEW MORE
                         </span>
@@ -1743,7 +1743,7 @@
                     </div>
                 </div>
                 <div class="flex justify-center pt-10">
-                    <a href="./gallery.php" class="btn-join-group">
+                    <a href="" class="btn-join-group">
                         <span class="uppercase">
                             VIEW MORE
                         </span>
@@ -1804,7 +1804,7 @@
                             </p>
                         </div>
                         <!-- VIEW MORE -->
-                        <a href="./join-a-group.php" class="btn-join-group self-start md:self-auto">
+                        <a href="{{ route('page.join-group') }}" class="btn-join-group self-start md:self-auto">
                             <span>
                                 VIEW MORE
                             </span>
