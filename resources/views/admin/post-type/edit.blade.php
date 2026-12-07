@@ -64,7 +64,7 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="inputStandard" class="col-lg-3 control-label"> Is Things To Know? </label>
+                        <label for="inputStandard" class="col-lg-3 control-label"> Is Footer? </label>
                         <div class="col-lg-8">
                             <div class="bs-component">
                                 <select name="is_footer" class="form-control input-sm">

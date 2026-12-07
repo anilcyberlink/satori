@@ -70,6 +70,14 @@
                 </div>
             </div>
             <div class="form-group">
+                <label for="inputStandard" class="col-lg-2 control-label">Office Hours</label>
+                <div class="col-lg-8">
+                    <div class="bs-component">
+                        <textarea class="form-control my-editor" name="office_hour" rows="3">{{ $data->office_hour }}</textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
                 <label for="inputStandard" class="col-lg-2 control-label">Invitation</label>
                 <div class="col-lg-8">
                     <div class="bs-component">

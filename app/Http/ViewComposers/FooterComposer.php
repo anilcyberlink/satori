@@ -20,9 +20,20 @@ class FooterComposer{
         // Dependencies automatically resolved by service container...
     }
 
-	public function compose(View $view){
+	public function compose(View $view)
+    {
+        $view->with('company', PostTypeModel::where(['is_footer' => '1', 'status' => 1])->orderBy('ordering', 'asc')->get());
+        $view->with('expedition', ActivityModel::where('activity_parent', 'expedition')->with('trips')->orderBy('ordering', 'asc')->get());
+        $view->with('trekking', ActivityModel::where('activity_parent', 'trekking')->with('trips')->orderBy('ordering', 'asc')->get());
 
-		$view->with('best_sellers', TripModel::where(['trip_of_the_month' => '1', 'status' => '1'])->orderBy('ordering', 'asc')->take('8')->get());
+
+
+
+
+
+
+
+        $view->with('best_sellers', TripModel::where(['trip_of_the_month' => '1', 'status' => '1'])->orderBy('ordering', 'asc')->take('8')->get());
 		$view->with('luxury_tirps', TripModel::where(['video_status' => '1', 'status' => '1'])->orderBy('ordering', 'asc')->take('8')->get());
         $view->with('footer', PostTypeModel::where(['is_footer' => '0'])->orderBy('ordering', 'asc')->get());
         $view->with('ttk', PostTypeModel::where(['is_footer' => '1'])->orderBy('ordering', 'asc')->get());

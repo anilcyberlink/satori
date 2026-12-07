@@ -237,10 +237,10 @@
 
             <!-- Right Navbar CTA & Icons -->
             <div class="flex items-center gap-2 xl:gap-2 shrink-0 ml-4">
-                <a href="./customize-your-trip.php" class="btn-customize-trip-group hidden sm:inline-flex">
+                <a href="{{ route('customize-trip') }}" class="btn-customize-trip-group hidden sm:inline-flex">
                         Customize Your Trip
                 </a>
-                <a href="./join-a-group.php" class="btn-join-group hidden sm:inline-flex">
+                <a href="{{ route('page.join-group') }}" class="btn-join-group hidden sm:inline-flex">
                     <span>
                         JOIN A GROUP
                     </span>
@@ -271,7 +271,7 @@
                     <!-- Language Dropdown -->
                     <div id="language-dropdown" class="hidden absolute right-0 top-full mt-3 w-24 bg-white rounded-xl border border-slate-200 shadow-xl overflow-hidden z-50">
                         <!-- English -->
-                        <a href="#" class="flex items-center justify-between px-2 py-2 text-sm font-normal text-black hover:bg-slate-50 hover:text-[var(--primary)] transition-colors">
+                        <a  class="flex items-center justify-between px-2 py-2 text-sm font-normal text-black hover:bg-slate-50 hover:text-[var(--primary)] transition-colors">
                             <span>
                                 ENGLISH
                             </span>
@@ -281,28 +281,28 @@
                         <div class="mx-3 border-t border-slate-100">
                         </div>
                         <!-- French -->
-                        <a href="#" class="block px-2 py-2 text-sm font-normal text-black hover:bg-slate-50 hover:text-[var(--primary)] transition-colors">
+                        <a  class="block px-2 py-2 text-sm font-normal text-black hover:bg-slate-50 hover:text-[var(--primary)] transition-colors">
                             FRANCE
                         </a>
                         <!-- Divider -->
                         <div class="mx-3 border-t border-slate-100">
                         </div>
                         <!-- German -->
-                        <a href="#" class="block px-2 py-2 text-sm font-normal text-black hover:bg-slate-50 hover:text-[var(--primary)] transition-colors">
+                        <a  class="block px-2 py-2 text-sm font-normal text-black hover:bg-slate-50 hover:text-[var(--primary)] transition-colors">
                             GERMAN
                         </a>
                         <!-- Divider -->
                         <div class="mx-3 border-t border-slate-100">
                         </div>
                         <!-- italian -->
-                        <a href="#" class="block px-2 py-2 text-sm font-normal text-black hover:bg-slate-50 hover:text-[var(--primary)] transition-colors">
+                        <a  class="block px-2 py-2 text-sm font-normal text-black hover:bg-slate-50 hover:text-[var(--primary)] transition-colors">
                             ITALIAN
                         </a>
                         <!-- Divider -->
                         <div class="mx-3 border-t border-slate-100">
                         </div>
                         <!-- spanish -->
-                        <a href="#" class="block px-2 py-2 text-sm font-normal text-black hover:bg-slate-50 hover:text-[var(--primary)] transition-colors">
+                        <a  class="block px-2 py-2 text-sm font-normal text-black hover:bg-slate-50 hover:text-[var(--primary)] transition-colors">
                             SPANISH
                         </a>
                     </div>
@@ -323,9 +323,9 @@
     <div class="flex h-full w-[88%] max-w-md flex-col bg-white shadow-2xl">
         <!-- MOBILE MENU HEADER -->
         <div class="flex items-center justify-between border-b border-slate-200 px-5">
-            <a href="index.php" class="flex flex-1 min-w-0 items-center lg:ml-0">
+            <a href="{{url('/')}}" class="flex flex-1 min-w-0 items-center lg:ml-0">
                 <!-- make here width auto i.e w-auto to keep the image in it's original aspect ratio but as per the client request it is made w-full for now -->
-                <img src="assets/img/logo/logo.webp" alt="SATORI ADVENTURES" class="h-18 w-full max-w-full">
+                <img src="{{asset('theme-assets/img/logo/logo.webp')}}" alt="{{ $setting->site_name }}" class="h-18 w-full max-w-full">
             </a>
             <button id="mobile-menu-close" type="button" class="ml-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#607382] transition-transform duration-300 hover:rotate-90 hover:bg-slate-100 hover:text-[var(--text-primary)]" aria-label="Close menu">
                 <i class="fa-solid fa-xmark text-lg"></i>
@@ -335,12 +335,13 @@
         <div class="flex-1 overflow-y-auto px-5 py-5">
             <div class="space-y-1">
                 <!-- HOME -->
-                <a href="index.php" class="flex items-center justify-between border-b border-slate-100 py-4 text-base font-semibold uppercase tracking-wide text-[var(--primary)]">
+                <a href="{{url('/')}}" class="flex items-center justify-between border-b border-slate-100 py-4 text-base font-semibold uppercase tracking-wide text-[var(--primary)]">
                     <span>
                         HOME
                     </span>
                     <i class="fa-solid fa-house text-sm"></i>
                 </a>
+
                 <!-- COMPANY  -->
                 <div class="mobile-nav-accordion border-b border-slate-100">
                     <button type="button" class="mobile-nav-accordion-toggle flex w-full items-center justify-between py-4 text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
@@ -351,49 +352,24 @@
                     </button>
                     <div class="mobile-nav-accordion-content hidden pb-3">
                         <div class="space-y-1 rounded-xl bg-slate-50 p-2">
-                            <a href="./about.php" class="mobile-nav-sub-link">
+                            @foreach ($navigations as $nav)
+                                <a href="{{route('page.posttype_detail',$nav->uri)}}" class="mobile-nav-sub-link">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                    {{ $nav->post_type }}
+                                </a>
+                            @endforeach
+                            <a href="{{ route('page.blogs') }}" class="mobile-nav-sub-link">
                                 <i class="fa-solid fa-arrow-right"></i>
-                                About Us
+                                News & Blogs
                             </a>
-                            <a href="./client-reviews.php" class="mobile-nav-sub-link">
-                                <i class="fa-solid fa-arrow-right"></i>
-                                Client Review
-                            </a>
-                            <a href="./gallery.php" class="mobile-nav-sub-link">
-                                <i class="fa-solid fa-arrow-right"></i>
-                                Gallery
-                            </a>
-                            <a href="./team.php" class="mobile-nav-sub-link">
+                            <a href="{{ route('page.team') }}" class="mobile-nav-sub-link">
                                 <i class="fa-solid fa-arrow-right"></i>
                                 Team Member
-                            </a>
-                            <a href="./terms-conditions.php" class="mobile-nav-sub-link">
-                                <i class="fa-solid fa-arrow-right"></i>
-                                Terms & Conditions
-                            </a>
-                            <a href="./why-us.php" class="mobile-nav-sub-link">
-                                <i class="fa-solid fa-arrow-right"></i>
-                                Why Us
-                            </a>
-                            <a href="./legal-document.php" class="mobile-nav-sub-link">
-                                <i class="fa-solid fa-arrow-right"></i>
-                                Legal Document
-                            </a>
-                            <a href="./faq.php" class="mobile-nav-sub-link">
-                                <i class="fa-solid fa-arrow-right"></i>
-                                FAQs
-                            </a>
-                            <a href="./message-from-us.php" class="mobile-nav-sub-link">
-                                <i class="fa-solid fa-arrow-right"></i>
-                                Message From Us
-                            </a>
-                            <a href="./blogs.php" class="mobile-nav-sub-link">
-                                <i class="fa-solid fa-arrow-right"></i>
-                                News & Events
                             </a>
                         </div>
                     </div>
                 </div>
+
                 <!-- DESTINATION -->
                 <div class="mobile-nav-accordion border-b border-slate-100">
                     <button type="button" class="mobile-nav-accordion-toggle flex w-full items-center justify-between py-4 text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
@@ -405,165 +381,34 @@
                     <div class="mobile-nav-accordion-content hidden pb-3">
                         <div class="space-y-1 rounded-xl bg-slate-50 p-2">
                             <!-- NEPAL -->
-                            <div class="mobile-nav-nested-accordion">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        NEPAL
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Trekking In Nepal
-                                    </a>
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Educational Tour & Trek
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Jungle Safari In Nepal
-                                    </a>
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Peak Climbing In Nepal
-                                    </a>
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Helicopter Tour In Nepal
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Tour In Nepal
-                                    </a>
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Mountain Expedition In Nepal
-                                    </a>
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Mountain Biking In Nepal
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Adventure Sport In Nepal
-                                    </a>
-                                    <a href="./nepal.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span> EXPLORE ALL </span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
+                            @foreach ($destinations as $index => $des)
+                                <div class="mobile-nav-nested-accordion">
+                                    <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
+                                        <span>
+                                            {{ strtoupper($des->title) }}
                                         </span>
-                                    </a>
+                                        <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
+                                    </button>
+                                    <div class="mobile-nav-nested-content hidden px-2 pb-2">
+                                        @foreach ($des->categories->take(5) as $cat)
+                                            <a href="{{ route('activity-listpage',$cat->uri) }}" class="mobile-nav-sub-link">
+                                                <i class="fa-solid fa-arrow-right"></i>
+                                                {{ $cat->title }}
+                                            </a>
+                                        @endforeach
+                                        <a href="{{ route('destination-list',$des->uri) }}" class="btn-join-group flex w-full items-center justify-center gap-3">
+                                            <span> EXPLORE ALL </span>
+                                            <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
+                                                <i class="fa-solid fa-arrow-right"></i>
+                                            </span>
+                                        </a>
+                                    </div>
                                 </div>
-                            </div>
-                            <!-- INDIA -->
-                            <div class="mobile-nav-nested-accordion border-t border-slate-200">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        INDIA
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Ladakh Trekking
-                                    </a>
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Garhwal Expedition
-                                    </a>
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Sikkim Tour
-                                    </a>
-                                    <a href="./nepal.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                            <!-- PAKISTAN -->
-                            <div class="mobile-nav-nested-accordion border-t border-slate-200">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        PAKISTAN
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        K2 Base Camp Trek
-                                    </a>
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Nanga Parbat Expedition
-                                    </a>
-                                    <a href="./nepal.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                            <!-- TIBET -->
-                            <div class="mobile-nav-nested-accordion border-t border-slate-200">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        TIBET
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Mount Kailash Yatra
-                                    </a>
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Lhasa City Tour
-                                    </a>
-                                    <a href="./nepal.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                            <!-- BHUTAN -->
-                            <div class="mobile-nav-nested-accordion border-t border-slate-200">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        BHUTAN
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Tiger's Nest Trek
-                                    </a>
-                                    <a href="./8000-region.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Cultural Bhutan Tour
-                                    </a>
-                                    <a href="./nepal.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>
+
                 <!-- TREKKING -->
                 <div class="mobile-nav-accordion border-b border-slate-100">
                     <button type="button" class="mobile-nav-accordion-toggle flex w-full items-center justify-between py-4 text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
@@ -575,201 +420,34 @@
                     <div class="mobile-nav-accordion-content hidden pb-3">
                         <div class="space-y-1 rounded-xl bg-slate-50 p-2">
                             <!-- ANNAPURNA -->
-                            <div class="mobile-nav-nested-accordion">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        ANNAPURNA REGION
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Annapurna Base Camp Trek
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Annapurna Circuit Trek
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Annapurna Sanctuary Trek
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Annapurna Biking Tour
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Ghandruk Loop Trek
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Annapurna Circuit Trek
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Dhaulagiri Circuit Trekking
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Ghorepani Poon Hill Trek
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Siklis And Ghale Gaun
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Panchase Hill Trekking
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Annapurna Khopra Danda Trek
-                                    </a>
-                                    <a href="./8000-region.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
+                            @foreach ($trekking as $row)
+                                <div class="mobile-nav-nested-accordion">
+                                    <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
+                                        <span>
+                                            {{$row->title}}
                                         </span>
-                                    </a>
+                                        <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
+                                    </button>
+                                    <div class="mobile-nav-nested-content hidden px-2 pb-2">
+                                        @forelse ($row->trips->take(5) as $trip)
+                                            <a href="{{ route('trip.tripdetail',$trip->uri )}}" class="mobile-nav-sub-link">
+                                                <i class="fa-solid fa-arrow-right"></i>
+                                                {{ $trip->trip_title }}
+                                            </a>
+                                        @endforeach
+                                        <a href="{{ route('trekking-list',$row->uri) }}" class="btn-join-group flex w-full items-center justify-center gap-3">
+                                            <span>EXPLORE ALL</span>
+                                            <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
+                                                <i class="fa-solid fa-arrow-right"></i>
+                                            </span>
+                                        </a>
+                                    </div>
                                 </div>
-                            </div>
-                            <!-- EVEREST -->
-                            <div class="mobile-nav-nested-accordion border-t border-slate-200">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        EVEREST REGION
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Everest Base Camp Trek
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Gokyo Lakes Trek
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Everest Three Passes Trek
-                                    </a>
-                                    <a href="./8000-region.php" class="mt-2 flex items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-4 py-3 text-xs font-black uppercase text-white">
-                                        EXPLORE ALL
-                                        <i class="fa-solid fa-arrow-right text-[16px]"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <!-- MAKALU -->
-                            <div class="mobile-nav-nested-accordion border-t border-slate-200">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        MAKALU REGION
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Makalu Region Treks & Expeditions
-                                    </a>
-                                    <a href="./8000-region.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                            <!-- DOLPA -->
-                            <div class="mobile-nav-nested-accordion border-t border-slate-200">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        DOLPA REGION
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Upper & Lower Dolpa Circuit Treks
-                                    </a>
-                                    <a href="./8000-region.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                            <!-- MUSTANG -->
-                            <div class="mobile-nav-nested-accordion border-t border-slate-200">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        MUSTANG REGION
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Upper Mustang Restricted Area Trek
-                                    </a>
-                                    <a href="./8000-region.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                            <!-- LANGTANG -->
-                            <div class="mobile-nav-nested-accordion border-t border-slate-200">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        LANGTANG REGION
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Langtang Valley & Gosaikunda Lakes Trek
-                                    </a>
-                                    <a href="./8000-region.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                            <!-- KANCHUNJA -->
-                            <div class="mobile-nav-nested-accordion border-t border-slate-200">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        KANCHUNJA REGION
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Kanchenjunga North & South Base Camp
-                                    </a>
-                                    <a href="./8000-region.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>
+
                 <!-- CLIMBING -->
                 <div class="mobile-nav-accordion border-b border-slate-100">
                     <button type="button" class="mobile-nav-accordion-toggle flex w-full items-center justify-between py-4 text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
@@ -781,154 +459,51 @@
                     <div class="mobile-nav-accordion-content hidden pb-3">
                         <div class="space-y-1 rounded-xl bg-slate-50 p-2">
                             <!-- 8000M -->
-                            <div class="mobile-nav-nested-accordion">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        8000M EXPEDITION
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Everest Expedition South
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Everest Expedition North
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Kanchenjunga Expedition
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Makalu Expedition
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Lhotse Expedition
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Annapurna Expedition
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Manaslu Expedition
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Dhaulagiri Expedition
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Shishapangma Expedition
-                                    </a>
-                                    <a href="./8000-region.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
+                            @foreach ($expedition as $row)
+                                <div class="mobile-nav-nested-accordion">
+                                    <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
+                                        <span>
+                                            {{$row->title}}
                                         </span>
-                                    </a>
+                                        <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
+                                    </button>
+                                    <div class="mobile-nav-nested-content hidden px-2 pb-2">
+                                        @forelse ($row->trips->take(5) as $trip)
+                                            <a href="{{ route('trip.tripdetail',$trip->uri )}}" class="mobile-nav-sub-link">
+                                                <i class="fa-solid fa-arrow-right"></i>
+                                                {{ $trip->trip_title }}
+                                            </a>
+                                        @endforeach
+                                        <a href="{{ route('expedition-list',$row->uri) }}" class="btn-join-group flex w-full items-center justify-center gap-3">
+                                            <span>EXPLORE ALL</span>
+                                            <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
+                                                <i class="fa-solid fa-arrow-right"></i>
+                                            </span>
+                                        </a>
+                                    </div>
                                 </div>
-                            </div>
-                            <!-- 7000M -->
-                            <div class="mobile-nav-nested-accordion border-t border-slate-200">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        7000M PEAKS
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Baruntse Expedition
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Pumori Expedition
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Himlung Himal Expedition
-                                    </a>
-                                    <a href="./8000-region.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                            <!-- 6000M -->
-                            <div class="mobile-nav-nested-accordion border-t border-slate-200">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        6000M PEAK CLIMBING
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Mera Peak Climbing
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Island Peak Climbing
-                                    </a>
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Lobuche East Peak
-                                    </a>
-                                    <a href="./8000-region.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                            <!-- MULTIPLE PEAK -->
-                            <div class="mobile-nav-nested-accordion border-t border-slate-200">
-                                <button type="button" class="mobile-nav-nested-toggle flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-[17px] font-semibold uppercase text-slate-800">
-                                    <span>
-                                        MULTIPLE PEAK CLIMB
-                                    </span>
-                                    <i class="fa-solid fa-chevron-down text-[16px] transition-transform duration-300"></i>
-                                </button>
-                                <div class="mobile-nav-nested-content hidden px-2 pb-2">
-                                    <a href="./package-details.php" class="mobile-nav-sub-link">
-                                        <i class="fa-solid fa-arrow-right"></i>
-                                        Mera & Island Peak Combo
-                                    </a>
-                                    <a href="./8000-region.php" class="btn-join-group flex w-full items-center justify-center gap-3">
-                                        <span>EXPLORE ALL</span>
-                                        <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                            <i class="fa-solid fa-arrow-right"></i>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>
+
                 <!-- EQUIPMENT -->
-                <a href="./equipment.php" class="flex items-center justify-between border-b border-slate-100 py-4 text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
+                <a href="" class="flex items-center justify-between border-b border-slate-100 py-4 text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
                     <span>
                         EQUIPMENT
                     </span>
                     <i class="fa-solid fa-arrow-right text-base"></i>
                 </a>
                 <!-- CONTACT  -->
-                <a href="./contact.php" class="flex items-center justify-between border-b border-slate-100 py-4 text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
-                    <span>
-                        CONTACT
-                    </span>
-                    <i class="fa-solid fa-arrow-right text-base"></i>
-                </a>
+                @if($contact)
+                    <a href="{{route('page.posttype_detail',$contact->uri)}}" class="flex items-center justify-between border-b border-slate-100 py-4 text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
+                        <span>
+                            {{ $contact->post_type }}
+                        </span>
+                        <i class="fa-solid fa-arrow-right text-base"></i>
+                    </a>
+                @endif
+
                 <!-- MOBILE SUPPORT + SOCIAL -->
                 <div class="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4">
                     <!-- SUPPORT -->
@@ -948,10 +523,10 @@
                         </div>
                     </div>
                     <!-- PHONE -->
-                    <a href="tel:+9779851031006"
+                    <a href="tel:{{ $setting->whatsapp }}"
                         class="mt-3 flex items-center gap-2 border-t border-slate-200 pt-3 text-sm font-medium text-slate-700 transition hover:text-[var(--primary)]">
                         <i class="fa-solid fa-phone text-xs text-[var(--primary)]"></i>
-                        <span>+977 9851031006</span>
+                        <span>{{ $setting->whatsapp }}</span>
                     </a>
                     <!-- SOCIAL -->
                     <div class="mt-4 flex items-center justify-between border-t border-slate-200 pt-3">
@@ -959,22 +534,22 @@
                             Follow Us
                         </span>
                         <div class="flex items-center gap-2">
-                            <a href="#"
+                            <a href="{{ $setting->facebook_link }}"
                                 aria-label="Facebook"
                                 class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[var(--primary)] shadow-sm ring-1 ring-slate-200 transition hover:bg-[var(--primary)] hover:text-white">
                                 <i class="fa-brands fa-facebook-f text-sm"></i>
                             </a>
-                            <a href="#"
+                            <a href="{{ $setting->linkedin_link }}"
                                 aria-label="LinkedIn"
                                 class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[var(--primary)] shadow-sm ring-1 ring-slate-200 transition hover:bg-[var(--primary)] hover:text-white">
                                 <i class="fa-brands fa-linkedin-in text-sm"></i>
                             </a>
-                            <a href="#"
+                            <a href="{{ $setting->youtube_link }}"
                                 aria-label="YouTube"
                                 class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[var(--primary)] shadow-sm ring-1 ring-slate-200 transition hover:bg-red-600 hover:text-white">
                                 <i class="fa-brands fa-youtube text-sm"></i>
                             </a>
-                            <a href="#"
+                            <a href="{{ $setting->instagram_link }}"
                                 aria-label="Instagram"
                                 class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[var(--primary)] shadow-sm ring-1 ring-slate-200 transition hover:bg-pink-600 hover:text-white">
                                 <i class="fa-brands fa-instagram text-sm"></i>
@@ -986,7 +561,7 @@
         </div>
         <!--  MOBILE CTA -->
         <div class="border-t border-slate-200 bg-white p-5">
-            <a href="./join-a-group.php" class="btn-join-group flex w-full items-center justify-center gap-3">
+            <a href="{{ route('page.join-group') }}" class="btn-join-group flex w-full items-center justify-center gap-3">
                 <span>
                     JOIN A GROUP
                 </span>

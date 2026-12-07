@@ -1,13 +1,13 @@
 <?php
 
 use App\Http\Controllers\DirectPayController;
-use App\Http\Controllers\FrontendControllers\FrontpageController;
 use App\Http\Controllers\HBLController;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminControllers\Banners\MultiBannerController;
 
 Route::get('/sitemap.xml', 'FrontendControllers\FrontpageController@sitemap');
+
 /************************** Sangam Routes Starts *********************************/
 Route::get('/himalayan/payment/verify/{data}', [HBLController::class, 'payment_verify'])->name('himalayan.payment.verify');
 Route::any('/himalayan/success', [HBLController::class, 'success'])->name('himalayan.success');
@@ -48,10 +48,23 @@ Route::get('blog/{uri}', 'FrontendControllers\FrontpageController@blog_detail')-
 Route::get('page/{uri}', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype_detail');
 Route::get('page/{parentUri}/{uri}', 'FrontendControllers\FrontpageController@pagedetail')->name('page.pagedetail');
 
+// Booking 
+Route::get('customize-trip', 'FrontendControllers\FrontpageController@customize_trip')->name('customize-trip');
+Route::post('customize-trip', 'FrontendControllers\FrontpageController@customize_trip')->name('customize-trip.submit');
+Route::get('join-group', 'FrontendControllers\FrontpageController@join_group')->name('page.join-group');
+Route::get('book-trip/{uri?}', 'FrontendControllers\FrontpageController@book_trip')->name('page.book-now');
+Route::post('book-trip-success', 'FrontendControllers\FrontpageController@post_tripbooking')->name('book-trip-success');
+Route::post('subscribe-now', 'FrontendControllers\FrontpageController@subscribe')->name('subscribe-newsletter');
+Route::post('contact-us', 'FrontendControllers\FrontpageController@contact_us')->name('post.contact');
+
+
+
 
 //only used routes Till here
 
-Route::post('subscribe', 'FrontendControllers\FrontpageController@subscribe')->name('subscribe');
+
+
+
 Route::get('/verify/{token}', 'FrontendControllers\FrontpageController@verifyUser')->name('verify-user');
 Route::get('/contact-verify/{token}', 'FrontendControllers\FrontpageController@verifyContact')->name('verify-contact');
 
@@ -66,16 +79,16 @@ Route::post('reviews', 'FrontendControllers\FrontpageController@review_post')->n
 
 // Trip Pages
 Route::get('plan-trip', 'FrontendControllers\FrontpageController@plan_trip')->name('plan-trip');
-Route::get('customize-trip/{uri}', 'FrontendControllers\FrontpageController@customize_post')->name('customize-trip');
+// Route::get('customize-trip/{uri}', 'FrontendControllers\FrontpageController@customize_post')->name('customize-trip');
 Route::post('custom-trip-submit', 'FrontendControllers\FrontpageController@custom_trip_post')->name('custom-trip-post');
 Route::post('tell-friend-submit', 'FrontendControllers\FrontpageController@tell_friend_post')->name('tell-friend-post');
-Route::get('book-trip/{uri}', 'FrontendControllers\FrontpageController@book_trip')->name('book-trip');
-Route::post('book-trip-success', 'FrontendControllers\FrontpageController@post_tripbooking')->name('book-trip-success');
+// Route::get('book-trip/{uri}', 'FrontendControllers\FrontpageController@book_trip')->name('book-trip');
+// Route::post('book-trip-success', 'FrontendControllers\FrontpageController@post_tripbooking')->name('book-trip-success');
 
-Route::get('book-now', 'FrontendControllers\FrontpageController@book_now')->name('book-now');
-Route::get('/get-trips', 'FrontendControllers\FrontpageController@getTrips')->name('getTripsActivity');
-Route::any('book/{uri}.html', 'FrontendControllers\FrontpageController@showbooking')->name('page.booking');
-Route::get('booking-success', 'FrontendControllers\FrontpageController@showbookingsuccess')->name('page.bookingsuccess');
+// Route::get('book-now', 'FrontendControllers\FrontpageController@book_now')->name('book-now');
+// Route::get('/get-trips', 'FrontendControllers\FrontpageController@getTrips')->name('getTripsActivity');
+// Route::any('book/{uri}.html', 'FrontendControllers\FrontpageController@showbooking')->name('page.booking');
+// Route::get('booking-success', 'FrontendControllers\FrontpageController@showbookingsuccess')->name('page.bookingsuccess');
 // Route::get('page/{uri}.html', 'FrontendControllers\FrontpageController@tripdetail')->name('page.tripdetail');
 Route::get('/download-trip/{uri}', 'FrontendControllers\FrontpageController@downloadPdf')->name('trip.download');
 
@@ -92,7 +105,7 @@ Route::get('inquiry-now/{uri?}', 'FrontendControllers\FrontpageController@inquir
 Route::post('inquiry', 'FrontendControllers\FrontpageController@post_inquiry')->name('post-inquiry');
 Route::post('contact', 'FrontendControllers\FrontpageController@contact_us')->name('contact');
 Route::get('page/activities/{uri}', 'FrontendControllers\FrontpageController@activities')->name('page.activities');
-Route::post('page/customize-trip', 'FrontendControllers\FrontpageController@customize_trip')->name('customize-trip.post');
+// Route::post('page/customize-trip', 'FrontendControllers\FrontpageController@customize_trip')->name('customize-trip.post');
 Route::any('search-page', 'FrontendControllers\FrontpageController@search_all')->name('search-all');
 Route::get('activity-list', 'FrontendControllers\FrontpageController@activitylist')->name('page.activitylist');
 Route::get('trekking-list', 'FrontendControllers\FrontpageController@trekkinglist')->name('page.trekkinglist');
