@@ -37,6 +37,7 @@ class SettingModel extends Model
         'overseas',
         'copyright_text',
         'footer_brief',
+        'office_hour',
         'invitation'
     ];
 

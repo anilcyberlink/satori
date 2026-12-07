@@ -1401,7 +1401,7 @@
         <section id="satori-experience" class="relative py-16">
             <!-- Background Image -->
             <div class="absolute inset-0">
-                <img src="./assets/img/background/bg-tours.webp" alt="" class="w-full h-full object-cover">
+                <img src="{{ asset('theme-assets/img/background/bg-tours.webp') }}" class="w-full h-full object-cover">
                 <!-- Screenshot-style white overlay -->
                 <div class="absolute inset-0 opacity-0.3">
                 </div>
@@ -1789,338 +1789,67 @@
         @include('themes.default.layouts.gallery_image_model')
 
         <!-- 11. SATORI SUMMITS EVENTS SECTION -->
-        <section class="py-6 sm:py-8 md:py-10 lg:py-12 bg-white relative overflow-hidden">
-            <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-                <!-- SECTION HEADER -->
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-                    <!-- LEFT -->
-                    <div class="space-y-1 border-l-8 border-[var(--teal-brand)] pl-4">
-                        <h2
-                            class="text-3xl md:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight leading-none">
-                            SATORI SUMMITS EVENTS
-                        </h2>
-                        <p class="text-[17px] md:text-[17px] text-black font-normal">
-                            Join Us To Know More About Us
-                        </p>
+        @if ($events)
+            <section class="py-6 sm:py-8 md:py-10 lg:py-12 bg-white relative overflow-hidden">
+                <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+                    <!-- SECTION HEADER -->
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                        <!-- LEFT -->
+                        <div class="space-y-1 border-l-8 border-[var(--teal-brand)] pl-4">
+                            <h2 class="text-3xl md:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight leading-none">
+                                {{ $events->post_type }}
+                            </h2>
+                            <p class="text-[17px] md:text-[17px] text-black font-normal">
+                                {{ $events->associated_title }}
+                            </p>
+                        </div>
+                        <!-- VIEW MORE -->
+                        <a href="./join-a-group.php" class="btn-join-group self-start md:self-auto">
+                            <span>
+                                VIEW MORE
+                            </span>
+                            <span class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </a>
                     </div>
-                    <!-- VIEW MORE -->
-                    <a href="./join-a-group.php" class="btn-join-group self-start md:self-auto">
-                        <span>
-                            VIEW MORE
-                        </span>
-                        <span
-                            class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </span>
-                    </a>
-                </div>
-                <!-- SWIPER -->
-                <div class="swiper satori-events-swiper">
-                    <div class="swiper-wrapper">
-                        <!-- EVENT 1 -->
-                        <div class="swiper-slide event-slide" data-event-title="EVEREST EXPEDITION ON 2026 EVENT"
-                            data-event-date="2027-03-18" data-event-status="UPCOMING EVENT"
-                            data-event-description="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan"
-                            data-event-image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=90">
-                            <div
-                                class="relative flex h-[380px] cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
-                                <!-- IMAGE -->
-                                <div class="relative h-[270px] shrink-0 overflow-hidden">
-                                    <img src="./assets/img/background/submit-events.webp"
-                                        alt="Everest Expedition on 2026 Event"
-                                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                    <!-- <div class="event-card-overlay absolute inset-0"></div> -->
-                                    <!-- UPCOMING -->
-                                    <div class="absolute left-6 top-5 z-10">
-                                        <span
-                                            class="rounded-md bg-white/90 px-3 py-1.5 text-[13px] font-normal uppercase text-slate-900 shadow-sm">
-                                            UPCOMING
-                                        </span>
+                    <!-- SWIPER -->
+                    <div class="swiper satori-events-swiper">
+                        <div class="swiper-wrapper">
+                            @foreach ($all_events as $event)
+                                <div class="swiper-slide event-slide" data-event-title="{{ $event->post_title }}" data-event-date="2027-03-18" data-event-status="UPCOMING EVENT" data-event-description="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan" data-event-image="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) :  asset('theme-assets/default.jpg')}}">
+                                    <div class="relative flex h-[380px] cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
+                                        <!-- IMAGE -->
+                                        <div class="relative h-[270px] shrink-0 overflow-hidden">
+                                            <img src="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) : asset('theme-assets/img/background/submit-events.webp')}}" alt="{{ $event->post_title }}" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                            <!-- UPCOMING -->
+                                            <div class="absolute left-6 top-5 z-10">
+                                                <span class="rounded-md bg-white/90 px-3 py-1.5 text-[13px] font-normal uppercase text-slate-900 shadow-sm">
+                                                    UPCOMING
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <!-- FOOTER -->
+                                        <div class="flex flex-1 flex-col justify-center bg-[#0B3853] px-6 py-3 text-white">
+                                            <p class="flex items-center gap-1.5 text-[15px] font-normal">
+                                                <i class="fa-solid fa-calendar-days"></i>
+                                                {{ $event->sub_title }}
+                                            </p>
+                                            <h3 class="mt-2 text-lg font-semibold uppercase leading-tight">
+                                                {!! $event->post_content !!}
+                                            </h3>
+                                        </div>
                                     </div>
                                 </div>
-                                <!-- FOOTER -->
-                                <div class="flex flex-1 flex-col justify-center bg-[#0B3853] px-6 py-3 text-white">
-                                    <p class="flex items-center gap-1.5 text-[15px] font-normal">
-                                        <i class="fa-solid fa-calendar-days"></i>
-                                        2027-03-18
-                                    </p>
-                                    <h3 class="mt-2 text-lg font-semibold uppercase leading-tight">
-                                        EVEREST EXPEDITION ON 2026 EVENT
-                                    </h3>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
-                        <!-- EVENT 1 -->
-                        <div class="swiper-slide event-slide" data-event-title="EVEREST EXPEDITION ON 2026 EVENT"
-                            data-event-date="2027-03-18" data-event-status="UPCOMING EVENT"
-                            data-event-description="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan"
-                            data-event-image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=90">
-                            <div
-                                class="relative flex h-[380px] cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
-                                <!-- IMAGE -->
-                                <div class="relative h-[270px] shrink-0 overflow-hidden">
-                                    <img src="./assets/img/background/submit-events.webp"
-                                        alt="Everest Expedition on 2026 Event"
-                                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                    <!-- <div class="event-card-overlay absolute inset-0"></div> -->
-                                    <!-- UPCOMING -->
-                                    <div class="absolute left-6 top-5 z-10">
-                                        <span
-                                            class="rounded-md bg-white/90 px-3 py-1.5 text-[13px] font-normal uppercase text-slate-900 shadow-sm">
-                                            UPCOMING
-                                        </span>
-                                    </div>
-                                </div>
-                                <!-- FOOTER -->
-                                <div class="flex flex-1 flex-col justify-center bg-[#0B3853] px-6 py-3 text-white">
-                                    <p class="flex items-center gap-1.5 text-[15px] font-normal">
-                                        <i class="fa-solid fa-calendar-days"></i>
-                                        2027-03-18
-                                    </p>
-                                    <h3 class="mt-2 text-lg font-semibold uppercase leading-tight">
-                                        EVEREST EXPEDITION ON 2026 EVENT
-                                    </h3>
-                                </div>
-                            </div>
+                        <!-- PAGINATION -->
+                        <div class="swiper-pagination satori-events-pagination">
                         </div>
-                        <!-- EVENT 1 -->
-                        <div class="swiper-slide event-slide" data-event-title="EVEREST EXPEDITION ON 2026 EVENT"
-                            data-event-date="2027-03-18" data-event-status="UPCOMING EVENT"
-                            data-event-description="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan"
-                            data-event-image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=90">
-                            <div
-                                class="relative flex h-[380px] cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
-                                <!-- IMAGE -->
-                                <div class="relative h-[270px] shrink-0 overflow-hidden">
-                                    <img src="./assets/img/background/submit-events.webp"
-                                        alt="Everest Expedition on 2026 Event"
-                                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                    <!-- <div class="event-card-overlay absolute inset-0"></div> -->
-                                    <!-- UPCOMING -->
-                                    <div class="absolute left-6 top-5 z-10">
-                                        <span
-                                            class="rounded-md bg-white/90 px-3 py-1.5 text-[13px] font-normal uppercase text-slate-900 shadow-sm">
-                                            UPCOMING
-                                        </span>
-                                    </div>
-                                </div>
-                                <!-- FOOTER -->
-                                <div class="flex flex-1 flex-col justify-center bg-[#0B3853] px-6 py-3 text-white">
-                                    <p class="flex items-center gap-1.5 text-[15px] font-normal">
-                                        <i class="fa-solid fa-calendar-days"></i>
-                                        2027-03-18
-                                    </p>
-                                    <h3 class="mt-2 text-lg font-semibold uppercase leading-tight">
-                                        EVEREST EXPEDITION ON 2026 EVENT
-                                    </h3>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- EVENT 1 -->
-                        <div class="swiper-slide event-slide" data-event-title="EVEREST EXPEDITION ON 2026 EVENT"
-                            data-event-date="2027-03-18" data-event-status="UPCOMING EVENT"
-                            data-event-description="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan"
-                            data-event-image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=90">
-                            <div
-                                class="relative flex h-[380px] cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
-                                <!-- IMAGE -->
-                                <div class="relative h-[270px] shrink-0 overflow-hidden">
-                                    <img src="./assets/img/background/submit-events.webp"
-                                        alt="Everest Expedition on 2026 Event"
-                                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                    <!-- <div class="event-card-overlay absolute inset-0"></div> -->
-                                    <!-- UPCOMING -->
-                                    <div class="absolute left-6 top-5 z-10">
-                                        <span
-                                            class="rounded-md bg-white/90 px-3 py-1.5 text-[13px] font-normal uppercase text-slate-900 shadow-sm">
-                                            UPCOMING
-                                        </span>
-                                    </div>
-                                </div>
-                                <!-- FOOTER -->
-                                <div class="flex flex-1 flex-col justify-center bg-[#0B3853] px-6 py-3 text-white">
-                                    <p class="flex items-center gap-1.5 text-[15px] font-normal">
-                                        <i class="fa-solid fa-calendar-days"></i>
-                                        2027-03-18
-                                    </p>
-                                    <h3 class="mt-2 text-lg font-semibold uppercase leading-tight">
-                                        EVEREST EXPEDITION ON 2026 EVENT
-                                    </h3>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- EVENT 1 -->
-                        <div class="swiper-slide event-slide" data-event-title="EVEREST EXPEDITION ON 2026 EVENT"
-                            data-event-date="2027-03-18" data-event-status="UPCOMING EVENT"
-                            data-event-description="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan"
-                            data-event-image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=90">
-                            <div
-                                class="relative flex h-[380px] cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
-                                <!-- IMAGE -->
-                                <div class="relative h-[270px] shrink-0 overflow-hidden">
-                                    <img src="./assets/img/background/submit-events.webp"
-                                        alt="Everest Expedition on 2026 Event"
-                                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                    <!-- <div class="event-card-overlay absolute inset-0"></div> -->
-                                    <!-- UPCOMING -->
-                                    <div class="absolute left-6 top-5 z-10">
-                                        <span
-                                            class="rounded-md bg-white/90 px-3 py-1.5 text-[13px] font-normal uppercase text-slate-900 shadow-sm">
-                                            UPCOMING
-                                        </span>
-                                    </div>
-                                </div>
-                                <!-- FOOTER -->
-                                <div class="flex flex-1 flex-col justify-center bg-[#0B3853] px-6 py-3 text-white">
-                                    <p class="flex items-center gap-1.5 text-[15px] font-normal">
-                                        <i class="fa-solid fa-calendar-days"></i>
-                                        2027-03-18
-                                    </p>
-                                    <h3 class="mt-2 text-lg font-semibold uppercase leading-tight">
-                                        EVEREST EXPEDITION ON 2026 EVENT
-                                    </h3>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- EVENT 1 -->
-                        <div class="swiper-slide event-slide" data-event-title="EVEREST EXPEDITION ON 2026 EVENT"
-                            data-event-date="2027-03-18" data-event-status="UPCOMING EVENT"
-                            data-event-description="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan"
-                            data-event-image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=90">
-                            <div
-                                class="relative flex h-[380px] cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
-                                <!-- IMAGE -->
-                                <div class="relative h-[270px] shrink-0 overflow-hidden">
-                                    <img src="./assets/img/background/submit-events.webp"
-                                        alt="Everest Expedition on 2026 Event"
-                                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                    <!-- <div class="event-card-overlay absolute inset-0"></div> -->
-                                    <!-- UPCOMING -->
-                                    <div class="absolute left-6 top-5 z-10">
-                                        <span
-                                            class="rounded-md bg-white/90 px-3 py-1.5 text-[13px] font-normal uppercase text-slate-900 shadow-sm">
-                                            UPCOMING
-                                        </span>
-                                    </div>
-                                </div>
-                                <!-- FOOTER -->
-                                <div class="flex flex-1 flex-col justify-center bg-[#0B3853] px-6 py-3 text-white">
-                                    <p class="flex items-center gap-1.5 text-[15px] font-normal">
-                                        <i class="fa-solid fa-calendar-days"></i>
-                                        2027-03-18
-                                    </p>
-                                    <h3 class="mt-2 text-lg font-semibold uppercase leading-tight">
-                                        EVEREST EXPEDITION ON 2026 EVENT
-                                    </h3>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- EVENT 1 -->
-                        <div class="swiper-slide event-slide" data-event-title="EVEREST EXPEDITION ON 2026 EVENT"
-                            data-event-date="2027-03-18" data-event-status="UPCOMING EVENT"
-                            data-event-description="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan"
-                            data-event-image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=90">
-                            <div
-                                class="relative flex h-[380px] cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
-                                <!-- IMAGE -->
-                                <div class="relative h-[270px] shrink-0 overflow-hidden">
-                                    <img src="./assets/img/background/submit-events.webp"
-                                        alt="Everest Expedition on 2026 Event"
-                                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                    <!-- <div class="event-card-overlay absolute inset-0"></div> -->
-                                    <!-- UPCOMING -->
-                                    <div class="absolute left-6 top-5 z-10">
-                                        <span
-                                            class="rounded-md bg-white/90 px-3 py-1.5 text-[13px] font-normal uppercase text-slate-900 shadow-sm">
-                                            UPCOMING
-                                        </span>
-                                    </div>
-                                </div>
-                                <!-- FOOTER -->
-                                <div class="flex flex-1 flex-col justify-center bg-[#0B3853] px-6 py-3 text-white">
-                                    <p class="flex items-center gap-1.5 text-[15px] font-normal">
-                                        <i class="fa-solid fa-calendar-days"></i>
-                                        2027-03-18
-                                    </p>
-                                    <h3 class="mt-2 text-lg font-semibold uppercase leading-tight">
-                                        EVEREST EXPEDITION ON 2026 EVENT
-                                    </h3>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- EVENT 1 -->
-                        <div class="swiper-slide event-slide" data-event-title="EVEREST EXPEDITION ON 2026 EVENT"
-                            data-event-date="2027-03-18" data-event-status="UPCOMING EVENT"
-                            data-event-description="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan"
-                            data-event-image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=90">
-                            <div
-                                class="relative flex h-[380px] cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
-                                <!-- IMAGE -->
-                                <div class="relative h-[270px] shrink-0 overflow-hidden">
-                                    <img src="./assets/img/background/submit-events.webp"
-                                        alt="Everest Expedition on 2026 Event"
-                                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                    <!-- <div class="event-card-overlay absolute inset-0"></div> -->
-                                    <!-- UPCOMING -->
-                                    <div class="absolute left-6 top-5 z-10">
-                                        <span
-                                            class="rounded-md bg-white/90 px-3 py-1.5 text-[13px] font-normal uppercase text-slate-900 shadow-sm">
-                                            UPCOMING
-                                        </span>
-                                    </div>
-                                </div>
-                                <!-- FOOTER -->
-                                <div class="flex flex-1 flex-col justify-center bg-[#0B3853] px-6 py-3 text-white">
-                                    <p class="flex items-center gap-1.5 text-[15px] font-normal">
-                                        <i class="fa-solid fa-calendar-days"></i>
-                                        2027-03-18
-                                    </p>
-                                    <h3 class="mt-2 text-lg font-semibold uppercase leading-tight">
-                                        EVEREST EXPEDITION ON 2026 EVENT
-                                    </h3>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- EVENT 1 -->
-                        <div class="swiper-slide event-slide" data-event-title="EVEREST EXPEDITION ON 2026 EVENT"
-                            data-event-date="2027-03-18" data-event-status="UPCOMING EVENT"
-                            data-event-description="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan"
-                            data-event-image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=90">
-                            <div
-                                class="relative flex h-[380px] cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
-                                <!-- IMAGE -->
-                                <div class="relative h-[270px] shrink-0 overflow-hidden">
-                                    <img src="./assets/img/background/submit-events.webp"
-                                        alt="Everest Expedition on 2026 Event"
-                                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                    <!-- <div class="event-card-overlay absolute inset-0"></div> -->
-                                    <!-- UPCOMING -->
-                                    <div class="absolute left-6 top-5 z-10">
-                                        <span
-                                            class="rounded-md bg-white/90 px-3 py-1.5 text-[13px] font-normal uppercase text-slate-900 shadow-sm">
-                                            UPCOMING
-                                        </span>
-                                    </div>
-                                </div>
-                                <!-- FOOTER -->
-                                <div class="flex flex-1 flex-col justify-center bg-[#0B3853] px-6 py-3 text-white">
-                                    <p class="flex items-center gap-1.5 text-[15px] font-normal">
-                                        <i class="fa-solid fa-calendar-days"></i>
-                                        2027-03-18
-                                    </p>
-                                    <h3 class="mt-2 text-lg font-semibold uppercase leading-tight">
-                                        EVEREST EXPEDITION ON 2026 EVENT
-                                    </h3>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- PAGINATION -->
-                    <div class="swiper-pagination satori-events-pagination">
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        @endif
         <!-- SATORI EVENT DETAILS MODAL -->
         <div id="eventDetailsModal" class="event-modal rounded-md fixed inset-0 z-[9999] hidden" aria-hidden="true">
             <!-- Backdrop -->
@@ -2204,92 +1933,55 @@
                     <!-- BLOG GROUP -->
                     <div class="contents">
                         <!-- BLOG CONTENT -->
-                        <div class="order-1 min-w-0 md:row-start-1">
-                            <div class="space-y-4 sm:space-y-5">
-                                <!-- BLOG CARD 1 -->
-                                <article
-                                    class="flex min-w-0 flex-col gap-4 rounded-[10px] border border-white/20 bg-faq-box p-3 shadow-xl sm:flex-row sm:items-center sm:gap-5 sm:p-4">
-                                    <!-- IMAGE -->
-                                    <div
-                                        class="relative h-32 w-full shrink-0 overflow-hidden rounded-xl sm:h-36 sm:w-40 md:h-36 md:w-40 lg:w-44">
-                                        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80"
-                                            alt="Rare High-Altitude Rescue In Dhaulagiri 2026" loading="lazy"
-                                            decoding="async"
-                                            class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
-                                        <span
-                                            class="absolute left-2 top-2 rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] font-black uppercase text-white sm:text-[11px]">
-                                            TREKKING GUIDE
-                                        </span>
-                                    </div>
-                                    <!-- CONTENT -->
-                                    <div class="flex min-w-0 flex-1 flex-col">
-                                        <h3 class="text-[17px] font-semibold leading-snug sm:text-[18px] lg:text-[20px]">
-                                            Rare High-Altitude Rescue In Dhaulagiri 2026
-                                        </h3>
-                                        <p
-                                            class="mt-2 line-clamp-3 text-[13px] font-normal leading-relaxed text-[#f1f1f2] sm:text-[14px]">
-                                            Mountaineering in the Himalayas, compared to other mountain ranges, is widely
-                                            regarded as one of the most challenging and hazardous pursuits in the world.
-                                        </p>
-                                        <div
-                                            class="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-3 text-[12px] font-normal text-[#f1f1f2] sm:text-[13px]">
-                                            <span class="whitespace-nowrap">
-                                                <i class="fa-solid fa-calendar-days mr-1"></i>
-                                                2027-03-18
-                                            </span>
-                                            <a href="./blog-details.php"
-                                                class="whitespace-nowrap font-semibold text-white hover:underline">
-                                                READ MORE
-                                                <i class="fa-solid fa-circle-arrow-right ml-1"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </article>
-                                <!-- BLOG CARD 2 -->
-                                <article
-                                    class="flex min-w-0 flex-col gap-4 rounded-[10px] border border-white/20 bg-faq-box p-3 shadow-xl sm:flex-row sm:items-center sm:gap-5 sm:p-4">
-                                    <!-- IMAGE -->
-                                    <div
-                                        class="relative h-32 w-full shrink-0 overflow-hidden rounded-xl sm:h-36 sm:w-40 md:h-36 md:w-40 lg:w-44">
-                                        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80"
-                                            alt="Rare High-Altitude Rescue In Dhaulagiri 2026" loading="lazy"
-                                            decoding="async"
-                                            class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
-                                        <span
-                                            class="absolute left-2 top-2 rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] font-black uppercase text-white sm:text-[11px]">
-                                            TREKKING GUIDE
-                                        </span>
-                                    </div>
-                                    <!-- CONTENT -->
-                                    <div class="flex min-w-0 flex-1 flex-col">
-                                        <h3 class="text-[17px] font-semibold leading-snug sm:text-[18px] lg:text-[20px]">
-                                            The Everest 'Triple Crown' Journey Of Satori Adventures
-                                        </h3>
-                                        <p
-                                            class="mt-2 line-clamp-3 text-[13px] font-normal leading-relaxed text-[#f1f1f2] sm:text-[14px]">
-                                            Mountaineering in the Himalayas, compared to other mountain ranges, is widely
-                                            regarded as one of the most challenging and hazardous pursuits in the world.
-                                        </p>
-                                        <div
-                                            class="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-3 text-[12px] font-normal text-[#f1f1f2] sm:text-[13px]">
-                                            <span class="whitespace-nowrap">
-                                                <i class="fa-solid fa-calendar-days mr-1">
-                                                </i>
-                                                2027-03-18
-                                            </span>
-                                            <a href="./blog-details.php"
-                                                class="whitespace-nowrap font-semibold text-white hover:underline">
-                                                READ MORE
-                                                <i class="fa-solid fa-circle-arrow-right ml-1"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </article>
+                        @if($blogs->count() > 0)
+                            <div class="order-1 min-w-0 md:row-start-1">
+                                <div class="space-y-4 sm:space-y-5">
+                                    <!-- BLOG CARD 1 -->
+                                    @foreach ($blogs as $blog)
+                                        <article
+                                            class="flex min-w-0 flex-col gap-4 rounded-[10px] border border-white/20 bg-faq-box p-3 shadow-xl sm:flex-row sm:items-center sm:gap-5 sm:p-4">
+                                            <!-- IMAGE -->
+                                            <div
+                                                class="relative h-32 w-full shrink-0 overflow-hidden rounded-xl sm:h-36 sm:w-40 md:h-36 md:w-40 lg:w-44">
+                                                <img src="{{ $blog->thumbnail ? asset('uploads/blogs/' . $blog->thumbnail) : asset('theme-assets/default.jpg') }}"
+                                                    alt="Rare High-Altitude Rescue In Dhaulagiri 2026" loading="lazy"
+                                                    decoding="async"
+                                                    class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
+                                                <span
+                                                    class="absolute left-2 top-2 rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] font-black uppercase text-white sm:text-[11px]">
+                                                    {{ $blog->blog_type }}
+                                                </span>
+                                            </div>
+                                            <!-- CONTENT -->
+                                            <div class="flex min-w-0 flex-1 flex-col">
+                                                <h3 class="text-[17px] font-semibold leading-snug sm:text-[18px] lg:text-[20px]">
+                                                    {{ $blog->title }}
+                                                </h3>
+                                                <p
+                                                    class="mt-2 line-clamp-3 text-[13px] font-normal leading-relaxed text-[#f1f1f2] sm:text-[14px]">
+                                                    {{ $blog->brief }}
+                                                </p>
+                                                <div
+                                                    class="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-3 text-[12px] font-normal text-[#f1f1f2] sm:text-[13px]">
+                                                    <span class="whitespace-nowrap">
+                                                        <i class="fa-solid fa-calendar-days mr-1"></i>
+                                                        {{ $blog->blog_date }}
+                                                    </span>
+                                                    <a href="{{ route('page.blogdetail', $blog->uri) }}"
+                                                        class="whitespace-nowrap font-semibold text-white hover:underline">
+                                                        READ MORE
+                                                        <i class="fa-solid fa-circle-arrow-right ml-1"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    @endforeach
+                                </div>
                             </div>
-                        </div>
+                        @endif
                         <!-- BLOG BUTTON -->
                         <div class="order-2 flex items-start md:row-start-2">
-                            <a href="./blogs.php" class="btn-white-pill inline-flex max-w-full items-center">
+                            <a href="{{ route('page.blogs') }}" class="btn-white-pill inline-flex max-w-full items-center">
                                 <span>
                                     VIEW MORE
                                 </span>
@@ -2299,126 +1991,62 @@
                                 </span>
                             </a>
                         </div>
+
                         <!-- FAQ PANEL -->
-                        <div class="order-3 min-w-0 md:row-start-1">
-                            <div
-                                class="h-full min-w-0 rounded-[10px] border border-white/20 bg-faq-box p-4 shadow-xl sm:p-5 md:p-6 lg:p-7">
-                                <!-- FAQ TITLE -->
-                                <div class="border-b-2 border-white/60 pb-4">
-                                    <h3 class="text-[18px] font-semibold leading-tight sm:text-[19px] lg:text-[20px]">
-                                        Frequently Asked Questions
-                                    </h3>
-                                </div>
-                                <!-- FAQ LIST -->
-                                <div id="faqAccordion" class="mt-2">
-                                    <!-- FAQ 1 -->
-                                    <div class="faq-item border-b border-[#266F8B]">
-                                        <button type="button"
-                                            class="faq-trigger flex w-full min-w-0 items-center justify-between gap-3 py-4 text-left"
-                                            aria-expanded="false">
-                                            <span class="min-w-0">
-                                                <span
-                                                    class="mb-2 inline-block rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] font-normal uppercase text-white sm:text-[11px]">
-                                                    EXPEDITION
-                                                </span>
-                                                <span
-                                                    class="block break-words text-[14px] font-semibold leading-snug sm:text-[15px] lg:text-[16px]">
-                                                    What Is The Best Trekking Season?
-                                                </span>
-                                            </span>
-                                            <i
-                                                class="faq-icon fa-solid fa-chevron-down shrink-0 text-xs transition-transform duration-300"></i>
-                                        </button>
-                                        <div
-                                            class="faq-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
-                                            <div class="min-h-0 overflow-hidden">
-                                                <p
-                                                    class="pb-4 text-[12px] font-normal leading-relaxed text-[#f1f1f2] sm:text-[13px] lg:text-[14px]">
-                                                    The best trekking seasons in Nepal are generally spring and autumn.
-                                                    March to May and September to November offer stable weather, clear
-                                                    mountain views, comfortable temperatures, and excellent trail
-                                                    conditions.
-                                                </p>
-                                            </div>
-                                        </div>
+                        @if($faqs)
+                            <div class="order-3 min-w-0 md:row-start-1">
+                                <div
+                                    class="h-full min-w-0 rounded-[10px] border border-white/20 bg-faq-box p-4 shadow-xl sm:p-5 md:p-6 lg:p-7">
+                                    <!-- FAQ TITLE -->
+                                    <div class="border-b-2 border-white/60 pb-4">
+                                        <h3 class="text-[18px] font-semibold leading-tight sm:text-[19px] lg:text-[20px]">
+                                            Frequently Asked Questions
+                                        </h3>
                                     </div>
-                                    <!-- FAQ 2 -->
-                                    <div class="faq-item border-b border-[#266F8B]">
-                                        <button type="button"
-                                            class="faq-trigger flex w-full min-w-0 items-center justify-between gap-3 py-4 text-left"
-                                            aria-expanded="false">
-                                            <span class="min-w-0">
-                                                <span
-                                                    class="mb-2 inline-block rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] font-normal uppercase text-white sm:text-[11px]">
-                                                    EXPEDITION
-                                                </span>
-                                                <span
-                                                    class="block break-words text-[14px] font-semibold leading-snug sm:text-[15px] lg:text-[16px]">
-                                                    What Is Cost Of The Trip?
-                                                </span>
-                                            </span>
-                                            <i
-                                                class="faq-icon fa-solid fa-chevron-down shrink-0 text-xs transition-transform duration-300"></i>
-                                        </button>
-                                        <div
-                                            class="faq-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
-                                            <div class="min-h-0 overflow-hidden">
-                                                <p
-                                                    class="pb-4 text-[12px] font-normal leading-relaxed text-[#f1f1f2] sm:text-[13px] lg:text-[14px]">
-                                                    The total cost depends on the destination, duration, permits,
-                                                    accommodation, transportation, guides, meals, equipment, and level of
-                                                    support required. Contact our team for the exact cost of your selected
-                                                    trip.
-                                                </p>
+                                    <!-- FAQ LIST -->
+                                    <div id="faqAccordion" class="mt-2">
+                                        <!-- FAQ 1 -->
+                                        @foreach($all_faqs as $faq)
+                                            <div class="faq-item border-b border-[#266F8B]">
+                                                <button type="button"
+                                                    class="faq-trigger flex w-full min-w-0 items-center justify-between gap-3 py-4 text-left"
+                                                    aria-expanded="false">
+                                                    <span class="min-w-0">
+                                                        <span
+                                                            class="mb-2 inline-block rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] font-normal uppercase text-white sm:text-[11px]">
+                                                        </span>
+                                                        <span
+                                                            class="block break-words text-[14px] font-semibold leading-snug sm:text-[15px] lg:text-[16px]">
+                                                            {{ $faq->post_title }}
+                                                        </span>
+                                                    </span>
+                                                    <i class="faq-icon fa-solid fa-chevron-down shrink-0 text-xs transition-transform duration-300"></i>
+                                                </button>
+                                                <div
+                                                    class="faq-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
+                                                    <div class="min-h-0 overflow-hidden">
+                                                        <p class="pb-4 text-[12px] font-normal leading-relaxed text-[#f1f1f2] sm:text-[13px] lg:text-[14px]">{!! $faq->post_content !!}
+                                                        </p>
+                                                    </div>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <!-- FAQ 3 -->
-                                    <div class="faq-item border-b border-[#266F8B]">
-                                        <button type="button"
-                                            class="faq-trigger flex w-full min-w-0 items-center justify-between gap-3 py-4 text-left"
-                                            aria-expanded="false">
-                                            <span class="min-w-0">
-                                                <span
-                                                    class="mb-2 inline-block rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] font-normal uppercase text-white sm:text-[11px]">
-                                                    EXPEDITION
-                                                </span>
-                                                <span
-                                                    class="block break-words text-[14px] font-semibold leading-snug sm:text-[15px] lg:text-[16px]">
-                                                    What Equipment Are Needed?
-                                                </span>
-                                            </span>
-                                            <i
-                                                class="faq-icon fa-solid fa-chevron-down shrink-0 text-xs transition-transform duration-300"></i>
-                                        </button>
-                                        <div
-                                            class="faq-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
-                                            <div class="min-h-0 overflow-hidden">
-                                                <p
-                                                    class="pb-4 text-[12px] font-normal leading-relaxed text-[#f1f1f2] sm:text-[13px] lg:text-[14px]">
-                                                    Essential equipment includes suitable trekking clothing, trekking boots,
-                                                    a sleeping bag, backpack, headlamp, water bottle, personal first-aid
-                                                    supplies, sun protection, and equipment appropriate for the altitude and
-                                                    season of the expedition.
-                                                </p>
-                                            </div>
-                                        </div>
+                                        @endforeach
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <!-- FAQ BUTTON -->
-                        <div class="order-4 flex items-start md:row-start-2">
-                            <a href="./faq.php" class="btn-white-pill inline-flex max-w-full items-center">
-                                <span>
-                                    VIEW MORE
-                                </span>
-                                <span
-                                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-[#BFBFBF] bg-[var(--primary)] text-[17px] text-white">
-                                    <i class="fa-solid fa-arrow-right"></i>
-                                </span>
-                            </a>
-                        </div>
+                            <!-- FAQ BUTTON -->
+                            <div class="order-4 flex items-start md:row-start-2">
+                                <a href="{{ route('page.posttype_detail',$faqs->uri)}}" class="btn-white-pill inline-flex max-w-full items-center">
+                                    <span>
+                                        VIEW MORE
+                                    </span>
+                                    <span
+                                        class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-[#BFBFBF] bg-[var(--primary)] text-[17px] text-white">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </span>
+                                </a>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>

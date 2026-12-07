@@ -10,7 +10,7 @@ class PostTypeModel extends Model
     use HasSeo;
 
     protected $table = 'cl_post_type';
-    protected $fillable = ['post_type', 'uri', 'template', 'ordering', 'is_menu', 'brief','content', 'banner', 'associated_title', 'meta_keyword', 'meta_description'];
+    protected $fillable = ['post_type', 'uri', 'template', 'ordering', 'is_menu', 'is_footer', 'brief','content', 'banner', 'associated_title', 'meta_keyword', 'meta_description'];
 
 
     public function posts()
