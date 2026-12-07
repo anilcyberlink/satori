@@ -134,6 +134,13 @@
                 <div class="form-group">
                     <div class="col-lg-6">
                         <div class="bs-component">
+                            <label>Starting Price</label>
+                            <input type="text" name="starting_price" class="form-control"
+                                value="{{ old('starting_price') }}" />
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="bs-component">
                             <label>Price</label>
                             <input type="text" name="price" class="form-control"
                                 value="{{ old('price') }}" />
@@ -203,7 +210,7 @@
             </div>
         </div>
 
-        <div class="panel">
+        {{-- <div class="panel">
             <div class="panel-heading">
                 <span class="panel-title">Trip Gears List</span>
             </div>
@@ -216,7 +223,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
         <div class="panel">
             <div class="panel-heading">

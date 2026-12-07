@@ -116,6 +116,7 @@
                                 Request::segment(2) == 'news-blogs' ||
                                 Request::segment(2) == 'our-team' ||
                                 Request::segment(2) == 'message-from-us' ||
+                                Request::segment(2) == 'climbing-information' ||
                                 Request::segment(2) == 'why-us')
                             <a class="accordion-toggle menu-open">
                             @else

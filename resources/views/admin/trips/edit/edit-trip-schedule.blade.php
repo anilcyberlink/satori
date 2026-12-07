@@ -18,17 +18,17 @@
                             <input type="hidden" name="schedule_id[]" value="{{ $row->id }}" />
                             <div class="col-md-2">
                                 <label>Ordering</label>
-                                <input type="number" min="{{ date('Y-m-d') }}" name="schedule_ordering[]"
+                                <input type="number" min="1" name="schedule_ordering[]"
                                     value="{{ $row->ordering }}" class="form-control" placeholder="" />
                             </div>
                             <div class="col-md-3">
                                 <label>Start Date</label>
-                                <input type="date" min="{{ date('Y-m-d') }}" name="schedule_start_date[]"
+                                <input type="date" name="schedule_start_date[]"
                                     value="{{ $row->start_date }}" class="form-control" placeholder="DD-MM-YY" />
                             </div>
                             <div class="col-md-3">
                                 <label>End Date</label>
-                                <input type="date" min="{{ date('Y-m-d') }}" name="schedule_end_date[]"
+                                <input type="date" name="schedule_end_date[]"
                                     value="{{ $row->end_date }}" class="form-control" placeholder="DD-MM-YY" />
                             </div>
                             <div class="col-md-2">
@@ -85,12 +85,12 @@
                         </div>
                         <div class="col-md-3">
                             <label>Start Date</label>
-                            <input type="date" min="{{ date('Y-m-d') }}" name="schedule_start_date[]"
+                            <input type="date" name="schedule_start_date[]"
                                 class="form-control" placeholder="DD-MM-YYYY" />
                         </div>
                         <div class="col-md-3">
                             <label>End Date</label>
-                            <input type="date" min="{{ date('Y-m-d') }}" name="schedule_end_date[]"
+                            <input type="date" name="schedule_end_date[]"
                                 class="form-control" placeholder="DD-MM-YYYY" />
                         </div>
                         <div class="col-md-2">

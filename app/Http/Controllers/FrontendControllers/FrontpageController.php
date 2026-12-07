@@ -178,9 +178,25 @@ class FrontpageController extends Controller
         $data = PostModel::where('uri', $uri)->orWhere('page_key', $uri)->first();
         $post_type = PostTypeModel::where('id', $data['post_type'])->first();
         $associated_posts = AssociatedPostModel::where('post_id', $data['id'])->get();
+        $related = PostModel::where('post_type', $data['post_type'])->where('uri', '!=', $data->uri)->where('post_parent', '=', 0)->orderBy('post_order', 'asc')->take('4')->get();
+
+        $data->template = $data->template ?: 'single';
+        $tmpl['template'] = $data->template;
+
+        $data->visiter = $data->visiter + 1;
+        $data->save();
+
+
+        // dd($data ,$associated_posts);
+
+        return view('themes.default.' . $tmpl['template'] . '', compact(
+            'data',
+            'post_type',
+            'associated_posts',
+            'related'
+        ));
         
         $data_child = PostModel::where('post_parent', $data['id'])->orderBy('post_order', 'desc')->paginate(9);
-        $related = PostModel::where('post_type', $data['post_type'])->where('uri', '!=', $data->uri)->where('post_parent', '=', 0)->orderBy('post_order', 'asc')->take('4')->get();
         $related_child = PostModel::where('post_parent', $data['post_parent'])->orderBy('post_order', 'desc')->take(5)->get();
         $multiphotos = PostImageModel::where('post_id', $data['id'])->orderBy('id', 'desc')->get();
         $terms_policy = PostModel::where(['post_type' => '16', 'status' => '1', 'post_parent' => '0'])->get();
@@ -190,19 +206,6 @@ class FrontpageController extends Controller
         $review = TripReview::where('status', '1')->orderBy('id', 'desc')->paginate(5);
         $setting = SettingModel::where('id', 1)->first();
 
-        $data->template = $data->template ?: 'single';
-        $tmpl['template'] = $data->template;
-
-        if ($data->id) {
-            $data->visiter = $data->visiter + 1;
-            $data->save();
-        }
-
-        // dd($post_type,$data ,$associated_posts);
-
-        return view('themes.default.' . $tmpl['template'] . '', compact(
-            'data', 'post_type', 'associated_posts','related'
-        ));
     }
 
     public function pagedetail_child($parenturi, $uri)
@@ -321,7 +324,8 @@ class FrontpageController extends Controller
         if (!$data) {
             abort(404);
         }
-
+        $destination = DestinationModel::where('id',$data->destination_id)->first();
+        $banners = TripBanner::where('trip_detail_id', $data->id)->orderBy('ordering', 'asc')->get();
         $schedules = $data->schedules()->orderBy('ordering', 'asc')->get();
         $faqs = $data->faqs()->orderBy('ordering', 'asc')->get();
         $fullBoardIncludes = $data->packageDetails()->where('service', 'full_board')->where('type', 'include')->get();
@@ -402,7 +406,27 @@ class FrontpageController extends Controller
             'winter' => [],
             'autumn' => [],
         ], $multi_itinerary);
+        $similar_tripsId = $data->relatedtrips()->pluck('related_trip_id');
+        if ($similar_tripsId->isNotEmpty()) {
+            $similar_trips = TripModel::whereIn('id', $similar_tripsId)->take(6)->get();
+        } else {
+            $similar_trips = TripModel::where('uri', '!=', $uri)->orderBy('ordering', 'desc')->take(6)->get();
+        }
 
+        $contact= PostTypeModel::where(['id' => '9'])->first();
+        $faq= PostTypeModel::where(['id' => '6'])->first();
+        $infos= PostTypeModel::where(['id' => '10'])->first();
+        $info_post = collect();
+        if ($infos) {
+            $info_post = $infos->posts->take(7);
+        }
+        // dd($data,$full_board_services);
+
+        $visiter = $data->visiter + 1;
+        $data->visiter = $visiter;
+        $data->save();
+
+        return view('themes.default.tripdetail', compact('data', 'banners', 'destination','fullBoardIncludes', 'fullBoardExcludes', 'baseCampIncludes', 'baseCampExcludes', 'full_board_services', 'base_camp_services', 'highlights', 'milestones', 'similar_trips', 'schedules', 'faqs', 'photo_videos', 'multi_itinerary', 'past_trips', 'contact', 'faq', 'infos', 'info_post'));
 
 
         $cost_excludes = CostExcludesModel::where('trip_detail_id', $data->id)->orderBy('ordering', 'asc')->get();
@@ -410,22 +434,9 @@ class FrontpageController extends Controller
         $videos = TripGearModel::where('trip_detail_id', $data->id)->where('video', '!=', 'NULL')->orderBy('ordering', 'asc')->get();
         $trip_review = TripReview::where('trip_id', $data->id)->where('status', 1)->get();
         $banner = TripBanner::where('trip_detail_id', $data->id)->orderBy('ordering', 'asc')->get();
-        $visiter = $data->visiter + 1;
-        $data->visiter = $visiter;
-        $data->save();
-
-        $similar_tripsId = $data->relatedtrips()->pluck('related_trip_id');
-        if ($similar_tripsId->isNotEmpty()) {
-            $similar_trips = TripModel::whereIn('id', $similar_tripsId)->take(6)->get();
-        } else {
-            $similar_trips = TripModel::where('uri', '!=', $uri)->orderBy('ordering', 'desc')->take(6)->get();
-        }
         $activity = TripModel::find($data->id)->activities()->first();
-        $setting = SettingModel::where('id', 1)->first();
         $reviews = TripReview::where('status', 1)->where('trip_id', $data->id)->get();
-
-        // dd($data,$multi_itinerary);
-        return view('themes.default.tripdetail', compact('data', 'fullBoardIncludes', 'fullBoardExcludes', 'baseCampIncludes', 'baseCampExcludes', 'full_board_services', 'base_camp_services', 'highlights', 'milestones', 'similar_trips', 'schedules', 'faqs', 'photo_videos', 'multi_itinerary', 'past_trips'));
+        
     }
 
     public function past_trip($trip_uri, $uri)
