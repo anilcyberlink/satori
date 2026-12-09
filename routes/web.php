@@ -47,6 +47,7 @@ Route::get('blogs', 'FrontendControllers\FrontpageController@blog_page')->name('
 Route::get('blog/{uri}', 'FrontendControllers\FrontpageController@blog_detail')->name('page.blogdetail');
 Route::get('page/{uri}', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype_detail');
 Route::get('page/{parentUri}/{uri}', 'FrontendControllers\FrontpageController@pagedetail')->name('page.pagedetail');
+Route::get('gallery', 'FrontendControllers\FrontpageController@gallery_list')->name('page.gallery');
 
 // Booking 
 Route::get('customize-trip', 'FrontendControllers\FrontpageController@customize_trip')->name('customize-trip');

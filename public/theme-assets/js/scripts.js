@@ -3426,6 +3426,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
   const printButton = document.getElementById("print-package-page");
+  const downloadPdfButton = document.getElementById("download-package-pdf");
 
   function updatePrintData() {
     const packageTitle = document.getElementById("package-title");
@@ -3451,6 +3452,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (printButton) {
     printButton.addEventListener("click", function () {
+      updatePrintData();
+      window.print();
+    });
+  }
+  if (downloadPdfButton) {
+    downloadPdfButton.addEventListener("click", function () {
       updatePrintData();
       window.print();
     });
