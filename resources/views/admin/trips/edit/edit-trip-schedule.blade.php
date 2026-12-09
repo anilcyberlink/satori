@@ -56,12 +56,12 @@
                             </div>
                             <div class="col-md-3">
                                 <label>Price After Discount</label>
-                                <input type="number" name="schedule_disprice[]" value="{{ $row->price }}"
+                                <input type="number" name="schedule_disprice[]" value="{{ $row->discount_price }}"
                                     class="form-control" min="1" placeholder="" />
                             </div>
                             <div class="col-md-2">
                                 <label>Total Seats</label>
-                                <input type="number" name="schedule_seats[]" value="{{ $row->price }}"
+                                <input type="number" name="schedule_seats[]" value="{{ $row->seats }}"
                                     class="form-control" min="1" placeholder="" />
                             </div>
                         </div>

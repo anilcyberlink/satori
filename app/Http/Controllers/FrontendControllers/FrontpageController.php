@@ -14,6 +14,7 @@ use App\Mail\AdminInquiryMail;
 use App\Models\Team\TeamModel;
 use App\Models\Posts\PostModel;
 use App\Models\Travels\TripModel;
+use App\Models\Travels\PastTripModel;
 use App\Models\Travels\TripBanner;
 use App\Models\Banners\BannerModel;
 use App\Models\Posts\PostTypeModel;
@@ -337,6 +338,28 @@ class FrontpageController extends Controller
         $photo_videos = TripGearModel::where('trip_detail_id', $data->id)->orderBy('ordering', 'asc')->get();
         $full_board_services = $data->fullBoardService()->first();
         $base_camp_services = $data->baseCampService()->first();
+        // only for conditining start
+        $hasFullBoardService = $full_board_services && (
+            !empty(trim($full_board_services->price_1 ?? '')) ||
+            !empty(trim($full_board_services->price_2 ?? '')) ||
+            !empty(trim(strip_tags($full_board_services->description ?? '')))
+        );
+
+        $hasBaseCampService = $base_camp_services && (
+            !empty(trim($base_camp_services->price_1 ?? '')) ||
+            !empty(trim($base_camp_services->price_2 ?? '')) ||
+            !empty(trim(strip_tags($base_camp_services->description ?? '')))
+        );
+
+        $hasFullBoardDetails = $fullBoardIncludes->isNotEmpty() || $fullBoardExcludes->isNotEmpty();
+        $hasBaseCampDetails = $baseCampIncludes->isNotEmpty() || $baseCampExcludes->isNotEmpty();
+
+        $hasFullBoardData = $hasFullBoardService || $hasFullBoardDetails;
+        $hasBaseCampData = $hasBaseCampService || $hasBaseCampDetails;
+
+        $hasPackageOptions = $hasFullBoardData || $hasBaseCampData;
+        // only for conditining till here
+
         $past_trips = $data->pastTrips()->get();
         $multi_itinerary = $data->multiItineraries()
             ->where('itinerary_status', 1)
@@ -426,7 +449,7 @@ class FrontpageController extends Controller
         $data->visiter = $visiter;
         $data->save();
 
-        return view('themes.default.tripdetail', compact('data', 'banners', 'destination','fullBoardIncludes', 'fullBoardExcludes', 'baseCampIncludes', 'baseCampExcludes', 'full_board_services', 'base_camp_services', 'highlights', 'milestones', 'similar_trips', 'schedules', 'faqs', 'photo_videos', 'multi_itinerary', 'past_trips', 'contact', 'faq', 'infos', 'info_post'));
+        return view('themes.default.tripdetail', compact('data', 'banners', 'destination','fullBoardIncludes', 'fullBoardExcludes', 'baseCampIncludes', 'baseCampExcludes', 'full_board_services', 'base_camp_services', 'hasPackageOptions', 'hasFullBoardData', 'hasBaseCampData','highlights', 'milestones', 'similar_trips', 'schedules', 'faqs', 'photo_videos', 'multi_itinerary', 'past_trips', 'contact', 'faq', 'infos', 'info_post'));
 
 
         $cost_excludes = CostExcludesModel::where('trip_detail_id', $data->id)->orderBy('ordering', 'asc')->get();
@@ -438,6 +461,73 @@ class FrontpageController extends Controller
         $reviews = TripReview::where('status', 1)->where('trip_id', $data->id)->get();
         
     }
+
+
+
+    public function gallery_list(Request $request)
+    {
+        $tab = $request->query('tab', 'recent');
+        $sort = $request->query('sort', 'ordering_asc');
+        $search = $request->query('search');
+
+        $query = PastTripModel::with(['trip.destination'])
+            ->where('status', 1)
+            ->whereHas('trip');
+
+        // CATEGORY FILTER
+        if ($tab === 'expedition') {
+            $query->whereHas('trip.activities', function ($q) {
+                $q->where('activity_parent', 'expedition')
+                    ->where('status', 1);
+            });
+        } elseif ($tab === 'trekking') {
+            $query->whereHas('trip.activities', function ($q) {
+                $q->where('activity_parent', 'trekking')
+                    ->where('status', 1);
+            });
+        } elseif ($tab === 'destination') {
+            $query->whereHas('trip.destination');
+        }
+
+        // SEARCH
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'LIKE', "%{$search}%")
+                    ->orWhere('sub_title', 'LIKE', "%{$search}%");
+            });
+        }
+
+        // SORT
+        switch ($sort) {
+            case 'ordering_desc':
+                $query->orderBy('ordering', 'desc');
+                break;
+
+            case 'title_asc':
+                $query->orderBy('title', 'asc');
+                break;
+
+            case 'title_desc':
+                $query->orderBy('title', 'desc');
+                break;
+
+            case 'ordering_asc':
+            default:
+                $query->orderBy('ordering', 'asc');
+                break;
+        }
+
+        $past_trips = $query->paginate(1)->withQueryString();
+
+        return view('themes.default.past-gallery', compact(
+            'past_trips',
+            'tab',
+            'sort',
+            'search'
+        ));
+    }
+
+
 
     public function past_trip($trip_uri, $uri)
     {
