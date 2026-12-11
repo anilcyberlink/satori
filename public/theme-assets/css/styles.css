@@ -2576,4 +2576,406 @@ a.svg-link path[fill]:not([fill="none"]) {
   margin-bottom: 0;
 }
 
+/* CONTACT GOOGLE MAP */
+.contact-map {
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .contact-map {
+    height: 350px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .contact-map {
+    height: 280px;
+  }
+}
 /* till here */
+/* =========================================================
+  CUSTOMIZE YOUR TRIP - BOOK YOUR TRIP DESIGN SYSTEM
+  Typography and responsive controls are intentionally
+  aligned with the Book Your Trip page.
+  ========================================================= */
+#custom-trip-page {
+  color: #343434;
+}
+
+#custom-trip-page,
+#custom-trip-page * {
+  box-sizing: border-box;
+}
+
+/* Page/form header */
+#custom-trip-page>header {
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #D9D9D9;
+  border-bottom: 1px solid #D9D9D9;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  align-items: center;
+  gap: 1rem;
+}
+
+#custom-trip-page>header>div {
+  min-width: 0;
+}
+
+#custom-trip-page>header span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+#custom-trip-page>header h1 {
+  margin-top: 0.2rem;
+  font-size: 29px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: var(--figma-navy, #0f2b46);
+}
+
+#custom-trip-page>header p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+/* Main form container */
+#custom-trip-page #formContainer {
+  width: 100%;
+  padding: 1.25rem;
+  border: 1px solid #D9D9D9;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+#custom-trip-page #tripForm {
+  width: 100%;
+}
+
+/* Individual sections */
+#custom-trip-page #tripForm>section {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+#custom-trip-page #tripForm>section>div:first-child {
+  min-width: 0;
+  gap: 1rem;
+  padding-bottom: 0.625rem;
+  margin-bottom: 0.875rem;
+}
+
+#custom-trip-page #tripForm>section>div:first-child h2 {
+  min-width: 0;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--figma-navy, #0f2b46);
+  gap: 0.5rem;
+}
+
+#custom-trip-page #tripForm>section>div:first-child h2>span {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+#custom-trip-page #tripForm>section>div:first-child>span {
+  flex: 0 0 auto;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+/* Radio/checkbox option groups */
+#custom-trip-page #tripForm label {
+  min-width: 0;
+}
+
+#custom-trip-page #tripForm>section label:not([for]) {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+#custom-trip-page #tripForm>section label:not([for]) span,
+#custom-trip-page #tripForm>section label:not([for]) {
+  overflow-wrap: anywhere;
+}
+
+/* after: one rule */
+#custom-trip-page #tripForm input[type="radio"],
+#custom-trip-page #tripForm input[type="checkbox"] {
+  flex: 0 0 auto;
+  accent-color: var(--teal-brand, #138f92);
+  scroll-margin-top: 160px;
+}
+
+/* Text fields, selects and textareas */
+#custom-trip-page #tripForm input[type="text"],
+#custom-trip-page #tripForm input[type="email"],
+#custom-trip-page #tripForm input[type="tel"],
+#custom-trip-page #tripForm input[type="date"],
+#custom-trip-page #tripForm select,
+#custom-trip-page #tripForm textarea {
+  width: 100%;
+  max-width: 100%;
+  border-color: #D9D9D9;
+  border-radius: 2px;
+  background: #fff;
+  color: #000;
+  font-size: 16px;
+  line-height: 1.5;
+  scroll-margin-top: 160px
+}
+
+#custom-trip-page #tripForm input[type="text"],
+#custom-trip-page #tripForm input[type="email"],
+#custom-trip-page #tripForm input[type="tel"],
+#custom-trip-page #tripForm input[type="date"],
+#custom-trip-page #tripForm select {
+  min-height: 40px;
+  padding: 0.5rem 0.75rem;
+}
+
+#custom-trip-page #tripForm textarea {
+  min-height: 100px;
+  padding: 0.625rem 0.75rem;
+  resize: vertical;
+}
+
+#custom-trip-page #tripForm input::placeholder,
+#custom-trip-page #tripForm textarea::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+#custom-trip-page #tripForm input:focus,
+#custom-trip-page #tripForm select:focus,
+#custom-trip-page #tripForm textarea:focus {
+  outline: none;
+  border-color: var(--teal-brand, #138f92);
+  box-shadow: 0 0 0 2px rgba(19, 143, 146, 0.10);
+}
+
+/* Field labels used inside Preferences and contact fields */
+#custom-trip-page #tripForm label.block {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #343434;
+}
+
+#custom-trip-page #tripForm label.block.text-\[11px\] {
+  font-size: 16px;
+}
+
+/* Small supporting text remains smaller than form text */
+#custom-trip-page #tripForm .text-\[10px\],
+#custom-trip-page #tripForm .text-\[11px\] {
+  font-size: 14px;
+}
+
+/* Flexible-duration chips */
+#custom-trip-page #tripForm #timingFlexibleWrapper label {
+  font-size: 15px;
+  line-height: 1.35;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Traveler stepper */
+#custom-trip-page #stepperContainer {
+  width: 100%;
+  max-width: 420px;
+  padding: 0.75rem;
+  border-color: #D9D9D9;
+  border-radius: 4px;
+}
+
+#custom-trip-page #stepperContainer span,
+#custom-trip-page #stepperContainer label {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+#custom-trip-page #stepperContainer button {
+  flex: 0 0 auto;
+}
+
+/* Contact fields */
+#custom-trip-page #tripForm [id="fullName"],
+#custom-trip-page #tripForm [id="emailAddress"],
+#custom-trip-page #tripForm [id="phoneWhatsApp"],
+#custom-trip-page #tripForm [id="country"] {
+  min-height: 40px;
+}
+
+/* Captcha/error text */
+#custom-trip-page #captchaError {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Submit button */
+#custom-trip-page #submitBtn {
+  min-height: 44px;
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border-radius: 2px;
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Confirmation state */
+#custom-trip-page #confirmationContainer {
+  width: 100%;
+  border-radius: 5px;
+}
+
+#custom-trip-page #confirmationContainer h2 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+#custom-trip-page #confirmationContainer p,
+#custom-trip-page #confirmationContainer>div:nth-child(2) {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+#custom-trip-page #confirmationContainer h3 {
+  font-size: 14px;
+}
+
+/* Avoid horizontal overflow from long option labels */
+#custom-trip-page .truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  #custom-trip-page {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  #custom-trip-page>header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  #custom-trip-page>header h1 {
+    font-size: 24px;
+  }
+
+  #custom-trip-page>header p {
+    display: block;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  #custom-trip-page #formContainer {
+    padding: 0.875rem;
+  }
+
+  #custom-trip-page #tripForm>section {
+    padding: 0.875rem;
+  }
+
+  #custom-trip-page #tripForm>section>div:first-child {
+    align-items: flex-start;
+  }
+
+  #custom-trip-page #tripForm>section>div:first-child h2 {
+    font-size: 17px;
+  }
+
+  #custom-trip-page #tripForm>section>div:first-child>span {
+    font-size: 13px;
+  }
+
+  #custom-trip-page #tripForm>section label:not([for]) {
+    font-size: 15px;
+  }
+
+  #custom-trip-page #tripForm input[type="text"],
+  #custom-trip-page #tripForm input[type="email"],
+  #custom-trip-page #tripForm input[type="tel"],
+  #custom-trip-page #tripForm input[type="date"],
+  #custom-trip-page #tripForm select,
+  #custom-trip-page #tripForm textarea {
+    font-size: 16px;
+  }
+
+  #custom-trip-page #tripForm>section:first-of-type .grid,
+  #custom-trip-page #tripForm>section:nth-of-type(4) .grid {
+    grid-template-columns: 1fr;
+  }
+
+  #custom-trip-page #tripForm>section:nth-of-type(2) .grid,
+  #custom-trip-page #tripForm>section:nth-of-type(5) .grid,
+  #custom-trip-page #tripForm>section:nth-of-type(6) .grid {
+    grid-template-columns: 1fr;
+  }
+
+  #custom-trip-page #tripForm>section:nth-of-type(6) .grid.grid-cols-1.sm\:grid-cols-3 {
+    grid-template-columns: 1fr;
+  }
+
+  #custom-trip-page #stepperContainer {
+    max-width: none;
+  }
+
+  #custom-trip-page #timingExactWrapper {
+    grid-template-columns: 1fr;
+  }
+
+  #custom-trip-page #submitBtn {
+    min-height: 46px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  #custom-trip-page #formContainer {
+    padding: 1.125rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  #custom-trip-page #formContainer {
+    padding: 1.5rem;
+  }
+}
