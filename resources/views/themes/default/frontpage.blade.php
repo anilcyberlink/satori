@@ -2087,76 +2087,78 @@
             <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
             </svg>`;
 
-        reviewDetailsButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const reviewer = button.dataset.reviewer;
-                const reviewerImage = button.dataset.reviewerImage;
-                const rating = Number(button.dataset.rating);
-                const platform = button.dataset.platform;
-                const date = button.dataset.date;
-                const review = button.dataset.review;
-                document.getElementById('modalReviewer').textContent = reviewer;
-                document.getElementById('modalReviewerImage').src = reviewerImage;
-                document.getElementById('modalReviewerImage').alt = reviewer;
-                document.getElementById('modalPlatform').textContent = platform;
-                document.getElementById('modalDate').textContent = date;
-                document.getElementById('modalReview').textContent = review;
-                const ratingContainer = document.getElementById('modalRating');
-                ratingContainer.innerHTML = '';
-                for (let i = 0; i < 5; i++) {
-                    const star = document.createElement('i');
-                    star.className = i < rating ? 'fa-solid fa-star' : 'fa-regular fa-star';
-                    ratingContainer.appendChild(star);
-                }
-                const platformLogo = document.getElementById('modalPlatformLogo');
-                if (platform.toLowerCase() === 'google') {
-                    platformLogo.innerHTML = googleLogo;
-                } else {
-                    platformLogo.innerHTML =
-                        `
+        if (reviewModal && closeReviewModal && !document.getElementById('reviewModalSwiper')) {
+            reviewDetailsButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const reviewer = button.dataset.reviewer;
+                    const reviewerImage = button.dataset.reviewerImage;
+                    const rating = Number(button.dataset.rating);
+                    const platform = button.dataset.platform;
+                    const date = button.dataset.date;
+                    const review = button.dataset.review;
+                    document.getElementById('modalReviewer').textContent = reviewer;
+                    document.getElementById('modalReviewerImage').src = reviewerImage;
+                    document.getElementById('modalReviewerImage').alt = reviewer;
+                    document.getElementById('modalPlatform').textContent = platform;
+                    document.getElementById('modalDate').textContent = date;
+                    document.getElementById('modalReview').textContent = review;
+                    const ratingContainer = document.getElementById('modalRating');
+                    ratingContainer.innerHTML = '';
+                    for (let i = 0; i < 5; i++) {
+                        const star = document.createElement('i');
+                        star.className = i < rating ? 'fa-solid fa-star' : 'fa-regular fa-star';
+                        ratingContainer.appendChild(star);
+                    }
+                    const platformLogo = document.getElementById('modalPlatformLogo');
+                    if (platform.toLowerCase() === 'google') {
+                        platformLogo.innerHTML = googleLogo;
+                    } else {
+                        platformLogo.innerHTML =
+                            `
                 <img src="./assets/img/logo/icon-trip-advisor.webp" alt="TripAdvisor" class="h-8 w-auto object-contain">`;
-                }
-                const imagesContainer = document.getElementById('modalReviewImages');
-                imagesContainer.innerHTML = '';
-                let images = [];
-                try {
-                    images = JSON.parse(button.dataset.images || '[]');
-                } catch (error) {
-                    images = [];
-                }
-                images.forEach((image, index) => {
-                    const imageWrapper = document.createElement('div');
-                    imageWrapper.className =
-                        'group relative aspect-[4/3] overflow-hidden rounded-lg bg-slate-100';
-                    imageWrapper.innerHTML =
-                        `
+                    }
+                    const imagesContainer = document.getElementById('modalReviewImages');
+                    imagesContainer.innerHTML = '';
+                    let images = [];
+                    try {
+                        images = JSON.parse(button.dataset.images || '[]');
+                    } catch (error) {
+                        images = [];
+                    }
+                    images.forEach((image, index) => {
+                        const imageWrapper = document.createElement('div');
+                        imageWrapper.className =
+                            'group relative aspect-[4/3] overflow-hidden rounded-lg bg-slate-100';
+                        imageWrapper.innerHTML =
+                            `
                 <img src="${image}"  alt="Review image ${index + 1}"  loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">`;
-                    imagesContainer.appendChild(imageWrapper);
+                        imagesContainer.appendChild(imageWrapper);
+                    });
+                    reviewModal.classList.remove('hidden');
+                    reviewModal.classList.add('flex');
+                    document.body.classList.add('overflow-hidden');
                 });
-                reviewModal.classList.remove('hidden');
-                reviewModal.classList.add('flex');
-                document.body.classList.add('overflow-hidden');
             });
-        });
 
-        function closeReviewDetails() {
-            reviewModal.classList.add('hidden');
-            reviewModal.classList.remove('flex');
-            document.body.classList.remove('overflow-hidden');
+            function closeReviewDetails() {
+                reviewModal.classList.add('hidden');
+                reviewModal.classList.remove('flex');
+                document.body.classList.remove('overflow-hidden');
+            }
+
+            closeReviewModal.addEventListener('click', closeReviewDetails);
+            reviewModal.addEventListener('click', event => {
+                if (event.target === reviewModal) {
+                    closeReviewDetails();
+                }
+            });
+
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    closeReviewDetails();
+                }
+            });
         }
-
-        closeReviewModal.addEventListener('click', closeReviewDetails);
-        reviewModal.addEventListener('click', event => {
-            if (event.target === reviewModal) {
-                closeReviewDetails();
-            }
-        });
-
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape') {
-                closeReviewDetails();
-            }
-        });
     </script>
 
 @stop
