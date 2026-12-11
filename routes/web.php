@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminControllers\Banners\MultiBannerController;
 
+
 Route::get('/sitemap.xml', 'FrontendControllers\FrontpageController@sitemap');
 /************************** Sangam Routes Starts *********************************/
 Route::get('/himalayan/payment/verify/{data}', [HBLController::class, 'payment_verify'])->name('himalayan.payment.verify');

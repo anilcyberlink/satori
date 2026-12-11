@@ -31,12 +31,8 @@
                             <td>{{ $data->country ?? '-' }}</td>
                         </tr>
                         <tr>
-                            <td>Subject / Title</td>
+                            <td>Prefered Contact Method</td>
                             <td>{{ $data->title ?? '-' }}</td>
-                        </tr>
-                        <tr>
-                            <td>Trip</td>
-                            <td>{{ $data->trip ?? '-' }}</td>
                         </tr>
                         <tr>
                             <td>Message</td>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\FrontendControllers;
 use App\Models\Team\TeamCategory;
 use App\Mail\BookTrip;
 use App\Mail\AdminCustomizeTrip;
+use App\Mail\AdminContactMail;
 use App\Mail\UserCustomizeTrip;
 use App\Model\Subscriber;
 use App\Model\TripReview;
@@ -633,37 +634,33 @@ class FrontpageController extends Controller
 
     public function contact_us(Request $request)
     {
-        // dd('dfhvjdfv');
         $g_recaptcha_response = $request->input('g_recaptcha_response');
         $result = $this->getCaptcha($g_recaptcha_response);
         if ($result->success == true) {
             $request->validate([
-                'full_name' => 'required',
-                'email' => 'required|email',
-                'number' => 'required',
-                'country' => 'required',
-                'comments' => 'nullable|string',
+                'full_name' => 'required|string|max:255',
+                'email' => 'required|email|max:255',
+                'country' => 'required|string|max:100',
+                'phone' => 'required|string|max:20',
+                'question' => 'required|string|max:5000',
+                'preferred_contact_method' => 'required|in:WhatsApp,Viber,Phone Call,Email',
             ]);
 
-            if ($request->isMethod('post')) {
-                // dd($request->all());
-                $create = Contact::create([
-                    'full_name' => $request->full_name,
-                    'email' => $request->email,
-                    'number' => $request->number,
-                    'country' => $request->country,
-                    'message' => $request->comments,
-                ]);
-                $setting = SettingModel::where('id', 1)->first();
-                // return new AdminContactMail($request->all());
-                // Mail::to('')->send(new AdminContactMail($request->all()));
+            $contact = Contact::create([
+                'full_name' => $request->full_name,
+                'email' => $request->email,
+                'number' => $request->phone,
+                'country' => $request->country,
+                'message' => $request->question,
+                'title' => $request->preferred_contact_method,
+            ]);
+            $setting = SettingModel::where('id', 1)->first();
 
-                $name = $request->full_name;
-                $heading = 'Thank You for Reaching Out!';
-                $information = "We’ve received your message and truly appreciate you getting in touch with us. Our team will review your inquiry and respond as soon as possible. We look forward to assisting you.";
+            // return new AdminContactMail($contact);
+            // Mail::to($setting->email_primary)->send(new AdminContactMail($contact));
 
-                return view('themes.default.booking-success', compact('information', 'heading', 'name'));
-            }
+            return back()->with('success', 'Your message has been sent successfully. Thank you for contacting us!');
+            
         } else {
             return back()->with([
                 'error' => true,
