@@ -1417,21 +1417,14 @@
                     <p class="text-[17px] md:text-[17px] text-black font-normal">
                         Real Experience With Real Adventures
                     </p>
-                    <div
-                        class="mt-8 inline-flex flex-nowrap items-center justify-center gap-1 rounded-full p-1.5 text-sm font-semibold uppercase sm:gap-1.5 sm:text-sm md:text-sm lg:text-[16px]">
-                        <button type="button"
-                            class="experience-tab shrink-0 whitespace-nowrap bg-slate-200 px-2.5 py-2 sm:px-4 sm:py-2.5 md:px-5 md:py-2.5 lg:px-6 lg:py-3 active"
-                            data-tab="experience">
+                    <div class="mt-8 inline-flex max-w-full flex-nowrap items-center justify-center gap-1 rounded-full p-1 text-[11px] font-semibold uppercase sm:gap-1.5 sm:p-1.5 sm:text-sm md:text-sm lg:text-[16px]">
+                        <button type="button" class="experience-tab shrink-0 whitespace-nowrap bg-slate-200 px-2 py-1.5 sm:px-4 sm:py-2.5 md:px-5 md:py-2.5 lg:px-6 lg:py-3 active" data-tab="experience">
                             SATORI EXPERIENCE
                         </button>
-                        <button type="button"
-                            class="experience-tab shrink-0 whitespace-nowrap bg-slate-200 px-2.5 py-2 sm:px-4 sm:py-2.5 md:px-5 md:py-2.5 lg:px-6 lg:py-3"
-                            data-tab="diaries">
+                        <button type="button" class="experience-tab shrink-0 whitespace-nowrap bg-slate-200 px-2 py-1.5 sm:px-4 sm:py-2.5 md:px-5 md:py-2.5 lg:px-6 lg:py-3" data-tab="diaries">
                             SUMMIT DIARIES
                         </button>
-                        <button type="button"
-                            class="experience-tab shrink-0 whitespace-nowrap bg-slate-200 px-2.5 py-2 sm:px-4 sm:py-2.5 md:px-5 md:py-2.5 lg:px-6 lg:py-3"
-                            data-tab="gallery">
+                        <button type="button" class="experience-tab shrink-0 whitespace-nowrap bg-slate-200 px-2 py-1.5 sm:px-4 sm:py-2.5 md:px-5 md:py-2.5 lg:px-6 lg:py-3" data-tab="gallery">
                             GALLERY
                         </button>
                     </div>

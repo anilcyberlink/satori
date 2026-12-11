@@ -1114,8 +1114,14 @@ body.modal-open {
 /* Mobile tab adjustment */
 @media (max-width: 640px) {
   .experience-tab {
-    padding: 8px 12px;
-    font-size: 14px;
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 360px) {
+  .experience-tab {
+    padding: 5px 7px;
+    font-size: 10px;
   }
 }
 /* SATORI SUMMITS EVENTS - SWIPER */

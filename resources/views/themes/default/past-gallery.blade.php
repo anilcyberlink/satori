@@ -60,7 +60,7 @@
                             data-gallery-type="videos" role="tab" aria-selected="false">VIDEOS</button>
                         <!-- PAST TRIPS -->
                         <button type="button"
-                            class="gallery-main-tab shrink-0 rounded-full bg-[var(--primary-dark)] px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-[var(--primary-dark)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#dce9f2] hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30 sm:px-6 sm:py-3 sm:text-base"
+                            class="gallery-main-tab shrink-0 rounded-full bg-[var(--primary-dark)] px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-[var(--primary-dark)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#dce9f2] hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30 sm:px-6 sm:py-3 sm:text-base hidden"
                             data-gallery-type="past-trips" role="tab" aria-selected="false">PAST TRIPS</button>
                     </div>
 
@@ -111,7 +111,12 @@
                 <div id="gallery-grid"
                     class="mt-7 grid grid-cols-1 gap-[10px] sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-[232px]">
                     <!-- PHOTO 01 -->
-                    <article data-gallery-album="everest-2023"
+                    {{-- <article data-gallery-album="everest-2023"
+                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-lg bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-1 lg:row-start-1"
+                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-15"
+                        data-gallery-title="MT EVEREST EXPEDITION 2023"
+                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2023"> --}}
+                    <article data-gallery-album="everest-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-lg bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-1 lg:row-start-1"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-15"
                         data-gallery-title="MT EVEREST EXPEDITION 2023"
@@ -129,7 +134,12 @@
                         </a>
                     </article>
                     <!-- PHOTO 02 -->
-                    <article data-gallery-album="annapurna-2023"
+                    {{-- <article data-gallery-album="annapurna-2023"
+                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-2 lg:row-start-1"
+                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-14"
+                        data-gallery-title="MT EVEREST EXPEDITION 2024"
+                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2024"> --}}
+                    <article data-gallery-album="annapurna-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-2 lg:row-start-1"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-14"
                         data-gallery-title="MT EVEREST EXPEDITION 2024"
@@ -147,7 +157,12 @@
                         </a>
                     </article>
                     <!-- PHOTO 03 -->
-                    <article data-gallery-album="manaslu-expedition"
+                    {{-- <article data-gallery-album="manaslu-expedition"
+                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-1"
+                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-13"
+                        data-gallery-title="MT LANGTANG EXPEDITION 2023"
+                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2023"> --}}
+                    <article data-gallery-album="manaslu-expedition" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-1"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-13"
                         data-gallery-title="MT LANGTANG EXPEDITION 2023"
@@ -165,7 +180,12 @@
                         </a>
                     </article>
                     <!-- PHOTO 04 - LONG CARD -->
-                    <article data-gallery-album="manaslu-expedition"
+                    {{-- <article data-gallery-album="manaslu-expedition"
+                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-1 lg:row-start-2 lg:row-span-2 lg:h-[474px]"
+                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-12"
+                        data-gallery-title="MT MANASLU EXPEDITION 2023"
+                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2023"> --}}
+                    <article data-gallery-album="manaslu-expedition" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-1 lg:row-start-2 lg:row-span-2 lg:h-[474px]"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-12"
                         data-gallery-title="MT MANASLU EXPEDITION 2023"
@@ -183,7 +203,12 @@
                         </a>
                     </article>
                     <!-- PHOTO 05 -->
-                    <article data-gallery-album="annapurna-2023"
+                    {{-- <article data-gallery-album="annapurna-2023"
+                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-2 lg:row-start-2"
+                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-11"
+                        data-gallery-title="MT EVEREST EXPEDITION 2023"
+                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2023"> --}}
+                    <article data-gallery-album="annapurna-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-2 lg:row-start-2"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-11"
                         data-gallery-title="MT EVEREST EXPEDITION 2023"
@@ -201,7 +226,12 @@
                         </a>
                     </article>
                     <!-- PHOTO 06 -->
-                    <article data-gallery-album="everest-2023"
+                    {{-- <article data-gallery-album="everest-2023"
+                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-2"
+                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-10"
+                        data-gallery-title="MT EVEREST EXPEDITION 2023"
+                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2023"> --}}
+                    <article data-gallery-album="everest-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-2"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-10"
                         data-gallery-title="MT EVEREST EXPEDITION 2023"
@@ -219,7 +249,12 @@
                         </a>
                     </article>
                     <!-- PHOTO 07 -->
-                    <article data-gallery-album="everest-2023"
+                    {{-- <article data-gallery-album="everest-2023"
+                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-2 lg:row-start-3"
+                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-09"
+                        data-gallery-title="MT MANASLU EXPEDITION 2023"
+                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2023"> --}}
+                    <article data-gallery-album="everest-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-2 lg:row-start-3"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-09"
                         data-gallery-title="MT MANASLU EXPEDITION 2023"
@@ -237,7 +272,12 @@
                         </a>
                     </article>
                     <!-- PHOTO 08 -->
-                    <article data-gallery-album="everest-2023"
+                    {{-- <article data-gallery-album="everest-2023"
+                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-3"
+                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-08"
+                        data-gallery-title="MT MANASLU EXPEDITION 2023"
+                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2023"> --}}
+                    <article data-gallery-album="everest-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-3"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-08"
                         data-gallery-title="MT MANASLU EXPEDITION 2023"
@@ -255,7 +295,12 @@
                         </a>
                     </article>
                     <!-- PHOTO 09 -->
-                    <article data-gallery-album="everest-2023"
+                    {{-- <article data-gallery-album="everest-2023"
+                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-1 lg:row-start-4"
+                        data-gallery-type="photos" data-gallery-category="trekking" data-gallery-date="2026-01-07"
+                        data-gallery-title="TREKKING / CULTURAL TOUR"
+                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2026"> --}}
+                    <article data-gallery-album="everest-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-1 lg:row-start-4"
                         data-gallery-type="photos" data-gallery-category="trekking" data-gallery-date="2026-01-07"
                         data-gallery-title="TREKKING / CULTURAL TOUR"
@@ -273,7 +318,12 @@
                         </a>
                     </article>
                     <!-- PHOTO 10 -->
-                    <article data-gallery-album="everest-2023"
+                    {{-- <article data-gallery-album="everest-2023"
+                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-2 lg:row-start-4"
+                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-06"
+                        data-gallery-title="MT ANNAPURNA EXPEDITION 2023"
+                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2023"> --}}
+                    <article data-gallery-album="everest-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-2 lg:row-start-4"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-06"
                         data-gallery-title="MT ANNAPURNA EXPEDITION 2023"
@@ -291,7 +341,12 @@
                         </a>
                     </article>
                     <!-- PHOTO 11 -->
-                    <article data-gallery-album="everest-2023"
+                    {{-- <article data-gallery-album="everest-2023"
+                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-4"
+                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-05"
+                        data-gallery-title="MT EVEREST EXPEDITION 2024"
+                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2024"> --}}
+                    <article data-gallery-album="everest-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-4"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-05"
                         data-gallery-title="MT EVEREST EXPEDITION 2024"
@@ -575,6 +630,7 @@
                 </div>
             </div>
         </div>
+        @include('themes.default.layouts.gallery_image_model')
     </main>
 
 

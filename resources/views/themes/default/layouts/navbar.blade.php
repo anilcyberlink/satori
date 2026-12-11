@@ -1,9 +1,9 @@
 <nav class="bg-white sticky top-0 z-[999]" aria-label="Main Navigation">
     <div class="w-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-10 xl:px-12 2xl:px-16">
-        <div class="flex items-center h-24">
+        <div class="flex items-center justify-between h-24">
             <!-- Brand Logo -->
-            <a href="{{url('/')}}" class="flex items-center group">
-                <img src="{{ asset('theme-assets/img/logo/logo.webp') }}" alt="SATzORI ADVENTURES" loading="lazy" class="h-24 w-auto object-contain">
+            <a href="{{url('/')}}" class="flex items-center group min-w-0">
+                <img src="{{ asset('theme-assets/img/logo/logo.webp') }}" alt="SATzORI ADVENTURES" loading="lazy" class="h-24 w-auto max-w-full object-contain">
             </a>
             <!-- Desktop Navigation Links -->
             <div class="hidden lg:flex items-center gap-1.5 xl:gap-2 text-lg font-medium uppercase tracking-wider text-[var(--text-primary)] flex-1 justify-center">
@@ -364,6 +364,10 @@
                                     {{ $nav->post_type }}
                                 </a>
                             @endforeach
+                            <a href="{{ route('page.gallery') }}" class="mobile-nav-sub-link">
+                                <i class="fa-solid fa-arrow-right"></i>
+                                Gallery
+                            </a>
                             <a href="{{ route('page.blogs') }}" class="mobile-nav-sub-link">
                                 <i class="fa-solid fa-arrow-right"></i>
                                 News & Blogs

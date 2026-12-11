@@ -2,7 +2,7 @@
     <div class="max-w-8xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-2 lg:gap-4">
 
         <!-- LEFT DETAILS -->
-        <div class="w-full lg:w-auto flex flex-nowrap items-center justify-center lg:justify-start gap-2 sm:gap-4 text-slate-300">
+        <div class="w-full lg:w-auto flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-4 text-slate-300">
             <!-- Registration Number -->
             <span class="flex items-center gap-1.5 sm:gap-2 hover:text-sky-300 text-white transition-colors whitespace-nowrap text-xs sm:text-base">
                 <i class="fa-solid fa-circle-user text-sky-400 text-xs sm:text-2xl flex-shrink-0 leading-none"></i>
