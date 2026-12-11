@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminControllers\Banners\MultiBannerController;
 
 Route::get('/sitemap.xml', 'FrontendControllers\FrontpageController@sitemap');
-
 /************************** Sangam Routes Starts *********************************/
 Route::get('/himalayan/payment/verify/{data}', [HBLController::class, 'payment_verify'])->name('himalayan.payment.verify');
 Route::any('/himalayan/success', [HBLController::class, 'success'])->name('himalayan.success');
@@ -191,10 +190,12 @@ Route::middleware(['auth'])->group(function () {
 
 
     Route::get('trip-customize', 'AdminControllers\Inquiry\TripCustomizeController@index')->name('admin.trip.customize');
+    Route::get('trip-customize/{id}', 'AdminControllers\Inquiry\TripCustomizeController@show')->name('admin.trip-customize.show');
+    Route::delete('trip-customize/{id}', 'AdminControllers\Inquiry\TripCustomizeController@destroy')->name('trip-customize.destroy');
+
     Route::get('trip-plan', 'AdminControllers\Inquiry\TripCustomizeController@showplan')->name('admin.trip.plan');
     Route::get('trip-private', 'AdminControllers\Inquiry\TripCustomizeController@showprivate')->name('admin.trip.private');
     Route::get('trip-suggestion', 'AdminControllers\Inquiry\TripCustomizeController@showsuggestion')->name('admin.trip.suggestion');
-    Route::delete('trip-customize/{id}', 'AdminControllers\Inquiry\TripCustomizeController@destroy')->name('trip-customize.destroy');
     Route::delete('trip-suggestion/{id}', 'AdminControllers\Inquiry\TripCustomizeController@destroySuggestion')->name('trip-suggestion.destroy');
 
 

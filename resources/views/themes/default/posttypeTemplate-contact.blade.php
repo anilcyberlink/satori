@@ -4,35 +4,6 @@
 @section('meta_description', $data->meta_description)
 @section('thumbnail', $data->banner)
 @section('content')
-    <style>
-        /* CONTACT GOOGLE MAP */
-        .contact-map {
-            width: 100%;
-            height: 380px;
-            overflow: hidden;
-        }
-
-        .contact-map iframe {
-            display: block;
-            width: 100% !important;
-            height: 100% !important;
-            border: 0;
-        }
-
-        /* Tablet */
-        @media (max-width: 1023px) {
-            .contact-map {
-                height: 350px;
-            }
-        }
-
-        /* Mobile */
-        @media (max-width: 640px) {
-            .contact-map {
-                height: 280px;
-            }
-        }
-    </style>
 
     <main id="main-content" class="satori-contact-page bg-white" aria-label="Contact Satori Adventures">
 
@@ -389,27 +360,7 @@
                                         </div>
                                     </fieldset>
                                 </div>
-                                <!-- CAPTCHA PLACEHOLDER -->
-                                <div class="mt-4">
-                                    <div
-                                        class="flex min-h-[38px] w-fit items-center gap-2 rounded-[2px] border border-slate-200 bg-white px-2.5 py-2">
-                                        <input id="captcha-check" name="captcha_check" type="checkbox" required
-                                            aria-describedby="captcha-error" class="h-3.5 w-3.5 rounded border-slate-300">
-                                        <label for="captcha-check" class="text-[17px] text-black">
-                                            I'm not a robot
-                                        </label>
-                                        <div
-                                            class="ml-2 flex flex-col items-center justify-center border-l border-slate-200 pl-2">
-                                            <i class="fa-solid fa-rotate text-[17px] text-[#4285f4]"
-                                                aria-hidden="true"></i>
-                                            <span class="mt-0.5 text-[15px] text-slate-400">
-                                                reCAPTCHA
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <p id="captcha-error" class="mt-1 hidden text-sm font-medium text-red-600"
-                                        role="alert"></p>
-                                </div>
+                                
                                 <!-- SUBMIT -->
                                 <button type="submit"
                                     class="mt-4 w-full h-10 rounded-[3px] bg-[var(--teal-brand)] hover:bg-[var(--teal-dark)] text-white text-xs sm:text-sm font-bold uppercase tracking-wide transition-all duration-200">

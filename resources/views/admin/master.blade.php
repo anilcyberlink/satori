@@ -339,12 +339,12 @@
                                     <span class="sidebar-title">Trip Inquiries</span>
                                 </a>
                             </li>
-                            {{-- <li class="{{ Request::segment(1) == 'trip-customize' ? 'active' : '' }}">
-                                    <a href="{{ url('trip-customize') }}">
-                                        <span class="fa fa fa-arrows-h"></span>
-                                        <span class="sidebar-title">Trip Customize</span>
-                                    </a>
-                                </li> --}}
+                            <li class="{{ Request::segment(1) == 'trip-customize' ? 'active' : '' }}">
+                                <a href="{{ url('trip-customize') }}">
+                                    <span class="fa fa fa-arrows-h"></span>
+                                    <span class="sidebar-title">Trip Customize</span>
+                                </a>
+                            </li>
                             <li
                                 class="{{ Request::segment(1) == 'admin-plan-trip' || Request::segment(1) == 'admin-trip-planning' ? 'active' : '' }}">
                                 <a href="{{ url('admin-plan-trip') }}">
