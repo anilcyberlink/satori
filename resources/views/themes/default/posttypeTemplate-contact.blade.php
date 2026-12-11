@@ -46,6 +46,15 @@
         <!-- 02. CONTACT CONTENT -->
         <section class="bg-white py-7 sm:py-9 lg:py-10" aria-labelledby="contact-information-title">
             <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+                @if ($errors->any())
+                    <div class="mb-3 rounded border border-rose-200 bg-rose-50 p-3 text-rose-700 text-sm">
+                        <ul class="list-disc pl-5">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 <!-- MAIN GRID -->
                 <div
                     class="grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[380px_minmax(0,1fr)] gap-7 lg:gap-9">
@@ -202,150 +211,186 @@
 
                     <!-- RIGHT COLUMN -->
                     <div class="min-w-0">
-                        <!-- LOCATION -->
-                        <section aria-labelledby="location-title">
-                            <div class="flex items-center gap-2 mb-4">
-                                <span class="w-1.5 h-9 bg-[var(--teal-brand)]" aria-hidden="true"></span>
-                                <h2 id="location-title"
-                                    class="pt-1 text-[var(--text-primary)] text-[28px] sm:text-[30px] font-bold uppercase tracking-tight">
-                                    WE ARE LOCATED HERE
-                                </h2>
-                            </div>
-                            <!-- Map -->
-                            <div class="contact-map overflow-hidden rounded-[4px] border-2 border-slate-200 bg-slate-100">
-                                {!! $setting->google_map !!}
-                            </div>
-                        </section>
 
-                        <!-- SEND US EMAIL -->
-                        <section class="mt-6" aria-labelledby="send-email-title">
-                            <div class="flex items-center gap-2 mb-4">
-                                <span class="w-1.5 h-9 bg-[var(--teal-brand)]" aria-hidden="true"></span>
-                                <h2 id="send-email-title"
-                                    class="pt-1 text-[var(--text-primary)] text-[28px] sm:text-[30px] font-bold uppercase tracking-tight">
-                                    SEND US EMAIL
-                                </h2>
-                            </div>
-                            <!-- CONTACT FORM -->
-                            <form action="{{ route('post.contact') }}" method="POST"
-                                class="rounded-[4px] bg-[#dceef5] p-4 sm:p-5 lg:p-6">
-                                @csrf
-                                <input type="hidden" id="g_recaptcha_response" name="g_recaptcha_response" />
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <!-- FULL NAME -->
-                                    <div>
-                                        <label for="full-name"
-                                            class="block mb-1.5 text-black text-lg sm:text-xl font-medium uppercase">
-                                            FULL NAME
-                                        </label>
-                                        <input id="full-name" name="full_name" type="text" autocomplete="name"
-                                            required aria-describedby="full-name-error"
-                                            class="w-full h-8 px-3 rounded-[4px] border border-white bg-white text-[var(--figma-navy)] text-sm sm:text-[15px] outline-none focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10 transition-all"
-                                            placeholder="Enter your full name">
-                                        <p id="full-name-error" class="mt-1 hidden text-sm font-medium text-red-600"
-                                            role="alert"></p>
+                        @if (session('success'))
+                            <div id="confirmationContainer"
+                                class="bg-white border border-slate-200 rounded-lg shadow-sm p-5 sm:p-8 space-y-4">
+                                <div class="text-center pb-4 border-b border-slate-100">
+                                    <div
+                                        class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-3 font-bold text-xl">
+                                        ✓
                                     </div>
-                                    <!-- EMAIL -->
-                                    <div>
-                                        <label for="email"
-                                            class="block mb-1.5 text-black text-lg sm:text-xl font-medium uppercase">
-                                            EMAIL
-                                        </label>
-                                        <input id="email" name="email" type="email" autocomplete="email"
-                                            required aria-describedby="email-error"
-                                            class="w-full h-8 px-3 rounded-[4px] border border-white bg-white text-[var(--figma-navy)] text-sm sm:text-[15px] outline-none focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10 transition-all"
-                                            placeholder="Enter your email">
-                                        <p id="email-error" class="mt-1 hidden text-sm font-medium text-red-600"
-                                            role="alert"></p>
-                                    </div>
-                                    <!-- COUNTRY -->
-                                    <div>
-                                        <label for="country"
-                                            class="block mb-1.5 text-black text-lg sm:text-xl font-medium uppercase">
-                                            COUNTRY
-                                        </label>
-                                        <select id="country" name="country" autocomplete="country-name"
-                                            aria-describedby="country-error"
-                                            class="w-full h-8 px-3 rounded-[4px] border border-white bg-white text-[var(--figma-navy)] text-sm sm:text-[15px] outline-none focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10 transition-all">
-                                            <option value="">Select your country</option>
-                                            <option value="Nepal">Nepal</option>
-                                            <option value="India">India</option>
-                                            <option value="United States">United States</option>
-                                            <option value="United Kingdom">United Kingdom</option>
-                                            <option value="Australia">Australia</option>
-                                            <option value="Canada">Canada</option>
-                                            <option value="Germany">Germany</option>
-                                        </select>
-                                        <p id="country-error" class="mt-1 hidden text-sm font-medium text-red-600"
-                                            role="alert"></p>
-                                    </div>
-
-                                    <!-- PHONE -->
-                                    <div>
-                                        <label for="phone"
-                                            class="block mb-1.5 text-black text-lg sm:text-xl font-medium uppercase">
-                                            PHONE/Mobile NUMBER
-                                        </label>
-                                        <input id="phone" name="phone" type="tel" autocomplete="tel"
-                                            aria-describedby="phone-error"
-                                            class="w-full h-8 px-3 rounded-[4px] border border-white bg-white text-[var(--figma-navy)] text-sm sm:text-[15px] outline-none focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10 transition-all"
-                                            placeholder="+977">
-                                        <p id="phone-error" class="mt-1 hidden text-sm font-medium text-red-600"
-                                            role="alert"></p>
-                                    </div>
+                                    <h2 class="text-xl font-bold text-slate-900">Message Sent Successfully!</h2>
+                                    <p class="text-sm text-slate-600 mt-2">
+                                        Thank you for contacting {{ $setting->site_name }}. We have received your message
+                                        and our team will get back to you as soon as possible.
+                                    </p>
                                 </div>
-                                <!-- QUESTION -->
-                                <div class="mt-4">
-                                    <label for="question"
-                                        class="block mb-1.5 text-black text-lg sm:text-xl font-medium uppercase">
-                                        QUESTION
-                                    </label>
-                                    <textarea id="question" name="question" rows="3" required aria-describedby="question-error"
-                                        class="w-full px-3 py-2.5 rounded-[4px] border border-white bg-white text-[var(--figma-navy)] text-sm sm:text-[15px] outline-none resize-y focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10 transition-all"
-                                        placeholder="Write your question here..."></textarea>
-                                    <p id="question-error" class="mt-1 hidden text-sm font-medium text-red-600"
-                                        role="alert"></p>
+
+                                <div class="text-center border-t border-slate-100 pt-5">
+                                    <h3 class="text-lg font-bold text-slate-900">{{ $setting->site_name }}</h3>
+                                    <p class="text-sm text-slate-500 mt-2">Need immediate assistance? Feel free to contact
+                                        us.</p>
+                                    <a
+                                        class="inline-block text-sm font-medium text-emerald-700 hover:text-emerald-800 mt-1">
+                                        {{ $setting->email_primary }}
+                                    </a>
                                 </div>
-                                <!-- PREFERRED CONTACT METHOD -->
 
-                                <div class="mt-4">
-                                    <fieldset>
-                                        <legend class="block mb-1.5 text-black text-lg sm:text-xl font-medium uppercase">
-                                            PREFERRED CONTACT METHOD
-                                        </legend>
-                                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                                            <label
-                                                class="inline-flex items-center gap-2 cursor-pointer text-black text-sm sm:text-[15px]">
-                                                <input type="radio" name="preferred_contact_method" value="WhatsApp"
-                                                    class="h-4 w-4 border-slate-300 text-[var(--teal-brand)] focus:ring-[var(--teal-brand)]">
-                                                <span>WhatsApp</span>
-                                            </label>
+                                <div class="flex flex-col items-center pt-2">
+                                    <a href="{{ url()->current() }}"
+                                        class="inline-flex items-center justify-center px-6 py-2.5 bg-slate-900 text-white text-sm font-semibold rounded-lg hover:bg-slate-800 transition-colors">
+                                        Send Another Message
+                                    </a>
+                                    <a href="{{ url('/') }}"
+                                        class="inline-block mt-3 text-sm underline text-slate-500 hover:text-slate-800">
+                                        Back to Homepage
+                                    </a>
+                                </div>
+                            </div>
+                        @else
+                            <!-- LOCATION -->
+                            <section aria-labelledby="location-title">
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span class="w-1.5 h-9 bg-[var(--teal-brand)]" aria-hidden="true"></span>
+                                    <h2 id="location-title"
+                                        class="pt-1 text-[var(--text-primary)] text-[28px] sm:text-[30px] font-bold uppercase tracking-tight">
+                                        WE ARE LOCATED HERE
+                                    </h2>
+                                </div>
+                                <!-- Map -->
+                                <div
+                                    class="contact-map overflow-hidden rounded-[4px] border-2 border-slate-200 bg-slate-100">
+                                    {!! $setting->google_map !!}
+                                </div>
+                            </section>
 
-                                            <label
-                                                class="inline-flex items-center gap-2 cursor-pointer text-black text-sm sm:text-[15px]">
-                                                <input type="radio" name="preferred_contact_method" value="Viber"
-                                                    class="h-4 w-4 border-slate-300 text-[var(--teal-brand)] focus:ring-[var(--teal-brand)]">
-                                                <span>Viber</span>
-                                            </label>
+                            <!-- SEND US EMAIL -->
+                            <section class="mt-6" aria-labelledby="send-email-title">
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span class="w-1.5 h-9 bg-[var(--teal-brand)]" aria-hidden="true"></span>
+                                    <h2 id="send-email-title"
+                                        class="pt-1 text-[var(--text-primary)] text-[28px] sm:text-[30px] font-bold uppercase tracking-tight">
+                                        SEND US EMAIL
+                                    </h2>
+                                </div>
+                                <!-- CONTACT FORM -->
+                                <form action="{{ route('post.contact') }}" method="POST"
+                                    class="rounded-[4px] bg-[#dceef5] p-4 sm:p-5 lg:p-6">
+                                    @csrf
+                                    <input type="hidden" id="g_recaptcha_response" name="g_recaptcha_response" />
 
-                                            <label
-                                                class="inline-flex items-center gap-2 cursor-pointer text-black text-sm sm:text-[15px]">
-                                                <input type="radio" name="preferred_contact_method" value="Phone Call"
-                                                    class="h-4 w-4 border-slate-300 text-[var(--teal-brand)] focus:ring-[var(--teal-brand)]">
-                                                <span>Phone Call</span>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <!-- FULL NAME -->
+                                        <div>
+                                            <label for="full-name"
+                                                class="block mb-1.5 text-black text-lg sm:text-xl font-medium uppercase">
+                                                FULL NAME
                                             </label>
-
-                                            <label
-                                                class="inline-flex items-center gap-2 cursor-pointer text-black text-sm sm:text-[15px]">
-                                                <input type="radio" name="preferred_contact_method" value="Email"
-                                                    class="h-4 w-4 border-slate-300 text-[var(--teal-brand)] focus:ring-[var(--teal-brand)]">
-                                                <span>Email</span>
-                                            </label>
+                                            <input id="full-name" name="full_name" type="text" autocomplete="name"
+                                                required aria-describedby="full-name-error"
+                                                class="w-full h-8 px-3 rounded-[4px] border border-white bg-white text-[var(--figma-navy)] text-sm sm:text-[15px] outline-none focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10 transition-all"
+                                                placeholder="Enter your full name">
+                                            <p id="full-name-error" class="mt-1 hidden text-sm font-medium text-red-600"
+                                                role="alert"></p>
                                         </div>
-                                        <p id="preferred-contact-method-error"
-                                            class="mt-1 hidden text-sm font-medium text-red-600" role="alert"></p>
-                                        <div id="preferred-contact-details" class="mt-3 hidden">
+                                        <!-- EMAIL -->
+                                        <div>
+                                            <label for="email"
+                                                class="block mb-1.5 text-black text-lg sm:text-xl font-medium uppercase">
+                                                EMAIL
+                                            </label>
+                                            <input id="email" name="email" type="email" autocomplete="email"
+                                                required aria-describedby="email-error"
+                                                class="w-full h-8 px-3 rounded-[4px] border border-white bg-white text-[var(--figma-navy)] text-sm sm:text-[15px] outline-none focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10 transition-all"
+                                                placeholder="Enter your email">
+                                            <p id="email-error" class="mt-1 hidden text-sm font-medium text-red-600"
+                                                role="alert"></p>
+                                        </div>
+                                        <!-- COUNTRY -->
+                                        <div>
+                                            <label for="country"
+                                                class="block mb-1.5 text-black text-lg sm:text-xl font-medium uppercase">
+                                                COUNTRY
+                                            </label>
+                                            <select id="country" name="country" required autocomplete="country-name"
+                                                aria-describedby="country-error"
+                                                class="w-full h-8 px-3 rounded-[4px] border border-white bg-white text-[var(--figma-navy)] text-sm sm:text-[15px] outline-none focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10 transition-all">
+                                                @include('themes.default.common.country')
+                                            </select>
+                                            <p id="country-error" class="mt-1 hidden text-sm font-medium text-red-600"
+                                                role="alert"></p>
+                                        </div>
+
+                                        <!-- PHONE -->
+                                        <div>
+                                            <label for="phone"
+                                                class="block mb-1.5 text-black text-lg sm:text-xl font-medium uppercase">
+                                                PHONE/Mobile NUMBER
+                                            </label>
+                                            <input id="phone" name="phone" type="tel" autocomplete="tel"
+                                                aria-describedby="phone-error" required
+                                                class="w-full h-8 px-3 rounded-[4px] border border-white bg-white text-[var(--figma-navy)] text-sm sm:text-[15px] outline-none focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10 transition-all"
+                                                placeholder="Phone Number">
+                                            <p id="phone-error" class="mt-1 hidden text-sm font-medium text-red-600"
+                                                role="alert"></p>
+                                        </div>
+                                    </div>
+                                    <!-- QUESTION -->
+                                    <div class="mt-4">
+                                        <label for="question"
+                                            class="block mb-1.5 text-black text-lg sm:text-xl font-medium uppercase">
+                                            QUESTION
+                                        </label>
+                                        <textarea id="question" name="question" rows="3" required aria-describedby="question-error"
+                                            class="w-full px-3 py-2.5 rounded-[4px] border border-white bg-white text-[var(--figma-navy)] text-sm sm:text-[15px] outline-none resize-y focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10 transition-all"
+                                            placeholder="Write your question here..."></textarea>
+                                        <p id="question-error" class="mt-1 hidden text-sm font-medium text-red-600"
+                                            role="alert"></p>
+                                    </div>
+                                    <!-- PREFERRED CONTACT METHOD -->
+
+                                    <div class="mt-4">
+                                        <fieldset>
+                                            <legend
+                                                class="block mb-1.5 text-black text-lg sm:text-xl font-medium uppercase">
+                                                PREFERRED CONTACT METHOD
+                                            </legend>
+                                            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                                                <label
+                                                    class="inline-flex items-center gap-2 cursor-pointer text-black text-sm sm:text-[15px]">
+                                                    <input type="radio" name="preferred_contact_method"
+                                                        value="WhatsApp"
+                                                        class="h-4 w-4 border-slate-300 text-[var(--teal-brand)] focus:ring-[var(--teal-brand)]"
+                                                        required>
+                                                    <span>WhatsApp</span>
+                                                </label>
+
+                                                <label
+                                                    class="inline-flex items-center gap-2 cursor-pointer text-black text-sm sm:text-[15px]">
+                                                    <input type="radio" name="preferred_contact_method" value="Viber"
+                                                        class="h-4 w-4 border-slate-300 text-[var(--teal-brand)] focus:ring-[var(--teal-brand)]">
+                                                    <span>Viber</span>
+                                                </label>
+
+                                                <label
+                                                    class="inline-flex items-center gap-2 cursor-pointer text-black text-sm sm:text-[15px]">
+                                                    <input type="radio" name="preferred_contact_method"
+                                                        value="Phone Call"
+                                                        class="h-4 w-4 border-slate-300 text-[var(--teal-brand)] focus:ring-[var(--teal-brand)]">
+                                                    <span>Phone Call</span>
+                                                </label>
+
+                                                <label
+                                                    class="inline-flex items-center gap-2 cursor-pointer text-black text-sm sm:text-[15px]">
+                                                    <input type="radio" name="preferred_contact_method" value="Email"
+                                                        class="h-4 w-4 border-slate-300 text-[var(--teal-brand)] focus:ring-[var(--teal-brand)]">
+                                                    <span>Email</span>
+                                                </label>
+                                            </div>
+                                            <p id="preferred-contact-method-error"
+                                                class="mt-1 hidden text-sm font-medium text-red-600" role="alert"></p>
+                                            {{-- <div id="preferred-contact-details" class="mt-3 ">
                                             <label for="preferred-contact-value"
                                                 class="block mb-1.5 text-black text-lg sm:text-xl font-medium uppercase">
                                                 CONTACT DETAILS
@@ -357,17 +402,18 @@
                                                 placeholder="Enter your contact details">
                                             <p id="preferred-contact-value-error"
                                                 class="mt-1 hidden text-sm font-medium text-red-600" role="alert"></p>
-                                        </div>
-                                    </fieldset>
-                                </div>
-                                
-                                <!-- SUBMIT -->
-                                <button type="submit"
-                                    class="mt-4 w-full h-10 rounded-[3px] bg-[var(--teal-brand)] hover:bg-[var(--teal-dark)] text-white text-xs sm:text-sm font-bold uppercase tracking-wide transition-all duration-200">
-                                    SEND MESSAGE
-                                </button>
-                            </form>
-                        </section>
+                                        </div> --}}
+                                        </fieldset>
+                                    </div>
+
+                                    <!-- SUBMIT -->
+                                    <button type="submit"
+                                        class="mt-4 w-full h-10 rounded-[3px] bg-[var(--teal-brand)] hover:bg-[var(--teal-dark)] text-white text-xs sm:text-sm font-bold uppercase tracking-wide transition-all duration-200">
+                                        SEND MESSAGE
+                                    </button>
+                                </form>
+                            </section>
+                        @endif
                     </div>
                 </div>
             </div>
