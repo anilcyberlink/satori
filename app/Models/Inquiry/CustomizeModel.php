@@ -6,13 +6,44 @@ use Illuminate\Database\Eloquent\Model;
 
 class CustomizeModel extends Model
 {
-        protected $table = 'cl_trip_customize';
-        protected $fillable = ['title','trip_id','name','email','phone','comments','no_of_people','duration','trip_start_date','trip_end_date','country','type'];
+    protected $table = 'cl_trip_customize';
+    
+    protected $fillable = [
+        'destination',
+        'destination_other',
+        'trip_types',
+        'trip_type_other',
+        'specific_place',
+        'time_option',
+        'travel_month',
+        'arrival_date',
+        'departure_date',
+        'flexible_duration',
+        'travel_party',
+        'traveler_count',
+        'adults',
+        'kids',
+        'experience',
+        'travel_style',
+        'arrangement',
+        'pace',
+        'accommodation',
+        'matters',
+        'additional_notes',
+        'full_name',
+        'email',
+        'phone',
+        'country',
+        'status',
+        'ip_address',
+    ];
 
-        public function customizeTrips()
-      {
-          return $this->belongsTo('App\Models\Travels\TripModel', 'trip_id');
-      }
+    protected $casts = [
+        'trip_types' => 'array',
+        'matters'    => 'array',
+        'arrival_date'   => 'date',
+        'departure_date' => 'date',
+    ];
 }
 
 

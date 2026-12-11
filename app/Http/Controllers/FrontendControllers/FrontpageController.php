@@ -4,7 +4,8 @@ namespace App\Http\Controllers\FrontendControllers;
 
 use App\Models\Team\TeamCategory;
 use App\Mail\BookTrip;
-use App\Mail\SendInquiry;
+use App\Mail\AdminCustomizeTrip;
+use App\Mail\UserCustomizeTrip;
 use App\Model\Subscriber;
 use App\Model\TripReview;
 use App\Model\VerifyUser;
@@ -38,6 +39,7 @@ use Illuminate\Support\Facades\Log;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 use App\Models\Blogs\BlogModel;
+use Illuminate\Validation\Rule;
 
 /******************* Sangam starts *****************/
 
@@ -738,39 +740,101 @@ class FrontpageController extends Controller
 
     public function customize_trip(Request $request)
     {
-        if ($request->isMethod('get')) 
-        {
-            return view('themes.default.customize-trip');
+        if ($request->isMethod('get')) {
+            $destination = DestinationModel::where('status', 1)->get();
+            return view('themes.default.customize-trip', compact('destination'));
         }
 
-        if ($request->isMethod('post')) {
-            dd('Custom trip submit');
-            $setting = SettingModel::where('id', 1)->first();
-            $g_recaptcha_response = $request->input('g_recaptcha_response');
-            $result = $this->getCaptcha($g_recaptcha_response);
-            if ($result->success == true) {
-                if ($request->isMethod('post')) {
-                    $request->validate([
-                        'name' => 'required',
-                        'phone' => 'required',
-                        'email' => 'required',
-                        'country' => 'required',
-                        'trip_start_date' => 'required',
-                    ]);
-                    $data = $request->all();
-                    $result = CustomizeModel::create($data);
-                    if ($result) {
-                        // Mail::send(new AdminCustomizeTrip());
-                        Mail::send(new SendInquiry());
-                        $name = $request->name;
-                        $message = "<p>Thanks for your inquiry. One of our team will be in touch soon to discuss your interests and how we can help with your plans.</p>";
-                        return view('themes.default.booking-success', compact('name', 'message'));
-                    }
-                }
-            } else {
-                return back()->with('error', 'You are a robot');
-            }
+        $v = $request->validate([
+            'destination'      => 'required|string|max:255',
+            'destinationOther' => 'required_if:destination,Other|nullable|string|max:255',
+
+            'tripType'         => 'required|array|min:1',
+            'tripType.*'       => 'string|max:100',
+            'tripTypeOther'    => [Rule::requiredIf(fn() => in_array('Other', $request->input('tripType', []))), 'nullable', 'string', 'max:255'],
+            'specificPlace'    => 'nullable|string|max:255',
+
+            'timeOption'       => 'required|in:roughly,exact,flexible,not_sure',
+            'travelMonth'      => 'required_if:timeOption,roughly|nullable|in:January,February,March,April,May,June,July,August,September,October,November,December',
+            'arrivalDate'      => 'required_if:timeOption,exact|nullable|date|after_or_equal:today',
+            'departureDate'    => 'required_if:timeOption,exact|nullable|date|after_or_equal:arrivalDate',
+            'flexibleDuration' => 'required_if:timeOption,flexible|nullable|in:1-4 Days,5-7 Days,8-14 Days,15-21 Days,3+ Weeks',
+
+            'travelParty'      => 'required|in:Solo,Couple,Family,Friends,Group,Not Sure',
+            'travelerCount'    => 'required|integer|min:1|max:100',
+            'adults'           => 'required_if:travelParty,Family|nullable|integer|min:1|max:100',
+            'kids'             => 'nullable|integer|min:0|max:100',
+
+            'experience'       => 'nullable|string|max:100',
+            'travelStyle'      => 'required|string|max:100',
+            'arrangement'      => 'required|in:Private Trip,Group Joining,Either Is Fine',
+            'pace'             => 'required|in:Relaxed Pace,Moderate Pace,Active Pace',
+            'accommodation'    => 'required|string|max:100',
+            'matters'          => 'required|array|min:1',
+            'matters.*'        => 'string|max:100',
+
+            'additionalNotes'  => 'nullable|string|max:5000',
+
+            'fullName'         => 'required|string|max:255',
+            'emailAddress'     => 'required|email|max:255',
+            'phoneWhatsApp'    => ['required', 'string', 'max:30'],
+            'country'          => 'required|string|max:100',
+            'captcha_check'    => 'accepted',
+        ], [
+            'tripType.required' => 'Please select at least one trip type.',
+            'matters.required'  => 'Please select at least one option under "What matters to you?".',
+        ]);
+
+        $isOtherDest = $v['destination'] === 'Other';
+        $isFamily    = $v['travelParty'] === 'Family';
+        $opt         = $v['timeOption'];
+
+        $customize = CustomizeModel::create([
+            'destination'       => $isOtherDest ? ($v['destinationOther'] ?? 'Other') : $v['destination'],
+            'destination_other' => $isOtherDest ? $v['destinationOther'] : null,
+            'trip_types'        => $v['tripType'],
+            'trip_type_other'   => in_array('Other', $v['tripType']) ? ($v['tripTypeOther'] ?? null) : null,
+            'specific_place'    => $v['specificPlace'] ?? null,
+
+            // store only the fields that match the chosen timing option
+            'time_option'       => $opt,
+            'travel_month'      => $opt === 'roughly'  ? $v['travelMonth'] : null,
+            'arrival_date'      => $opt === 'exact'    ? $v['arrivalDate'] : null,
+            'departure_date'    => $opt === 'exact'    ? $v['departureDate'] : null,
+            'flexible_duration' => $opt === 'flexible' ? $v['flexibleDuration'] : null,
+
+            'travel_party'      => $v['travelParty'],
+            'traveler_count'    => $isFamily ? ($v['adults'] + ($v['kids'] ?? 0)) : $v['travelerCount'],
+            'adults'            => $isFamily ? $v['adults'] : null,
+            'kids'              => $isFamily ? ($v['kids'] ?? 0) : null,
+
+            'experience'        => $v['experience'] ?? null,
+            'travel_style'      => $v['travelStyle'],
+            'arrangement'       => $v['arrangement'],
+            'pace'              => $v['pace'],
+            'accommodation'     => $v['accommodation'],
+            'matters'           => $v['matters'],
+            'additional_notes'  => $v['additionalNotes'] ?? null,
+
+            'full_name'         => $v['fullName'],
+            'email'             => $v['emailAddress'],
+            'phone'             => $v['phoneWhatsApp'],
+            'country'           => $v['country'],
+            'ip_address'        => $request->ip(),
+        ]);
+
+        $setting = SettingModel::where('id', 1)->first();
+
+        // return new UserCustomizeTrip($customize);
+        // Mail::to($setting->email_primary)->send(new AdminCustomizeTrip($customize));
+        try {
+            return new UserCustomizeTrip($customize);
+            // Mail::to($customize->email)->send(new UserCustomizeTrip($customize));
+        } catch (\Exception $e) {
+            Log::warning('User email failed: ' . $e->getMessage());
         }
+
+        return redirect()->route('customize-trip')->with('success', 'Request received!');
     }
 
     public function join_group()

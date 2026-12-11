@@ -5,34 +5,25 @@ namespace App\Mail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
-use App\Models\Settings\SettingModel;
+use App\Models\Inquiry\CustomizeModel;
 
 class AdminCustomizeTrip extends Mailable
 {
     use Queueable, SerializesModels;
 
     public $customize;
-    public $setting;
 
-    /**
-     * Create a new message instance.
-     */
-    public function __construct($customize)
+    public function __construct(CustomizeModel $customize)
     {
         $this->customize = $customize;
-        $this->setting = SettingModel::find(1);
     }
 
-    /**
-     * Build the message.
-     */
     public function build()
     {
-        return $this->subject('New Customize Trip Request- '.$this->customize->title)
-            ->view('emails.admin-customize')
+        return $this->subject('New Custom Trip Request - ' . ($this->customize->destination ?: 'Website Inquiry'))
+            ->view('emails.customize-admin')
             ->with([
-                'customize' => $this->customize,
-                'setting'   => $this->setting,
+                'customize' => $this->customize
             ]);
     }
 }
