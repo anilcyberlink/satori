@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models\Images;
+
+use Illuminate\Database\Eloquent\Model;
+
+class ImageModel extends Model
+{
+    protected $table = 'cl_images';
+
+    protected $fillable = [
+        'title',
+        'uri',
+        'brief',
+        'category_id',
+        'video_link',
+        'image',
+        'image_alt',
+        'status',
+        'ordering',
+    ];
+
+    protected $casts = [
+        'category_id' => 'integer',
+        'status' => 'boolean',
+        'ordering' => 'integer',
+    ];
+
+    public function category()
+    {
+        return $this->belongsTo(ImageCategoryModel::class, 'category_id');
+    }
+}

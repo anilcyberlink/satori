@@ -47,7 +47,6 @@ Route::get('blogs', 'FrontendControllers\FrontpageController@blog_page')->name('
 Route::get('blog/{uri}', 'FrontendControllers\FrontpageController@blog_detail')->name('page.blogdetail');
 Route::get('page/{uri}', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype_detail');
 Route::get('page/{parentUri}/{uri}', 'FrontendControllers\FrontpageController@pagedetail')->name('page.pagedetail');
-Route::get('gallery', 'FrontendControllers\FrontpageController@gallery_list')->name('page.gallery');
 
 // Booking 
 Route::get('customize-trip', 'FrontendControllers\FrontpageController@customize_trip')->name('customize-trip');
@@ -140,6 +139,8 @@ Route::middleware(['auth'])->group(function () {
         'admin/destination-category' => 'AdminControllers\Destinations\DestinationCategoryController',
         'admin/teams' => 'AdminControllers\Teams\TeamController',
         'admin/teamcategory' => 'AdminControllers\Teams\TeamCategoryController',
+        'admin/imagecategory' => 'AdminControllers\Images\ImagecategoryController',
+        'admin/images' => 'AdminControllers\Images\ImageController',
         'admin.testimonials' => 'AdminControllers\Cost\CostIncludesController',
         'admin.trip-gear' => 'AdminControllers\Travels\TripGearController',
         'category-inquiry' => 'AdminControllers\Inquiry\TripFilmMakingController',
@@ -150,6 +151,9 @@ Route::middleware(['auth'])->group(function () {
         'admin.faq' => 'AdminControllers\Faqs\FaqController',
 
     ]);
+    Route::delete('admin/imagecategory/{id}/banner', 'AdminControllers\Images\ImagecategoryController@removeBanner')->name('imagecategory.removeBanner');
+    Route::delete('admin/images/{id}/image', 'AdminControllers\Images\ImageController@removeImage')->name('images.removeImage');
+    
     Route::delete('delete_destcategory_thumb/{id}', 'AdminControllers\Destinations\DestinationCategoryController@deleteThumb')->name('delete.destcategory.thumb');
     Route::delete('delete_destategory_banner/{id}', 'AdminControllers\Destinations\DestinationCategoryController@deleteBanner')->name('delete.destcategory.banner');
 

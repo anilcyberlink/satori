@@ -258,6 +258,31 @@
                             </li>
                         </ul>
                     </li>
+                    <li class="">
+                        @if (Request::segment(2) == 'imagecategory' || Request::segment(2) == 'images')
+                            <a class="accordion-toggle menu-open">
+                            @else
+                                <a class="accordion-toggle">
+                        @endif
+                        <span class="fa fa-picture-o"></span>
+                        <span class="sidebar-title"> Manage Images </span>
+                        <span class="caret"></span>
+                        </a>
+                        <ul class="nav sub-nav">
+                            <li class="{{ Request::segment(2) == 'imagecategory' ? 'active' : '' }}">
+                                <a href="{{ url('admin/imagecategory') }}">
+                                    <span class="fa fa fa-arrows-h"></span>
+                                    Category
+                                </a>
+                            </li>
+                            <li class="{{ Request::segment(2) == 'images' ? 'active' : '' }}">
+                                <a href="{{ url('admin/images') }}">
+                                    <span class="fa fa fa-arrows-h"></span>
+                                    Images
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
 
                     <li class="">
                         @if (Request::segment(1) == 'newsletter-create' ||

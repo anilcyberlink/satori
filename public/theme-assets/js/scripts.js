@@ -3524,6 +3524,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const galleryModal = document.getElementById("globalGalleryModal");
     const galleryContent = document.getElementById("globalGalleryContent");
     const galleryImage = document.getElementById("globalGalleryImage");
+    const galleryVideo = document.getElementById("globalGalleryVideo");
     const galleryTitle = document.getElementById("globalGalleryTitle");
     const galleryCounter = document.getElementById("globalGalleryCounter");
     const galleryClose = document.getElementById("globalGalleryClose");
@@ -3532,38 +3533,27 @@ document.addEventListener("DOMContentLoaded", function () {
     let galleryItems = [];
     let galleryIndex = 0;
     let galleryGroup = null;
+
+    // function getGalleryItems(group) {
+    //     if (!group) return [];
+    //     return Array.from(document.querySelectorAll(`[data-gallery-item][data-gallery-group="${CSS.escape(group)}"]`));
+    // }
     function getGalleryItems(group) {
-        if (!group) {
-            return [];
-        }
-        return Array.from(
-            document.querySelectorAll(
-                `[data-gallery-item][data-gallery-group="${CSS.escape(group)}"]`,
-            ),
-        );
+        if (!group) return [];
+        return Array.from(document.querySelectorAll(`[data-gallery-item][data-gallery-group="${CSS.escape(group)}"]`))
+            .filter(item => item.offsetParent !== null);
     }
+
     function getItemData(item) {
-        if (!item) {
-            return {
-                image: "",
-                title: "",
-            };
-        }
-        const image =
-            item.dataset.galleryImage ||
-            item.dataset.image ||
-            item.querySelector("img")?.src ||
-            "";
-        const title =
-            item.dataset.galleryTitle ||
-            item.dataset.title ||
-            item.querySelector("img")?.alt ||
-            "Satori Gallery";
+        if (!item) return { image: "", video: "", type: "photos", title: "" };
         return {
-            image,
-            title,
+            image: item.dataset.galleryImage || item.dataset.image || item.querySelector("img")?.src || "",
+            video: item.dataset.galleryVideo || "",
+            type: item.dataset.galleryType || "photos",
+            title: item.dataset.galleryTitle || item.dataset.title || item.querySelector("img")?.alt || "Satori Gallery"
         };
     }
+
     function updateNavigation() {
         const onlyOne = galleryItems.length <= 1;
         if (galleryPrev) {
@@ -3575,100 +3565,98 @@ document.addEventListener("DOMContentLoaded", function () {
             galleryNext.classList.toggle("opacity-30", onlyOne);
         }
     }
+
     function renderGallery() {
-        if (!galleryItems.length) {
-            return;
-        }
         const item = galleryItems[galleryIndex];
-        if (!item) {
-            return;
-        }
+        if (!item) return;
+
         const data = getItemData(item);
-        if (!data.image) {
-            return;
+        const isVideo = data.type === "videos";
+
+        galleryImage.classList.toggle("hidden", isVideo);
+        galleryVideo.classList.toggle("hidden", !isVideo);
+
+        if (isVideo) {
+            galleryImage.src = "";
+            galleryVideo.src = data.video;
+        } else {
+            galleryVideo.src = "";
+            galleryImage.src = data.image;
+            galleryImage.alt = data.title;
         }
-        galleryImage.src = data.image;
-        galleryImage.alt = data.title;
+
         galleryTitle.textContent = data.title;
         galleryCounter.textContent = `${galleryIndex + 1} / ${galleryItems.length}`;
         updateNavigation();
     }
+
     function openGallery(item) {
-        if (!galleryModal || !item) {
-            return;
-        }
+        if (!galleryModal || !item) return;
+
         galleryGroup = item.dataset.galleryGroup || "default";
         galleryItems = getGalleryItems(galleryGroup);
-        if (!galleryItems.length) {
-            return;
-        }
+        if (!galleryItems.length) return;
+
         galleryIndex = galleryItems.indexOf(item);
-        if (galleryIndex < 0) {
-            galleryIndex = 0;
-        }
+        if (galleryIndex < 0) galleryIndex = 0;
+
         renderGallery();
         galleryModal.classList.remove("hidden");
         galleryModal.classList.add("flex");
         galleryModal.setAttribute("aria-hidden", "false");
         document.body.classList.add("gallery-modal-open");
+
         requestAnimationFrame(function () {
             galleryContent?.classList.remove("scale-95", "opacity-0");
             galleryContent?.classList.add("scale-100", "opacity-100");
         });
+
         setTimeout(function () {
             galleryClose?.focus();
         }, 50);
     }
+
     function closeGallery() {
-        if (!galleryModal) {
-            return;
-        }
+        if (!galleryModal) return;
+
         galleryContent?.classList.remove("scale-100", "opacity-100");
         galleryContent?.classList.add("scale-95", "opacity-0");
+
         setTimeout(function () {
             galleryModal.classList.remove("flex");
             galleryModal.classList.add("hidden");
             galleryModal.setAttribute("aria-hidden", "true");
-            if (galleryImage) {
-                galleryImage.src = "";
-                galleryImage.alt = "";
-            }
-            if (galleryTitle) {
-                galleryTitle.textContent = "";
-            }
-            if (galleryCounter) {
-                galleryCounter.textContent = "";
-            }
+            galleryImage.src = "";
+            galleryImage.alt = "";
+            galleryVideo.src = "";
+            galleryTitle.textContent = "";
+            galleryCounter.textContent = "";
             galleryItems = [];
             galleryIndex = 0;
             galleryGroup = null;
             document.body.classList.remove("gallery-modal-open");
         }, 250);
     }
+
     function showPrevious() {
-        if (galleryItems.length <= 1) {
-            return;
-        }
-        galleryIndex =
-            galleryIndex <= 0 ? galleryItems.length - 1 : galleryIndex - 1;
+        if (galleryItems.length <= 1) return;
+        galleryIndex = galleryIndex <= 0 ? galleryItems.length - 1 : galleryIndex - 1;
         renderGallery();
     }
+
     function showNext() {
-        if (galleryItems.length <= 1) {
-            return;
-        }
-        galleryIndex =
-            galleryIndex >= galleryItems.length - 1 ? 0 : galleryIndex + 1;
+        if (galleryItems.length <= 1) return;
+        galleryIndex = galleryIndex >= galleryItems.length - 1 ? 0 : galleryIndex + 1;
         renderGallery();
     }
+
     document.addEventListener("click", function (event) {
         const item = event.target.closest("[data-gallery-item]");
-        if (!item) {
-            return;
-        }
+        if (!item) return;
         event.preventDefault();
         openGallery(item);
     });
+
     galleryClose?.addEventListener("click", closeGallery);
     galleryPrev?.addEventListener("click", function (event) {
         event.preventDefault();
@@ -3678,29 +3666,22 @@ document.addEventListener("DOMContentLoaded", function () {
         event.preventDefault();
         showNext();
     });
+
     galleryModal?.addEventListener("click", function (event) {
-        if (event.target === galleryModal) {
-            closeGallery();
-        }
+        if (event.target === galleryModal) closeGallery();
     });
+
     document.addEventListener("keydown", function (event) {
-        if (!galleryModal || galleryModal.classList.contains("hidden")) {
-            return;
-        }
+        if (!galleryModal || galleryModal.classList.contains("hidden")) return;
         if (event.key === "Escape") {
             event.preventDefault();
             closeGallery();
-            return;
-        }
-        if (event.key === "ArrowLeft") {
+        } else if (event.key === "ArrowLeft") {
             event.preventDefault();
             showPrevious();
-            return;
-        }
-        if (event.key === "ArrowRight") {
+        } else if (event.key === "ArrowRight") {
             event.preventDefault();
             showNext();
-            return;
         }
     });
 });
