@@ -535,36 +535,36 @@
                                 </div>
                                 @if (!empty(strip_tags($data->trip_excerpt ?? '')))
                                 <!-- Hidden content -->
-                                <div
-                                id="overview-more-content"
-                                class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out"
-                                >
-                                <div class="min-h-0 overflow-hidden">
-                                    <div class="space-y-4 pt-4">
-                                    <p
-                                        class="text-base font-regular text-justify text-black sm:text-[17px]"
+                                    <div
+                                    id="overview-more-content"
+                                    class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out"
                                     >
-                                        {!! $data->trip_excerpt !!}
-                                    </p>
+                                        <div class="min-h-0 overflow-hidden">
+                                            <div class="space-y-4 pt-4">
+                                                <p
+                                                    class="text-base font-regular text-justify text-black sm:text-[17px]"
+                                                >
+                                                    {!! $data->trip_excerpt !!}
+                                                </p>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                </div>
-                                <!-- Read More Button -->
-                                <button
-                                type="button"
-                                id="overview-read-more"
-                                class="mt-5 flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-[var(--teal-brand)] bg-[#d7ebf3] text-lg font-normal uppercase tracking-wide text-[var(--text-primary)] transition hover:bg-[#c4e3ed] focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30 sm:text-xl"
-                                aria-expanded="false"
-                                aria-controls="overview-more-content"
-                                >
-                                <span id="overview-read-more-text"> READ MORE </span>
-                                <i
-                                    id="overview-read-more-icon"
-                                    class="fa-solid fa-chevron-down text-xl transition-transform duration-300"
-                                    aria-hidden="true"
-                                >
-                                </i>
-                                </button>
+                                    <!-- Read More Button -->
+                                    <button
+                                    type="button"
+                                    id="overview-read-more"
+                                    class="mt-5 flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-[var(--teal-brand)] bg-[#d7ebf3] text-lg font-normal uppercase tracking-wide text-[var(--text-primary)] transition hover:bg-[#c4e3ed] focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30 sm:text-xl"
+                                    aria-expanded="false"
+                                    aria-controls="overview-more-content"
+                                    >
+                                        <span id="overview-read-more-text"> READ MORE </span>
+                                        <i
+                                            id="overview-read-more-icon"
+                                            class="fa-solid fa-chevron-down text-xl transition-transform duration-300"
+                                            aria-hidden="true"
+                                        >
+                                        </i>
+                                    </button>
                                 @endif
                             </article>
                         </section>
@@ -679,183 +679,106 @@
 
                             @foreach ($multi_itinerary as $season => $seasonItineraries)
                                 @if (count($seasonItineraries))
-                                    <div class="season-panel {{ $season !== $activeSeason ? 'hidden' : '' }}"
-                                        data-season-panel="{{ $season }}">
-
+                                    <div class="season-panel {{ $season !== $activeSeason ? 'hidden' : '' }}" data-season-panel="{{ $season }}">
                                         @foreach ($seasonItineraries as $itineraryNumber => $itinerary)
                                             <div id="{{ $season }}-itinerary-panel-{{ $itineraryNumber + 1 }}"
                                                 class="itinerary-panel {{ $itineraryNumber !== 0 ? 'hidden' : '' }}"
                                                 data-itinerary-panel="{{ $itineraryNumber + 1 }}" role="tabpanel">
 
-                                                <div
-                                                    class="overflow-hidden rounded-[5px] border border-slate-200 bg-white shadow-sm">
-
+                                                <div class="overflow-hidden rounded-[5px] border border-slate-200 bg-white shadow-sm">
                                                     <!-- TABLE HEADER -->
-
-                                                    <div
-                                                        class="relative grid grid-cols-[55px_95px_minmax(0,1fr)] gap-4 bg-[var(--header)] px-3 py-3 text-lg font-medium uppercase tracking-wide text-white sm:grid-cols-[65px_105px_minmax(0,1fr)] sm:px-4 sm:text-xl">
-
+                                                    <div class="relative grid grid-cols-[55px_95px_minmax(0,1fr)] gap-4 bg-[var(--header)] px-3 py-3 text-lg font-medium uppercase tracking-wide text-white sm:grid-cols-[65px_105px_minmax(0,1fr)] sm:px-4 sm:text-xl">
                                                         <span>DAY</span>
                                                         <span>DATE</span>
                                                         <span class="text-center">Description</span>
-
                                                         <span class="print-itinerary-name">
                                                             ITINERARY {{ $itineraryNumber + 1 }}
                                                         </span>
-
                                                     </div>
-
                                                     <!-- TABLE ROWS -->
-
                                                     @foreach ($itinerary['days'] as $index => $item)
                                                         @php
-                                                            $details = !empty($item['details'])
-                                                                ? explode(' · ', $item['details'])
-                                                                : [];
-
                                                             $isOpen = $index === 0;
                                                         @endphp
 
                                                         <div class="itinerary-item border-t border-[#d6e8ee] bg-white">
-
                                                             <!-- MAIN ROW -->
-
-                                                            <div
-                                                                class="grid grid-cols-[105px_minmax(0,1fr)] items-center gap-4 bg-[#f8fbfc] px-4 py-3.5 text-[var(--text-primary)] sm:grid-cols-[100px_140px_minmax(0,1fr)] sm:px-5 sm:py-4">
-
+                                                            <div class="grid grid-cols-[105px_minmax(0,1fr)] items-center gap-4 bg-[#f8fbfc] px-4 py-3.5 text-[var(--text-primary)] sm:grid-cols-[100px_140px_minmax(0,1fr)] sm:px-5 sm:py-4">
                                                                 <!-- DAY + DATE -->
-
                                                                 <div class="flex min-w-0 flex-col gap-1 sm:contents">
-
                                                                     <div class="text-[15px] font-semibold sm:text-[17px]">
                                                                         {{ $item['day'] }}
                                                                     </div>
-
                                                                     <div
                                                                         class="text-[14px] font-semibold text-slate-600 sm:text-[17px] sm:text-[var(--text-primary)]">
                                                                         {{ $item['date'] }}
                                                                     </div>
-
                                                                 </div>
-
                                                                 <!-- TITLE + ARROW -->
-
-                                                                <button type="button"
-                                                                    class="itinerary-toggle flex min-w-0 w-full items-center justify-between gap-3 text-left sm:gap-4"
+                                                                <button type="button" class="itinerary-toggle flex min-w-0 w-full items-center justify-between gap-3 text-left sm:gap-4"
                                                                     aria-expanded="{{ $isOpen ? 'true' : 'false' }}">
-
                                                                     <span
                                                                         class="min-w-0 text-[15px] font-medium leading-snug text-[var(--text-primary)] sm:text-[17px]">
                                                                         {{ $item['title'] }}
                                                                     </span>
-
-                                                                    <i class="itinerary-arrow fa-solid fa-chevron-down shrink-0 text-sm text-[var(--teal-brand)] transition-transform duration-500 ease-in-out {{ $isOpen ? 'rotate-180' : '' }}"
-                                                                        aria-hidden="true"></i>
-
+                                                                    <i class="itinerary-arrow fa-solid fa-chevron-down shrink-0 text-sm text-[var(--teal-brand)] transition-transform duration-500 ease-in-out {{ $isOpen ? 'rotate-180' : '' }}" aria-hidden="true"></i>
                                                                 </button>
-
                                                             </div>
 
                                                             <!-- EXPANDED DETAILS -->
 
-                                                            <div class="itinerary-details overflow-hidden opacity-0 transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
-                                                                style="{{ $isOpen ? 'max-height:1000px;opacity:1;' : 'max-height:0;opacity:0;' }}">
-
-                                                                <div
-                                                                    class="mx-4 mb-4 overflow-hidden border border-[#c7dfe8] bg-[#f4f9fb] sm:mx-5">
-
+                                                            <div class="itinerary-details overflow-hidden opacity-0 transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]" style="{{ $isOpen ? 'max-height:1000px;opacity:1;' : 'max-height:0;opacity:0;' }}">
+                                                                <div class="mx-4 mb-4 overflow-hidden border border-[#c7dfe8] bg-[#f4f9fb] sm:mx-5">
                                                                     <!-- META INFORMATION -->
+                                                                    <div class="grid grid-cols-[1.4fr_1fr] border-b border-[#c7dfe8] bg-[#e5f2f7] sm:grid-cols-[1.35fr_0.9fr_0.9fr_0.85fr]">
 
-                                                                    <div
-                                                                        class="grid grid-cols-[1.4fr_1fr] border-b border-[#c7dfe8] bg-[#e5f2f7] sm:grid-cols-[1.35fr_0.9fr_0.9fr_0.85fr]">
-
-                                                                        @if (!empty($details[0] ?? null))
-                                                                            <div
-                                                                                class="flex min-w-0 items-center justify-center gap-1.5 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base sm:gap-2">
-
-                                                                                <i
-                                                                                    class="fa-solid fa-utensils shrink-0 text-[var(--teal-brand)]"></i>
-
-                                                                                <span class="whitespace-nowrap">
-                                                                                    {{ $details[0] }}
-                                                                                </span>
-
+                                                                        @if (!empty($item['meals']))
+                                                                            <div class="flex items-center justify-center gap-2 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base">
+                                                                                <i class="fa-solid fa-utensils text-[var(--teal-brand)]"></i>
+                                                                                {{ $item['meals'] }}
                                                                             </div>
                                                                         @endif
 
-                                                                        @if (!empty($details[1] ?? null))
-                                                                            <div
-                                                                                class="flex min-w-0 items-center justify-center gap-1.5 border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:border-r sm:text-base sm:gap-2">
-
-                                                                                <i
-                                                                                    class="fa-solid fa-hotel shrink-0 text-[var(--teal-brand)]"></i>
-
-                                                                                <span class="whitespace-nowrap">
-                                                                                    {{ $details[1] }}
-                                                                                </span>
-
+                                                                        @if (!empty($item['accommodation']))
+                                                                            <div class="flex items-center justify-center gap-2 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base">
+                                                                                <i class="fa-solid fa-hotel text-[var(--teal-brand)]"></i>
+                                                                                {{ $item['accommodation'] }}
                                                                             </div>
                                                                         @endif
 
-                                                                        @if (!empty($details[2] ?? null))
-                                                                            <div
-                                                                                class="flex min-w-0 items-center justify-center gap-1.5 border-r border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base sm:gap-2">
-
-                                                                                <i
-                                                                                    class="fa-solid fa-mountain shrink-0 text-[var(--teal-brand)]"></i>
-
-                                                                                <span class="whitespace-nowrap">
-                                                                                    {{ $details[2] }}
-                                                                                </span>
-
+                                                                        @if (!empty($item['max_altitude']))
+                                                                            <div class="flex items-center justify-center gap-2 border-r border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base">
+                                                                                <i class="fa-solid fa-mountain text-[var(--teal-brand)]"></i>
+                                                                                {{ $item['max_altitude'] }}
                                                                             </div>
                                                                         @endif
 
-                                                                        @if (!empty($details[3] ?? null))
-                                                                            <div
-                                                                                class="flex min-w-0 items-center justify-center gap-1.5 px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base sm:gap-2">
-
-                                                                                <i
-                                                                                    class="fa-solid fa-person-walking shrink-0 text-[var(--teal-brand)]"></i>
-
-                                                                                <span class="whitespace-nowrap">
-                                                                                    {{ $details[3] }}
-                                                                                </span>
-
+                                                                        @if (!empty($item['activities']))
+                                                                            <div class="flex items-center justify-center gap-2 px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base">
+                                                                                <i class="fa-solid fa-person-walking text-[var(--teal-brand)]"></i>
+                                                                                {{ $item['activities'] }}
                                                                             </div>
                                                                         @endif
-
                                                                     </div>
 
                                                                     <!-- DESCRIPTION -->
-
                                                                     @if (!empty($item['description']))
                                                                         <div class="px-4 py-4 sm:px-5 sm:py-4">
-
-                                                                            <p
-                                                                                class="text-[15px] font-normal leading-7 text-slate-700 sm:text-[16px]">
+                                                                            <p class="text-[15px] font-normal leading-7 text-slate-700 sm:text-[16px]">
                                                                                 {{ $item['description'] }}
                                                                             </p>
-
                                                                         </div>
                                                                     @endif
-
                                                                 </div>
-
                                                             </div>
-
                                                         </div>
                                                     @endforeach
-
                                                 </div>
-
                                             </div>
                                         @endforeach
-
                                     </div>
                                 @endif
                             @endforeach
-
                         </section>
                     @endif
 

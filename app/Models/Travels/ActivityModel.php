@@ -14,7 +14,7 @@ class ActivityModel extends Model
 
     public function trips()
     {
-        return $this->belongsToMany('App\Models\Travels\TripModel', 'cl_trip_activity_rel', 'activity_id', 'trip_id');
+        return $this->belongsToMany('App\Models\Travels\TripModel', 'cl_trip_activity_rel', 'activity_id', 'trip_id')->orderBy('ordering', 'desc');
     }
 
     public function regions()
