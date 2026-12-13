@@ -462,6 +462,69 @@ class FrontpageController extends Controller
         return view('themes.default.past-trips', compact('trip', 'data', 'pastImages'));
     }
 
+    public function gallery_list(Request $request)
+    {
+        $tab = $request->query('tab', 'recent');
+        $sort = $request->query('sort', 'ordering_asc');
+        $search = $request->query('search');
+
+        $query = PastTripModel::with(['trip.destination'])
+            ->where('status', 1)
+            ->whereHas('trip');
+
+        // CATEGORY FILTER
+        if ($tab === 'expedition') {
+            $query->whereHas('trip.activities', function ($q) {
+                $q->where('activity_parent', 'expedition')
+                    ->where('status', 1);
+            });
+        } elseif ($tab === 'trekking') {
+            $query->whereHas('trip.activities', function ($q) {
+                $q->where('activity_parent', 'trekking')
+                    ->where('status', 1);
+            });
+        } elseif ($tab === 'destination') {
+            $query->whereHas('trip.destination');
+        }
+
+        // SEARCH
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'LIKE', "%{$search}%")
+                    ->orWhere('sub_title', 'LIKE', "%{$search}%");
+            });
+        }
+
+        // SORT
+        switch ($sort) {
+            case 'ordering_desc':
+                $query->orderBy('ordering', 'desc');
+                break;
+
+            case 'title_asc':
+                $query->orderBy('title', 'asc');
+                break;
+
+            case 'title_desc':
+                $query->orderBy('title', 'desc');
+                break;
+
+            case 'ordering_asc':
+            default:
+                $query->orderBy('ordering', 'asc');
+                break;
+        }
+
+        $past_trips = $query->paginate(1)->withQueryString();
+
+        return view('themes.default.past-gallery', compact(
+            'past_trips',
+            'tab',
+            'sort',
+            'search'
+        ));
+    }
+
     public function destination_list($uri)
     {
         $data = DestinationModel::with('multiBanners')->where('uri', $uri)->firstOrFail();

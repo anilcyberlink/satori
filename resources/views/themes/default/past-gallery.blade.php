@@ -11,8 +11,7 @@
             <img src="{{ asset('theme-assets/about-banner.jpg') }}" alt="Satori Adventures trekking team in the Himalayas"
                 width="1920" height="600" fetchpriority="high" decoding="async"
                 class="absolute inset-0 w-full h-full object-cover object-center">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#071c2d]/95 via-[#071c2d]/45 to-[#071c2d]/10"
-                aria-hidden="true"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#071c2d]/95 via-[#071c2d]/45 to-[#071c2d]/10" aria-hidden="true"></div>
             <div
                 class="relative z-10 h-full max-w-8xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 flex items-end pb-6 sm:pb-8 lg:pb-10">
                 <div class="w-full flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 sm:gap-6">
@@ -58,10 +57,7 @@
                         <button type="button"
                             class="gallery-main-tab shrink-0 rounded-full bg-[var(--primary-dark)] px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-[var(--primary-dark)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30 sm:px-6 sm:py-3 sm:text-base"
                             data-gallery-type="videos" role="tab" aria-selected="false">VIDEOS</button>
-                        <!-- PAST TRIPS -->
-                        <button type="button"
-                            class="gallery-main-tab shrink-0 rounded-full bg-[var(--primary-dark)] px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-[var(--primary-dark)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#dce9f2] hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30 sm:px-6 sm:py-3 sm:text-base hidden"
-                            data-gallery-type="past-trips" role="tab" aria-selected="false">PAST TRIPS</button>
+                        
                     </div>
 
                     <!-- SEARCH + SORT -->
@@ -111,11 +107,6 @@
                 <div id="gallery-grid"
                     class="mt-7 grid grid-cols-1 gap-[10px] sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-[232px]">
                     <!-- PHOTO 01 -->
-                    {{-- <article data-gallery-album="everest-2023"
-                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-lg bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-1 lg:row-start-1"
-                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-15"
-                        data-gallery-title="MT EVEREST EXPEDITION 2023"
-                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2023"> --}}
                     <article data-gallery-album="everest-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-lg bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-1 lg:row-start-1"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-15"
@@ -134,11 +125,6 @@
                         </a>
                     </article>
                     <!-- PHOTO 02 -->
-                    {{-- <article data-gallery-album="annapurna-2023"
-                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-2 lg:row-start-1"
-                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-14"
-                        data-gallery-title="MT EVEREST EXPEDITION 2024"
-                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2024"> --}}
                     <article data-gallery-album="annapurna-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-2 lg:row-start-1"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-14"
@@ -157,11 +143,6 @@
                         </a>
                     </article>
                     <!-- PHOTO 03 -->
-                    {{-- <article data-gallery-album="manaslu-expedition"
-                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-1"
-                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-13"
-                        data-gallery-title="MT LANGTANG EXPEDITION 2023"
-                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2023"> --}}
                     <article data-gallery-album="manaslu-expedition" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-1"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-13"
@@ -179,12 +160,6 @@
                                 LANGTANG EXPEDITION 2023</span>
                         </a>
                     </article>
-                    <!-- PHOTO 04 - LONG CARD -->
-                    {{-- <article data-gallery-album="manaslu-expedition"
-                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-1 lg:row-start-2 lg:row-span-2 lg:h-[474px]"
-                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-12"
-                        data-gallery-title="MT MANASLU EXPEDITION 2023"
-                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2023"> --}}
                     <article data-gallery-album="manaslu-expedition" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-1 lg:row-start-2 lg:row-span-2 lg:h-[474px]"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-12"
@@ -203,11 +178,6 @@
                         </a>
                     </article>
                     <!-- PHOTO 05 -->
-                    {{-- <article data-gallery-album="annapurna-2023"
-                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-2 lg:row-start-2"
-                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-11"
-                        data-gallery-title="MT EVEREST EXPEDITION 2023"
-                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2023"> --}}
                     <article data-gallery-album="annapurna-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-2 lg:row-start-2"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-11"
@@ -226,11 +196,6 @@
                         </a>
                     </article>
                     <!-- PHOTO 06 -->
-                    {{-- <article data-gallery-album="everest-2023"
-                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-2"
-                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-10"
-                        data-gallery-title="MT EVEREST EXPEDITION 2023"
-                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2023"> --}}
                     <article data-gallery-album="everest-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-2"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-10"
@@ -341,11 +306,6 @@
                         </a>
                     </article>
                     <!-- PHOTO 11 -->
-                    {{-- <article data-gallery-album="everest-2023"
-                        class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-4"
-                        data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-05"
-                        data-gallery-title="MT EVEREST EXPEDITION 2024"
-                        data-gallery-image="assets/img/gallery/gallery-01.webp" data-gallery-year="2024"> --}}
                     <article data-gallery-album="everest-2023" data-gallery-item data-gallery-group="past-gallery"
                         class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-[8px] bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:col-start-3 lg:row-start-4"
                         data-gallery-type="photos" data-gallery-category="expedition" data-gallery-date="2026-01-05"
@@ -510,7 +470,20 @@
                                 TOUR NEPAL</span>
                         </button>
                     </article>
+                    
+                    {{-- <article class="gallery-item gallery-media-item group relative h-[232px] overflow-hidden rounded-lg bg-slate-100 shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-gallery-type="videos" data-gallery-category="{{ $video->category->uri ?? '' }}" data-gallery-title="{{ $video->title }}" data-gallery-image="{{ $video->image ? asset('uploads/images/' . $video->image) : '' }}" data-gallery-video="{{ $video->video_link }}">
+                        <button type="button" class="gallery-open absolute inset-0 h-full w-full cursor-pointer text-left" aria-label="Watch {{ $video->title }}">
+                            <img src="{{ $video->image ? asset('uploads/images/' . $video->image) : asset('theme-assets/about-banner.jpg') }}" alt="{{ $video->image_alt ?: $video->title }}" width="900" height="630" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.05]">
+                            <span class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" aria-hidden="true"></span>
+                            <span class="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[var(--primary-dark)] shadow-2xl transition duration-300 group-hover:scale-110 sm:h-16 sm:w-16" aria-hidden="true">
+                                <i class="fa-solid fa-play ml-1 text-[14px] sm:text-[16px]"></i>
+                            </span>
+                            <span class="absolute bottom-4 left-4 right-4 text-sm font-semibold uppercase leading-tight tracking-wide text-white sm:text-base">{{ $video->title }}</span>
+                        </button>
+                    </article> --}}
                 </div>
+
+
                 <!-- EMPTY STATE -->
                 <div id="gallery-empty"
                     class="mt-8 hidden rounded-xl border border-dashed border-slate-300 bg-slate-50 px-6 py-12 text-center">
@@ -523,70 +496,10 @@
                     <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500">Try another category or search
                         term.</p>
                 </div>
-                <!-- PAST TRIPS -->
-                <section id="past-trips-section"
-                    class="mt-7 hidden overflow-hidden rounded-xl bg-[var(--primary-dark)] px-5 py-8 shadow-lg sm:px-7 sm:py-10 lg:px-10"
-                    aria-labelledby="past-trips-title">
-                    <!-- Header -->
-                    <div class="mx-auto max-w-2xl text-center">
-                        <h2 id="past-trips-title"
-                            class="mt-3 text-3xl font-semibold uppercase tracking-tight text-white sm:text-2xl lg:text-[34px]">
-                            PAST EXPEDITIONS</h2>
-                        <p class="mx-auto mt-2 max-w-xl text-base leading-relaxed text-white sm:text-[17px]">Complete
-                            expedition records from our earlier Himalayan journeys, with photographs and expedition
-                            memories.</p>
-                    </div>
-                    <!-- Past Trip Grid -->
-                    <div id="past-trips-grid" class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        <?php
-                    $pastTrips = [
-                        ['image' => 'assets/img/gallery/gallery-01.webp', 'title' => 'HIMLUNG EXPEDITION AUTUMN 2022', 'date' => '2022-10-01'],
-                        ['image' => 'assets/img/gallery/gallery-01.webp', 'title' => 'HIMLUNG EXPEDITION AUTUMN 2022', 'date' => '2022-09-28'],
-                        ['image' => 'assets/img/gallery/gallery-01.webp', 'title' => 'HIMLUNG EXPEDITION AUTUMN 2022', 'date' => '2022-09-25'],
-                        ['image' => 'assets/img/gallery/gallery-01.webp', 'title' => 'HIMLUNG EXPEDITION AUTUMN 2022', 'date' => '2022-09-22'],
-                        ['image' => 'assets/img/gallery/gallery-01.webp', 'title' => 'HIMLUNG EXPEDITION AUTUMN 2022', 'date' => '2022-09-20'],
-                        ['image' => 'assets/img/gallery/gallery-01.webp', 'title' => 'HIMLUNG EXPEDITION AUTUMN 2022', 'date' => '2022-09-18'],
-                        ['image' => 'assets/img/gallery/gallery-01.webp', 'title' => 'HIMLUNG EXPEDITION AUTUMN 2022', 'date' => '2022-09-15'],
-                        ['image' => 'assets/img/gallery/gallery-01.webp', 'title' => 'HIMLUNG EXPEDITION AUTUMN 2022', 'date' => '2022-09-12'],
-                        ['image' => 'assets/img/gallery/gallery-01.webp', 'title' => 'HIMLUNG EXPEDITION AUTUMN 2022', 'date' => '2022-09-10'],
-                    ];
-                    foreach ($pastTrips as $trip):
-                    ?>
-                        <article
-                            class="gallery-past-trip-item group overflow-hidden rounded-lg bg-white p-2 shadow-lg ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
-                            data-gallery-type="past-trips" data-gallery-date="<?= htmlspecialchars($trip['date']) ?>"
-                            data-gallery-title="<?= htmlspecialchars($trip['title']) ?>"
-                            data-gallery-image="<?= htmlspecialchars($trip['image']) ?>">
-                            <button type="button" class="gallery-past-trip-open block w-full text-left"
-                                data-gallery-image="<?= htmlspecialchars($trip['image']) ?>"
-                                data-gallery-title="<?= htmlspecialchars($trip['title']) ?>"
-                                aria-label="View <?= htmlspecialchars($trip['title']) ?>">
-                                <a href="past-trips.php">
-                                    <div class="relative overflow-hidden bg-slate-100">
-                                        <img src="<?= htmlspecialchars($trip['image']) ?>"
-                                            alt="<?= htmlspecialchars($trip['title']) ?>" width="900" height="620"
-                                            loading="lazy" decoding="async"
-                                            class="h-[165px] w-full object-cover transition duration-700 group-hover:scale-[1.05]">
-                                        <span
-                                            class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                                            aria-hidden="true"></span>
-                                    </div>
-                                    <div class="flex min-h-[52px] items-center gap-2 bg-white px-4 py-3">
-                                        <i class="fa-solid fa-arrow-right text-lg font-semibold text-[var(--primary-dark)]"
-                                            aria-hidden="true"></i>
-                                        <span
-                                            class="text-lg font-normal uppercase leading-tight tracking-wide text-black sm:text-xl"><?= htmlspecialchars($trip['title']) ?></span>
-                                    </div>
-                                </a>
-                            </button>
-                        </article>
-                        <?php endforeach; ?>
-                    </div>
-                </section>
-                <!-- PAGINATION -->
-
+                
             </div>
         </section>
+
         <!-- GALLERY video LIGHTBOX -->
         <div id="gallery-lightbox"
             class="fixed inset-0 z-[10000] hidden overflow-hidden bg-[#06111c]/85 opacity-0 backdrop-blur-sm transition-opacity duration-300"
