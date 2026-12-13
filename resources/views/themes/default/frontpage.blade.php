@@ -165,15 +165,15 @@
                     <div class="w-full lg:w-1/2 space-y-6">
                         <div class="space-y-1">
                             <h2 class="text-xl lg:text-[35px] font-black text-slate-900 uppercase">
-                                {{ $about->brief }}
+                                WELCOME TO
                             </h2>
-                            <h2
-                                class="text-3xl lg:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight">
+                            <h2 class="text-3xl lg:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight">
+                                SATORI ADVENTURES
                             </h2>
                         </div>
                         <div
                             class="about-preview text-black font-normal text-base md:text-base leading-relaxed text-justify">
-                            {!! $about->content !!}
+                            {{ $about->brief }}
                         </div>
                         <div class="pt-1 pb-4">
                             <a href="{{ route('page.posttype_detail', $about->uri) }}" class="btn-view-more">
@@ -224,7 +224,7 @@
 
                         <!-- FIRST 6 CARDS -->
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            @foreach ($eighters->trips->take(3) as $row)
+                            @foreach ($eighters->trips->take(6) as $row)
                                 <div
                                     class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
                                     <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">

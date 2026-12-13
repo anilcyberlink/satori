@@ -49,13 +49,15 @@
                     <article>
                         <div class="mb-4">
                             <p class="text-black text-[32px] sm:text-[35px] font-bold uppercase leading-none">
-                                
+                                WELCOME TO
                             </p>
-                            <h2 id="welcome-title"
-                                class="mt-1 text-[var(--teal-brand)] text-[32px] sm:text-[36px] lg:text-[42px] font-black uppercase tracking-tight leading-none">
-                                {{$data->brief}}
+                            <h2 id="welcome-title" class="mt-1 text-[var(--teal-brand)] text-[32px] sm:text-[36px] lg:text-[42px] font-black uppercase tracking-tight leading-none">
+                                SATORI ADVENTURES
                             </h2>
                         </div>
+                        <p class="text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify">
+                            {{ $data->brief }}
+                        </p>
                         <p class="text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify">
                             {!! $data->content !!}
                         </p>

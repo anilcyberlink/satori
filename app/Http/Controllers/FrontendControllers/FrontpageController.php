@@ -364,6 +364,7 @@ class FrontpageController extends Controller
         // only for conditining till here
 
         $past_trips = $data->pastTrips()->get();
+
         $multi_itinerary = $data->multiItineraries()
             ->where('itinerary_status', 1)
             ->orderBy('season', 'asc')
@@ -372,11 +373,9 @@ class FrontpageController extends Controller
             ->get()
             ->groupBy('season')
             ->map(function ($seasonItems) {
-
                 return $seasonItems
                     ->groupBy('itinerary_no')
                     ->map(function ($itineraryItems) {
-
                         $first = $itineraryItems->first();
 
                         return [
@@ -399,23 +398,16 @@ class FrontpageController extends Controller
                                 })
                                 ->values()
                                 ->map(function ($day) {
-
-                                    $details = array_filter([
-                                        $day->meals,
-                                        $day->accommodation,
-                                        $day->max_altitude,
-                                        $day->activities,
-                                    ], function ($value) {
-                                        return !is_null($value) && trim($value) !== '';
-                                    });
-
                                     return [
                                         'id' => $day->id,
                                         'day' => $day->day_label,
                                         'date' => $day->day_date,
                                         'title' => $day->day_title,
                                         'description' => $day->day_content,
-                                        'details' => implode(' · ', $details),
+                                        'meals' => $day->meals,
+                                        'accommodation' => $day->accommodation,
+                                        'max_altitude' => $day->max_altitude,
+                                        'activities' => $day->activities,
                                     ];
                                 })
                                 ->toArray(),
@@ -432,6 +424,7 @@ class FrontpageController extends Controller
             'winter' => [],
             'autumn' => [],
         ], $multi_itinerary);
+
         $similar_tripsId = $data->relatedtrips()->pluck('related_trip_id');
         if ($similar_tripsId->isNotEmpty()) {
             $similar_trips = TripModel::whereIn('id', $similar_tripsId)->take(6)->get();
