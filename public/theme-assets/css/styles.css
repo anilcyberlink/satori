@@ -515,7 +515,7 @@ body {
     padding-top: 35px;
   }
 }
-.decorative-6000-mountain {
+/* .decorative-6000-mountain {
   position: absolute;
   left: 0;
   width: 100%;
@@ -575,7 +575,7 @@ body {
     width: 850px;
     max-width: none;
   }
-}
+} */
 /* 8000M WHITE TOP AREA */
 .expedition-8000-top {
   position: relative;
@@ -1023,7 +1023,7 @@ body {
   overflow: hidden;
   background: #eef2f4;
 }
-.tour-nepal-flags {
+/* .tour-nepal-flags {
   position: absolute;
   top: clamp(-125px, -10vw, -100px);
   left: clamp(-70px, -3vw, -80px);
@@ -1043,7 +1043,7 @@ body {
     width: 470px;
     height: 415px;
   }
-}
+} */
 .tour-nepal-flags-nepal-page {
   position: absolute;
   top: clamp(-180px, -12vw, -140px);
@@ -1135,7 +1135,7 @@ body.modal-open {
   height: auto;
 }
 /* EVENT CARD OVERLAY */
-.event-card-overlay {
+/* .event-card-overlay {
   background: linear-gradient(
     to bottom,
     rgba(8, 43, 70, 0) 0%,
@@ -1146,7 +1146,7 @@ body.modal-open {
     rgba(8, 43, 70, 0.97) 82%,
     rgba(8, 43, 70, 0.99) 100%
   );
-}
+} */
 /* PAGINATION */
 .satori-events-pagination {
   position: absolute !important;
@@ -1240,12 +1240,12 @@ body.event-modal-open {
     padding: 20px;
   }
 }
-.satori-region-page {
+/* .satori-region-page {
   background: var(--white);
   color: var(--region-text);
-}
+} */
 /* ---------- Toolbar ---------- */
-.satori-filter-btn {
+/* .satori-filter-btn {
   border: 0;
   border-radius: 999px;
   padding: 10px 18px;
@@ -1265,18 +1265,18 @@ body.event-modal-open {
   background: var(--text-primary);
   color: var(--white);
   box-shadow: 0 5px 14px rgba(11, 35, 58, 0.2);
-}
+} */
 /* RESPONSIVE — MOBILE / TABLET */
-@media (max-width: 768px) {
-}
+/* @media (max-width: 768px) {
+} */
 /* RESPONSIVE — SMALL MOBILE */
-@media (max-width: 560px) {
+/* @media (max-width: 560px) {
   .satori-filter-btn {
     flex: 0 0 auto;
     padding: 9px 14px;
     font-size: 11px;
   }
-}
+} */
 /* SATORI GALLERY */
 /* .gallery-main-tab {
   @apply inline-flex min-h-[27px] items-center justify-center rounded-full bg-[#e5edf5] px-3 text-base font-bold uppercase leading-none text-[var(--primary-dark)] transition-all duration-200;
@@ -1326,7 +1326,7 @@ body.gallery-lightbox-open {
     box-shadow 0.2s ease;
 }
 /* SATORI EVEREST REGION — FIGMA-ALIGNED RESPONSIVE POLISH - Visual-only styles; filtering/sorting JS remains unchanged. */
-.satori-region-page [data-tour-card] img {
+/* .satori-region-page [data-tour-card] img {
   display: block;
   width: 100%;
 }
@@ -1370,8 +1370,8 @@ body.gallery-lightbox-open {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
-}
-.equipment-item {
+} */
+/* .equipment-item {
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -1481,7 +1481,7 @@ body.gallery-lightbox-open {
   .section-title {
     font-size: 19px;
   }
-}
+} */
 .satori-terms-page .terms-section {
   padding: 1.5rem 0;
   border-bottom: 1px solid var(--neutral-200);
@@ -2433,6 +2433,10 @@ a.svg-link polygon,
 a.svg-link text {
   transition: stroke 0.25s ease, fill 0.25s ease;
 }
+/* Keyboard accessibility */
+a.svg-link:focus-visible {
+  outline: none;
+}
 
 /* Hover effect on mountain artwork:
    Changes all stroked elements (paths, connector lines, polylines, polygons)
@@ -2467,12 +2471,29 @@ a.svg-link:hover + a.svg-link text {
 }
 
 /* Paired hover: hovering a text label also highlights its corresponding mountain illustration */
-a.svg-link:has(+ a.svg-link:hover) path[stroke],
+/* a.svg-link:has(+ a.svg-link:hover) path[stroke],
 a.svg-link:has(+ a.svg-link:hover) line,
 a.svg-link:has(+ a.svg-link:hover) polyline,
 a.svg-link:has(+ a.svg-link:hover) polygon,
 a.svg-link:has(+ a.svg-link:hover) path[fill="none"] {
   stroke: var(--primary) !important;
+} */
+
+/* Individual mountain outline hover */
+a.svg-link:hover > g[id] path[stroke],
+a.svg-link:hover > g[id] line,
+a.svg-link:hover > g[id] polyline,
+a.svg-link:hover > g[id] polygon,
+a.svg-link:hover > g[id] path[fill="none"] {
+  stroke: var(--primary) !important;
+}
+
+/* Individual mountain label hover */
+a.svg-link:hover > g path:not([stroke]),
+a.svg-link:hover > g path[fill]:not([fill="none"]),
+a.svg-link:hover > g text {
+  fill: var(--primary) !important;
+  stroke: none !important;
 }
 
 /* Draw animation on stroked mountain paths only (excluding filled text glyphs) */
@@ -2535,10 +2556,10 @@ a.svg-link path[fill]:not([fill="none"]) {
     right: 8px;
   }
 }
-.footer-divider-wrap svg path[stroke="#00ADEF"] {
+/* .footer-divider-wrap svg path[stroke="#00ADEF"] {
   stroke-width: 2.1px !important;
   vector-effect: non-scaling-stroke;
-}
+} */
 
 /* TOC Active State (terms, message, equipment) */
 .terms-toc-link.active,
