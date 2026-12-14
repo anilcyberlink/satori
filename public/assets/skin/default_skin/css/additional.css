@@ -144,3 +144,30 @@ span.panel-controls {
 }
 
 /* blog */
+
+/* Prevent horizontal overflow in admin layout */
+html,
+body {
+    overflow-x: hidden;
+}
+
+#content_wrapper {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+@media (min-width: 768px) {
+    #content_wrapper {
+        max-width: calc(100% - 230px);
+    }
+}
+
+#content .container {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+#content .table-responsive {
+    overflow-x: auto;
+    max-width: 100%;
+}

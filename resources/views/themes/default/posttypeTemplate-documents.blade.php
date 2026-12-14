@@ -53,9 +53,9 @@
                         <div class="grid grid-cols-2 gap-3 sm:gap-10 xl:grid-cols-3">
                             @foreach ($posts as $row)
                                 <article
-                                    class="group overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
+                                    class="group flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
                                     <button type="button"
-                                        class="document-lightbox-trigger block w-full cursor-pointer text-left"
+                                        class="document-lightbox-trigger flex h-full w-full flex-col cursor-pointer text-left"
                                         data-index="{{ $row->uri }}"
                                         data-image="{{ $row->page_thumbnail ? asset('uploads/medium/' . $row->page_thumbnail) : asset('theme-assets/document-placeholder.webp') }}"
                                         alt="{{ $row->post_title }}" data-title="{{ $row->post_title }}"
@@ -74,7 +74,7 @@
                                         </div>
 
                                         <div
-                                            class="bg-[#4397B6] px-2 py-2 text-center text-white transition-colors duration-300 group-hover:bg-[var(--teal-dark)] sm:px-3 sm:py-2.5">
+                                            class="flex h-[72px] w-full flex-none items-center justify-center bg-[#4397B6] px-2 text-center text-white transition-colors duration-300 group-hover:bg-[var(--teal-dark)] sm:h-[76px] sm:px-3">
                                             <span class="text-base font-medium tracking-wide sm:text-lg">
                                                 {{ $row->post_title }}
                                             </span>

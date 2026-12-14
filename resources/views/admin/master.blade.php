@@ -438,11 +438,9 @@
             <section id="content" class="animated fadeIn">
                 <!-- Admin-panels -->
                 <div class="admin-panels fade-onload">
-                    <div class="row">
-                        <div class="container">
-                            @include('admin.common.message')
-                            @yield('content')
-                        </div>
+                    <div class="container-fluid">
+                        @include('admin.common.message')
+                        @yield('content')
                     </div>
                 </div>
 
