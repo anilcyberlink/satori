@@ -1939,6 +1939,9 @@ input[type="number"]::-webkit-outer-spin-button {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    scroll-behavior: auto !important;
     background: var(--white) !important;
   }
   body {
@@ -1962,8 +1965,18 @@ input[type="number"]::-webkit-outer-spin-button {
   #related-packages,
   .related-packages,
   .modal,
-  [role="dialog"] {
+  [role="dialog"],
+  #reviewModal,
+  #review-modal,
+  #floating-contact-widget {
     display: none !important;
+  }
+  /* Disable transitions & animations in print to prevent Print Preview stalls */
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
   }
   /* Print-only */
   .print-only {
@@ -1973,6 +1986,39 @@ input[type="number"]::-webkit-outer-spin-button {
   a {
     color: inherit !important;
     text-decoration: none !important;
+  }
+  /* Topbar social media & contact links in print */
+  .topbar-bg a {
+    color: #ffffff !important;
+  }
+  .topbar-bg a[aria-label="Facebook"],
+  .topbar-bg a[aria-label="LinkedIn"],
+  .topbar-bg a[aria-label="YouTube"],
+  .topbar-bg a[aria-label="Instagram"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  .topbar-bg a[aria-label="Facebook"] {
+    color: #1877f2 !important;
+  }
+  .topbar-bg a[aria-label="LinkedIn"] {
+    color: #0a66c2 !important;
+  }
+  .topbar-bg a[aria-label="YouTube"] {
+    color: #ff0000 !important;
+  }
+  .topbar-bg a[aria-label="Instagram"] {
+    color: #e4405f !important;
+  }
+  .topbar-bg a[aria-label="Facebook"] i,
+  .topbar-bg a[aria-label="LinkedIn"] i,
+  .topbar-bg a[aria-label="YouTube"] i,
+  .topbar-bg a[aria-label="Instagram"] i {
+    color: inherit !important;
+    line-height: 1 !important;
   }
   /* Main print container */
   .package-print-content {
@@ -1994,8 +2040,55 @@ input[type="number"]::-webkit-outer-spin-button {
   }
   .package-print-content aside section {
     margin-bottom: 5mm !important;
-    page-break-inside: avoid !important;
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+  }
+  .milestone-item {
+    display: block !important;
+    overflow: visible !important;
+    margin-bottom: 2.5mm !important;
+    border: 1px solid #cbd5e1 !important;
+    border-left: 3px solid #0077a4 !important;
+    border-radius: 4px !important;
+    background: #ffffff !important;
     break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .milestone-trigger {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 2.2mm 3.5mm !important;
+    background: #f1f7fa !important;
+    border: none !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    text-align: left !important;
+    font-size: 10.5pt !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    color: #06243a !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  .milestone-trigger > span:first-child {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    border-radius: 9999px !important;
+    background: #006fa2 !important;
+    color: #ffffff !important;
+    font-size: 8.5pt !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+  }
+  .milestone-trigger > span:last-child,
+  .milestone-trigger .milestone-icon {
+    display: none !important;
   }
   .milestone-content {
     grid-template-rows: 1fr !important;
@@ -2007,12 +2100,21 @@ input[type="number"]::-webkit-outer-spin-button {
   .milestone-content > div {
     overflow: visible !important;
   }
-  .milestone-trigger .milestone-icon {
-    display: none !important;
+  .milestone-content > div > div {
+    border-top: none !important;
+    padding: 2.5mm 3.5mm 3mm !important;
+    background: #ffffff !important;
   }
-  /* Force hidden content visible */
-  .package-print-content .hidden,
-  .package-print-content [hidden] {
+  .milestone-content p {
+    margin: 0 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.55 !important;
+    color: #1e293b !important;
+    font-weight: 400 !important;
+  }
+  /* Force hidden content visible (except .no-print) */
+  .package-print-content .hidden:not(.no-print),
+  .package-print-content [hidden]:not(.no-print) {
     display: block !important;
   }
   /* PACKAGE TITLE - PRINT ONLY */
@@ -2301,7 +2403,72 @@ input[type="number"]::-webkit-outer-spin-button {
   .package-service-tab {
     display: none !important;
   }
+  /* Fixed Departures */
+  #departure {
+    display: block !important;
+    height: auto !important;
+    margin-top: 6mm !important;
+    padding-top: 0 !important;
+  }
+  #departure > div {
+    overflow: visible !important;
+    flex: none !important;
+  }
   /* FAQ */
+  #faq {
+    display: block !important;
+    height: auto !important;
+    margin-top: 6mm !important;
+    padding-top: 0 !important;
+  }
+  #package-faq-list {
+    display: block !important;
+  }
+  .package-faq-item {
+    display: block !important;
+    overflow: visible !important;
+    margin-bottom: 3mm !important;
+    border: 1px solid #cbd5e1 !important;
+    border-left: 3px solid #006fa2 !important;
+    border-radius: 4px !important;
+    background: #ffffff !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .package-faq-btn {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 2.2mm 3.5mm !important;
+    background: #f1f7fa !important;
+    border: none !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    text-align: left !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  .package-faq-btn > span:first-child {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    padding: 0 5px !important;
+    border-radius: 4px !important;
+    background: #006fa2 !important;
+    color: #ffffff !important;
+    font-size: 8.5pt !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+  }
+  .package-faq-btn > span:nth-child(2) {
+    font-size: 10.5pt !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    color: #06243a !important;
+  }
   .faq-content,
   .package-faq-answer {
     display: block !important;
@@ -2312,8 +2479,20 @@ input[type="number"]::-webkit-outer-spin-button {
     visibility: visible !important;
     overflow: visible !important;
   }
+  .package-faq-answer > div {
+    overflow: visible !important;
+  }
+  .package-faq-answer > div > div {
+    border-top: none !important;
+    padding: 2.5mm 3.5mm 3mm !important;
+  }
+  .package-faq-answer p {
+    margin: 0 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.55 !important;
+    color: #1e293b !important;
+  }
   .faq-trigger,
-  .package-faq-btn,
   .faq-icon,
   .package-faq-icon {
     display: none !important;
@@ -2425,6 +2604,17 @@ a.svg-link {
   cursor: pointer;
 }
 
+/* Make the entire interior of each mountain shape and label hoverable (not just the thin stroke) */
+a.svg-link > g[id] path,
+a.svg-link > g[id] line,
+a.svg-link > g[id] polyline,
+a.svg-link > g[id] polygon {
+  pointer-events: all;
+}
+a.svg-link > g:not([id]) {
+  pointer-events: bounding-box;
+}
+
 /* Smooth transition for hover effects */
 a.svg-link path,
 a.svg-link line,
@@ -2471,13 +2661,13 @@ a.svg-link:hover + a.svg-link text {
 }
 
 /* Paired hover: hovering a text label also highlights its corresponding mountain illustration */
-/* a.svg-link:has(+ a.svg-link:hover) path[stroke],
+a.svg-link:has(+ a.svg-link:hover) path[stroke],
 a.svg-link:has(+ a.svg-link:hover) line,
 a.svg-link:has(+ a.svg-link:hover) polyline,
 a.svg-link:has(+ a.svg-link:hover) polygon,
 a.svg-link:has(+ a.svg-link:hover) path[fill="none"] {
   stroke: var(--primary) !important;
-} */
+}
 
 /* Individual mountain outline hover */
 a.svg-link:hover > g[id] path[stroke],
