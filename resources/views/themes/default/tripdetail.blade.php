@@ -14,7 +14,7 @@
         <div id="package-print-header" class="print-only">
             <div class="print-header-top">
                 <div class="print-logo-box">
-                    <img src="{{ asset('theme-assets/img/logo/logo.webp') }}" alt="{{ $setting->site_name }}"
+                    <img src="{{ asset('theme-assets/img/logo/logo-print.webp') }}" alt="{{ $setting->site_name }}"
                         class="print-logo">
                     <div class="print-company-info">
                         <strong>{{ $setting->site_name }}</strong>
@@ -2339,7 +2339,7 @@
         <div class="print-footer-line"></div>
         <div class="print-footer-content">
             <div class="print-footer-brand-wrap">
-                <img src="{{asset('theme-assets/img/logo/logo.webp')}}" alt="{{ $setting->site_name }}" class="print-footer-logo">
+                <img src="{{asset('theme-assets/img/logo/logo-print.webp')}}" alt="{{ $setting->site_name }}" class="print-footer-logo">
                 <div class="print-footer-brand">
                     <strong>{{ $setting->site_name }}</strong>
                     <p>P. O. Box-{{ $setting->po_box }}, {{ $setting->address }}</p>
