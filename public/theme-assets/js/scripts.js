@@ -2954,22 +2954,16 @@ document.addEventListener("DOMContentLoaded", function () {
     /*FORM SUBMISSION */
     if (satoriReviewForm) {
         satoriReviewForm.addEventListener("submit", function (event) {
-            /*Temporary frontend handling.
-             * Replace this later with your PHP/Laravel
-             * review submission endpoint.*/
-            event.preventDefault();
-            const rating = satoriReviewRating
-                ? Number(satoriReviewRating.value)
-                : 0;
+            const rating = satoriReviewRating ? Number(satoriReviewRating.value) : 0;
+
             if (rating < 1) {
+                event.preventDefault();
                 alert("Please select a rating before submitting your review.");
                 return;
             }
-            alert(
-                "Thank you for sharing your experience with Satori Adventures!",
-            );
         });
     }
+    
     const printButton = document.getElementById("print-package-page");
     const downloadPdfButton = document.getElementById("download-package-pdf");
 

@@ -92,7 +92,7 @@ class FrontpageController extends Controller
         $diaryVideos = ImageModel::with('category')->where('types', 'diaries')->whereNotNull('video_link')->where('video_link', '!=', '')->orderBy('ordering', 'desc')->get();
         $images = ImageModel::with('category')->whereNotNull('image')->where('image', '!=', '')->orderBy('ordering', 'desc')->get();
 
-        // dd($experienceVideos, $diaryVideos, $gallery);
+        // dd($banner, $experienceVideos, $gallery);
 
 
         return view('themes.default.frontpage', compact('banner', 'about', 'eighters', 'seveners', 'sixers', 'trekking', 'featured', 'destination', 'tours', 'events', 'all_events', 'blogs','faqs', 'all_faqs', 'gallery', 'experienceVideos', 'diaryVideos', 'images'));
@@ -623,6 +623,56 @@ class FrontpageController extends Controller
             return back()->with([
                 'error' => true,
                 'message' => 'Please Try Again'
+            ]);
+        }
+    }
+
+    public function review_post(Request $request)
+    {
+        dd($request->all());
+        $result = $this->getCaptcha($request->input('g_recaptcha_response3'));
+        if ($result->success == true) {
+            $validator = Validator::make($request->all(), [
+                'trip_id'  => 'required|exists:cl_trip_details,id',
+                'name'     => 'required|string|max:255',
+                'review_title' => 'required|string',
+                'email'    => 'required|email|max:255',
+                'rating'   => 'required|integer',
+                'review_message'  => 'nullable|string',
+            ]);
+            if ($validator->fails()) {
+                return back()->with([
+                    'error' => true,
+                    'message' => $validator->errors()->first()
+                ])->withInput();
+            }
+            $trip = TripModel::where('id', $request->trip_id)->first();
+            if (!$trip) {
+                return back()->with([
+                    'error' => true,
+                    'message' => 'Trip Not Found.'
+                ]);
+            }
+
+            // dd($request->all(), $trip );
+            TripReview::create([
+                'trip_id'       => $request->trip_id,
+                'trip_title'    => $trip->trip_title,
+                'title'         => $request->review_title,
+                'full_name'     => $request->name,
+                'rating'        => $request->rating,
+                'email'         => $request->email,
+                'message'       => $request->review_message,
+            ]);
+
+            return back()->with([
+                'success' => true,
+                'message' => 'Review submitted successfully.'
+            ]);
+        } else {
+            return back()->with([
+                'error' => true,
+                'message' => 'You are robot.'
             ]);
         }
     }

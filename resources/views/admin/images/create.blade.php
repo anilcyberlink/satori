@@ -43,9 +43,11 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="video_link" class="col-lg-3 control-label">Video Link</label>
+                        <label for="video_link" class="col-lg-3 control-label">Youtube ID</label>
                         <div class="col-lg-8">
                             <input type="text" id="video_link" name="video_link" class="form-control" placeholder="" value="{{ old('video_link') }}" />
+                            <br />
+                                https://youtu.be/<b>iwhpS4ozzz_7Zc</b>
                         </div>
                     </div>
                     <div class="form-group">
