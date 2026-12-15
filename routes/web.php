@@ -57,8 +57,9 @@ Route::post('book-trip-success', 'FrontendControllers\FrontpageController@post_t
 Route::post('subscribe-now', 'FrontendControllers\FrontpageController@subscribe')->name('subscribe-newsletter');
 Route::post('contact-us', 'FrontendControllers\FrontpageController@contact_us')->name('post.contact');
 
-// search
+// other
 Route::get('search/trips', 'FrontendControllers\FrontpageController@searchTrips')->name('trip.search');
+Route::post('reviews', 'FrontendControllers\FrontpageController@review_post')->name('review.post');
 
 
 //only used routes Till here
@@ -75,8 +76,8 @@ Route::get('/contact-verify/{token}', 'FrontendControllers\FrontpageController@v
 // Route::get('company/{uri}', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype_detail');
 
 Route::get('tours/{uri}', 'FrontendControllers\FrontpageController@trip_lists')->name('tour-list');
-Route::get('reviews', 'FrontendControllers\FrontpageController@all_reviews')->name('reviews');
-Route::post('reviews', 'FrontendControllers\FrontpageController@review_post')->name('review.post');
+// Route::get('reviews', 'FrontendControllers\FrontpageController@all_reviews')->name('reviews');
+// Route::post('reviews', 'FrontendControllers\FrontpageController@review_post')->name('review.post');
 
 // Trip Pages
 Route::get('plan-trip', 'FrontendControllers\FrontpageController@plan_trip')->name('plan-trip');

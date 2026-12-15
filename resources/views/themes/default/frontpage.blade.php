@@ -18,10 +18,14 @@
                     title="Hero Background" frameborder="0" allow="autoplay; encrypted-media">
                 </iframe>
             @else
-                <video id="hero-video" class="hidden absolute inset-0 w-full h-full object-cover z-0" autoplay muted loop
+                <div id="hero-bg"
+                    class="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
+                    style="background-image: url('{{ $banner && $banner->picture ? asset('uploads/banners/' . $banner->picture) : asset('theme-assets/about-banner.jpg') }}');">
+                </div>
+                {{-- <video id="hero-video" class="hidden absolute inset-0 w-full h-full object-cover z-0" autoplay muted loop
                     playsinline>
                     <source src="{{ asset('theme-assets/video/hero-video.mp4') }}" type="video/mp4">
-                </video>
+                </video> --}}
             @endif
             <div class="hero-top-vignette absolute top-0 left-0 right-0 h-56 z-10 pointer-events-none"></div>
             <div class="hero-bottom-vignette absolute bottom-0 left-0 right-0 h-80 z-10 pointer-events-none"></div>

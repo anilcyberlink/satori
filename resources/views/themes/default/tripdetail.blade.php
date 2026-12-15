@@ -55,7 +55,7 @@
                         </div>
                     @empty
                         <div class="swiper-slide !h-full !w-full">
-                            <img src="{{$data->banner ? asset('uploads/original/' . $data->banner) : asset('theme-assets/about-banner.jpg') }}" alt="{{ $data->banner_alt }}"
+                            <img src="{{$data->banner ? asset('uploads/banners/' . $data->banner) : asset('theme-assets/about-banner.jpg') }}" alt="{{ $data->banner_alt }}"
                                 width="1920" height="700" fetchpriority="high" decoding="async"
                                 class="h-full w-full object-cover object-center">
                         </div>
@@ -1595,6 +1595,7 @@
                         </button>
                     </div>
                 </div>
+
                 <!-- SWIPER -->
                 <div id="reviews" class="relative overflow-hidden">
                     <div class="swiper travellers-stories-swiper">
@@ -1668,6 +1669,7 @@
                         </div>
                     </div>
                 </div>
+
                 <!-- WRITE REVIEW -->
                 <div class="mt-5 flex justify-center">
                     <button type="button" id="open-review-modal" class="btn-join-group">
@@ -1850,10 +1852,6 @@
                     class="relative w-full max-w-3xl overflow-hidden rounded-[8px] bg-white shadow-2xl">
                     <!-- MODAL HEADER -->
                     <div class="relative overflow-hidden bg-[var(--primary-dark)] px-5 py-5 sm:px-7 sm:py-6">
-                        <!-- <div class="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-white/5" aria-hidden="true">
-                        </div>
-                        <div class="absolute -bottom-16 -left-10 h-32 w-32 rounded-full bg-[var(--teal-brand)]/20" aria-hidden="true">
-                        </div> -->
                         <div class="relative flex items-start justify-between gap-5">
                             <div>
                                 <div class="mb-2 flex items-center gap-2">
@@ -1871,9 +1869,6 @@
                                     class="text-[21px] font-black uppercase leading-tight tracking-tight text-white sm:text-[25px]">
                                     SHARE YOUR EXPERIENCE
                                 </h2>
-                                <!-- <p class="mt-1.5 max-w-xl text-base leading-[1.6] text-white/70 sm:text-base">
-                                    Tell us about your Himalayan adventure and help future travellers discover the Satori experience.
-                                </p> -->
                             </div>
                             <!-- CLOSE -->
                             <button type="button" id="close-review-modal"
@@ -1885,8 +1880,9 @@
                         </div>
                     </div>
 
-                    <form id="traveller-review-form" action="#" method="POST" enctype="multipart/form-data"
+                    <form id="traveller-review-form" action="{{ route('review.post') }}" method="POST" enctype="multipart/form-data"
                         class="max-h-[calc(100vh-190px)] overflow-y-auto">
+                        @csrf
                         <!--  PERSONAL INFORMATION -->
                         <div class="border-b border-slate-200 px-5 py-5 sm:px-7 sm:py-6">
                             <div class="mb-4">
@@ -1931,9 +1927,14 @@
                                         class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
                                         Country / Nationality
                                     </label>
-                                    <input id="review-country" name="country" type="text" maxlength="80"
+                                    <select id="review-country" name="country" type="text" maxlength="80"
                                         autocomplete="country-name" placeholder="e.g. United Kingdom"
                                         class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
+                                        @include('themes.default.common.country')
+                                    </select>
+                                    {{-- <input id="review-country" name="country" type="text" maxlength="80"
+                                        autocomplete="country-name" placeholder="e.g. United Kingdom"
+                                        class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10"> --}}
                                 </div>
                                 <!-- TRAVEL DATE -->
                                 <div>
@@ -1941,7 +1942,7 @@
                                         class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
                                         Travel Date
                                     </label>
-                                    <input id="review-travel-date" name="travel_date" type="date"
+                                    <input id="review-travel-date" name="travel_date" type="date" max="{{ date('Y-m-d') }}"
                                         class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
                                 </div>
                             </div>
@@ -1967,7 +1968,7 @@
                                             *
                                         </span>
                                     </label>
-                                    <input id="review-trip" name="trip" type="text" required maxlength="150"
+                                    <input id="review-trip" name="trip_name" type="text" required maxlength="150"
                                         placeholder="e.g. Everest Base Camp Trek"
                                         class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
                                 </div>
@@ -1980,24 +1981,12 @@
                                     <div class="relative">
                                         <select id="review-travel-type" name="travel_type"
                                             class="h-10 w-full appearance-none rounded-[4px] border border-slate-200 bg-slate-50 px-3 pr-9 text-sm text-slate-700 outline-none transition focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                            <option value="">
-                                                Select travel type
-                                            </option>
-                                            <option value="trekking">
-                                                Trekking
-                                            </option>
-                                            <option value="expedition">
-                                                Peak / Mountain Expedition
-                                            </option>
-                                            <option value="climbing">
-                                                Peak Climbing
-                                            </option>
-                                            <option value="tour">
-                                                Cultural / Adventure Tour
-                                            </option>
-                                            <option value="expedition-tour">
-                                                Expedition & Tour
-                                            </option>
+                                            <option value="" selected disabled hidden>Select travel type</option>
+                                            <option value="trekking">Trekking</option>
+                                            <option value="expedition">Peak / Mountain Expedition</option>
+                                            <option value="climbing">Peak Climbing</option>
+                                            <option value="tour">Cultural / Adventure Tour</option>
+                                            <option value="expedition-tour">Expedition & Tour</option>
                                         </select>
                                         <i class="fa-solid fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-base text-slate-500"
                                             aria-hidden="true">
@@ -2013,7 +2002,7 @@
                                             *
                                         </span>
                                     </label>
-                                    <input id="review-title" name="title" type="text" required maxlength="150"
+                                    <input id="review-title" name="review_title" type="text" required maxlength="150"
                                         placeholder="Give your experience a short title"
                                         class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
                                 </div>
@@ -2087,9 +2076,7 @@
                                     </span>
                                 </label>
                                 <textarea id="review-message" name="message" rows="5" required maxlength="3000"
-                                    placeholder="Tell us about your journey, the guides, service, highlights and what made your experience memorable..."
-                                    class="w-full resize-y rounded-[4px] border border-slate-200 bg-slate-50 px-3 py-3 text-sm leading-[1.7] text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                                                                                        </textarea>
+                                    placeholder="Tell us about your journey, the guides, service, highlights and what made your experience memorable..." class="w-full resize-y rounded-[4px] border border-slate-200 bg-slate-50 px-3 py-3 text-sm leading-[1.7] text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10"></textarea>
                                 <div class="mt-1 flex justify-end">
                                     <span id="review-character-count" class="text-base text-slate-400">
                                         0 / 3000
@@ -2127,24 +2114,12 @@
                                     </label>
                                     <select id="review-guide-rating" name="guide_rating"
                                         class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-base text-slate-700 outline-none transition focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                        <option value="">
-                                            Not rated
-                                        </option>
-                                        <option value="5">
-                                            Excellent
-                                        </option>
-                                        <option value="4">
-                                            Very Good
-                                        </option>
-                                        <option value="3">
-                                            Good
-                                        </option>
-                                        <option value="2">
-                                            Fair
-                                        </option>
-                                        <option value="1">
-                                            Poor
-                                        </option>
+                                        <option value="">Not rated</option>
+                                        <option value="5">Excellent</option>
+                                        <option value="4">Very Good</option>
+                                        <option value="3">Good</option>
+                                        <option value="2">Fair</option>
+                                        <option value="1">Poor</option>
                                     </select>
                                 </div>
                                 <!-- ACCOMMODATION -->
@@ -2155,24 +2130,12 @@
                                     </label>
                                     <select id="review-accommodation-rating" name="accommodation_rating"
                                         class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-base text-slate-700 outline-none transition focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                        <option value="">
-                                            Not rated
-                                        </option>
-                                        <option value="5">
-                                            Excellent
-                                        </option>
-                                        <option value="4">
-                                            Very Good
-                                        </option>
-                                        <option value="3">
-                                            Good
-                                        </option>
-                                        <option value="2">
-                                            Fair
-                                        </option>
-                                        <option value="1">
-                                            Poor
-                                        </option>
+                                        <option value="">Not rated</option>
+                                        <option value="5">Excellent</option>
+                                        <option value="4">Very Good</option>
+                                        <option value="3">Good</option>
+                                        <option value="2">Fair</option>
+                                        <option value="1">Poor</option>
                                     </select>
                                 </div>
                                 <!-- SAFETY -->
@@ -2183,24 +2146,12 @@
                                     </label>
                                     <select id="review-safety-rating" name="safety_rating"
                                         class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-base text-slate-700 outline-none transition focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                        <option value="">
-                                            Not rated
-                                        </option>
-                                        <option value="5">
-                                            Excellent
-                                        </option>
-                                        <option value="4">
-                                            Very Good
-                                        </option>
-                                        <option value="3">
-                                            Good
-                                        </option>
-                                        <option value="2">
-                                            Fair
-                                        </option>
-                                        <option value="1">
-                                            Poor
-                                        </option>
+                                        <option value="">Not rated</option>
+                                        <option value="5">Excellent</option>
+                                        <option value="4">Very Good</option>
+                                        <option value="3">Good</option>
+                                        <option value="2">Fair</option>
+                                        <option value="1">Poor</option>
                                     </select>
                                 </div>
                             </div>
@@ -2216,8 +2167,7 @@
                             </h3>
                             <div class="mt-3 flex flex-wrap gap-2">
                                 <label class="cursor-pointer">
-                                    <input type="radio" name="recommend" value="yes" required
-                                        class="peer sr-only">
+                                    <input type="radio" name="recommend" value="yes" class="peer sr-only">
                                     <span
                                         class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-base font-bold uppercase text-slate-600 transition peer-checked:border-[var(--figma-blue)] peer-checked:bg-[var(--figma-blue)] peer-checked:text-white">
                                         <i class="fa-solid fa-thumbs-up text-base" aria-hidden="true">
@@ -2330,6 +2280,7 @@
                             </p>
                         </div>
                     </form>
+                    
                 </div>
             </div>
         </div>
