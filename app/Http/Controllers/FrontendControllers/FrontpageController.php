@@ -568,6 +568,28 @@ class FrontpageController extends Controller
 
     // Pages till here
 
+    public function searchTrips(Request $request)
+    {
+        $keyword = trim($request->get('q', ''));
+
+        if (strlen($keyword) < 3) {
+            return response()->json([]);
+        }
+
+        $trips = TripModel::where('status', 1)->where('trip_title', 'LIKE', '%' . $keyword . '%')
+            ->select('trip_title', 'uri')
+            ->limit(8)
+            ->get()
+            ->map(function ($trip) {
+                return [
+                    'title' => $trip->trip_title,
+                    'url' => route('trip.tripdetail', $trip->uri)
+                ];
+            });
+
+        return response()->json($trips);
+    }
+
     public function contact_us(Request $request)
     {
         $g_recaptcha_response = $request->input('g_recaptcha_response');
@@ -981,6 +1003,7 @@ class FrontpageController extends Controller
         return redirect()->intended(url('/'))->with('success', $status);
     }
     
+    // Extra
     private function getCaptcha($secretKey)
     {
         $secret_key = env('SECRET_KEY');
