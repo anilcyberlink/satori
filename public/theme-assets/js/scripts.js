@@ -363,24 +363,44 @@ document.addEventListener("DOMContentLoaded", () => {
     const searchModal = document.getElementById("search-modal");
     const searchClose = document.getElementById("search-close");
     const searchInput = document.getElementById("search-input");
+    function openSearchModal() {
+        searchModal.classList.remove("hidden");
+
+        // Prevent background page scrolling
+        document.documentElement.classList.add("search-modal-open");
+        document.body.classList.add("search-modal-open");
+
+        setTimeout(() => searchInput?.focus(), 100);
+    }
+
+    function closeSearchModal() {
+        searchModal.classList.add("hidden");
+
+        // Restore background page scrolling
+        document.documentElement.classList.remove("search-modal-open");
+        document.body.classList.remove("search-modal-open");
+    }
+
     if (searchModal) {
-        searchTriggers.forEach((button) => {
-            button.addEventListener("click", (event) => {
+        searchTriggers.forEach(button => {
+            button.addEventListener("click", event => {
                 event.preventDefault();
-                searchModal.classList.remove("hidden");
-                setTimeout(() => {
-                    searchInput?.focus();
-                }, 100);
+                openSearchModal();
             });
         });
-        if (searchClose) {
-            searchClose.addEventListener("click", () => {
-                searchModal.classList.add("hidden");
-            });
-        }
-        searchModal.addEventListener("click", (event) => {
+
+        searchClose?.addEventListener("click", closeSearchModal);
+
+        searchModal.addEventListener("click", event => {
             if (event.target === searchModal) {
-                searchModal.classList.add("hidden");
+                closeSearchModal();
+            }
+        });
+
+        // Close using Escape key
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && !searchModal.classList.contains("hidden")) {
+                closeSearchModal();
             }
         });
     }

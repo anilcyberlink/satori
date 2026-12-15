@@ -2,16 +2,9 @@
 
 namespace App\Http\ViewComposers;
 
-use App\Models\Posts\PostModel;
-use App\Models\Travels\TripModel;
-use App\Models\Travels\RegionModel;
-use Illuminate\Contracts\View\view;
-use App\Models\Settings\SettingModel;
+use Illuminate\Contracts\View\View;
 use App\Models\Travels\ActivityModel;
-use App\Models\Destinations\DestinationModel;
-use App\Models\Posts\PostImageModel;
 use App\Models\Posts\PostTypeModel;
-use App\Models\HomeBrief\HomeBriefModel;
 
 class FooterComposer{
 
@@ -23,21 +16,9 @@ class FooterComposer{
 	public function compose(View $view)
     {
         $view->with('company', PostTypeModel::where(['is_footer' => '1', 'status' => 1])->orderBy('ordering', 'asc')->get());
-        $view->with('expedition', ActivityModel::where('activity_parent', 'expedition')->with('trips')->orderBy('ordering', 'asc')->get());
-        $view->with('trekking', ActivityModel::where('activity_parent', 'trekking')->with('trips')->orderBy('ordering', 'asc')->get());
+        $view->with('expedition', ActivityModel::where('activity_parent', 'expedition')->orderBy('ordering', 'asc')->get());
+        $view->with('trekking', ActivityModel::where('activity_parent', 'trekking')->orderBy('ordering', 'asc')->get());
 
-
-
-
-
-
-
-
-        $view->with('best_sellers', TripModel::where(['trip_of_the_month' => '1', 'status' => '1'])->orderBy('ordering', 'asc')->take('8')->get());
-		$view->with('luxury_tirps', TripModel::where(['video_status' => '1', 'status' => '1'])->orderBy('ordering', 'asc')->take('8')->get());
-        $view->with('footer', PostTypeModel::where(['is_footer' => '0'])->orderBy('ordering', 'asc')->get());
-        $view->with('ttk', PostTypeModel::where(['is_footer' => '1'])->orderBy('ordering', 'asc')->get());
-        $view->with('homebrief', HomeBriefModel::where('id',1)->first());
 
 	}
 }

@@ -57,7 +57,8 @@ Route::post('book-trip-success', 'FrontendControllers\FrontpageController@post_t
 Route::post('subscribe-now', 'FrontendControllers\FrontpageController@subscribe')->name('subscribe-newsletter');
 Route::post('contact-us', 'FrontendControllers\FrontpageController@contact_us')->name('post.contact');
 
-
+// search
+Route::get('search/trips', 'FrontendControllers\FrontpageController@searchTrips')->name('trip.search');
 
 
 //only used routes Till here
@@ -95,7 +96,7 @@ Route::get('/download-trip/{uri}', 'FrontendControllers\FrontpageController@down
 // Route::get('activity/{uri}.html', 'FrontendControllers\FrontpageController@travellist')->name('page.activitydetail');
 Route::get('region/{uri}.html', 'FrontendControllers\FrontpageController@regionlist')->name('page.regionlist');
 // Route::get('tours', 'FrontendControllers\FrontpageController@destinationlist')->name('page.destinationlist');
-Route::get('/trips/search', 'FrontendControllers\FrontpageController@show_search_list')->name('trip.search');
+// Route::get('/trips/search', 'FrontendControllers\FrontpageController@show_search_list')->name('trip.search');
 Route::any('search-trip', 'FrontendControllers\FrontpageController@show_search_form')->name('search-trip');
 Route::post('store/trip/tailormade', 'FrontendControllers\FrontpageController@store_tailormade')->name('tailormade');
 Route::post('store/trip/filmmaking', 'FrontendControllers\FrontpageController@store_filmmaking')->name('filmmaking');
