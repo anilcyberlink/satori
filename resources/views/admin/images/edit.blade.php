@@ -108,6 +108,15 @@
                     <div class="clearfix"></div>
                 </div>
                 <div class="sid_bvijay mb10">
+                    <h4>Type</h4>
+                    <label class="field text">
+                        <select name="types" class="form-control" required>
+                            <option value="experience" {{ old('types', $data->types) == 'experience' ? 'selected' : '' }}>Satori Experience</option>
+                            <option value="diaries" {{ old('types', $data->types) == 'diaries' ? 'selected' : '' }}>Summit Diaries</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="sid_bvijay mb10">
                     <h4>Ordering</h4>
                     <label class="field text">
                         <input type="number" name="ordering" class="form-control" min="1" value="{{ old('ordering', $data->ordering) }}" placeholder="Order" />

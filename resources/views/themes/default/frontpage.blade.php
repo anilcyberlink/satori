@@ -12,7 +12,7 @@
                 class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 z-0 opacity-100"
                 style="background-image: url('{{ $banner->picture ? asset('uploads/banners/' . $banner->picture) : asset('theme-assets/about-banner.jpg') }}');">
             </div>
-            @if (!empty($banner->youtube_link))
+            @if ($banner && !empty($banner->youtube_link))
                 <iframe id="hero-video" class="hero-youtube-bg"
                     src="https://www.youtube.com/embed/{{ $banner->youtube_link }}?autoplay=1&mute=1&loop=1&playlist={{ $banner->youtube_link }}&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3"
                     title="Hero Background" frameborder="0" allow="autoplay; encrypted-media">
@@ -28,29 +28,31 @@
             <div class="relative z-10"></div>
             <div class="absolute bottom-0 left-0 right-0 z-20 pb-4 sm:pb-6 lg:pb-8">
                 <div class="max-w-8xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
-                    <div
-                        class="w-full bg-white/95 backdrop-blur-md border border-white shadow-[0_15px_15px_-5px_rgba(0,0,0,0.20)]">
-                        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-0 md:gap-6">
-                            <div class="space-y-1 flex-1 p-4 sm:p-5 md:p-4">
-                                <span id="hero-tag"
-                                    class="block text-[15px] sm:text-[18px] md:text-[20px] lg:text-[23px] font-semibold font-black uppercase tracking-wider text-[var(--figma-navy)]">{{ $banner->title }}</span>
-                                <h1 id="hero-title"
-                                    class="text-xl sm:text-2xl md:text-2xl lg:text-[34px] font-bold text-[var(--teal-brand)] leading-tight tracking-tight">
-                                    {{ $banner->sub_title }}</h1>
-                                <p id="hero-desc"
-                                    class="text-xs sm:text-sm md:text-[17px] text-black font-medium leading-relaxed max-w-5xl">
-                                    {{ $banner->caption }}</p>
+                    @if ($banner)
+                        <div
+                            class="w-full bg-white/95 backdrop-blur-md border border-white shadow-[0_15px_15px_-5px_rgba(0,0,0,0.20)]">
+                            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-0 md:gap-6">
+                                <div class="space-y-1 flex-1 p-4 sm:p-5 md:p-4">
+                                    <span id="hero-tag"
+                                        class="block text-[15px] sm:text-[18px] md:text-[20px] lg:text-[23px] font-semibold font-black uppercase tracking-wider text-[var(--figma-navy)]">{{ $banner->title }}</span>
+                                    <h1 id="hero-title"
+                                        class="text-xl sm:text-2xl md:text-2xl lg:text-[34px] font-bold text-[var(--teal-brand)] leading-tight tracking-tight">
+                                        {{ $banner->sub_title }}</h1>
+                                    <p id="hero-desc"
+                                        class="text-xs sm:text-sm md:text-[17px] text-black font-medium leading-relaxed max-w-5xl">
+                                        {{ $banner->caption }}</p>
+                                </div>
+                                <a href="{{ $banner->link }}" target="_blank"
+                                    class="hero-explore-btn shrink-0 md:w-auto justify-center md:justify-start"
+                                    aria-label="{{ $banner->sub_title }}">
+                                    <span class="hero-explore-icon" aria-hidden="true">
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </span>
+                                    <span>EXPLORE MORE</span>
+                                </a>
                             </div>
-                            <a href="{{ $banner->link }}" target="_blank"
-                                class="hero-explore-btn shrink-0 md:w-auto justify-center md:justify-start"
-                                aria-label="{{ $banner->sub_title }}">
-                                <span class="hero-explore-icon" aria-hidden="true">
-                                    <i class="fa-solid fa-chevron-right"></i>
-                                </span>
-                                <span>EXPLORE MORE</span>
-                            </a>
                         </div>
-                    </div>
+                    @endif
                 </div>
             </div>
         </section>
@@ -162,30 +164,32 @@
                             </div>
                         </div>
                     </div>
-                    <div class="w-full lg:w-1/2 space-y-6">
-                        <div class="space-y-1">
-                            <h2 class="text-xl lg:text-[35px] font-black text-slate-900 uppercase">
-                                WELCOME TO
-                            </h2>
-                            <h2 class="text-3xl lg:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight">
-                                SATORI ADVENTURES
-                            </h2>
+                    @if($about)
+                        <div class="w-full lg:w-1/2 space-y-6">
+                            <div class="space-y-1">
+                                <h2 class="text-xl lg:text-[35px] font-black text-slate-900 uppercase">
+                                    WELCOME TO
+                                </h2>
+                                <h2 class="text-3xl lg:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight">
+                                    SATORI ADVENTURES
+                                </h2>
+                            </div>
+                            <div
+                                class="about-preview text-black font-normal text-base md:text-base leading-relaxed text-justify">
+                                {{ $about->brief }}
+                            </div>
+                            <div class="pt-1 pb-4">
+                                <a href="{{ route('page.posttype_detail', $about->uri) }}" class="btn-view-more">
+                                    <span>VIEW MORE </span>
+                                    <span
+                                        class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
+                                        <i class="fa-solid fa-arrow-right">
+                                        </i>
+                                    </span>
+                                </a>
+                            </div>
                         </div>
-                        <div
-                            class="about-preview text-black font-normal text-base md:text-base leading-relaxed text-justify">
-                            {{ $about->brief }}
-                        </div>
-                        <div class="pt-1 pb-4">
-                            <a href="{{ route('page.posttype_detail', $about->uri) }}" class="btn-view-more">
-                                <span>VIEW MORE </span>
-                                <span
-                                    class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                                    <i class="fa-solid fa-arrow-right">
-                                    </i>
-                                </span>
-                            </a>
-                        </div>
-                    </div>
+                    @endif
                 </div>
             </div>
         </section>
@@ -303,7 +307,7 @@
                     <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
                         @if ($eighters)
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                                @foreach ($eighters->trips->skip(3)->take(3) as $row)
+                                @foreach ($eighters->trips->skip(6)->take(3) as $row)
                                     <div
                                         class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
                                         <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
@@ -1398,357 +1402,169 @@
         @include('themes.default.layouts.review_modal')
 
         <!-- 10. SATORI EXPERIENCE SECTION -->
-        <section id="satori-experience" class="relative py-16">
-            <!-- Background Image -->
-            <div class="absolute inset-0">
-                <img src="{{ asset('theme-assets/img/background/bg-tours.webp') }}" class="w-full h-full object-cover">
-                <!-- Screenshot-style white overlay -->
-                <div class="absolute inset-0 opacity-0.3">
+        @if($gallery)
+            <section id="satori-experience" class="relative py-16">
+                <!-- Background Image -->
+                <div class="absolute inset-0">
+                    <img src="{{ asset('theme-assets/img/background/bg-tours.webp') }}" class="w-full h-full object-cover">
+                    <!-- Screenshot-style white overlay -->
+                    <div class="absolute inset-0 opacity-0.3"></div>
                 </div>
-            </div>
-            <!-- Main Content -->
-            <div class="relative z-10 max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-                <div class="text-center max-w-4xl mx-auto mb-10 md:mb-12">
-                    <h2
-                        class="text-3xl sm:text-[#42px] md:text-[42px] font-bold text-[var(--teal-brand)] uppercase tracking-tight leading-none">
-                        SATORI EXPERIENCE
-                    </h2>
-                    <!-- Subtitle -->
-                    <p class="text-[17px] md:text-[17px] text-black font-normal">
-                        Real Experience With Real Adventures
-                    </p>
-                    <div class="mt-8 inline-flex max-w-full flex-nowrap items-center justify-center gap-1 rounded-full p-1 text-[11px] font-semibold uppercase sm:gap-1.5 sm:p-1.5 sm:text-sm md:text-sm lg:text-[16px]">
-                        <button type="button" class="experience-tab shrink-0 whitespace-nowrap bg-slate-200 px-2 py-1.5 sm:px-4 sm:py-2.5 md:px-5 md:py-2.5 lg:px-6 lg:py-3 active" data-tab="experience">
+                <!-- Main Content -->
+                <div class="relative z-10 max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+                    <div class="text-center max-w-4xl mx-auto mb-10 md:mb-12">
+                        <h2
+                            class="text-3xl sm:text-[#42px] md:text-[42px] font-bold text-[var(--teal-brand)] uppercase tracking-tight leading-none">
                             SATORI EXPERIENCE
-                        </button>
-                        <button type="button" class="experience-tab shrink-0 whitespace-nowrap bg-slate-200 px-2 py-1.5 sm:px-4 sm:py-2.5 md:px-5 md:py-2.5 lg:px-6 lg:py-3" data-tab="diaries">
-                            SUMMIT DIARIES
-                        </button>
-                        <button type="button" class="experience-tab shrink-0 whitespace-nowrap bg-slate-200 px-2 py-1.5 sm:px-4 sm:py-2.5 md:px-5 md:py-2.5 lg:px-6 lg:py-3" data-tab="gallery">
-                            GALLERY
-                        </button>
+                        </h2>
+                        <!-- Subtitle -->
+                        <p class="text-[17px] md:text-[17px] text-black font-normal">
+                            {{ $gallery->associated_title }}
+                        </p>
+                        <div class="mt-8 inline-flex max-w-full flex-nowrap items-center justify-center gap-1 rounded-full p-1 text-[11px] font-semibold uppercase sm:gap-1.5 sm:p-1.5 sm:text-sm md:text-sm lg:text-[16px]">
+                            @if($experienceVideos->count() > 0)
+                                <button type="button" class="experience-tab shrink-0 whitespace-nowrap bg-slate-200 px-2 py-1.5 sm:px-4 sm:py-2.5 md:px-5 md:py-2.5 lg:px-6 lg:py-3 active" data-tab="experience">
+                                    SATORI EXPERIENCE
+                                </button>
+                            @endif
+                            @if($diaryVideos->count() > 0)
+                                <button type="button" class="experience-tab shrink-0 whitespace-nowrap bg-slate-200 px-2 py-1.5 sm:px-4 sm:py-2.5 md:px-5 md:py-2.5 lg:px-6 lg:py-3" data-tab="diaries">
+                                    SUMMIT DIARIES
+                                </button>
+                            @endif
+                            @if($images->count() > 0)
+                                <button type="button" class="experience-tab shrink-0 whitespace-nowrap bg-slate-200 px-2 py-1.5 sm:px-4 sm:py-2.5 md:px-5 md:py-2.5 lg:px-6 lg:py-3" data-tab="gallery">
+                                    GALLERY
+                                </button>
+                            @endif
+                        </div>
+                        <!-- Description -->
+                        <p class="mt-7 text-[19px] sm:text-[19px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
+                            {!! $gallery->content !!}
+                        </p>
                     </div>
-                    <!-- Description -->
-                    <p class="mt-7 text-[19px] sm:text-[19px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
-                        Unfiltered views and emotions from the summits, shared by the climbers and Sherpas who made it
-                        possible. And understands the true nature of the universe and of reality itself.
-                    </p>
-                </div>
-                <!-- CONTENT CONTAINER  -->
-                <div id="experienceContent">
-                    <!--  SATORI EXPERIENCE -->
-                    <div class="experience-panel" data-panel="experience">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-                            <!-- VIDEO 1 -->
-                            <div class="flex flex-col">
-                                <button type="button" class="experience-card group"
-                                    data-video="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                                    data-title="Q&A EVEREST | LHOTSE Spring 2026">
-                                    <div
-                                        class="relative h-[198px] rounded-lg overflow-hidden border border-slate-300 shadow-lg">
-                                        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=85"
-                                            alt="Q&A Everest Lhotse Spring 2026"
-                                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                        <!-- Dark overlay -->
-                                        <div
-                                            class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300">
+                    <!-- CONTENT CONTAINER  -->
+                    <div id="experienceContent">
+                        <!--  SATORI EXPERIENCE -->
+                        <div class="experience-panel" data-panel="experience">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+                                <!-- VIDEO 1 -->
+                                @foreach ($experienceVideos->take(3) as $vid)
+                                    <div class="flex flex-col">
+                                        <button type="button" class="experience-card group"
+                                            data-video="https://www.youtube.com/embed/{{ $vid->video_link }}?autoplay=1&rel=0&playsinline=1&enablejsapi=1"
+                                            data-title="{{ $vid->title }}">
+                                            <div
+                                                class="relative h-[198px] rounded-lg overflow-hidden border border-slate-300 shadow-lg">
+                                                <img src="https://img.youtube.com/vi/{{ $vid->video_link }}/hqdefault.jpg"
+                                                    alt="{{ $vid->title }}"
+                                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                                <!-- Dark overlay -->
+                                                <div
+                                                    class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300">
+                                                </div>
+                                                <!-- Play Button -->
+                                                <span class="absolute inset-0 flex items-center justify-center">
+                                                    <span
+                                                        class="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-[var(--region-dark)] shadow-xl transition-transform duration-300 group-hover:scale-110">
+                                                        <i class="fa-solid fa-play text-sm ml-0.5">
+                                                        </i>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </button>
+                                        <!-- TEXT BELOW CARD -->
+                                        <div class="mt-3 px-1 text-center">
+                                            <h3
+                                                class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
+                                                {{ $vid->title }}
+                                            </h3>
                                         </div>
-                                        <!-- Play Button -->
-                                        <span class="absolute inset-0 flex items-center justify-center">
-                                            <span
-                                                class="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-[var(--region-dark)] shadow-xl transition-transform duration-300 group-hover:scale-110">
-                                                <i class="fa-solid fa-play text-sm ml-0.5">
-                                                </i>
-                                            </span>
-                                        </span>
-                                        <!-- Video Label -->
-                                        <!-- <span class="absolute bottom-3 left-3 right-3 bg-[var(--region-dark)]/85 backdrop-blur-md rounded-md px-3 py-2 text-white text-[11px] sm:text-xs font-bold text-left">
-                                                          Q&A EVEREST | LHOTSE Spring 2026
-                                                     </span> -->
                                     </div>
-                                </button>
-                                <!-- TEXT BELOW CARD -->
-                                <div class="mt-3 px-1 text-center">
-                                    <h3
-                                        class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                        Q&A EVEREST | LHOTSE Spring 2026
-                                    </h3>
-                                </div>
-                            </div>
-                            <!-- VIDEO 2 -->
-                            <div class="flex flex-col">
-                                <button type="button" class="experience-card group"
-                                    data-video="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                                    data-title="Climber Experience">
-                                    <div
-                                        class="relative h-[198px] rounded-lg overflow-hidden border border-slate-300 shadow-lg">
-                                        <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=900&q=85"
-                                            alt="Climber Experience"
-                                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                        <div
-                                            class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300">
-                                        </div>
-                                        <span class="absolute inset-0 flex items-center justify-center">
-                                            <span
-                                                class="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-[var(--region-dark)] shadow-xl transition-transform duration-300 group-hover:scale-110">
-                                                <i class="fa-solid fa-play text-sm ml-0.5">
-                                                </i>
-                                            </span>
-                                        </span>
-                                    </div>
-                                </button>
-                                <!-- TEXT BELOW CARD -->
-                                <div class="mt-3 px-1 text-center">
-                                    <h3
-                                        class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                        Q&A EVEREST | LHOTSE Spring 2026
-                                    </h3>
-                                </div>
-                            </div>
-                            <!-- VIDEO 3 -->
-                            <div class="flex flex-col">
-                                <button type="button" class="experience-card group"
-                                    data-video="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                                    data-title="Manaslu Expedition Experience">
-                                    <div
-                                        class="relative h-[198px] rounded-lg overflow-hidden border border-slate-300 shadow-lg">
-                                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=85"
-                                            alt="Manaslu Expedition Experience"
-                                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                        <div
-                                            class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300">
-                                        </div>
-                                        <span class="absolute inset-0 flex items-center justify-center">
-                                            <span
-                                                class="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-[var(--region-dark)] shadow-xl transition-transform duration-300 group-hover:scale-110">
-                                                <i class="fa-solid fa-play text-sm ml-0.5">
-                                                </i>
-                                            </span>
-                                        </span>
-                                    </div>
-                                </button>
-                                <!-- TEXT BELOW CARD -->
-                                <div class="mt-3 px-1 text-center">
-                                    <h3
-                                        class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                        Q&A EVEREST | LHOTSE Spring 2026
-                                    </h3>
-                                </div>
+                                @endforeach
                             </div>
                         </div>
-                    </div>
-                    <!-- SUMMIT DIARIES -->
-                    <div class="experience-panel hidden" data-panel="diaries">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-                            <div class="flex flex-col">
-                                <button type="button" class="experience-card group"
-                                    data-video="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                                    data-title="Everest Summit Diary">
-                                    <div
-                                        class="relative h-[198px] rounded-lg overflow-hidden border border-slate-300 shadow-lg">
-                                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85"
-                                            alt="Everest Summit Diary"
-                                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                        <div class="absolute inset-0 bg-black/20">
+
+                        <!-- SUMMIT DIARIES -->
+                        <div class="experience-panel hidden" data-panel="diaries">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+                                @foreach ($diaryVideos->take(3) as $vid)
+                                    <div class="flex flex-col">
+                                        <button type="button" class="experience-card group"
+                                            data-video="https://www.youtube.com/embed/{{ $vid->video_link }}?autoplay=1&rel=0&playsinline=1&enablejsapi=1"
+                                            data-title="{{ $vid->title }}">
+                                            <div
+                                                class="relative h-[198px] rounded-lg overflow-hidden border border-slate-300 shadow-lg">
+                                                <img src="https://img.youtube.com/vi/{{ $vid->video_link }}/hqdefault.jpg"
+                                                    alt="{{ $vid->title }}"
+                                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                                <div class="absolute inset-0 bg-black/20">
+                                                </div>
+                                                <span class="absolute inset-0 flex items-center justify-center">
+                                                    <span
+                                                        class="flex items-center justify-center w-14 h-14 rounded-full bg-white text-[var(--region-dark)] shadow-xl group-hover:scale-110 transition-transform">
+                                                        <i class="fa-solid fa-play ml-0.5">
+                                                        </i>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </button>
+                                        <!-- TEXT BELOW CARD -->
+                                        <div class="mt-3 px-1 text-center">
+                                            <h3
+                                                class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
+                                                {{ $vid->title }}
+                                            </h3>
                                         </div>
-                                        <span class="absolute inset-0 flex items-center justify-center">
-                                            <span
-                                                class="flex items-center justify-center w-14 h-14 rounded-full bg-white text-[var(--region-dark)] shadow-xl group-hover:scale-110 transition-transform">
-                                                <i class="fa-solid fa-play ml-0.5">
-                                                </i>
-                                            </span>
-                                        </span>
                                     </div>
-                                </button>
-                                <!-- TEXT BELOW CARD -->
-                                <div class="mt-3 px-1 text-center">
-                                    <h3
-                                        class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                        Q&A EVEREST | LHOTSE Spring 2026
-                                    </h3>
-                                </div>
-                            </div>
-                            <div class="flex flex-col">
-                                <button type="button" class="experience-card group"
-                                    data-video="https://www.youtube.com/embed/dQw4w9WgXcQ" data-title="Life Above 8000M">
-                                    <div
-                                        class="relative h-[198px] rounded-lg overflow-hidden border border-slate-300 shadow-lg">
-                                        <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=900&q=85"
-                                            alt="Life Above 8000M"
-                                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                        <div class="absolute inset-0 bg-black/20">
-                                        </div>
-                                        <span class="absolute inset-0 flex items-center justify-center">
-                                            <span
-                                                class="flex items-center justify-center w-14 h-14 rounded-full bg-white text-[var(--region-dark)] shadow-xl group-hover:scale-110 transition-transform">
-                                                <i class="fa-solid fa-play ml-0.5">
-                                                </i>
-                                            </span>
-                                        </span>
-                                    </div>
-                                </button>
-                                <!-- TEXT BELOW CARD -->
-                                <div class="mt-3 px-1 text-center">
-                                    <h3
-                                        class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                        Q&A EVEREST | LHOTSE Spring 2026
-                                    </h3>
-                                </div>
-                            </div>
-                            <div class="flex flex-col">
-                                <button type="button" class="experience-card group"
-                                    data-video="https://www.youtube.com/embed/dQw4w9WgXcQ" data-title="Sherpa Stories">
-                                    <div
-                                        class="relative h-[198px] rounded-lg overflow-hidden border border-slate-300 shadow-lg">
-                                        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=85"
-                                            alt="Sherpa Stories"
-                                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                        <div class="absolute inset-0 bg-black/20">
-                                        </div>
-                                        <span class="absolute inset-0 flex items-center justify-center">
-                                            <span
-                                                class="flex items-center justify-center w-14 h-14 rounded-full bg-white text-[var(--region-dark)] shadow-xl group-hover:scale-110 transition-transform">
-                                                <i class="fa-solid fa-play ml-0.5">
-                                                </i>
-                                            </span>
-                                        </span>
-                                    </div>
-                                </button>
-                                <!-- TEXT BELOW CARD -->
-                                <div class="mt-3 px-1 text-center">
-                                    <h3
-                                        class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                        Q&A EVEREST | LHOTSE Spring 2026
-                                    </h3>
-                                </div>
+                                @endforeach
                             </div>
                         </div>
-                    </div>
-
-                    <!-- <div class="experience-panel hidden" data-panel="gallery">
-                                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-                                        <div class="flex flex-col">
-                                            <button type="button" class="gallery-card group" data-image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1400&q=90" data-title="Himalayan Adventure">
-                                                <div class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
-                                                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=85" alt="Himalayan Adventure" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                                </div>
-                                            </button>
-
-                                            <div class="mt-3 px-1 text-center">
-                                                <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                                    Q&A EVEREST | LHOTSE Spring 2026
-                                                </h3>
+                        
+                        <div class="experience-panel hidden" data-panel="gallery">
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                                <!-- IMAGE 1 -->
+                                @foreach ($images->take(3) as $vid)
+                                    <div class="flex flex-col">
+                                        <button type="button" class="gallery-card group" data-gallery-item
+                                            data-gallery-group="experience-gallery"
+                                            data-gallery-image="{{ asset('uploads/images/' . $vid->image) }}"
+                                            data-gallery-title="{{ $vid->title }}">
+                                            <div
+                                                class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
+                                                <img src="{{ asset('uploads/images/' . $vid->image) }}"
+                                                    alt="{{ $vid->title }}"
+                                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                                             </div>
-                                        </div>
-                                        <div class="flex flex-col">
-                                            <button type="button" class="gallery-card group" data-image="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1400&q=90" data-title="Mountain Expedition">
-                                                <div class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
-                                                    <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=900&q=85" alt="Mountain Expedition" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                                </div>
-                                            </button>
-
-                                            <div class="mt-3 px-1 text-center">
-                                                <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                                    Q&A EVEREST | LHOTSE Spring 2026
-                                                </h3>
-                                            </div>
-                                        </div>
-                                        <div class="flex flex-col">
-                                            <button type="button" class="gallery-card group" data-image="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=90" data-title="Nepal Himalayas">
-                                                <div class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
-                                                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=85" alt="Nepal Himalayas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                                </div>
-                                            </button>
-
-                                            <div class="mt-3 px-1 text-center">
-                                                <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                                    Q&A EVEREST | LHOTSE Spring 2026
-                                                </h3>
-                                            </div>
+                                        </button>
+                                        <div class="mt-3 px-1 text-center">
+                                            <h3
+                                                class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
+                                                {{ $vid->title }}
+                                            </h3>
                                         </div>
                                     </div>
-                                </div> -->
-                    <div class="experience-panel hidden" data-panel="gallery">
-                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-                            <!-- IMAGE 1 -->
-                            <div class="flex flex-col">
-                                <button type="button" class="gallery-card group" data-gallery-item
-                                    data-gallery-group="experience-gallery"
-                                    data-gallery-image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1400&q=90"
-                                    data-gallery-title="Q&A EVEREST | LHOTSE Spring 2026">
-                                    <div
-                                        class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
-                                        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=85"
-                                            alt="Q&A EVEREST | LHOTSE Spring 2026"
-                                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                    </div>
-                                </button>
-                                <div class="mt-3 px-1 text-center">
-                                    <h3
-                                        class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                        Q&A EVEREST | LHOTSE Spring 2026
-                                    </h3>
-                                </div>
-                            </div>
-
-                            <!-- IMAGE 2 -->
-                            <div class="flex flex-col">
-                                <button type="button" class="gallery-card group" data-gallery-item
-                                    data-gallery-group="experience-gallery"
-                                    data-gallery-image="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1400&q=90"
-                                    data-gallery-title="Q&A EVEREST | LHOTSE Spring 2026">
-                                    <div
-                                        class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
-                                        <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=900&q=85"
-                                            alt="Q&A EVEREST | LHOTSE Spring 2026"
-                                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                    </div>
-                                </button>
-                                <div class="mt-3 px-1 text-center">
-                                    <h3
-                                        class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                        Q&A EVEREST | LHOTSE Spring 2026
-                                    </h3>
-                                </div>
-                            </div>
-
-                            <!-- IMAGE 3 -->
-                            <div class="flex flex-col">
-                                <button type="button" class="gallery-card group" data-gallery-item
-                                    data-gallery-group="experience-gallery"
-                                    data-gallery-image="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=90"
-                                    data-gallery-title="Q&A EVEREST | LHOTSE Spring 2026">
-                                    <div
-                                        class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
-                                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=85"
-                                            alt="Q&A EVEREST | LHOTSE Spring 2026"
-                                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                                    </div>
-                                </button>
-                                <div class="mt-3 px-1 text-center">
-                                    <h3
-                                        class="text-sm font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-base">
-                                        Q&A EVEREST | LHOTSE Spring 2026
-                                    </h3>
-                                </div>
+                                @endforeach
                             </div>
                         </div>
+
+                    </div>
+                    <div class="flex justify-center pt-10">
+                        <a href="{{route('page.posttype_detail',$gallery->uri)}}" class="btn-join-group">
+                            <span class="uppercase">
+                                VIEW MORE
+                            </span>
+                            <span
+                                class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
+                                <i class="fa-solid fa-arrow-right">
+                                </i>
+                            </span>
+                        </a>
                     </div>
                 </div>
-                <div class="flex justify-center pt-10">
-                    <a href="" class="btn-join-group">
-                        <span class="uppercase">
-                            VIEW MORE
-                        </span>
-                        <span
-                            class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
-                            <i class="fa-solid fa-arrow-right">
-                            </i>
-                        </span>
-                    </a>
-                </div>
-            </div>
-        </section>
+            </section>
+        @endif
+
         <!-- VIDEO MODAL  -->
         <div id="videoModal"
             class="fixed inset-0 z-[9999] hidden items-center justify-center bg-[#06111c]/80 backdrop-blur-sm p-4"
@@ -1778,8 +1594,53 @@
             </div>
         </div>
         <!--  IMAGE MODAL  -->
+        <div id="globalGalleryModal" class="fixed inset-0 z-[99999] hidden items-center justify-center bg-[#06111c]/95 backdrop-blur-sm" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="globalGalleryTitle">
+            <div id="globalGalleryContent"
+                class="relative w-full h-full flex flex-col transform scale-95 opacity-0 transition-all duration-300">
+                <!-- HEADER -->
+                <div
+                    class="flex-shrink-0 h-[74px] bg-[#0b263d] border-b border-white/10 flex items-center justify-between px-4 sm:px-6">
+                    <!-- TITLE -->
+                    <div class="min-w-0 pr-4">
+                        <h2 id="globalGalleryTitle" class="text-white text-base sm:text-lg md:text-xl font-bold truncate">
+                            Gallery
+                        </h2>
+                        <p id="globalGalleryCounter" class="text-white/60 text-xs sm:text-sm mt-0.5">
+                            1 / 1
+                        </p>
+                    </div>
+                    <!-- CLOSE -->
+                    <button type="button" id="globalGalleryClose"
+                        class="flex-shrink-0 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white hover:text-[#0b263d] transition-all duration-300 hover:rotate-90"
+                        aria-label="Close gallery">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
 
-        @include('themes.default.layouts.gallery_image_model')
+                <!-- IMAGE AREA -->
+                <div class="relative flex-1 min-h-0 flex items-center justify-center p-4 sm:p-8">
+                    <button type="button" id="globalGalleryPrev"
+                        class="absolute left-3 sm:left-6 md:left-10 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white hover:text-[#0b263d] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+                        aria-label="Previous item">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="w-full h-full flex items-center justify-center">
+                        <img id="globalGalleryImage" src="" alt=""
+                            class="hidden max-w-full max-h-full object-contain rounded-lg shadow-2xl select-none"
+                            draggable="false">
+                        <iframe id="globalGalleryVideo" class="hidden w-full max-w-5xl aspect-video rounded-lg shadow-2xl"
+                            src="" title="YouTube video player" frameborder="0"
+                            allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <button type="button" id="globalGalleryNext"
+                        class="absolute right-3 sm:right-6 md:right-10 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white hover:text-[#0b263d] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+                        aria-label="Next item">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
 
         <!-- 11. SATORI SUMMITS EVENTS SECTION -->
         @if ($events)

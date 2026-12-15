@@ -87,11 +87,15 @@ class FrontpageController extends Controller
         if ($faqs) {
             $all_faqs = $faqs->posts->take(3);
         }
-        $setting = SettingModel::where('id', 1)->first();
-        // dd($setting);
+        $gallery = PostTypeModel::with('posts')->where('id', 11)->first();
+        $experienceVideos = ImageModel::with('category')->where('types', 'experience')->whereNotNull('video_link')->where('video_link', '!=', '')->orderBy('ordering', 'desc')->get();
+        $diaryVideos = ImageModel::with('category')->where('types', 'diaries')->whereNotNull('video_link')->where('video_link', '!=', '')->orderBy('ordering', 'desc')->get();
+        $images = ImageModel::with('category')->whereNotNull('image')->where('image', '!=', '')->orderBy('ordering', 'desc')->get();
+
+        // dd($experienceVideos, $diaryVideos, $gallery);
 
 
-        return view('themes.default.frontpage', compact('banner', 'about', 'eighters', 'seveners', 'sixers', 'trekking', 'featured', 'destination', 'tours', 'events', 'all_events', 'blogs','faqs', 'all_faqs'));
+        return view('themes.default.frontpage', compact('banner', 'about', 'eighters', 'seveners', 'sixers', 'trekking', 'featured', 'destination', 'tours', 'events', 'all_events', 'blogs','faqs', 'all_faqs', 'gallery', 'experienceVideos', 'diaryVideos', 'images'));
 
 
         $trekking = ActivityModel::where(['activity_parent' => 'trekking', 'status' => '1'])->orderBy('ordering', 'asc')->get();
@@ -163,8 +167,8 @@ class FrontpageController extends Controller
         }
 
         $categories = ImageCategoryModel::where('status', 1)->orderBy('ordering', 'asc')->get();
-        $images = ImageModel::with('category')->whereNotNull('image')->where('image', '!=', '')->orderBy('created_at', 'desc')->get();
-        $videos = ImageModel::with('category')->whereNotNull('video_link')->where('video_link', '!=', '')->orderBy('created_at', 'desc')->get();
+        $images = ImageModel::with('category')->whereNotNull('image')->where('image', '!=', '')->orderBy('ordering', 'desc')->get();
+        $videos = ImageModel::with('category')->whereNotNull('video_link')->where('video_link', '!=', '')->orderBy('ordering', 'desc')->get();
 
         // dd($categories,$images,$videos);
 
