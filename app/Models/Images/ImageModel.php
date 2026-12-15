@@ -12,6 +12,7 @@ class ImageModel extends Model
         'title',
         'uri',
         'brief',
+        'types',
         'category_id',
         'video_link',
         'image',

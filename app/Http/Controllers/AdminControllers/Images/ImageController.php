@@ -24,7 +24,7 @@ class ImageController extends Controller
      */
     public function index()
     {
-        $data = ImageModel::with('category')->orderBy('ordering', 'asc')->orderBy('id', 'desc')->get();
+        $data = ImageModel::with('category')->orderBy('ordering', 'desc')->get();
 
         return view('admin.images.index', compact('data'));
     }
