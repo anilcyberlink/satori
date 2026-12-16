@@ -37,6 +37,8 @@
     <!-- External Libraries -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+    <!-- Toastr CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
 
     <!-- Favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('theme-assets/favicon/apple-touch-icon.png') }}">
@@ -93,6 +95,7 @@
 </head>
 
 <body class="bg-white text-slate-800 antialiased selection:bg-[var(--primary)] selection:text-white">
+    @include('themes.default.common.response')
     <!-- Top Info Bar -->
     @include('themes.default.layouts.topbar')
     <!-- Main Navigation Bar with Mega Menus -->

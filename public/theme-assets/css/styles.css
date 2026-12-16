@@ -3196,3 +3196,68 @@ a.svg-link path[fill]:not([fill="none"]) {
     padding: 1.5rem;
   }
 }
+
+
+/* TOASTR CUSTOM DESIGN */
+#toast-container > .toast {
+    opacity: 1 !important;
+    width: 360px;
+    padding: 18px 18px 18px 55px;
+    border-radius: 6px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    font-family: 'Anek Tamil', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    background-image: none !important;
+    position: relative;
+}
+
+#toast-container > .toast-success {
+    background-color: #15803d !important;
+    color: #ffffff !important;
+}
+
+#toast-container > .toast-error {
+    background-color: #c62828 !important;
+    color: #ffffff !important;
+}
+
+#toast-container > .toast-warning {
+    background-color: #b45309 !important;
+    color: #ffffff !important;
+}
+
+#toast-container > .toast-info {
+    background-color: #0369a1 !important;
+    color: #ffffff !important;
+}
+
+#toast-container .toast-message {
+    color: #ffffff !important;
+}
+
+#toast-container .toast-close-button {
+    color: #ffffff !important;
+    opacity: 0.9;
+    text-shadow: none;
+    font-size: 22px;
+}
+
+#toast-container .toast-progress {
+    opacity: 0.8;
+    background-color: #ffffff;
+    height: 4px;
+}
+
+#toast-container > .toast:hover {
+    opacity: 1 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 480px) {
+    #toast-container > .toast {
+        width: calc(100vw - 30px);
+        margin: 10px 15px;
+    }
+}
