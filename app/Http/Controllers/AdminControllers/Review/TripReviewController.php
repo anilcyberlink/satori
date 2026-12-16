@@ -9,16 +9,17 @@ use App\Models\Travels\TripModel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Intervention\Image\Facades\Image;
+use Illuminate\Support\Facades\DB;
 
 class TripReviewController extends Controller
 {
     public function trip_review(Request $request)
     {
-        $review = TripReview::orderby('id', 'desc')->get();
-        $trip = TripModel::all();
+        $review = TripReview::with('trips')->orderBy('id', 'desc')->get();
 
-        return view('admin.trip-reviews.index', compact('review', 'trip'));
+        return view('admin.trip-reviews.index', compact('review'));
     }
+
 
     public function post_trip_review(Request $request)
     {
@@ -26,79 +27,109 @@ class TripReviewController extends Controller
             $trip = TripModel::all();
             return view('admin.trip-reviews.create', compact('trip'));
         }
-        if ($request->isMethod('post')) {
-            $request->validate([
-                'trip_id'       => 'required|integer|exists:cl_trip_details,id',
-                'full_name'     => 'required|string|max:255',
-                'country'       => 'required|string|max:100',
-                'email'         => 'nullable|email|max:255',
-                'contact'       => 'nullable|string|max:50',
-                'title'         => 'required|string|max:255',
-                'rating'        => 'required|integer|min:1|max:5',
-                'message'       => 'required|string',
-                'photo'         => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
-                'trip_photos'   => 'nullable|array|max:5',
-                'trip_photos.*' => 'image|mimes:jpg,jpeg,png,gif,webp|max:2048',
-            ]);
 
-            $trip = TripModel::find($request->trip_id);
+        $request->validate([
+            'trip_id'       => 'required|integer|exists:cl_trip_details,id',
+            'full_name'     => 'required|string|max:255',
+            'country'       => 'required|string|max:100',
+            'email'         => 'nullable|email|max:255',
+            'contact'       => 'nullable|string|max:50',
+            'title'         => 'required|string|max:255',
+            'rating'        => 'required|integer|min:1|max:5',
+            'message'       => 'required|string',
+            'photo'         => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'trip_photos'   => 'nullable|array|max:5',
+            'trip_photos.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
 
-            $review = new TripReview();
-            $review->trip_id   = $request->trip_id;
-            $review->full_name = $request->full_name;
-            $review->country   = $request->country;
-            $review->email     = $request->email;
-            $review->contact   = $request->contact;
-            $review->title     = $request->title;
-            $review->rating    = $request->rating;
-            $review->message   = $request->message;
-            $review->status    = 0;
-            $review->consent   = 1;
-            $review->usefulness   = 1;
-            $review->trip_title = $trip ? $trip->trip_title : null;
+        $trip = TripModel::findOrFail($request->trip_id);
 
+        $destinationPath = public_path('uploads/reviews');
 
-            $destinationPath = public_path('uploads/reviews');
-            if (!file_exists($destinationPath)) {
-                mkdir($destinationPath, 0755, true);
-            }
+        if (!file_exists($destinationPath)) {
+            mkdir($destinationPath, 0755, true);
+        }
 
-            // Profile image (same table)
-            if ($request->hasFile('photo')) {
-                $file = $request->file('photo');
-                $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
-                $filename = Str::slug($originalName) . '-' . Str::random(5) . '.webp';
-                Image::make($file)->encode('webp', 80)->save($destinationPath . '/' . $filename);
-                $review->image = $filename;
-            }
+        $uploadedFiles = [];
 
-            $review->save();
+        try {
+            DB::transaction(function () use ($request, $trip, $destinationPath, &$uploadedFiles) {
 
-            // Trip photos
-            if ($request->hasFile('trip_photos')) {
-                foreach ($request->file('trip_photos') as $photo) {
-                    $originalName = pathinfo(
-                        $photo->getClientOriginalName(),
-                        PATHINFO_FILENAME
-                    );
+                // CREATE REVIEW
+                $review = new TripReview();
+                $review->trip_id = $trip->id;
+                $review->trip_title = $trip->trip_title;
+                $review->full_name = $request->full_name;
+                $review->country = $request->country;
+                $review->email = $request->email;
+                $review->contact = $request->contact;
+                $review->title = $request->title;
+                $review->rating = $request->rating;
+                $review->message = $request->message;
+                $review->status = 0;
+                $review->consent = 1;
+                $review->usefulness = 1;
+
+                // PROFILE PHOTO
+                if ($request->hasFile('photo')) {
+                    $file = $request->file('photo');
+
+                    $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
                     $filename = Str::slug($originalName) . '-' . Str::random(5) . '.webp';
-                    Image::make($photo)->encode('webp', 80)->save($destinationPath . '/' . $filename);
 
-                    $review->images()->create([
-                        'image' => $filename
-                    ]);
+                    Image::make($file)->encode('webp', 80)->save($destinationPath . '/' . $filename);
+
+                    $uploadedFiles[] = $filename;
+                    $review->image = $filename;
+                }
+
+                $review->save();
+
+                // MULTIPLE TRIP PHOTOS
+                if ($request->hasFile('trip_photos')) {
+                    foreach ($request->file('trip_photos') as $photo) {
+
+                        $originalName = pathinfo($photo->getClientOriginalName(), PATHINFO_FILENAME);
+                        $filename = Str::slug($originalName) . '-' . Str::random(5) . '.webp';
+
+                        Image::make($photo)->encode('webp', 80)->save($destinationPath . '/' . $filename);
+
+                        $uploadedFiles[] = $filename;
+
+                        $review->images()->create([
+                            'image' => $filename
+                        ]);
+                    }
+                }
+            });
+
+            return redirect()->back()->with('success', 'Review Created Successfully');
+        } catch (\Throwable $e) {
+
+            // CLEANUP UPLOADED FILES IF DATABASE SAVE FAILS
+            foreach ($uploadedFiles as $filename) {
+                $path = $destinationPath . '/' . $filename;
+
+                if (file_exists($path)) {
+                    unlink($path);
                 }
             }
 
-            return redirect()->back()->with('success', 'Review Created Successfully');
+            \Log::error('Trip review creation failed: ' . $e->getMessage());
+
+            return redirect()->back()->with('error', 'Unable to create review. Please try again.')->withInput();
         }
     }
+
+
     public function view_trip_review($id)
     {
         $data = TripReview::with('images')->findOrFail($id);
+        // dd($data);
 
         return view('admin.trip-reviews.show', compact('data'));
     }
+
     public function review_status(Request $request)
     {
         $review = TripReview::findOrFail($request->status);
@@ -122,90 +153,94 @@ class TripReviewController extends Controller
         return response()->json(['success' => true]);
     }
 
+
     public function edit_trip_review(Request $request, $id)
     {
         if ($request->isMethod('get')) {
             $trip = TripModel::all();
             $data = TripReview::with('images')->findOrFail($id);
-
             return view('admin.trip-reviews.edit', compact('trip', 'data'));
         }
 
-        if ($request->isMethod('post')) {
-            $review = TripReview::with('images')->findOrFail($id);
+        $review = TripReview::with('images')->findOrFail($id);
 
-            $request->validate([
-                'trip_id'       => 'required|integer|exists:cl_trip_details,id',
-                'full_name'     => 'required|string|max:255',
-                'country'       => 'required|string|max:100',
-                'email'         => 'nullable|email|max:255',
-                'contact'       => 'nullable|string|max:50',
-                'title'         => 'required|string|max:255',
-                'rating'        => 'required|integer|min:1|max:5',
-                'message'       => 'required|string',
-                'photo'         => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
-                'trip_photos'   => 'nullable|array',
-                'trip_photos.*' => 'image|mimes:jpg,jpeg,png,gif,webp|max:2048',
-            ]);
+        $request->validate([
+            'trip_id'       => 'required|integer|exists:cl_trip_details,id',
+            'full_name'     => 'required|string|max:255',
+            'country'       => 'required|string|max:100',
+            'email'         => 'nullable|email|max:255',
+            'contact'       => 'nullable|string|max:50',
+            'title'         => 'required|string|max:255',
+            'rating'        => 'required|integer|min:1|max:5',
+            'message'       => 'required|string',
+            'photo'         => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
+            'trip_photos'   => 'nullable|array',
+            'trip_photos.*' => 'image|mimes:jpg,jpeg,png,gif,webp|max:2048',
+        ]);
 
-            // Max 5 trip photos in total (saved ones + new ones)
-            $newCount = count($request->file('trip_photos', []));
+        $newPhotos = $request->file('trip_photos', []);
+        if ($review->images()->count() + count($newPhotos) > 5) {
+            return back()->withErrors(['trip_photos' => 'Maximum 5 images allowed in total.'])->withInput();
+        }
 
-            if ($review->images->count() + $newCount > 5) {
-                return back()
-                    ->withErrors(['trip_photos' => 'Maximum 5 images allowed in total.'])
-                    ->withInput();
-            }
+        $trip = TripModel::findOrFail($request->trip_id);
+        $destinationPath = public_path('uploads/reviews');
+        if (!file_exists($destinationPath)) mkdir($destinationPath, 0755, true);
 
-            $trip = TripModel::find($request->trip_id);
+        $uploadedFiles = [];
+        $oldProfileImage = $review->image;
 
-            $review->trip_id    = $request->trip_id;
-            $review->full_name  = $request->full_name;
-            $review->country    = $request->country;
-            $review->email      = $request->email;
-            $review->contact    = $request->contact;
-            $review->title      = $request->title;
-            $review->rating     = $request->rating;
-            $review->usefulness = $request->usefulness;
-            $review->message    = $request->message;
-            $review->trip_title = $trip ? $trip->trip_title : null;
+        try {
+            DB::transaction(function () use ($request, $review, $trip, $newPhotos, $destinationPath, &$uploadedFiles) {
+                $review->trip_id = $trip->id;
+                $review->trip_title = $trip->trip_title;
+                $review->full_name = $request->full_name;
+                $review->country = $request->country;
+                $review->email = $request->email;
+                $review->contact = $request->contact;
+                $review->title = $request->title;
+                $review->rating = $request->rating;
+                $review->usefulness = $request->usefulness;
+                $review->message = $request->message;
 
-            $destinationPath = public_path('uploads/reviews');
-            if (!file_exists($destinationPath)) {
-                mkdir($destinationPath, 0755, true);
-            }
-
-            // Profile image (same table) - replace only if a new one is uploaded
-            if ($request->hasFile('photo')) {
-                if ($review->image && file_exists($destinationPath . '/' . $review->image)) {
-                    unlink($destinationPath . '/' . $review->image);
+                if ($request->hasFile('photo')) {
+                    $file = $request->file('photo');
+                    $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+                    $filename = Str::slug($originalName) . '-' . Str::random(5) . '.webp';
+                    $uploadedFiles[] = $filename;
+                    Image::make($file)->encode('webp', 80)->save($destinationPath . '/' . $filename);
+                    $review->image = $filename;
                 }
 
-                $file = $request->file('photo');
-                $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
-                $filename = Str::slug($originalName) . '-' . Str::random(5) . '.webp';
-                Image::make($file)->encode('webp', 80)->save($destinationPath . '/' . $filename);
-                $review->image = $filename;
-            }
+                $review->save();
 
-            $review->save();
-
-            // Add newly uploaded trip photos
-            if ($request->hasFile('trip_photos')) {
-                foreach ($request->file('trip_photos') as $photo) {
+                foreach ($newPhotos as $photo) {
                     $originalName = pathinfo($photo->getClientOriginalName(), PATHINFO_FILENAME);
                     $filename = Str::slug($originalName) . '-' . Str::random(5) . '.webp';
+                    $uploadedFiles[] = $filename;
                     Image::make($photo)->encode('webp', 80)->save($destinationPath . '/' . $filename);
-
-                    $review->images()->create([
-                        'image' => $filename
-                    ]);
+                    $review->images()->create(['image' => $filename]);
                 }
+            });
+
+            // Delete the old profile image only after successful database update.
+            if ($request->hasFile('photo') && $oldProfileImage) {
+                $oldPath = $destinationPath . '/' . $oldProfileImage;
+                if (file_exists($oldPath)) unlink($oldPath);
             }
 
             return redirect()->back()->with('success', 'Review Updated Successfully');
+        } catch (\Throwable $e) {
+            foreach ($uploadedFiles as $filename) {
+                $path = $destinationPath . '/' . $filename;
+                if (file_exists($path)) unlink($path);
+            }
+
+            \Log::error('Trip review update failed: ' . $e->getMessage());
+            return back()->with('error', 'Unable to update review. Please try again.')->withInput();
         }
     }
+
 
     public function delete_trip_review(Request $request)
     {

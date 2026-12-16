@@ -6,20 +6,37 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
 
-            @foreach($types as $type)
+            toastr.options = {
+                closeButton: true,
+                progressBar: true,
+                newestOnTop: true,
+                positionClass: "toast-top-right",
+                preventDuplicates: true,
 
-                {{-- OLD FORMAT: success => true + message --}}
+                timeOut: 6000,
+                extendedTimeOut: 2000,
+
+                showDuration: 300,
+                hideDuration: 500,
+
+                showEasing: "swing",
+                hideEasing: "linear",
+
+                showMethod: "fadeIn",
+                hideMethod: "fadeOut",
+
+                tapToDismiss: true
+            };
+
+            @foreach($types as $type)
                 @if(session($type) === true && session()->has('message'))
                     toastr.{{ $type }}(@json(session('message')));
-                @endif
-
-                {{-- NEW FORMAT: success => "message" --}}
-                @if(session()->has($type) && session($type) !== true)
+                @elseif(session()->has($type) && session($type) !== true)
                     toastr.{{ $type }}(@json(session($type)));
                 @endif
-
             @endforeach
 
         });
+
     </script>
 @endif

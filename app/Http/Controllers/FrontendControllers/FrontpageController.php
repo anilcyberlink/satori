@@ -41,6 +41,11 @@ use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 use App\Models\Blogs\BlogModel;
 use Illuminate\Validation\Rule;
+use App\Model\TripReviewImage;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Intervention\Image\Facades\Image;
 
 /******************* Sangam starts *****************/
 
@@ -449,13 +454,14 @@ class FrontpageController extends Controller
         if ($infos) {
             $info_post = $infos->posts->take(7);
         }
-        // dd($data,$full_board_services);
+        $trip_review = TripReview::with('images')->where('trip_id', $data->id)->where('status', 1)->get();
+        // dd($data,$trip_review);
 
         $visiter = $data->visiter + 1;
         $data->visiter = $visiter;
         $data->save();
 
-        return view('themes.default.tripdetail', compact('data', 'banners', 'destination','fullBoardIncludes', 'fullBoardExcludes', 'baseCampIncludes', 'baseCampExcludes', 'full_board_services', 'base_camp_services', 'hasPackageOptions', 'hasFullBoardData', 'hasBaseCampData','highlights', 'milestones', 'similar_trips', 'schedules', 'faqs', 'photo_videos', 'multi_itinerary', 'past_trips', 'contact', 'faq', 'infos', 'info_post'));
+        return view('themes.default.tripdetail', compact('data', 'banners', 'destination','fullBoardIncludes', 'fullBoardExcludes', 'baseCampIncludes', 'baseCampExcludes', 'full_board_services', 'base_camp_services', 'hasPackageOptions', 'hasFullBoardData', 'hasBaseCampData','highlights', 'milestones', 'similar_trips', 'schedules', 'faqs', 'photo_videos', 'multi_itinerary', 'past_trips', 'contact', 'faq', 'infos', 'info_post', 'trip_review'));
 
 
         $cost_excludes = CostExcludesModel::where('trip_detail_id', $data->id)->orderBy('ordering', 'asc')->get();
@@ -629,53 +635,136 @@ class FrontpageController extends Controller
 
     public function review_post(Request $request)
     {
-        dd($request->all());
-        $result = $this->getCaptcha($request->input('g_recaptcha_response3'));
-        if ($result->success == true) {
-            $validator = Validator::make($request->all(), [
-                'trip_id'  => 'required|exists:cl_trip_details,id',
-                'name'     => 'required|string|max:255',
-                'review_title' => 'required|string',
-                'email'    => 'required|email|max:255',
-                'rating'   => 'required|integer',
-                'review_message'  => 'nullable|string',
-            ]);
-            if ($validator->fails()) {
-                return back()->with([
-                    'error' => true,
-                    'message' => $validator->errors()->first()
-                ])->withInput();
-            }
-            $trip = TripModel::where('id', $request->trip_id)->first();
-            if (!$trip) {
-                return back()->with([
-                    'error' => true,
-                    'message' => 'Trip Not Found.'
-                ]);
-            }
+        $validator = Validator::make($request->all(), [
+            'trip_id'              => 'required||exists:cl_trip_details,id',
+            'trip_name'            => 'required|string|max:150',
+            'name'                 => 'required|string|max:100',
+            'review_title'         => 'required|string|max:150',
+            'email'                => 'required|email|max:150',
+            'country'              => 'nullable|string|max:80',
+            'travel_date'          => 'nullable|date|before_or_equal:today',
+            'travel_type'          => 'nullable|string|max:50',
+            'rating'               => 'required|integer|min:1|max:5',
+            'message'              => 'required|string|max:3000',
+            'highlight'            => 'nullable|string|max:250',
+            'guide_rating'         => 'nullable|integer|min:1|max:5',
+            'accommodation_rating' => 'nullable|integer|min:1|max:5',
+            'safety_rating'        => 'nullable|integer|min:1|max:5',
+            'recommend'            => 'nullable|in:yes,maybe,no',
+            'social_url'           => 'nullable|url|max:300',
+            'profile_photo'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'photos'               => 'nullable|array|max:6',
+            'photos.*'             => 'image|mimes:jpg,jpeg,png,webp|max:5120',
+            'publish_consent'      => 'required|accepted',
+            'contact_consent'      => 'nullable',
+        ]);
 
-            // dd($request->all(), $trip );
-            TripReview::create([
-                'trip_id'       => $request->trip_id,
-                'trip_title'    => $trip->trip_title,
-                'title'         => $request->review_title,
-                'full_name'     => $request->name,
-                'rating'        => $request->rating,
-                'email'         => $request->email,
-                'message'       => $request->review_message,
-            ]);
+        if ($validator->fails()) {
+            return back()->with([
+                'error' => true,
+            'message' => $validator->errors()->first()
+            ])->withInput();
+        }
+            
+        // dd('test');
+        $uploadedFiles = [];
+
+        $trip = TripModel::where('id', $request->trip_id)->first();
+        if(!$trip){
+            return back()->with([
+                'error' => true,
+                'message' =>'No trip Found'
+            ])->withInput();
+        }
+        try {
+
+            DB::transaction(function () use ($request, $trip, &$uploadedFiles) {
+
+                // PROFILE PHOTO
+                $profilePhoto = null;
+
+                if ($request->hasFile('profile_photo')) 
+                {
+                    $fileName = pathinfo($request->file('profile_photo')->getClientOriginalName(), PATHINFO_FILENAME);
+                    $fileName = Str::slug($fileName) . '-' . Str::random(5) . '.webp';
+                    $profilePhoto = 'reviews/profile/' . $fileName;
+
+                    $image = Image::make($request->file('profile_photo'))->encode('webp', 80);
+
+                    if (!Storage::disk('public')->put($profilePhoto, (string) $image)) {
+                        throw new \Exception('Unable to upload profile photo.');
+                    }
+
+                    $uploadedFiles[] = $profilePhoto;
+                }
+
+                // CREATE REVIEW
+                $review = TripReview::create([
+                    'trip_id'              => $trip->id,
+                    'trip_title'           => $trip->trip_title,
+                    'full_name'            => $request->name,
+                    'title'                => $request->review_title,
+                    'country'              => $request->country,
+                    'email'                => $request->email,
+                    'rating'               => $request->rating,
+                    'image'                => $profilePhoto,
+                    'message'              => $request->message,
+                    'travel_date'          => $request->travel_date,
+                    'travel_type'          => $request->travel_type,
+                    'highlight'            => $request->highlight,
+                    'guide_rating'         => $request->guide_rating,
+                    'accommodation_rating' => $request->accommodation_rating,
+                    'safety_rating'        => $request->safety_rating,
+                    'recommend'            => $request->recommend,
+                    'social_url'           => $request->social_url,
+                    'consent'              => $request->publish_consent ? 1 : 0,
+                    'contact_consent'      => $request->contact_consent ? 1 : 0,
+                    'status'               => 0,
+                ]);
+
+                // MULTIPLE TRAVEL PHOTOS
+                if ($request->hasFile('photos')) {
+                    foreach ($request->file('photos') as $photo) {
+
+                        $fileName = pathinfo($photo->getClientOriginalName(), PATHINFO_FILENAME);
+                        $fileName = Str::slug($fileName) . '-' . Str::random(5) . '.webp';
+                        $photoPath = 'reviews/travel/' . $fileName;
+
+                        $image = Image::make($photo)->encode('webp', 80);
+
+                        if (!Storage::disk('public')->put($photoPath, (string) $image)) {
+                            throw new \Exception('Unable to upload travel photo.');
+                        }
+
+                        $uploadedFiles[] = $photoPath;
+
+                        $review->images()->create([
+                            'image' => $photoPath,
+                        ]);
+                    }
+                }
+            });
 
             return back()->with([
                 'success' => true,
                 'message' => 'Review submitted successfully.'
             ]);
-        } else {
+        } catch (\Throwable $e) {
+
+            // Remove uploaded files if database transaction fails
+            if (!empty($uploadedFiles)) {
+                Storage::disk('public')->delete($uploadedFiles);
+            }
+
+            Log::error('Review submission failed: ' . $e->getMessage());
+
             return back()->with([
                 'error' => true,
-                'message' => 'You are robot.'
-            ]);
+                'message' => 'Unable to submit your review. Please try again.'
+            ])->withInput();
         }
     }
+
 
     // Booking Start
     public function inquiry_now($uri = NULL)

@@ -1601,74 +1601,59 @@
                     <div class="swiper travellers-stories-swiper">
                         <div class="swiper-wrapper">
                             <!-- Review 1 -->
-                            <div class="swiper-slide h-auto">
-                                <article
-                                    class="h-full rounded-[5px] border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-5  flex flex-col justify-between space-y-4 flex flex-col justify-between space-y-4 flex flex-col justify-between space-y-4">
-                                    <div class="flex items-center gap-3">
-                                        <span
-                                            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d7ebf3] text-[var(--figma-blue)]">
-                                            <i class="fa-solid fa-user text-3xl" aria-hidden="true"></i>
-                                        </span>
-                                        <div class="min-w-0">
-                                            <h3
-                                                class="truncate text-2xl font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-[25px]">
-                                                JONAS TOMSON
-                                            </h3>
-                                            <div class="mt-1 flex gap-0.5 text-amber-500" aria-label="5 out of 5 stars">
-                                                <i class="fa-solid fa-star text-base" aria-hidden="true">
-                                                </i>
-                                                <i class="fa-solid fa-star text-base" aria-hidden="true">
-                                                </i>
-                                                <i class="fa-solid fa-star text-base" aria-hidden="true">
-                                                </i>
-                                                <i class="fa-solid fa-star text-base" aria-hidden="true">
-                                                </i>
-                                                <i class="fa-solid fa-star text-base" aria-hidden="true">
-                                                </i>
+                            @foreach($trip_review as $rev)
+                                <div class="swiper-slide h-auto">
+                                    <article
+                                        class="h-full rounded-[5px] border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-5  flex flex-col justify-between space-y-4 flex flex-col justify-between space-y-4 flex flex-col justify-between space-y-4">
+                                        <div class="flex items-center gap-3">
+                                            @if($rev->image)
+                                                <img src="{{ asset('storage/' . $rev->image) }}" alt="{{ $rev->full_name }}" class="h-12 w-12 shrink-0 rounded-full object-cover">
+                                            @else
+                                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d7ebf3] text-[var(--figma-blue)]">
+                                                    <i class="fa-solid fa-user text-3xl" aria-hidden="true"></i>
+                                                </span>
+                                            @endif
+                                            <div class="min-w-0">
+                                                <h3 class="truncate text-2xl font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-[25px]">
+                                                    {{ $rev->full_name }}
+                                                </h3>
+                                                <div class="mt-1 flex gap-0.5 text-amber-500" aria-label="5 out of 5 stars">
+                                                    @for($i = 1; $i <= 5; $i++)
+                                                        <i class="fa-{{ $i <= $rev->rating ? 'solid' : 'regular' }} fa-star text-base" aria-hidden="true"></i>
+                                                    @endfor
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <p class="mt-4 text-base leading-[1.75] text-black font-normal sm:text-[17px]">
-                                        Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering,
-                                        trekking, hiking and adventure holidays in Nepal, Tibet
-                                    </p>
-                                    <div class="mt-4 grid grid-cols-2 gap-2">
-                                        <img src="https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?auto=format&fit=crop&w=1920&q=85"
-                                            alt="Traveller experience in Nepal" width="400" height="260"
-                                            loading="lazy" decoding="async"
-                                            class="h-[75px] w-full rounded-[3px] object-cover sm:h-[65px]">
-                                        <img src="https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?auto=format&fit=crop&w=1920&q=84"
-                                            alt="Traveller trekking in the Himalayas" width="400" height="260"
-                                            loading="lazy" decoding="async"
-                                            class="h-[75px] w-full rounded-[3px] object-cover sm:h-[65px]">
-                                        <img src="https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?auto=format&fit=crop&w=1920&q=85"
-                                            alt="Traveller experience in Nepal" width="400" height="260"
-                                            loading="lazy" decoding="async"
-                                            class="h-[75px] w-full rounded-[3px] object-cover sm:h-[65px]">
-                                        <img src="https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?auto=format&fit=crop&w=1920&q=84"
-                                            alt="Traveller trekking in the Himalayas" width="400" height="260"
-                                            loading="lazy" decoding="async"
-                                            class="h-[75px] w-full rounded-[3px] object-cover sm:h-[65px]">
-                                    </div>
-                                    <button type="button"
-                                        class="review-details-btn mt-2 text-sm font-semibold text-[var(--teal-brand)] hover:underline"
-                                        data-reviewer="JONAS TOMSON"
-                                        data-reviewer-image="https://i.pravatar.cc/150?img=12" data-rating="4"
-                                        data-platform="Google" data-date="March 18, 2026"
-                                        data-review="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet."
-                                        data-images='[
-                                    "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=85",
-                                    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=85",
-                                    "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=85",
-                                    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85"
-                                ]'>
-                                        Read full review
-                                    </button>
-                                </article>
-                            </div>
+                                        <p class="mt-4 text-base leading-[1.75] text-black font-normal sm:text-[17px]">
+                                            {{ $rev->title }}
+                                        </p>
+                                        @if($rev->images->count())
+                                            <div class="mt-4 grid grid-cols-2 gap-2">
+                                                @foreach($rev->images->take(4) as $img)
+                                                    <img src="{{ asset('storage/' . $img->image) }}" alt="Travel experience shared by {{ $rev->full_name }}" width="400" height="260" loading="lazy" decoding="async" class="h-[75px] w-full rounded-[3px] object-cover sm:h-[65px]">
+                                                @endforeach
+                                            </div>
+                                        @endif
+                                            
+                                        <button type="button"
+                                            class="review-details-btn mt-2 text-sm font-semibold text-[var(--teal-brand)] hover:underline"
+                                            data-reviewer="{{ $rev->full_name }}"
+                                            data-reviewer-image="{{ $rev->image ? asset('storage/' . $rev->image) : '' }}"
+                                            data-rating="{{ $rev->rating }}"
+                                            data-platform="Website"
+                                            data-date="{{ $rev->created_at->format('F d, Y') }}"
+                                            data-review="{{ $rev->message }}"
+                                            data-images="{{ json_encode($rev->images->map(function($img) { return asset('storage/' . $img->image); })->values()) }}">
+                                            Read full review
+                                        </button>
+                                    </article>
+                                </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>
+
+                @include('themes.default.layouts.review_modal')
 
                 <!-- WRITE REVIEW -->
                 <div class="mt-5 flex justify-center">
@@ -1681,6 +1666,9 @@
                         </span>
                     </button>
                 </div>
+                
+                <!-- model to write the review -->
+                @include('themes.default.layouts.review_form')
             </section>
         </div>
 
@@ -1842,448 +1830,7 @@
                 </div>
             </div>
         </section>
-
-        <!-- model to write the review -->
-        <div id="review-modal"
-            class="fixed inset-0 z-[1000] hidden overflow-y-auto bg-[#061d30]/75 px-4 py-6 backdrop-blur-sm sm:px-6 sm:py-10"
-            role="dialog" aria-modal="true" aria-labelledby="review-modal-title" aria-hidden="true">
-            <div class="flex min-h-full items-center justify-center">
-                <div id="review-modal-panel"
-                    class="relative w-full max-w-3xl overflow-hidden rounded-[8px] bg-white shadow-2xl">
-                    <!-- MODAL HEADER -->
-                    <div class="relative overflow-hidden bg-[var(--primary-dark)] px-5 py-5 sm:px-7 sm:py-6">
-                        <div class="relative flex items-start justify-between gap-5">
-                            <div>
-                                <div class="mb-2 flex items-center gap-2">
-                                    <span
-                                        class="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-[#69c4dc]">
-                                        <i class="fa-solid fa-comment-dots text-sm" aria-hidden="true">
-                                        </i>
-                                    </span>
-                                    <span
-                                        class="text-base font-bold uppercase tracking-[0.16em] text-[#8dd8eb] sm:text-base">
-                                        SATORI ADVENTURES
-                                    </span>
-                                </div>
-                                <h2 id="review-modal-title"
-                                    class="text-[21px] font-black uppercase leading-tight tracking-tight text-white sm:text-[25px]">
-                                    SHARE YOUR EXPERIENCE
-                                </h2>
-                            </div>
-                            <!-- CLOSE -->
-                            <button type="button" id="close-review-modal"
-                                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-transform duration-300 hover:rotate-90 hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/30"
-                                aria-label="Close review form">
-                                <i class="fa-solid fa-xmark text-[13px]" aria-hidden="true">
-                                </i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <form id="traveller-review-form" action="{{ route('review.post') }}" method="POST" enctype="multipart/form-data"
-                        class="max-h-[calc(100vh-190px)] overflow-y-auto">
-                        @csrf
-                        <!--  PERSONAL INFORMATION -->
-                        <div class="border-b border-slate-200 px-5 py-5 sm:px-7 sm:py-6">
-                            <div class="mb-4">
-                                <h3
-                                    class="text-[13px] font-black uppercase tracking-wide text-[var(--figma-navy)] sm:text-[14px]">
-                                    PERSONAL INFORMATION
-                                </h3>
-                                <p class="mt-1 text-base text-slate-500 sm:text-base">
-                                    Tell us a little about yourself.
-                                </p>
-                            </div>
-                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                <!-- FULL NAME -->
-                                <div>
-                                    <label for="review-name"
-                                        class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                        Full Name
-                                        <span class="text-red-500">
-                                            *
-                                        </span>
-                                    </label>
-                                    <input id="review-name" name="name" type="text" required maxlength="100"
-                                        autocomplete="name" placeholder="Enter your full name"
-                                        class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                </div>
-                                <!-- EMAIL -->
-                                <div>
-                                    <label for="review-email"
-                                        class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                        Email Address
-                                        <span class="text-red-500">
-                                            *
-                                        </span>
-                                    </label>
-                                    <input id="review-email" name="email" type="email" required maxlength="150"
-                                        autocomplete="email" placeholder="you@example.com"
-                                        class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                </div>
-                                <!-- COUNTRY -->
-                                <div>
-                                    <label for="review-country"
-                                        class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                        Country / Nationality
-                                    </label>
-                                    <select id="review-country" name="country" type="text" maxlength="80"
-                                        autocomplete="country-name" placeholder="e.g. United Kingdom"
-                                        class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                        @include('themes.default.common.country')
-                                    </select>
-                                    {{-- <input id="review-country" name="country" type="text" maxlength="80"
-                                        autocomplete="country-name" placeholder="e.g. United Kingdom"
-                                        class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10"> --}}
-                                </div>
-                                <!-- TRAVEL DATE -->
-                                <div>
-                                    <label for="review-travel-date"
-                                        class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                        Travel Date
-                                    </label>
-                                    <input id="review-travel-date" name="travel_date" type="date" max="{{ date('Y-m-d') }}"
-                                        class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                </div>
-                            </div>
-                        </div>
-                        <!-- TRIP INFORMATION  -->
-                        <div class="border-b border-slate-200 px-5 py-5 sm:px-7 sm:py-6">
-                            <div class="mb-4">
-                                <h3
-                                    class="text-[13px] font-black uppercase tracking-wide text-[var(--figma-navy)] sm:text-[14px]">
-                                    TRIP INFORMATION
-                                </h3>
-                                <p class="mt-1 text-base text-slate-500 sm:text-base">
-                                    Help us connect your story with the right adventure.
-                                </p>
-                            </div>
-                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                <!-- TREK -->
-                                <div>
-                                    <label for="review-trip"
-                                        class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                        Trek / Expedition
-                                        <span class="text-red-500">
-                                            *
-                                        </span>
-                                    </label>
-                                    <input id="review-trip" name="trip_name" type="text" required maxlength="150"
-                                        placeholder="e.g. Everest Base Camp Trek"
-                                        class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                </div>
-                                <!-- TRAVEL TYPE -->
-                                <div>
-                                    <label for="review-travel-type"
-                                        class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                        Travel Type
-                                    </label>
-                                    <div class="relative">
-                                        <select id="review-travel-type" name="travel_type"
-                                            class="h-10 w-full appearance-none rounded-[4px] border border-slate-200 bg-slate-50 px-3 pr-9 text-sm text-slate-700 outline-none transition focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                            <option value="" selected disabled hidden>Select travel type</option>
-                                            <option value="trekking">Trekking</option>
-                                            <option value="expedition">Peak / Mountain Expedition</option>
-                                            <option value="climbing">Peak Climbing</option>
-                                            <option value="tour">Cultural / Adventure Tour</option>
-                                            <option value="expedition-tour">Expedition & Tour</option>
-                                        </select>
-                                        <i class="fa-solid fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-base text-slate-500"
-                                            aria-hidden="true">
-                                        </i>
-                                    </div>
-                                </div>
-                                <!-- EXPERIENCE TITLE -->
-                                <div class="sm:col-span-2">
-                                    <label for="review-title"
-                                        class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                        Experience Title
-                                        <span class="text-red-500">
-                                            *
-                                        </span>
-                                    </label>
-                                    <input id="review-title" name="review_title" type="text" required maxlength="150"
-                                        placeholder="Give your experience a short title"
-                                        class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                </div>
-                            </div>
-                        </div>
-                        <!--  RATING -->
-                        <div class="border-b border-slate-200 px-5 py-5 sm:px-7 sm:py-6">
-                            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                                <div>
-                                    <h3
-                                        class="text-[13px] font-black uppercase tracking-wide text-[var(--figma-navy)] sm:text-[14px]">
-                                        YOUR RATING
-                                        <span class="text-red-500">
-                                            *
-                                        </span>
-                                    </h3>
-                                    <p class="mt-1 text-base text-slate-500 sm:text-base">
-                                        How would you rate your overall experience?
-                                    </p>
-                                </div>
-                                <div class="flex items-center gap-1" id="review-rating">
-                                    <input type="hidden" name="rating" id="review-rating-value" value="0">
-                                    <button type="button"
-                                        class="review-star flex h-8 w-8 items-center justify-center text-slate-300 transition hover:scale-110"
-                                        data-rating="1" aria-label="1 star">
-                                        <i class="fa-solid fa-star text-base">
-                                        </i>
-                                    </button>
-                                    <button type="button"
-                                        class="review-star flex h-8 w-8 items-center justify-center text-slate-300 transition hover:scale-110"
-                                        data-rating="2" aria-label="2 stars">
-                                        <i class="fa-solid fa-star text-base">
-                                        </i>
-                                    </button>
-                                    <button type="button"
-                                        class="review-star flex h-8 w-8 items-center justify-center text-slate-300 transition hover:scale-110"
-                                        data-rating="3" aria-label="3 stars">
-                                        <i class="fa-solid fa-star text-base">
-                                        </i>
-                                    </button>
-                                    <button type="button"
-                                        class="review-star flex h-8 w-8 items-center justify-center text-slate-300 transition hover:scale-110"
-                                        data-rating="4" aria-label="4 stars">
-                                        <i class="fa-solid fa-star text-base">
-                                        </i>
-                                    </button>
-                                    <button type="button"
-                                        class="review-star flex h-8 w-8 items-center justify-center text-slate-300 transition hover:scale-110"
-                                        data-rating="5" aria-label="5 stars">
-                                        <i class="fa-solid fa-star text-base">
-                                        </i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- EXPERIENCE -->
-                        <div class="border-b border-slate-200 px-5 py-5 sm:px-7 sm:py-6">
-                            <div class="mb-4">
-                                <h3
-                                    class="text-[13px] font-black uppercase tracking-wide text-[var(--figma-navy)] sm:text-[14px]">
-                                    YOUR EXPERIENCE
-                                </h3>
-                            </div>
-                            <!-- REVIEW -->
-                            <div>
-                                <label for="review-message"
-                                    class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                    Your Review
-                                    <span class="text-red-500">
-                                        *
-                                    </span>
-                                </label>
-                                <textarea id="review-message" name="message" rows="5" required maxlength="3000"
-                                    placeholder="Tell us about your journey, the guides, service, highlights and what made your experience memorable..." class="w-full resize-y rounded-[4px] border border-slate-200 bg-slate-50 px-3 py-3 text-sm leading-[1.7] text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10"></textarea>
-                                <div class="mt-1 flex justify-end">
-                                    <span id="review-character-count" class="text-base text-slate-400">
-                                        0 / 3000
-                                    </span>
-                                </div>
-                            </div>
-                            <!-- HIGHLIGHT -->
-                            <div class="mt-4">
-                                <label for="review-highlight"
-                                    class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                    What Did You Like Most?
-                                </label>
-                                <input id="review-highlight" name="highlight" type="text" maxlength="250"
-                                    placeholder="e.g. Our guide, organization, scenery, hospitality..."
-                                    class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                            </div>
-                        </div>
-                        <!--  SERVICE EXPERIENCE -->
-                        <div class="border-b border-slate-200 px-5 py-5 sm:px-7 sm:py-6">
-                            <div class="mb-4">
-                                <h3
-                                    class="text-[13px] font-black uppercase tracking-wide text-[var(--figma-navy)] sm:text-[14px]">
-                                    SERVICE EXPERIENCE
-                                </h3>
-                                <p class="mt-1 text-base text-slate-500 sm:text-base">
-                                    Optional ratings that help us improve and understand your experience.
-                                </p>
-                            </div>
-                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                                <!-- GUIDE -->
-                                <div>
-                                    <label for="review-guide-rating"
-                                        class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                        Guide & Staff
-                                    </label>
-                                    <select id="review-guide-rating" name="guide_rating"
-                                        class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-base text-slate-700 outline-none transition focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                        <option value="">Not rated</option>
-                                        <option value="5">Excellent</option>
-                                        <option value="4">Very Good</option>
-                                        <option value="3">Good</option>
-                                        <option value="2">Fair</option>
-                                        <option value="1">Poor</option>
-                                    </select>
-                                </div>
-                                <!-- ACCOMMODATION -->
-                                <div>
-                                    <label for="review-accommodation-rating"
-                                        class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                        Accommodation
-                                    </label>
-                                    <select id="review-accommodation-rating" name="accommodation_rating"
-                                        class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-base text-slate-700 outline-none transition focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                        <option value="">Not rated</option>
-                                        <option value="5">Excellent</option>
-                                        <option value="4">Very Good</option>
-                                        <option value="3">Good</option>
-                                        <option value="2">Fair</option>
-                                        <option value="1">Poor</option>
-                                    </select>
-                                </div>
-                                <!-- SAFETY -->
-                                <div>
-                                    <label for="review-safety-rating"
-                                        class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                        Safety & Organization
-                                    </label>
-                                    <select id="review-safety-rating" name="safety_rating"
-                                        class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-base text-slate-700 outline-none transition focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                        <option value="">Not rated</option>
-                                        <option value="5">Excellent</option>
-                                        <option value="4">Very Good</option>
-                                        <option value="3">Good</option>
-                                        <option value="2">Fair</option>
-                                        <option value="1">Poor</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- RECOMMENDATION -->
-                        <div class="border-b border-slate-200 px-5 py-5 sm:px-7 sm:py-6">
-                            <h3
-                                class="text-[13px] font-black uppercase tracking-wide text-[var(--figma-navy)] sm:text-[14px]">
-                                WOULD YOU RECOMMEND US?
-                                <span class="text-red-500">
-                                    *
-                                </span>
-                            </h3>
-                            <div class="mt-3 flex flex-wrap gap-2">
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="recommend" value="yes" class="peer sr-only">
-                                    <span
-                                        class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-base font-bold uppercase text-slate-600 transition peer-checked:border-[var(--figma-blue)] peer-checked:bg-[var(--figma-blue)] peer-checked:text-white">
-                                        <i class="fa-solid fa-thumbs-up text-base" aria-hidden="true">
-                                        </i>
-                                        YES, DEFINITELY
-                                    </span>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="recommend" value="maybe" class="peer sr-only">
-                                    <span
-                                        class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-base font-bold uppercase text-slate-600 transition peer-checked:border-[var(--figma-blue)] peer-checked:bg-[var(--figma-blue)] peer-checked:text-white">
-                                        MAYBE
-                                    </span>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="recommend" value="no" class="peer sr-only">
-                                    <span
-                                        class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-base font-bold uppercase text-slate-600 transition peer-checked:border-[var(--figma-blue)] peer-checked:bg-[var(--figma-blue)] peer-checked:text-white">
-                                        NO
-                                    </span>
-                                </label>
-                            </div>
-                        </div>
-                        <!-- PROFILE & PHOTOS -->
-                        <div class="border-b border-slate-200 px-5 py-5 sm:px-7 sm:py-6">
-                            <div class="mb-4">
-                                <h3
-                                    class="text-[13px] font-black uppercase tracking-wide text-[var(--figma-navy)] sm:text-[14px]">
-                                    PROFILE & PHOTOS
-                                </h3>
-                                <p class="mt-1 text-base text-slate-500 sm:text-base">
-                                    Add a photo to make your testimonial more personal.
-                                </p>
-                            </div>
-                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                <!-- PROFILE PHOTO -->
-                                <div>
-                                    <label for="review-profile-photo"
-                                        class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                        Profile Photo
-                                    </label>
-                                    <input id="review-profile-photo" name="profile_photo" type="file"
-                                        accept="image/jpeg,image/png,image/webp"
-                                        class="block w-full rounded-[4px] border border-slate-200 bg-slate-50 text-base text-slate-600 file:mr-3 file:border-0 file:bg-[#d7ebf3] file:px-3 file:py-2.5 file:text-base file:font-bold file:uppercase file:text-[var(--figma-navy)]">
-                                    <p class="mt-1 text-base text-slate-400">
-                                        JPG, PNG or WEBP · Recommended: square image
-                                    </p>
-                                </div>
-                                <!-- TRAVEL PHOTOS -->
-                                <div>
-                                    <label for="review-photos"
-                                        class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                        Travel Photos
-                                    </label>
-                                    <input id="review-photos" name="photos[]" type="file" multiple
-                                        accept="image/jpeg,image/png,image/webp"
-                                        class="block w-full rounded-[4px] border border-slate-200 bg-slate-50 text-base text-slate-600 file:mr-3 file:border-0 file:bg-[#d7ebf3] file:px-3 file:py-2.5 file:text-base file:font-bold file:uppercase file:text-[var(--figma-navy)]">
-                                    <p class="mt-1 text-base text-slate-400">
-                                        You can upload multiple trekking or expedition photos.
-                                    </p>
-                                </div>
-                                <!-- SOCIAL -->
-                                <div class="sm:col-span-2">
-                                    <label for="review-social"
-                                        class="mb-1.5 block text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
-                                        Social / Profile URL
-                                    </label>
-                                    <input id="review-social" name="social_url" type="url" maxlength="300"
-                                        placeholder="https://instagram.com/yourprofile"
-                                        class="h-10 w-full rounded-[4px] border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[var(--teal-brand)] focus:bg-white focus:ring-2 focus:ring-[var(--teal-brand)]/10">
-                                </div>
-                            </div>
-                        </div>
-                        <!-- CONSENT -->
-                        <div class="bg-[#f5f9fb] px-5 py-5 sm:px-7 sm:py-6">
-                            <label class="flex cursor-pointer items-start gap-3">
-                                <input type="checkbox" name="publish_consent" value="1" required
-                                    class="mt-0.5 h-4 w-4 shrink-0 accent-[var(--figma-blue)]">
-                                <span class="text-base leading-[1.65] text-slate-600 sm:text-base">
-                                    I give Satori Adventures permission to publish my review, name, country and submitted
-                                    photographs on its website and promotional channels.
-                                    <span class="font-bold text-red-500">
-                                        *
-                                    </span>
-                                </span>
-                            </label>
-                            <label class="mt-3 flex cursor-pointer items-start gap-3">
-                                <input type="checkbox" name="contact_consent" value="1"
-                                    class="mt-0.5 h-4 w-4 shrink-0 accent-[var(--figma-blue)]">
-                                <span class="text-base leading-[1.65] text-slate-600 sm:text-base">
-                                    Satori Adventures may contact me regarding my submitted review if clarification is
-                                    required.
-                                </span>
-                            </label>
-                            <!-- FORM ACTIONS -->
-                            <div class="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-                                <button type="button" id="cancel-review-modal"
-                                    class="inline-flex h-10 items-center justify-center rounded-[4px] border border-slate-300 bg-white px-6 text-base font-bold uppercase tracking-wide text-slate-600 transition hover:bg-slate-50">
-                                    CANCEL
-                                </button>
-                                <button type="submit"
-                                    class="inline-flex h-10 items-center justify-center gap-2 rounded-[4px] bg-[#06243a] px-7 text-base font-bold uppercase tracking-wide text-white shadow-sm transition hover:bg-[var(--figma-blue)] hover:shadow-md">
-                                    SUBMIT REVIEW
-                                    <i class="fa-solid fa-paper-plane text-base" aria-hidden="true">
-                                    </i>
-                                </button>
-                            </div>
-                            <p class="mt-3 text-center text-base text-slate-400">
-                                Your review may be reviewed by our team before publication.
-                            </p>
-                        </div>
-                    </form>
-                    
-                </div>
-            </div>
-        </div>
+        
     </main>
 
     <div id="package-print-footer" class="print-only">
@@ -2306,7 +1853,6 @@
         </div>
     </div>
 
-    @include('themes.default.layouts.review_modal')
 
 @stop
 @section('schema')
