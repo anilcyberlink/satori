@@ -6,9 +6,38 @@
 @section('content')
 
     @php
-        $activeSeason = collect($multi_itinerary)->filter(fn($items) => count($items) > 0)
-            ->keys()->first();
+        $activeSeason = collect($multi_itinerary)
+            ->filter(fn($items) => count($items) > 0)
+            ->keys()
+            ->first();
+
+        $chartItinerary = $activeSeason ? ($multi_itinerary[$activeSeason][0] ?? null) : null;
+
+        $altitudeChartData = collect($chartItinerary['days'] ?? [])
+            ->map(function ($day, $index) {
+                $altitude = trim((string) ($day['max_altitude'] ?? ''));
+
+                preg_match('/-?\d[\d,]*(?:\.\d+)?/', $altitude, $matches);
+
+                if (empty($matches)) {
+                    return null;
+                }
+
+                return [
+                    'day' => !empty($day['day']) ? $day['day'] : 'Day ' . ($index + 1),
+                    'altitude' => (float) str_replace(',', '', $matches[0]),
+                ];
+            })
+            ->filter()
+            ->values();
+
+        $hasDynamicAltitude = $altitudeChartData->isNotEmpty();
+
+        $altitudeImage = !empty($data->trip_chart)
+            ? asset('uploads/original/' . $data->trip_chart)
+            : asset('theme-assets/img/packages/everest-altitude-map.webp');
     @endphp
+
     <main id="main-content" class="bg-white">
 
         <div id="package-print-header" class="print-only">
@@ -178,7 +207,7 @@
                             OVERVIEW
                         </a>
                     @endif
-                    @if (!empty($data->trip_map) || !empty($data->trip_chart))
+                    @if (!empty($data->trip_map) || !empty($data->trip_chart) || $hasDynamicAltitude)
                         <a href="#route"
                             class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-regular uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
                             <i class="fa-solid fa-map">
@@ -571,7 +600,7 @@
                     @endif
 
                     <!-- ROUTE -->
-                    @if (!empty($data->trip_map) || !empty($data->trip_chart))
+                    @if (!empty($data->trip_map) || !empty($data->trip_chart) || $hasDynamicAltitude)
                         <section id="route" class="scroll-mt-20 pt-9" aria-labelledby="route-title">
                             <div class="mb-5 flex items-center gap-3">
                                 <span class="h-7 w-2 shrink-0 bg-[var(--text-primary)]" aria-hidden="true"></span>
@@ -604,11 +633,15 @@
                                         </figcaption>
                                     </figure>
                                 @endif
-                                @if (!empty($data->trip_chart))
+                                @if (!empty($data->trip_chart) || $hasDynamicAltitude)
                                     <figure>
                                         <div class="overflow-hidden rounded-[4px] border border-slate-200 bg-white">
-                                            <a href="{{ $data->trip_chart ? asset('uploads/original/' . $data->trip_chart) : asset('theme-assets/img/packages/everest-altitude-map.webp') }}"
-                                                target="_blank">
+                                            @if ($hasDynamicAltitude)
+                                                <div id="altitude-chart-container" class="relative h-[220px] w-full sm:h-[242px]">
+                                                    <canvas id="trip-altitude-chart"></canvas>
+                                                </div>
+                                            @endif
+                                            <a href="{{ $altitudeImage }}" target="_blank" id="altitude-fallback-image" class="{{ $hasDynamicAltitude ? 'hidden' : 'block' }}">
                                                 <img src="{{$data->trip_chart ? asset('uploads/original/' . $data->trip_chart) : asset('theme-assets/img/packages/everest-altitude-map.webp') }}"
                                                     alt="{{ $data->trip_title }}" width="1000" height="600" loading="lazy"
                                                     decoding="async" class="h-[220px] w-full object-contain sm:h-[242px]">
@@ -1853,6 +1886,101 @@
         </div>
     </div>
 
+    @if ($hasDynamicAltitude)
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <script>
+            (() => {
+                const initializeAltitudeChart = () => {
+                    const canvas = document.getElementById('trip-altitude-chart');
+                    const fallback = document.getElementById('altitude-fallback-image');
+
+                    if (!canvas) return;
+
+                    // Show fallback image if Chart.js is unavailable
+                    if (typeof Chart === 'undefined') {
+                        fallback?.classList.remove('hidden');
+                        return;
+                    }
+
+                    try {
+                        const labels = @json($altitudeChartData->pluck('day')->values());
+                        const altitudes = @json($altitudeChartData->pluck('altitude')->values());
+
+                        new Chart(canvas, {
+                            type: 'line',
+                            data: {
+                                labels: labels,
+                                datasets: [{
+                                    label: 'Altitude',
+                                    data: altitudes,
+                                    borderColor: '#087EAD',
+                                    backgroundColor: 'rgba(8, 126, 173, 0.12)',
+                                    borderWidth: 2,
+                                    pointRadius: 3,
+                                    pointHoverRadius: 5,
+                                    pointBackgroundColor: '#087EAD',
+                                    fill: true,
+                                    tension: 0.3
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                interaction: {
+                                    intersect: false,
+                                    mode: 'index'
+                                },
+                                plugins: {
+                                    legend: {
+                                        display: false
+                                    },
+                                    tooltip: {
+                                        callbacks: {
+                                            label: context => context.parsed.y.toLocaleString() + ' m'
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    x: {
+                                        title: {
+                                            display: true,
+                                            text: 'Days'
+                                        },
+                                        grid: {
+                                            display: false
+                                        }
+                                    },
+                                    y: {
+                                        title: {
+                                            display: true,
+                                            text: 'Altitude (m)'
+                                        },
+                                        ticks: {
+                                            callback: value => value.toLocaleString()
+                                        }
+                                    }
+                                }
+                            }
+                        });
+
+                        // Hide fallback only after successful chart initialization
+                        if (fallback) fallback.classList.add('hidden');
+
+                    } catch (error) {
+                        console.error('Altitude chart error:', error);
+                        fallback?.classList.remove('hidden');
+                    }
+                };
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', initializeAltitudeChart);
+                } else {
+                    initializeAltitudeChart();
+                }
+            })();
+        </script>
+    @endif
 
 @stop
 @section('schema')
