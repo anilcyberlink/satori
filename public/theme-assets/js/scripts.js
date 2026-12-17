@@ -5325,6 +5325,37 @@ document.addEventListener("DOMContentLoaded", function () {
     );
     let activeSource = "all";
     let visibleLimit = 6;
+
+    // CLIENT REVIEW FORM MODAL
+    const clientReviewFormModal = document.getElementById("review-modal");
+    const openClientReviewForm = document.getElementById("open-client-review-form");
+    const closeClientReviewForm = document.getElementById("close-review-modal");
+    const cancelClientReviewForm = document.getElementById("cancel-review-modal");
+
+    function showClientReviewForm() {
+        if (!clientReviewFormModal) return;
+        clientReviewFormModal.classList.remove("hidden");
+        clientReviewFormModal.classList.add("flex");
+        document.body.classList.add("overflow-hidden");
+    }
+
+    function hideClientReviewForm() {
+        if (!clientReviewFormModal) return;
+        clientReviewFormModal.classList.add("hidden");
+        clientReviewFormModal.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+    }
+
+    if (openClientReviewForm) openClientReviewForm.addEventListener("click", showClientReviewForm);
+    if (closeClientReviewForm) closeClientReviewForm.addEventListener("click", hideClientReviewForm);
+    if (cancelClientReviewForm) cancelClientReviewForm.addEventListener("click", hideClientReviewForm);
+
+    if (clientReviewFormModal) {
+        clientReviewFormModal.addEventListener("click", function (e) {
+            if (e.target === clientReviewFormModal) hideClientReviewForm();
+        });
+    }
+
     if (!reviewCards.length) return;
 
     function updateSourceButtons() {
@@ -5573,6 +5604,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
             closeFullReviewModal();
+            hideClientReviewForm();
         }
     });
     updateSourceButtons();

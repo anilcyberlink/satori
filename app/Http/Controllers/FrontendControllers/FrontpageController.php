@@ -96,11 +96,12 @@ class FrontpageController extends Controller
         $experienceVideos = ImageModel::with('category')->where('types', 'experience')->whereNotNull('video_link')->where('video_link', '!=', '')->orderBy('ordering', 'desc')->get();
         $diaryVideos = ImageModel::with('category')->where('types', 'diaries')->whereNotNull('video_link')->where('video_link', '!=', '')->orderBy('ordering', 'desc')->get();
         $images = ImageModel::with('category')->whereNotNull('image')->where('image', '!=', '')->orderBy('ordering', 'desc')->get();
+        $trip_review = TripReview::with('images')->where('status', 1)->take(4)->get();
 
-        // dd($banner, $experienceVideos, $gallery);
+        // dd($trip_review);
 
 
-        return view('themes.default.frontpage', compact('banner', 'about', 'eighters', 'seveners', 'sixers', 'trekking', 'featured', 'destination', 'tours', 'events', 'all_events', 'blogs','faqs', 'all_faqs', 'gallery', 'experienceVideos', 'diaryVideos', 'images'));
+        return view('themes.default.frontpage', compact('banner', 'about', 'eighters', 'seveners', 'sixers', 'trekking', 'featured', 'destination', 'tours', 'events', 'all_events', 'blogs','faqs', 'all_faqs', 'gallery', 'experienceVideos', 'diaryVideos', 'images', 'trip_review'));
 
 
         $trekking = ActivityModel::where(['activity_parent' => 'trekking', 'status' => '1'])->orderBy('ordering', 'asc')->get();
@@ -633,11 +634,22 @@ class FrontpageController extends Controller
         }
     }
 
+    public function all_reviews()
+    {
+        $reviews = TripReview::with('images')->where('status', 1)->get();
+        $trips = TripModel::where('status',1)->get();
+
+
+        // dd($reviews);
+        return view('themes.default.client-reviews',compact('reviews', 'trips'));
+    }
+
     public function review_post(Request $request)
     {
+        // dd($request->all());
         $validator = Validator::make($request->all(), [
-            'trip_id'              => 'required||exists:cl_trip_details,id',
-            'trip_name'            => 'required|string|max:150',
+            'trip_uri'             => 'required||exists:cl_trip_details,uri',
+            'trip_name'            => 'nullable|string|max:150',
             'name'                 => 'required|string|max:100',
             'review_title'         => 'required|string|max:150',
             'email'                => 'required|email|max:150',
@@ -669,7 +681,7 @@ class FrontpageController extends Controller
         // dd('test');
         $uploadedFiles = [];
 
-        $trip = TripModel::where('id', $request->trip_id)->first();
+        $trip = TripModel::where('uri', $request->trip_uri)->first();
         if(!$trip){
             return back()->with([
                 'error' => true,

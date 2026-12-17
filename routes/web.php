@@ -59,6 +59,7 @@ Route::post('contact-us', 'FrontendControllers\FrontpageController@contact_us')-
 
 // other
 Route::get('search/trips', 'FrontendControllers\FrontpageController@searchTrips')->name('trip.search');
+Route::get('reviews', 'FrontendControllers\FrontpageController@all_reviews')->name('review.get');
 Route::post('reviews', 'FrontendControllers\FrontpageController@review_post')->name('review.post');
 
 
