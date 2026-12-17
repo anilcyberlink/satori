@@ -16,6 +16,7 @@ use App\Mail\AdminInquiryMail;
 use App\Models\Team\TeamModel;
 use App\Models\Posts\PostModel;
 use App\Models\Travels\TripModel;
+use App\Models\Travels\TripScheduleModel;
 use App\Models\Travels\PastTripModel;
 use App\Models\Travels\TripBanner;
 use App\Models\Banners\BannerModel;
@@ -942,7 +943,17 @@ class FrontpageController extends Controller
 
     public function join_group()
     {
-        return view('themes.default.join-group');
+        $schedule = TripScheduleModel::with('trip')->get();
+        $trips = TripModel::where('status', 1)
+            ->whereHas('schedules')
+            ->with(['schedules' => function ($query) {
+                $query->orderBy('ordering', 'asc');
+            }])
+            ->get();
+
+        // dd($schedule, $trips);
+
+        return view('themes.default.join-group',compact('trips'));
     }
 
     public function book_trip()
