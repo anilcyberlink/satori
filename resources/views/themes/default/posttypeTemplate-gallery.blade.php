@@ -52,7 +52,7 @@
                     class="flex flex-col gap-5 border-b border-slate-300 pb-5 lg:flex-row lg:items-center lg:justify-between">
 
                     <!-- MAIN TABS -->
-                    <div class="flex w-full items-center gap-2 overflow-x-auto pb-1 scrollbar-hide lg:w-auto" role="tablist"
+                    <div class="flex w-full items-center gap-2 overflow-x-auto pt-1.5 pb-2 scrollbar-hide lg:w-auto" role="tablist"
                         aria-label="Gallery type">
                         <!-- PHOTOS -->
                         <button type="button"
@@ -60,14 +60,14 @@
                             data-gallery-type="photos" role="tab" aria-selected="true">PHOTOS</button>
                         <!-- VIDEOS -->
                         <button type="button"
-                            class="gallery-main-tab shrink-0 rounded-full bg-[var(--primary-dark)] px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-[var(--primary-dark)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30 sm:px-6 sm:py-3 sm:text-base"
+                            class="gallery-main-tab shrink-0 rounded-full bg-[#e8f0f6] px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-[var(--primary-dark)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30 sm:px-6 sm:py-3 sm:text-base"
                             data-gallery-type="videos" role="tab" aria-selected="false">VIDEOS</button>
                     </div>
                 </div>
 
                 <!-- CATEGORY FILTERS -->
                 <div id="gallery-category-bar"
-                    class="mt-5 flex items-center justify-start gap-2 overflow-x-auto pb-1 md:justify-center" role="tablist"
+                    class="mt-5 flex items-center justify-start gap-2 overflow-x-auto pt-1.5 pb-2 md:justify-center" role="tablist"
                     aria-label="Gallery category">
                     <button type="button"
                         class="gallery-category-filter shrink-0 rounded-full bg-[var(--primary-dark)] px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30 sm:px-5 sm:py-2.5 sm:text-base"

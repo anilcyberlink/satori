@@ -5,31 +5,31 @@
 ========================================================= --}}
 <section class="relative pt-0 no-print">
     <div class="bg-[var(--neutral-50)]">
-        <div class="max-w-8xl mx-auto px-16 pt-7 pb-0">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 lg:gap-6 xl:gap-8 items-start">
+        <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-16 pt-7 pb-0">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-5 lg:gap-6 xl:gap-8 items-start">
                 <!-- RECOMMENDED ON -->
                 <div>
                     <h3 class="mb-3 text-center text-[20px] font-bold text-[var(--text-primary)] sm:text-[22px] md:text-[24px] lg:text-[25px]">
                         RECOMMENDED ON
                     </h3>
-                    <div class="grid grid-cols-3">
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/nepal-government.webp') }}" alt="Nepal Government" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/nepal-government.webp') }}" alt="Nepal Government" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/ntb.webp') }}" alt="Nepal Tourism Board" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/ntb.webp') }}" alt="Nepal Tourism Board" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/nma.webp') }}" alt="Nepal Mountaineering Association" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/nma.webp') }}" alt="Nepal Mountaineering Association" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/explore-nepal.webp') }}" alt="Explore Nepal" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/explore-nepal.webp') }}" alt="Explore Nepal" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/taan.webp') }}" alt="Trekking Agencies Association of Nepal (TAAN)" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/taan.webp') }}" alt="Trekking Agencies Association of Nepal (TAAN)" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/uiaa.webp') }}" alt="International Climbing and Mountaineering Federation (UIAA)" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/uiaa.webp') }}" alt="International Climbing and Mountaineering Federation (UIAA)" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
                     </div>
                 </div>
@@ -38,21 +38,21 @@
                     <h3 class="mb-3 text-center text-[20px] font-bold text-[var(--text-primary)] sm:text-[22px] md:text-[24px] lg:text-[25px]">
                         FEATURED ON
                     </h3>
-                    <div class="flex items-center justify-center flex-wrap gap-2">
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/nepal-government.webp') }}" alt="Nepal Government" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                    <div class="grid grid-cols-3 sm:flex sm:items-center sm:justify-center sm:flex-wrap gap-2">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/nepal-government.webp') }}" alt="Nepal Government" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/ntb.webp') }}" alt="Nepal Tourism Board" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/ntb.webp') }}" alt="Nepal Tourism Board" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/nma.webp') }}" alt="Nepal Mountaineering Association" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/nma.webp') }}" alt="Nepal Mountaineering Association" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/explore-nepal.webp') }}" alt="Explore Nepal" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/explore-nepal.webp') }}" alt="Explore Nepal" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/uiaa.webp') }}" alt="International Climbing and Mountaineering Federation (UIAA)" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/uiaa.webp') }}" alt="International Climbing and Mountaineering Federation (UIAA)" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
                     </div>
                 </div>
@@ -61,15 +61,15 @@
                     <h3 class="mb-3 text-center text-[20px] font-bold text-[var(--text-primary)] sm:text-[22px] md:text-[24px] lg:text-[25px]">
                         AFFILIATED WITH
                     </h3>
-                    <div class="flex items-center justify-center flex-wrap gap-2">
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/petit-fute.webp') }}" alt="Petit Futé" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                    <div class="grid grid-cols-3 sm:flex sm:items-center sm:justify-center sm:flex-wrap gap-2">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/petit-fute.webp') }}" alt="Petit Futé" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/tripadvisor.webp') }}" alt="TripAdvisor" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/tripadvisor.webp') }}" alt="TripAdvisor" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
-                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
-                            <img src="{{ asset('theme-assets/img/logo/hero.webp') }}" alt="Hero" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                            <img src="{{ asset('theme-assets/img/logo/hero.webp') }}" alt="Hero" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                         </div>
                     </div>
                 </div>

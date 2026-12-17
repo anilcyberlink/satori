@@ -76,7 +76,7 @@
                                         </time>
                                     </div>
                                     <h3
-                                        class="mt-2 text-[20px] font-semibold uppercase leading-[1.15] text-white sm:text-[21px] lg:text-[22px]">
+                                        class="mt-2 line-clamp-2 text-[20px] font-semibold uppercase leading-[1.15] text-white sm:text-[21px] lg:text-[22px]">
                                         {{ $featured->title }}
                                     </h3>
                                 </div>
@@ -141,7 +141,7 @@
                                             {{ $row->blog_date }}
                                         </time>
                                         <h3
-                                            class="mt-1 line-clamp-3 text-lg font-semibold leading-[1.45] text-[var(--text-primary)] transition-colors group-hover:text-[var(--teal-brand)] sm:text-xl">
+                                            class="mt-1 line-clamp-2 text-lg font-semibold leading-[1.45] text-[var(--text-primary)] transition-colors group-hover:text-[var(--teal-brand)] sm:text-xl">
                                             {{ $row->title }}
                                         </h3>
                                     </div>
@@ -184,7 +184,7 @@
                                                 {{ $row->blog_date }}
                                             </time>
                                             <h3
-                                                class="mt-1 text-lg font-semibold leading-[1.5] text-[var(--text-primary)] sm:text-xl">
+                                                class="mt-1 line-clamp-2 min-h-[3em] text-lg font-semibold leading-[1.5] text-[var(--text-primary)] sm:text-xl">
                                                 <a href="{{ route('page.blogdetail', $row->uri) }}"
                                                     class="transition-colors hover:text-[var(--teal-brand)]">
                                                     {{ $row->title }}

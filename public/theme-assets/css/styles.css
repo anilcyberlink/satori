@@ -107,6 +107,11 @@ body {
   color: var(--primary);
   padding-left: 1rem;
 }
+.mobile-nav-sub-link.active {
+  background: #eef6f9;
+  color: var(--teal-brand);
+  padding-left: 1rem;
+}
 .mobile-nav-sub-link i {
   flex-shrink: 0;
   color: var(--primary);
@@ -1012,9 +1017,15 @@ body {
   background-color: var(--primary);
   transition: width 0.25s ease;
 }
+.nav-link.active {
+  color: var(--teal-brand);
+}
 .nav-link:hover::after,
 .nav-link.active::after {
   width: 100%;
+}
+.nav-link.active::after {
+  background-color: var(--teal-brand);
 }
 .tour-nepal-section {
   position: relative;

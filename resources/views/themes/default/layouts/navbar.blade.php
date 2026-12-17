@@ -1,3 +1,19 @@
+@php
+    $currentUrl = url()->current();
+    $isHomeActive = request()->routeIs('index.front');
+    $isCompanyActive = request()->routeIs('page.posttype_detail', 'page.pagedetail', 'page.blogs', 'page.blogdetail', 'page.team', 'page.teamdetail');
+    $isDestinationActive = request()->routeIs('destination-list', 'activity-listpage');
+    $isTrekkingActive = request()->routeIs('trekking-list');
+    $isClimbingActive = request()->routeIs('expedition-list');
+    if (request()->routeIs('trip.tripdetail') && isset($data)) {
+        if ($trekking->contains(fn ($cat) => $cat->trips->contains('id', $data->id))) {
+            $isTrekkingActive = true;
+        } elseif ($expedition->contains(fn ($cat) => $cat->trips->contains('id', $data->id))) {
+            $isClimbingActive = true;
+        }
+    }
+    $isContactActive = isset($contact) && $contact && $currentUrl === route('page.posttype_detail', $contact->uri);
+@endphp
 <nav class="bg-white sticky top-0 z-[999]" aria-label="Main Navigation">
     <div class="w-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-10 xl:px-12 2xl:px-16">
         <div class="flex items-center justify-between h-24">
@@ -8,7 +24,7 @@
             <!-- Desktop Navigation Links -->
             <div class="hidden lg:flex items-center gap-1.5 xl:gap-2 text-lg font-medium uppercase tracking-wider text-[var(--text-primary)] flex-1 justify-center">
                 <!-- HOME -->
-                <a href="{{url('/')}}" class="nav-link text-[var(--teal-brand)] font-semibold py-2">
+                <a href="{{url('/')}}" class="nav-link py-2 hover:text-[var(--primary)] {{ $isHomeActive ? 'active text-[var(--teal-brand)] font-semibold' : '' }}">
                     HOME
                 </a>
                 <span class="text-[#607382]">
@@ -17,7 +33,7 @@
 
                 <!-- COMPANY MEGA MENU TRIGGER -->
                 <div class="relative py-7">
-                    <button data-mega-target="company" class="nav-link flex items-center gap-1 py-2 uppercase hover:text-[var(--primary)]">
+                    <button data-mega-target="company" class="nav-link flex items-center gap-1 py-2 uppercase hover:text-[var(--primary)] {{ $isCompanyActive ? 'active text-[var(--teal-brand)] font-semibold' : '' }}">
                         COMPANY
                     </button>
                     <!-- COMPANY MEGA MENU CONTAINER -->
@@ -26,20 +42,21 @@
                             <div class="p-6">
                                 <div class="grid grid-cols-5 gap-2">
                                     @foreach ($navigations as $nav)
-                                        <a href="{{route('page.posttype_detail',$nav->uri)}}" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 capitalize text-[var(--text-primary)] hover:text-[var(--primary)] font-meduim text-lg transition-all">
+                                        @php $navUrl = route('page.posttype_detail', $nav->uri); @endphp
+                                        <a href="{{ $navUrl }}" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 capitalize hover:text-[var(--primary)] font-meduim text-lg transition-all {{ $currentUrl === $navUrl ? 'bg-slate-100 text-[var(--teal-brand)] font-semibold' : 'text-[var(--text-primary)]' }}">
                                             <svg class="w-4 h-4 text-[var(--primary)]" fill="currentColor" viewBox="0 0 24 24">
                                                 <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />
                                             </svg>
                                             {{ $nav->post_type }}
                                         </a>
                                     @endforeach
-                                    <a href="{{ route('page.blogs') }}" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 capitalize text-[var(--text-primary)] hover:text-[var(--primary)] font-meduim text-lg transition-all">
+                                    <a href="{{ route('page.blogs') }}" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 capitalize hover:text-[var(--primary)] font-meduim text-lg transition-all {{ request()->routeIs('page.blogs', 'page.blogdetail') ? 'bg-slate-100 text-[var(--teal-brand)] font-semibold' : 'text-[var(--text-primary)]' }}">
                                         <svg class="w-4 h-4 text-[var(--primary)]" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />
                                         </svg>
                                         News & Blogs 
                                     </a>
-                                    <a href="{{ route('page.team') }}" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 capitalize text-[var(--text-primary)] hover:text-[var(--primary)] font-meduim text-lg transition-all">
+                                    <a href="{{ route('page.team') }}" class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 capitalize hover:text-[var(--primary)] font-meduim text-lg transition-all {{ request()->routeIs('page.team', 'page.teamdetail') ? 'bg-slate-100 text-[var(--teal-brand)] font-semibold' : 'text-[var(--text-primary)]' }}">
                                         <svg class="w-4 h-4 text-[var(--primary)]" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />
                                         </svg>
@@ -59,7 +76,7 @@
 
                 <!-- DESTINATION MEGA MENU TRIGGER -->
                 <div class="relative py-7">
-                    <button data-mega-target="destination" class="nav-link flex items-center gap-1 py-2 uppercase hover:text-[var(--primary)]">
+                    <button data-mega-target="destination" class="nav-link flex items-center gap-1 py-2 uppercase hover:text-[var(--primary)] {{ $isDestinationActive ? 'active text-[var(--teal-brand)] font-semibold' : '' }}">
                         DESTINATION
                     </button>
                     <!-- DESTINATION MEGA MENU CONTAINER -->
@@ -123,7 +140,7 @@
 
                 <!-- TREKKING MEGA MENU TRIGGER -->
                 <div class="relative py-7">
-                    <button data-mega-target="trekking" class="nav-link flex items-center gap-1 py-2 uppercase hover:text-[var(--primary)]">
+                    <button data-mega-target="trekking" class="nav-link flex items-center gap-1 py-2 uppercase hover:text-[var(--primary)] {{ $isTrekkingActive ? 'active text-[var(--teal-brand)] font-semibold' : '' }}">
                         TREKKING
                     </button>
                     <!-- TREKKING MEGA MENU CONTAINER -->
@@ -182,7 +199,7 @@
 
                 <!-- CLIMBING MEGA MENU TRIGGER -->
                 <div class="relative py-7">
-                    <button data-mega-target="climbing" class="nav-link flex items-center gap-1 py-2 uppercase hover:text-[var(--primary)]">
+                    <button data-mega-target="climbing" class="nav-link flex items-center gap-1 py-2 uppercase hover:text-[var(--primary)] {{ $isClimbingActive ? 'active text-[var(--teal-brand)] font-semibold' : '' }}">
                         CLIMBING
                     </button>
                     <!-- CLIMBING MEGA MENU CONTAINER -->
@@ -335,7 +352,7 @@
         <div class="flex-1 overflow-y-auto px-5 py-5">
             <div class="space-y-1">
                 <!-- HOME -->
-                <a href="{{url('/')}}" class="flex items-center justify-between border-b border-slate-100 py-4 text-base font-semibold uppercase tracking-wide text-[var(--primary)]">
+                <a href="{{url('/')}}" class="flex items-center justify-between border-b border-slate-100 py-4 text-base font-semibold uppercase tracking-wide {{ $isHomeActive ? 'text-[var(--teal-brand)]' : 'text-[var(--text-primary)]' }}">
                     <span>
                         HOME
                     </span>
@@ -344,7 +361,7 @@
 
                 <!-- COMPANY  -->
                 <div class="mobile-nav-accordion border-b border-slate-100">
-                    <button type="button" class="mobile-nav-accordion-toggle flex w-full items-center justify-between py-4 text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
+                    <button type="button" class="mobile-nav-accordion-toggle flex w-full items-center justify-between py-4 text-base font-semibold uppercase tracking-wide {{ $isCompanyActive ? 'text-[var(--teal-brand)]' : 'text-[var(--text-primary)]' }}">
                         <span>
                             COMPANY
                         </span>
@@ -353,16 +370,17 @@
                     <div class="mobile-nav-accordion-content hidden pb-3">
                         <div class="space-y-1 rounded-xl bg-slate-50 p-2">
                             @foreach ($navigations as $nav)
-                                <a href="{{route('page.posttype_detail',$nav->uri)}}" class="mobile-nav-sub-link">
+                                @php $navUrl = route('page.posttype_detail', $nav->uri); @endphp
+                                <a href="{{ $navUrl }}" class="mobile-nav-sub-link {{ $currentUrl === $navUrl ? 'active' : '' }}">
                                     <i class="fa-solid fa-arrow-right"></i>
                                     {{ $nav->post_type }}
                                 </a>
                             @endforeach
-                            <a href="{{ route('page.blogs') }}" class="mobile-nav-sub-link">
+                            <a href="{{ route('page.blogs') }}" class="mobile-nav-sub-link {{ request()->routeIs('page.blogs', 'page.blogdetail') ? 'active' : '' }}">
                                 <i class="fa-solid fa-arrow-right"></i>
                                 News & Blogs
                             </a>
-                            <a href="{{ route('page.team') }}" class="mobile-nav-sub-link">
+                            <a href="{{ route('page.team') }}" class="mobile-nav-sub-link {{ request()->routeIs('page.team', 'page.teamdetail') ? 'active' : '' }}">
                                 <i class="fa-solid fa-arrow-right"></i>
                                 Team Member
                             </a>
@@ -372,7 +390,7 @@
 
                 <!-- DESTINATION -->
                 <div class="mobile-nav-accordion border-b border-slate-100">
-                    <button type="button" class="mobile-nav-accordion-toggle flex w-full items-center justify-between py-4 text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
+                    <button type="button" class="mobile-nav-accordion-toggle flex w-full items-center justify-between py-4 text-base font-semibold uppercase tracking-wide {{ $isDestinationActive ? 'text-[var(--teal-brand)]' : 'text-[var(--text-primary)]' }}">
                         <span>
                             DESTINATION
                         </span>
@@ -391,7 +409,8 @@
                                     </button>
                                     <div class="mobile-nav-nested-content hidden px-2 pb-2">
                                         @foreach ($des->categories->take(5) as $cat)
-                                            <a href="{{ route('activity-listpage',$cat->uri) }}" class="mobile-nav-sub-link">
+                                            @php $catUrl = route('activity-listpage', $cat->uri); @endphp
+                                            <a href="{{ $catUrl }}" class="mobile-nav-sub-link {{ $currentUrl === $catUrl ? 'active' : '' }}">
                                                 <i class="fa-solid fa-arrow-right"></i>
                                                 {{ $cat->title }}
                                             </a>
@@ -411,7 +430,7 @@
 
                 <!-- TREKKING -->
                 <div class="mobile-nav-accordion border-b border-slate-100">
-                    <button type="button" class="mobile-nav-accordion-toggle flex w-full items-center justify-between py-4 text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
+                    <button type="button" class="mobile-nav-accordion-toggle flex w-full items-center justify-between py-4 text-base font-semibold uppercase tracking-wide {{ $isTrekkingActive ? 'text-[var(--teal-brand)]' : 'text-[var(--text-primary)]' }}">
                         <span>
                             TREKKING
                         </span>
@@ -430,7 +449,8 @@
                                     </button>
                                     <div class="mobile-nav-nested-content hidden px-2 pb-2">
                                         @forelse ($row->trips->take(5) as $trip)
-                                            <a href="{{ route('trip.tripdetail',$trip->uri )}}" class="mobile-nav-sub-link">
+                                            @php $tripUrl = route('trip.tripdetail', $trip->uri); @endphp
+                                            <a href="{{ $tripUrl }}" class="mobile-nav-sub-link {{ $currentUrl === $tripUrl ? 'active' : '' }}">
                                                 <i class="fa-solid fa-arrow-right"></i>
                                                 {{ $trip->trip_title }}
                                             </a>
@@ -450,7 +470,7 @@
 
                 <!-- CLIMBING -->
                 <div class="mobile-nav-accordion border-b border-slate-100">
-                    <button type="button" class="mobile-nav-accordion-toggle flex w-full items-center justify-between py-4 text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
+                    <button type="button" class="mobile-nav-accordion-toggle flex w-full items-center justify-between py-4 text-base font-semibold uppercase tracking-wide {{ $isClimbingActive ? 'text-[var(--teal-brand)]' : 'text-[var(--text-primary)]' }}">
                         <span>
                             CLIMBING
                         </span>
@@ -469,7 +489,8 @@
                                     </button>
                                     <div class="mobile-nav-nested-content hidden px-2 pb-2">
                                         @forelse ($row->trips->take(5) as $trip)
-                                            <a href="{{ route('trip.tripdetail',$trip->uri )}}" class="mobile-nav-sub-link">
+                                            @php $tripUrl = route('trip.tripdetail', $trip->uri); @endphp
+                                            <a href="{{ $tripUrl }}" class="mobile-nav-sub-link {{ $currentUrl === $tripUrl ? 'active' : '' }}">
                                                 <i class="fa-solid fa-arrow-right"></i>
                                                 {{ $trip->trip_title }}
                                             </a>
@@ -496,7 +517,7 @@
                 </a>
                 <!-- CONTACT  -->
                 @if($contact)
-                    <a href="{{route('page.posttype_detail',$contact->uri)}}" class="flex items-center justify-between border-b border-slate-100 py-4 text-base font-semibold uppercase tracking-wide text-[var(--text-primary)]">
+                    <a href="{{route('page.posttype_detail',$contact->uri)}}" class="flex items-center justify-between border-b border-slate-100 py-4 text-base font-semibold uppercase tracking-wide {{ $isContactActive ? 'text-[var(--teal-brand)]' : 'text-[var(--text-primary)]' }}">
                         <span>
                             {{ $contact->post_type }}
                         </span>

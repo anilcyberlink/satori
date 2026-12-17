@@ -60,10 +60,10 @@
                     class="grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[380px_minmax(0,1fr)] gap-7 lg:gap-9">
                     <!-- LEFT COLUMN -->
                     <aside aria-labelledby="company-contact-title">
-                        <div class="flex items-center gap-2 mb-5">
-                            <span class="w-1.5 h-9 bg-[var(--teal-brand)]" aria-hidden="true"></span>
+                        <div class="flex items-stretch gap-2.5 mb-5">
+                            <span class="w-1.5 shrink-0 self-stretch bg-[var(--teal-brand)]" aria-hidden="true"></span>
                             <h2 id="company-contact-title"
-                                class="pt-1 text-[var(--text-primary)] text-[28px] sm:text-[30px] font-bold uppercase tracking-tight">
+                                class="pt-0.5 text-[var(--text-primary)] text-[28px] sm:text-[30px] font-bold uppercase tracking-tight leading-tight">
                                 {{ $setting->site_name }}
                             </h2>
                         </div>

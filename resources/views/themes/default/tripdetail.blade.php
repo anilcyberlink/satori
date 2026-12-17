@@ -1417,14 +1417,6 @@
                                 @endforeach
                             </div>
                         </div>
-                        <!-- Previous -->
-                        <button type="button"
-                            class="package-gallery-prev absolute left-0 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg border border-[var(--teal-brand)] text-[var(--teal-brand)] shadow-lg transition-all duration-300 bg-white hover:bg-[#06243a]/60 focus:outline-none focus:ring-2 focus:ring-white/70 sm:-left-4"
-                            aria-label="Previous gallery image"><i class="fa-solid fa-chevron-left text-sm"></i></button>
-                        <!-- Next -->
-                        <button type="button"
-                            class="package-gallery-next absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg border border-[var(--teal-brand)] text-[var(--teal-brand)] shadow-lg transition-all duration-300 bg-white hover:bg-[#06243a]/60 focus:outline-none focus:ring-2 focus:ring-white/70 sm:-right-4"
-                            aria-label="Next gallery image"><i class="fa-solid fa-chevron-right text-sm"></i></button>
                     </div>
                 </section>
             @endif

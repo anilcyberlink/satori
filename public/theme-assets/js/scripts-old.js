@@ -4678,7 +4678,7 @@ document.addEventListener("DOMContentLoaded", function () {
             `;
     } else if (platform.toLowerCase() === "tripadvisor") {
       platformLogo = `
-                <img src="./assets/img/logo/icon-trip-advisor.webp" alt="TripAdvisor review" class="h-5 w-5 object-contain">
+                <img src="{{ asset('img/logo/icon-trip-advisor.webp') }}" alt="TripAdvisor review" class="h-5 w-5 object-contain">
             `;
     }
     let ratingStars = "";

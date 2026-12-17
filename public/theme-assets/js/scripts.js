@@ -1035,15 +1035,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     function updateTeamActiveButton(activeButton) {
         teamFilterButtons.forEach((button) => {
-            button.classList.remove("bg-[#12334a]", "text-white");
-            button.classList.add("bg-[#e5edf5]", "text-[var(--figma-navy)]");
+            button.classList.remove("bg-[#12334a]", "text-white", "hover:bg-[#0c293d]");
+            button.classList.add("bg-[#e5edf5]", "text-[var(--text-primary)]", "hover:bg-[#d8e5f0]");
             button.setAttribute("aria-selected", "false");
         });
         activeButton.classList.remove(
             "bg-[#e5edf5]",
             "text-[var(--figma-navy)]",
+            "text-[var(--text-primary)]",
+            "hover:bg-[#d8e5f0]",
         );
-        activeButton.classList.add("bg-[#12334a]", "text-white");
+        activeButton.classList.add("bg-[#12334a]", "text-white", "hover:bg-[#0c293d]");
         activeButton.setAttribute("aria-selected", "true");
     }
     teamFilterButtons.forEach((button) => {
@@ -2678,21 +2680,21 @@ document.addEventListener("DOMContentLoaded", function () {
             let currentIndex = index;
             const overlay = document.createElement("div");
             overlay.className =
-                "fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-5";
+                "fixed inset-0 z-[10000] flex items-center justify-center bg-black/90 p-5";
             overlay.innerHTML = `
             <!-- Previous -->
             <button
                 type="button"
-                class="package-lightbox-prev absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/70 sm:left-6"
+                class="package-lightbox-prev absolute left-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 focus:outline-none focus:ring-2 focus:ring-white/70 sm:left-6"
                 aria-label="Previous image">
                 <i class="fa-solid fa-chevron-left"></i>
             </button>
             <!-- Close -->
             <button
                 type="button"
-                class="package-lightbox-close absolute right-5 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-transform duration-300 hover:rotate-90 hover:bg-white/20"
+                class="package-lightbox-close absolute right-4 top-4 sm:right-6 sm:top-6 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white shadow-lg transition-all duration-300 hover:rotate-90 hover:bg-white hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-white/70"
                 aria-label="Close image">
-                <i class="fa-solid fa-xmark"></i>
+                <i class="fa-solid fa-xmark text-base"></i>
             </button>
             <!-- Image -->
             <img
@@ -2702,7 +2704,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <!-- Next -->
             <button
                 type="button"
-                class="package-lightbox-next absolute right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/70 sm:right-6"
+                class="package-lightbox-next absolute right-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 focus:outline-none focus:ring-2 focus:ring-white/70 sm:right-6"
                 aria-label="Next image">
                 <i class="fa-solid fa-chevron-right"></i>
             </button>
@@ -3009,11 +3011,13 @@ document.addEventListener("DOMContentLoaded", function () {
         slidesPerView: 1.35,
         spaceBetween: 6,
         speed: 700,
+        loop: true,
         grabCursor: true,
         watchOverflow: true,
-        navigation: {
-            nextEl: ".package-gallery-next",
-            prevEl: ".package-gallery-prev",
+        autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
         },
         breakpoints: {
             640: {
@@ -5030,7 +5034,7 @@ document.addEventListener("DOMContentLoaded", function () {
             `;
         } else if (platform.toLowerCase() === "tripadvisor") {
             platformLogo = `
-                <img src="./assets/img/logo/icon-trip-advisor.webp" alt="TripAdvisor review" class="h-5 w-5 object-contain">
+                <img src="/theme-assets/img/logo/icon-trip-advisor.webp" alt="TripAdvisor review" class="h-5 w-5 object-contain">
             `;
         }
         let ratingStars = "";
@@ -5538,7 +5542,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Google review"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>`;
     }
     function getTripAdvisorIcon() {
-        return `<img src="./assets/img/logo/icon-trip-advisor.webp" alt="TripAdvisor" class="h-5 w-5 object-contain">`;
+        return `<img src="/theme-assets/img/logo/icon-trip-advisor.webp" alt="TripAdvisor" class="h-5 w-5 object-contain">`;
     }
     function getReviewSourceIcon(source) {
         return source === "google"

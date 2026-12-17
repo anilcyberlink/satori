@@ -79,10 +79,11 @@
                             <!-- BEST PRICES -->
                             <div class="text-center">
                                 <div
-                                    class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
+                                    class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] p-2.5 sm:p-3 flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
                                     <img src="{{ asset('theme-assets/img/trust/best-price-guarantee.webp') }}"
                                         alt="Best Price Guarantee" width="125" height="100" loading="lazy"
-                                        decoding="async" class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
+                                        decoding="async" style="image-rendering: -webkit-optimize-contrast;"
+                                        class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
                                     class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
@@ -94,10 +95,11 @@
                             <!-- EXPERT TEAM -->
                             <div class="text-center">
                                 <div
-                                    class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
+                                    class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] p-2.5 sm:p-3 flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
                                     <img src="{{ asset('theme-assets/img/trust/expert-travel-team.webp') }}"
                                         alt="Expert Travel Team" width="125" height="100" loading="lazy"
-                                        decoding="async" class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
+                                        decoding="async" style="image-rendering: -webkit-optimize-contrast;"
+                                        class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
                                     class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
@@ -109,10 +111,11 @@
                             <!-- TRIPADVISOR -->
                             <div class="text-center">
                                 <div
-                                    class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
+                                    class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] p-2.5 sm:p-3 flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
                                     <img src="{{ asset('theme-assets/img/trust/tripadvisor-recommended.webp') }}"
                                         alt="Recommended on Tripadvisor" width="125" height="100" loading="lazy"
-                                        decoding="async" class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
+                                        decoding="async" style="image-rendering: -webkit-optimize-contrast;"
+                                        class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
                                     class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
@@ -124,10 +127,11 @@
                             <!-- MEDIA COVERAGE -->
                             <div class="text-center">
                                 <div
-                                    class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
+                                    class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] p-2.5 sm:p-3 flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
                                     <img src="{{ asset('theme-assets/img/trust/media-coverage.webp') }}"
                                         alt="Media Coverage" width="125" height="100" loading="lazy" decoding="async"
-                                        class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
+                                        style="image-rendering: -webkit-optimize-contrast;"
+                                        class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
                                     class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
@@ -139,10 +143,11 @@
                             <!-- CLIENT SATISFACTION -->
                             <div class="text-center">
                                 <div
-                                    class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
+                                    class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] p-2.5 sm:p-3 flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
                                     <img src="{{ asset('theme-assets/img/trust/client-satisfaction.webp') }}"
                                         alt="Client Satisfaction" width="125" height="100" loading="lazy"
-                                        decoding="async" class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
+                                        decoding="async" style="image-rendering: -webkit-optimize-contrast;"
+                                        class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
                                     class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
@@ -154,11 +159,11 @@
                             <!-- PETIT FUTÉ -->
                             <div class="text-center">
                                 <div
-                                    class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
+                                    class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] p-2.5 sm:p-3 flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
                                     <img src="{{ asset('theme-assets/img/trust/petit-fute-featured.webp') }}"
                                         alt="Featured on Petit Futé" width="125" height="100" loading="lazy"
-                                        decoding="async"
-                                        class="w-[95px] h-[75px] object-contain sm:w-[125px] sm:h-[100px]">
+                                        decoding="async" style="image-rendering: -webkit-optimize-contrast;"
+                                        class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
                                     class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
@@ -907,80 +912,487 @@
                         {{-- <button type="button"
                             class="review-toggle w-[55px] h-[55px] rounded-md bg-[#D9D9D9] flex items-center justify-center hover:bg-slate-200 transition-colors"
                             data-review="tripadvisor">
-                            <img src="{{asset('theme-assets/img/logo/icon-trip-advisor.webp')}}" alt="Trip Advisor Icon" loading="lazy">
-                        </button> --}}
+                            <img src="{{ asset('theme-assets/img/logo/icon-trip-advisor.webp') }}" alt="Trip Advisor Icon" loading="lazy">
+                        </button>
                     </div>
                 </div>
                 <div id="googleReviews" class="review-content">
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                         <!-- Card 1 -->
-                        @foreach($trip_review as $rev)
-                            <div
-                                class="relative bg-white rounded-[10px] p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between z-20">
-                                <div class="absolute right-3 top-3 z-10">
-                                    <!-- Same Google SVG -->
-                                    {{-- <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg" aria-label="Google review">
-                                        <path fill="#4285F4"
-                                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                                        <path fill="#34A853"
-                                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                                        <path fill="#FBBC05"
-                                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
-                                        <path fill="#EA4335"
-                                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
-                                    </svg> --}}
-                                </div>
-                                <div class="space-y-3">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-12 h-12 rounded-full bg-slate-300 shrink-0">
-                                            @if($rev->image)
-                                                <img class="rounded-full" src="{{ asset('storage/' . $rev->image) }}" alt="{{ $rev->full_name }}" loading="lazy">
-                                            @else
-                                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d7ebf3] text-[var(--figma-blue)]">
-                                                    <i class="fa-solid fa-user text-3xl" aria-hidden="true"></i>
-                                                </span>
-                                            @endif
-                                        </div>
-                                        <div>
-                                            <h3 class="font-semibold text-[25px] text-[var(--teal-brand)] uppercase">
-                                                {{ $rev->full_name }}
-                                            </h3>
-                                            <div class="flex gap-1 text-amber-500 text-[13px]">
-                                                @for($i = 1; $i <= 5; $i++)
-                                                    <i class="fa-{{ $i <= $rev->rating ? 'solid' : 'regular' }} fa-star"></i>
-                                                @endfor
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <p class="text-[17px] text-black font-normal leading-relaxed line-clamp-3">
-                                        {{ $rev->title }}
-                                    </p>
-                                </div>
-                                @if($rev->images->count())
-                                    <div class="grid grid-cols-2 gap-2 pt-2">
-                                        @foreach($rev->images->take(4) as $img)
-                                            <img src="{{ asset('storage/' . $img->image) }}"
-                                            alt="{{ $rev->full_name }}" class="w-full h-[75px] object-cover rounded-md">
-                                        @endforeach
-                                    </div>
-                                @endif
-                                <button type="button"
-                                    class="review-details-btn mt-2 text-sm font-semibold text-[var(--teal-brand)] hover:underline"
-                                    data-reviewer="{{ $rev->full_name }}" 
-                                    data-reviewer-image="{{ $rev->image ? asset('storage/' . $rev->image) : '' }}"
-                                    data-rating="{{ $rev->rating }}" 
-                                    data-platform="Google" 
-                                    data-date="{{ $rev->created_at->format('F d, Y') }}"
-                                    data-review="{{ $rev->message }}"
-                                    data-images='{{ json_encode($rev->images->map(function($img) { return asset('storage/' . $img->image); })->values()) }}'>
-                                    Read full review
-                                </button>
+                        <div
+                            class="relative bg-white rounded-[10px] p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between z-20">
+                            <div class="absolute right-3 top-3 z-10">
+                                <!-- Same Google SVG -->
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg" aria-label="Google review">
+                                    <path fill="#4285F4"
+                                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                    <path fill="#34A853"
+                                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                    <path fill="#FBBC05"
+                                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                                    <path fill="#EA4335"
+                                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                                </svg>
                             </div>
-                        @endforeach
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-slate-300 shrink-0">
+                                        <img class="rounded-full" src="https://i.pravatar.cc/150?img=12"
+                                            alt=" Test user image" loading="lazy">
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-[25px] text-[var(--teal-brand)] uppercase">
+                                            JONAS TOMSON
+                                        </h3>
+                                        <div class="flex gap-1 text-amber-500 text-[13px]">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-[17px] text-black font-normal leading-relaxed line-clamp-3">
+                                    Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering,
+                                    trekking, hiking and adventure holidays in Nepal, Tibet
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-2">
+                                <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 1" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 2" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 3" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 4" class="w-full h-[75px] object-cover rounded-md">
+                            </div>
+                            <button type="button"
+                                class="review-details-btn mt-2 text-sm font-semibold text-[var(--teal-brand)] hover:underline"
+                                data-reviewer="JONAS TOMSON" data-reviewer-image="https://i.pravatar.cc/150?img=12"
+                                data-rating="4" data-platform="Google" data-date="March 18, 2026"
+                                data-review="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet."
+                                data-images='[
+                                    "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85"
+                                ]'>
+                                Read full review
+                            </button>
+                        </div>
+                        <!-- Card 1 -->
+                        <div
+                            class="relative bg-white rounded-[10px] p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between z-20">
+                            <div class="absolute right-3 top-3 z-10">
+                                <!-- Same Google SVG -->
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg" aria-label="Google review">
+                                    <path fill="#4285F4"
+                                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                    <path fill="#34A853"
+                                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                    <path fill="#FBBC05"
+                                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                                    <path fill="#EA4335"
+                                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                                </svg>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-slate-300 shrink-0">
+                                        <img class="rounded-full" src="https://i.pravatar.cc/150?img=12"
+                                            alt=" Test user image" loading="lazy">
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-[25px] text-[var(--teal-brand)] uppercase">
+                                            JONAS TOMSON
+                                        </h3>
+                                        <div class="flex gap-1 text-amber-500 text-[13px]">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-[17px] text-black font-normal leading-relaxed line-clamp-3">
+                                    Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering,
+                                    trekking, hiking and adventure holidays in Nepal, Tibet
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-2">
+                                <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 1" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 2" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 3" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 4" class="w-full h-[75px] object-cover rounded-md">
+                            </div>
+                            <button type="button"
+                                class="review-details-btn mt-2 text-sm font-semibold text-[var(--teal-brand)] hover:underline"
+                                data-reviewer="JONAS TOMSON" data-reviewer-image="https://i.pravatar.cc/150?img=12"
+                                data-rating="4" data-platform="Google" data-date="March 18, 2026"
+                                data-review="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet."
+                                data-images='[
+                                    "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85"
+                                ]'>
+                                Read full review
+                            </button>
+                        </div>
+                        <!-- Card 1 -->
+                        <div
+                            class="relative bg-white rounded-[10px] p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between z-20">
+                            <div class="absolute right-3 top-3 z-10">
+                                <!-- Same Google SVG -->
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg" aria-label="Google review">
+                                    <path fill="#4285F4"
+                                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                    <path fill="#34A853"
+                                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                    <path fill="#FBBC05"
+                                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                                    <path fill="#EA4335"
+                                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                                </svg>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-slate-300 shrink-0">
+                                        <img class="rounded-full" src="https://i.pravatar.cc/150?img=12"
+                                            alt=" Test user image" loading="lazy">
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-[25px] text-[var(--teal-brand)] uppercase">
+                                            JONAS TOMSON
+                                        </h3>
+                                        <div class="flex gap-1 text-amber-500 text-[13px]">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-[17px] text-black font-normal leading-relaxed line-clamp-3">
+                                    Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering,
+                                    trekking, hiking and adventure holidays in Nepal, Tibet
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-2">
+                                <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 1" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 2" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 3" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 4" class="w-full h-[75px] object-cover rounded-md">
+                            </div>
+                            <button type="button"
+                                class="review-details-btn mt-2 text-sm font-semibold text-[var(--teal-brand)] hover:underline"
+                                data-reviewer="JONAS TOMSON" data-reviewer-image="https://i.pravatar.cc/150?img=12"
+                                data-rating="4" data-platform="Google" data-date="March 18, 2026"
+                                data-review="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet."
+                                data-images='[
+                                    "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85"
+                                ]'>
+                                Read full review
+                            </button>
+                        </div>
+                        <!-- Card 1 -->
+                        <div
+                            class="relative bg-white rounded-[10px] p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between z-20">
+                            <div class="absolute right-3 top-3 z-10">
+                                <!-- Same Google SVG -->
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg" aria-label="Google review">
+                                    <path fill="#4285F4"
+                                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                    <path fill="#34A853"
+                                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                    <path fill="#FBBC05"
+                                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                                    <path fill="#EA4335"
+                                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                                </svg>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-slate-300 shrink-0">
+                                        <img class="rounded-full" src="https://i.pravatar.cc/150?img=12"
+                                            alt=" Test user image" loading="lazy">
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-[25px] text-[var(--teal-brand)] uppercase">
+                                            JONAS TOMSON
+                                        </h3>
+                                        <div class="flex gap-1 text-amber-500 text-[13px]">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-[17px] text-black font-normal leading-relaxed line-clamp-3">
+                                    Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering,
+                                    trekking, hiking and adventure holidays in Nepal, Tibet
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-2">
+                                <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 1" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 2" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 3" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 4" class="w-full h-[75px] object-cover rounded-md">
+                            </div>
+                            <button type="button"
+                                class="review-details-btn mt-2 text-sm font-semibold text-[var(--teal-brand)] hover:underline"
+                                data-reviewer="JONAS TOMSON" data-reviewer-image="https://i.pravatar.cc/150?img=12"
+                                data-rating="4" data-platform="Google" data-date="March 18, 2026"
+                                data-review="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet."
+                                data-images='[
+                                    "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85"
+                                ]'>
+                                Read full review
+                            </button>
+                        </div>
                     </div>
                 </div>
-                
+                <div id="tripadvisorReviews" class="review-content hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Card 2 -->
+                        <div
+                            class="relative bg-white rounded-[10px] p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between z-20">
+                            <div class="absolute right-3 top-3 z-10">
+                                <img src="{{ asset('theme-assets/img/logo/icon-trip-advisor.webp') }}" alt="TripAdvisor review"
+                                    class="h-5 w-5 object-contain">
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-slate-300 shrink-0">
+                                        <img class="rounded-full" src="https://i.pravatar.cc/150?img=12"
+                                            alt=" Test user image" loading="lazy">
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-[25px] text-[var(--teal-brand)] uppercase">
+                                            Alen Smith
+                                        </h3>
+                                        <div class="flex gap-1 text-amber-500 text-[13px]">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-[17px] text-black font-normal leading-relaxed">
+                                    Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering,
+                                    trekking, hiking and adventure holidays in Nepal, Tibet
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-2">
+                                <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 1" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 2" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 3" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 4" class="w-full h-[75px] object-cover rounded-md">
+                            </div>
+                            <button type="button"
+                                class="review-details-btn mt-2 text-sm font-semibold text-[var(--teal-brand)] hover:underline"
+                                data-reviewer="JONAS TOMSON" data-reviewer-image="https://i.pravatar.cc/150?img=12"
+                                data-rating="5" data-platform="TripAdvisor" data-date="March 18, 2026"
+                                data-review="Satori Adventures provided an excellent trekking experience. The team was professional, friendly and extremely helpful throughout the journey."
+                                data-images='[
+                                    "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85"
+                                ]'>
+                                Read full review
+                            </button>
+                        </div>
+                        <div
+                            class="relative bg-white rounded-[10px] p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between z-20">
+                            <div class="absolute right-3 top-3 z-10">
+                                <img src="{{ asset('theme-assets/img/logo/icon-trip-advisor.webp') }}" alt="TripAdvisor review"
+                                    class="h-5 w-5 object-contain">
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-slate-300 shrink-0">
+                                        <img class="rounded-full" src="https://i.pravatar.cc/150?img=12"
+                                            alt=" Test user image" loading="lazy">
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-[25px] text-[var(--teal-brand)] uppercase">
+                                            Alen Smith
+                                        </h3>
+                                        <div class="flex gap-1 text-amber-500 text-[13px]">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-[17px] text-black font-normal leading-relaxed">
+                                    Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering,
+                                    trekking, hiking and adventure holidays in Nepal, Tibet
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-2">
+                                <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 1" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 2" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 3" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 4" class="w-full h-[75px] object-cover rounded-md">
+                            </div>
+                            <button type="button"
+                                class="review-details-btn mt-2 text-sm font-semibold text-[var(--teal-brand)] hover:underline"
+                                data-reviewer="JONAS TOMSON" data-reviewer-image="https://i.pravatar.cc/150?img=12"
+                                data-rating="5" data-platform="TripAdvisor" data-date="March 18, 2026"
+                                data-review="Satori Adventures provided an excellent trekking experience. The team was professional, friendly and extremely helpful throughout the journey."
+                                data-images='[
+                                    "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85"
+                                ]'>
+                                Read full review
+                            </button>
+                        </div>
+                        <div
+                            class="relative bg-white rounded-[10px] p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between z-20">
+                            <div class="absolute right-3 top-3 z-10">
+                                <img src="{{ asset('theme-assets/img/logo/icon-trip-advisor.webp') }}" alt="TripAdvisor review"
+                                    class="h-5 w-5 object-contain">
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-slate-300 shrink-0">
+                                        <img class="rounded-full" src="https://i.pravatar.cc/150?img=12"
+                                            alt=" Test user image" loading="lazy">
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-[25px] text-[var(--teal-brand)] uppercase">
+                                            Alen Smith
+                                        </h3>
+                                        <div class="flex gap-1 text-amber-500 text-[13px]">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-[17px] text-black font-normal leading-relaxed">
+                                    Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering,
+                                    trekking, hiking and adventure holidays in Nepal, Tibet
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-2">
+                                <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 1" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 2" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 3" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 4" class="w-full h-[75px] object-cover rounded-md">
+                            </div>
+                            <button type="button"
+                                class="review-details-btn mt-2 text-sm font-semibold text-[var(--teal-brand)] hover:underline"
+                                data-reviewer="JONAS TOMSON" data-reviewer-image="https://i.pravatar.cc/150?img=12"
+                                data-rating="5" data-platform="TripAdvisor" data-date="March 18, 2026"
+                                data-review="Satori Adventures provided an excellent trekking experience. The team was professional, friendly and extremely helpful throughout the journey."
+                                data-images='[
+                                    "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85"
+                                ]'>
+                                Read full review
+                            </button>
+                        </div>
+                        <div
+                            class="relative bg-white rounded-[10px] p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between z-20">
+                            <div class="absolute right-3 top-3 z-10">
+                                <img src="{{ asset('theme-assets/img/logo/icon-trip-advisor.webp') }}" alt="TripAdvisor review"
+                                    class="h-5 w-5 object-contain">
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-slate-300 shrink-0">
+                                        <img class="rounded-full" src="https://i.pravatar.cc/150?img=12"
+                                            alt=" Test user image" loading="lazy">
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-[25px] text-[var(--teal-brand)] uppercase">
+                                            Alen Smith
+                                        </h3>
+                                        <div class="flex gap-1 text-amber-500 text-[13px]">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-[17px] text-black font-normal leading-relaxed">
+                                    Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering,
+                                    trekking, hiking and adventure holidays in Nepal, Tibet
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-2">
+                                <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 1" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 2" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 3" class="w-full h-[75px] object-cover rounded-md">
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80"
+                                    alt="Memory 4" class="w-full h-[75px] object-cover rounded-md">
+                            </div>
+                            <button type="button"
+                                class="review-details-btn mt-2 text-sm font-semibold text-[var(--teal-brand)] hover:underline"
+                                data-reviewer="JONAS TOMSON" data-reviewer-image="https://i.pravatar.cc/150?img=12"
+                                data-rating="5" data-platform="TripAdvisor" data-date="March 18, 2026"
+                                data-review="Satori Adventures provided an excellent trekking experience. The team was professional, friendly and extremely helpful throughout the journey."
+                                data-images='[
+                                    "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=85",
+                                    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85"
+                                ]'>
+                                Read full review
+                            </button>
+                        </div>
+                    </div>
+                </div>
                 <div class="flex justify-center pt-10">
                     <a href="{{ route('review.get') }}" class="btn-join-group">
                         <span class="uppercase">
@@ -1578,7 +1990,7 @@
                     } else {
                         platformLogo.innerHTML =
                             `
-                <img src="./assets/img/logo/icon-trip-advisor.webp" alt="TripAdvisor" class="h-8 w-auto object-contain">`;
+                <img src="{{ asset('theme-assets/img/logo/icon-trip-advisor.webp') }}" alt="TripAdvisor" class="h-8 w-auto object-contain">`;
                     }
                     const imagesContainer = document.getElementById('modalReviewImages');
                     imagesContainer.innerHTML = '';
