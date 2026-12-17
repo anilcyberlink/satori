@@ -894,10 +894,10 @@
                             Real Experience With Real Adventures
                         </p>
                     </div>
-                    <div class="flex items-center gap-3">
-                        {{-- <button type="button"
-                            class="review-toggle w-[55px] h-[55px] rounded-md bg-sky-100 flex items-center justify-center hover:bg-sky-200/80 transition-colors"
-                            data-review="google">
+                    <div class="flex items-center gap-3 self-start md:self-auto" role="group" aria-label="Filter reviews by platform">
+                        <button type="button"
+                            class="review-toggle w-[55px] h-[55px] rounded-md bg-sky-100 ring-2 ring-[var(--teal-brand)] shadow-sm flex items-center justify-center transition-all duration-200"
+                            data-review="google" aria-pressed="true" aria-label="Show Google reviews" title="Google Reviews">
                             <svg class="w-6 h-6" viewBox="0 0 24 24">
                                 <path fill="#4285F4"
                                     d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -908,12 +908,12 @@
                                 <path fill="#EA4335"
                                     d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                             </svg>
-                        </button> --}}
-                        {{-- <button type="button"
-                            class="review-toggle w-[55px] h-[55px] rounded-md bg-[#D9D9D9] flex items-center justify-center hover:bg-slate-200 transition-colors"
-                            data-review="tripadvisor">
-                            <img src="{{ asset('theme-assets/img/logo/icon-trip-advisor.webp') }}" alt="Trip Advisor Icon" loading="lazy">
-                        </button> --}}
+                        </button>
+                        <button type="button"
+                            class="review-toggle w-[55px] h-[55px] rounded-md bg-[#E5E7EB] opacity-75 hover:opacity-100 hover:bg-slate-200 flex items-center justify-center transition-all duration-200"
+                            data-review="tripadvisor" aria-pressed="false" aria-label="Show TripAdvisor reviews" title="TripAdvisor Reviews">
+                            <img src="{{ asset('theme-assets/img/logo/icon-trip-advisor.webp') }}" alt="Trip Advisor Icon" loading="lazy" class="w-7 h-7 object-contain">
+                        </button>
                     </div>
                 </div>
                 <div id="googleReviews" class="review-content">
@@ -1930,12 +1930,14 @@
                 const type = button.dataset.review;
 
                 reviewToggleButtons.forEach(btn => {
-                    btn.classList.remove('bg-slate-400', 'text-white');
-                    btn.classList.add('bg-slate-400', 'text-slate-600');
+                    btn.classList.remove('bg-sky-100', 'ring-2', 'ring-[var(--teal-brand)]', 'shadow-sm');
+                    btn.classList.add('bg-[#E5E7EB]', 'opacity-75', 'hover:opacity-100', 'hover:bg-slate-200');
+                    btn.setAttribute('aria-pressed', 'false');
                 });
 
-                button.classList.remove('bg-slate-400', 'text-slate-600');
-                button.classList.add('bg-slate-400', 'text-white');
+                button.classList.remove('bg-[#E5E7EB]', 'opacity-75', 'hover:opacity-100', 'hover:bg-slate-200');
+                button.classList.add('bg-sky-100', 'ring-2', 'ring-[var(--teal-brand)]', 'shadow-sm');
+                button.setAttribute('aria-pressed', 'true');
 
                 reviewContents.forEach(content => {
                     content.classList.add('hidden');
