@@ -35,7 +35,7 @@
             <form id="traveller-review-form" action="{{ route('review.post') }}" method="POST"
                 enctype="multipart/form-data" class="max-h-[calc(100vh-190px)] overflow-y-auto">
                 @csrf
-                <input type="hidden" name="trip_id" value="{{ $data->id }}">
+                <input type="hidden" name="trip_uri" value="{{ $data->uri }}">
                 <!--  PERSONAL INFORMATION -->
                 <div class="border-b border-slate-200 px-5 py-5 sm:px-7 sm:py-6">
                     <div class="mb-4">

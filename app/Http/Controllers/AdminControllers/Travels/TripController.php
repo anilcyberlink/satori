@@ -43,12 +43,13 @@ class TripController extends Controller
      */
     public function index($training = null)
     {
+        // $category = ActivityModel::where('activity_parent', '!=', 'package')->get();
+        // $data = $category->flatMap(function ($cat) {
+        //     return $cat->trips;
+        // })->sortByDesc('ordering')->values();
 
-        $category = ActivityModel::where('activity_parent', '!=', 'package')->get();
-
-        $data = $category->flatMap(function ($cat) {
-            return $cat->trips; // Ensure that 'trips' is being returned
-        })->sortByDesc('ordering')->values();
+        $data = TripModel::orderBy('ordering', 'desc')->get();
+        
         // dd($data);
         return view('admin.trips.index', compact('data'));
     }

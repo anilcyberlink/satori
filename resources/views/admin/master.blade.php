@@ -100,12 +100,12 @@
                             <span class="sidebar-title"> Manage Banners </span>
                         </a>
                     </li>
-                    <li class="{{ Request::segment(2) == 'home' ? 'active' : '' }}">
+                    {{-- <li class="{{ Request::segment(2) == 'home' ? 'active' : '' }}">
                         <a href="{{ url('admin/home/brief') }}">
                             <span class="fa fa-th-large"></span>
                             <span class="sidebar-title"> Homepage Info </span>
                         </a>
-                    </li>
+                    </li> --}}
                     <li class="">
                         @if (Request::segment(2) == 'posttype' ||
                                 Request::segment(2) == 'postcategory' ||
