@@ -299,9 +299,11 @@
 
                             <!-- IMAGES -->
                             <div class="mt-4 grid grid-cols-2 gap-2">
-                                @foreach($review->images->take(4) as $img)
-                                    <img src="{{ asset('storage/' . $img->image) }}" alt="{{ $review->full_name }}" loading="lazy"
-                                        class="h-20 w-full rounded-lg object-cover transition duration-300 group-hover:brightness-95">
+                                @foreach ($review->images as $img)
+                                    @php
+                                        $tripImageUrl = strpos($img->image, 'reviews/') === 0 ? asset('storage/' . $img->image) : asset('uploads/reviews/' . $img->image);
+                                    @endphp
+                                    <img src="{{ $tripImageUrl }}" alt="{{ $review->full_name }}" loading="lazy" class="h-20 w-full rounded-lg object-cover transition duration-300 group-hover:brightness-95">
                                 @endforeach
                             </div>
 
@@ -316,7 +318,7 @@
                                     'title' => $review->title,
                                     'text' => $review->message,
                                     'source' => 'google',
-                                    'images' => $review->images->map(fn($img) => asset('storage/' . $img->image))->values()->toArray(),
+                                    'images' => $review->images->map(fn($img) => strpos($img->image, 'reviews/') === 0 ? asset('storage/' . $img->image) : asset('uploads/reviews/' . $img->image))->values()->toArray(),
                                 ];
                             @endphp
                             <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
@@ -368,7 +370,7 @@
 
         <!-- FULL REVIEW MODAL -->
         <div id="full-review-modal"
-            class="fixed inset-0 z-[110] hidden items-center justify-center bg-[#031522]/70 p-4 backdrop-blur-sm"
+            class="fixed inset-0 z-[1000] hidden items-center justify-center bg-[#031522]/70 p-4 backdrop-blur-sm"
             role="dialog" aria-modal="true">
             <div class="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-xl bg-white shadow-2xl">
                 <button type="button" id="close-full-review"

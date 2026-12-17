@@ -638,9 +638,6 @@ class FrontpageController extends Controller
     {
         $reviews = TripReview::with('images')->where('status', 1)->get();
         $trips = TripModel::where('status',1)->get();
-
-
-        // dd($reviews);
         return view('themes.default.client-reviews',compact('reviews', 'trips'));
     }
 

@@ -1,5 +1,3 @@
-<?php
-$nav1 = $nav1 ??
 <div class="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
     <a href="./8000-region.php" class="flex h-full flex-col">
         <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">

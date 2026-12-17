@@ -5567,7 +5567,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
         let images = "";
         if (Array.isArray(review.images) && review.images.length)
-            images = `<div class="mt-6 grid grid-cols-2 gap-3">${review.images.map((image, index) => `<img src="${escapeHtml(image)}" alt="Traveler experience ${index + 1}" class="h-24 w-full rounded-xl object-cover" loading="lazy">`).join("")}</div>`;
+            images = `<div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">${review.images.map((image, index) => `<img src="${escapeHtml(image)}" alt="Traveler experience ${index + 1}" class="full-review-modal-image h-24 w-full cursor-pointer rounded-xl object-cover transition duration-300 hover:brightness-95" data-image-index="${index}" loading="lazy">`).join("")}</div>`;
         const avatar = review.avatar
             ? `<img src="${escapeHtml(review.avatar)}" alt="${escapeHtml(review.name)}" class="h-14 w-14 rounded-full border-2 border-white object-cover shadow ring-1 ring-slate-200">`
             : `<span class="flex h-14 w-14 items-center justify-center rounded-full bg-[#dceef5] text-lg font-black text-[var(--figma-blue)]">${escapeHtml(
@@ -5605,6 +5605,93 @@ document.addEventListener("DOMContentLoaded", function () {
         fullReviewModal.addEventListener("click", function (event) {
             if (event.target === fullReviewModal) closeFullReviewModal();
         });
+    if (fullReviewContent) {
+        fullReviewContent.addEventListener("click", function (event) {
+            const clickedImage = event.target.closest(".full-review-modal-image");
+            if (!clickedImage) return;
+            event.stopPropagation();
+            const modalImages = Array.from(
+                fullReviewContent.querySelectorAll(".full-review-modal-image"),
+            );
+            const images = modalImages.map((img) => img.src).filter(Boolean);
+            if (!images.length) return;
+            let currentIndex = Number(clickedImage.dataset.imageIndex);
+            if (Number.isNaN(currentIndex) || currentIndex < 0 || currentIndex >= images.length) {
+                currentIndex = 0;
+            }
+            const overlay = document.createElement("div");
+            overlay.className =
+                "fixed inset-0 z-[10000] flex items-center justify-center bg-black/90 p-5";
+            overlay.innerHTML = `
+                <button
+                    type="button"
+                    class="package-lightbox-prev absolute left-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 focus:outline-none focus:ring-2 focus:ring-white/70 sm:left-6"
+                    aria-label="Previous image">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button
+                    type="button"
+                    class="package-lightbox-close absolute right-4 top-4 sm:right-6 sm:top-6 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white shadow-lg transition-all duration-300 hover:rotate-90 hover:bg-white hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-white/70"
+                    aria-label="Close image">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+                <img
+                    src="${images[currentIndex]}"
+                    alt="Traveler experience image"
+                    class="package-lightbox-image max-h-[90vh] max-w-[92vw] rounded-[4px] object-contain shadow-2xl">
+                <button
+                    type="button"
+                    class="package-lightbox-next absolute right-4 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 focus:outline-none focus:ring-2 focus:ring-white/70 sm:right-6"
+                    aria-label="Next image">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            `;
+            document.body.appendChild(overlay);
+            const lightboxImg = overlay.querySelector(".package-lightbox-image");
+            const closeBtn = overlay.querySelector(".package-lightbox-close");
+            const prevBtn = overlay.querySelector(".package-lightbox-prev");
+            const nextBtn = overlay.querySelector(".package-lightbox-next");
+            const updateLightbox = function () {
+                lightboxImg.src = images[currentIndex];
+            };
+            const showPrev = function (e) {
+                e.stopPropagation();
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                updateLightbox();
+            };
+            const showNext = function (e) {
+                e.stopPropagation();
+                currentIndex = (currentIndex + 1) % images.length;
+                updateLightbox();
+            };
+            const closeLightbox = function (e) {
+                if (e) e.stopPropagation();
+                overlay.remove();
+                document.removeEventListener("keydown", keyHandler, true);
+            };
+            const keyHandler = function (e) {
+                if (e.key === "Escape") {
+                    e.stopImmediatePropagation();
+                    closeLightbox();
+                } else if (e.key === "ArrowLeft") {
+                    showPrev(e);
+                } else if (e.key === "ArrowRight") {
+                    showNext(e);
+                }
+            };
+            if (images.length <= 1) {
+                prevBtn.classList.add("hidden");
+                nextBtn.classList.add("hidden");
+            }
+            closeBtn.addEventListener("click", closeLightbox);
+            prevBtn.addEventListener("click", showPrev);
+            nextBtn.addEventListener("click", showNext);
+            overlay.addEventListener("click", function (e) {
+                if (e.target === overlay) closeLightbox(e);
+            });
+            document.addEventListener("keydown", keyHandler, true);
+        });
+    }
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
             closeFullReviewModal();
