@@ -1130,6 +1130,60 @@ body.modal-open {
   overflow: hidden;
   padding-bottom: 45px !important;
 }
+/* Pre-initialization slide widths to prevent full-width flash before Swiper loads */
+.satori-events-swiper:not(.swiper-initialized) .swiper-wrapper {
+  display: flex;
+}
+.satori-events-swiper:not(.swiper-initialized) .swiper-slide {
+  flex: 0 0 auto;
+  width: 100%;
+  margin-right: 16px;
+}
+@media (min-width: 640px) {
+  .satori-events-swiper:not(.swiper-initialized) .swiper-slide {
+    width: calc((100% - 18px) / 2);
+    margin-right: 18px;
+  }
+}
+@media (min-width: 768px) {
+  .satori-events-swiper:not(.swiper-initialized) .swiper-slide {
+    width: calc((100% - 20px) / 2);
+    margin-right: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  .satori-events-swiper:not(.swiper-initialized) .swiper-slide {
+    width: calc((100% - 30px) / 4);
+    margin-right: 10px;
+  }
+}
+/* 6000M EXPEDITION SWIPER - Pre-initialization slide widths */
+.expedition-swiper:not(.swiper-initialized) .swiper-wrapper {
+  display: flex;
+}
+.expedition-swiper:not(.swiper-initialized) .swiper-slide {
+  flex: 0 0 auto;
+  width: 100%;
+  margin-right: 24px;
+}
+@media (min-width: 640px) {
+  .expedition-swiper:not(.swiper-initialized) .swiper-slide {
+    width: calc((100% - 12px) / 1.5);
+    margin-right: 24px;
+  }
+}
+@media (min-width: 768px) {
+  .expedition-swiper:not(.swiper-initialized) .swiper-slide {
+    width: calc((100% - 28px) / 2);
+    margin-right: 28px;
+  }
+}
+@media (min-width: 1024px) {
+  .expedition-swiper:not(.swiper-initialized) .swiper-slide {
+    width: calc((100% - 64px) / 3);
+    margin-right: 32px;
+  }
+}
 /* Make sure cards fill the slide correctly */
 .satori-events-swiper .swiper-slide {
   height: auto;

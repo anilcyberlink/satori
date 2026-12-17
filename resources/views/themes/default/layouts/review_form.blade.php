@@ -1,7 +1,7 @@
 <div id="review-modal"
     class="fixed inset-0 z-[1000] hidden overflow-y-auto bg-[#061d30]/75 px-4 py-6 backdrop-blur-sm sm:px-6 sm:py-10"
     role="dialog" aria-modal="true" aria-labelledby="review-modal-title" aria-hidden="true">
-    <div class="flex min-h-full items-center justify-center">
+    <div class="flex min-h-full w-full items-center justify-center">
         <div id="review-modal-panel" class="relative w-full max-w-3xl overflow-hidden rounded-[8px] bg-white shadow-2xl">
             <!-- MODAL HEADER -->
             <div class="relative overflow-hidden bg-[var(--primary-dark)] px-5 py-5 sm:px-7 sm:py-6">
@@ -319,7 +319,7 @@
                         </span>
                     </h3>
                     <div class="mt-3 flex flex-wrap gap-2">
-                        <label class="cursor-pointer">
+                        <label class="relative cursor-pointer">
                             <input type="radio" name="recommend" value="yes" class="peer sr-only">
                             <span
                                 class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-base font-bold uppercase text-slate-600 transition peer-checked:border-[var(--figma-blue)] peer-checked:bg-[var(--figma-blue)] peer-checked:text-white">
@@ -328,14 +328,14 @@
                                 YES, DEFINITELY
                             </span>
                         </label>
-                        <label class="cursor-pointer">
+                        <label class="relative cursor-pointer">
                             <input type="radio" name="recommend" value="maybe" class="peer sr-only">
                             <span
                                 class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-base font-bold uppercase text-slate-600 transition peer-checked:border-[var(--figma-blue)] peer-checked:bg-[var(--figma-blue)] peer-checked:text-white">
                                 MAYBE
                             </span>
                         </label>
-                        <label class="cursor-pointer">
+                        <label class="relative cursor-pointer">
                             <input type="radio" name="recommend" value="no" class="peer sr-only">
                             <span
                                 class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-base font-bold uppercase text-slate-600 transition peer-checked:border-[var(--figma-blue)] peer-checked:bg-[var(--figma-blue)] peer-checked:text-white">

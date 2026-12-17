@@ -1704,16 +1704,16 @@
                         {{-- card --}}
                         @foreach ($similar_trips as $row)
                             <div
-                                class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
-                                <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
-                                    <div class="relative aspect-[1.78/1] w-full overflow-hidden">
+                                class="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
+                                <a href="{{ route('trip.tripdetail', $row->uri) }}" class="flex h-full flex-col">
+                                    <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                                         <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/default.jpg') }}"
                                             alt="{{ $row->trip_title }}"
                                             class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                     </div>
-                                    <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                    <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
                                         <h3
-                                            class="break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
+                                            class="line-clamp-2 min-h-[2.5em] break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
                                             {{ $row->trip_title }}
                                         </h3>
                                         <div

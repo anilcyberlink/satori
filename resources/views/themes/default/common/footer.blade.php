@@ -1,73 +1,99 @@
+{{-- =========================================================
+     NEW FOOTER DESIGN
+     Old footer backup is saved at:
+     resources/views/themes/default/common/footer-old-backup.blade.php
+========================================================= --}}
 <section class="relative pt-0 no-print">
     <div class="bg-[var(--neutral-50)]">
-        <div class="mx-auto max-w-8xl px-5 py-6 sm:px-8 sm:py-7 lg:px-10 xl:px-12">
-
-            <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,2.5fr)_minmax(0,5fr)_minmax(0,4.5fr)] lg:gap-7 xl:gap-8">
+        <div class="max-w-8xl mx-auto px-16 pt-7 pb-0">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 lg:gap-6 xl:gap-8 items-start">
                 <!-- RECOMMENDED ON -->
-                <div class="flex min-w-0 flex-col">
-                    <h3 class="mb-4 text-center text-[20px] font-bold leading-none text-[var(--text-primary)] sm:text-[22px] lg:text-[25px]">RECOMMENDED ON</h3>
-                    <div class="grid grid-cols-3 gap-3">
-                        <div class="flex h-[86px] items-center justify-center border border-[#dfe4e8] rounded-lg bg-[#F8F8F8] sm:h-[94px]"><img src="{{asset('theme-assets/img/logo/nepal-government.webp')}}" alt="Nepal Government" loading="lazy" decoding="async" class="h-full w-full object-contain p-1"></div>
-                        <div class="flex h-[86px] items-center justify-center border border-[#dfe4e8] rounded-lg bg-[#F8F8F8] sm:h-[94px]"><img src="{{asset('theme-assets/img/logo/ntb.webp')}}" alt="Nepal Tourism Board" loading="lazy" decoding="async" class="h-full w-full object-contain p-1"></div>
-                        <div class="flex h-[86px] items-center justify-center border border-[#dfe4e8] rounded-lg bg-[#F8F8F8] sm:h-[94px]"><img src="{{asset('theme-assets/img/logo/nma.webp')}}" alt="Nepal Mountaineering Association" loading="lazy" decoding="async" class="h-full w-full object-contain p-1"></div>
-                        <div class="flex h-[86px] items-center justify-center border border-[#dfe4e8] rounded-lg bg-[#F8F8F8] sm:h-[94px]"><img src="{{asset('theme-assets/img/logo/taan.webp')}}" alt="Trekking Agencies Association of Nepal" loading="lazy" decoding="async" class="h-full w-full object-contain p-1"></div>
-                        <div class="flex h-[86px] items-center justify-center border border-[#dfe4e8] rounded-lg bg-[#F8F8F8] sm:h-[94px]"><img src="{{asset('theme-assets/img/logo/eoa-nepal.webp')}}" alt="EOA Nepal" loading="lazy" decoding="async" class="h-full w-full object-contain p-1"></div>
-                        <div class="flex h-[86px] items-center justify-center border border-[#dfe4e8] rounded-lg bg-[#F8F8F8] sm:h-[94px]"><img src="{{asset('theme-assets/img/logo/keep.webp')}}" alt="Keep Nepal" loading="lazy" decoding="async" class="h-full w-full object-contain p-1"></div>
+                <div>
+                    <h3 class="mb-3 text-center text-[20px] font-bold text-[var(--text-primary)] sm:text-[22px] md:text-[24px] lg:text-[25px]">
+                        RECOMMENDED ON
+                    </h3>
+                    <div class="grid grid-cols-3">
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/nepal-government.webp') }}" alt="Nepal Government" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/ntb.webp') }}" alt="Nepal Tourism Board" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/nma.webp') }}" alt="Nepal Mountaineering Association" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/explore-nepal.webp') }}" alt="Explore Nepal" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/taan.webp') }}" alt="Trekking Agencies Association of Nepal (TAAN)" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/uiaa.webp') }}" alt="International Climbing and Mountaineering Federation (UIAA)" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
                     </div>
                 </div>
-
                 <!-- FEATURED ON -->
-                <div class="flex min-w-0 flex-col">
-                    <h3 class="mb-4 text-center text-[20px] font-bold leading-none text-[var(--text-primary)] sm:text-[22px] lg:text-[25px]">FEATURED ON</h3>
-                    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                        <div class="flex h-[86px] items-center justify-center border border-[#dfe4e8] bg-white sm:h-[94px]"><img src="{{asset('theme-assets/img/logo/bbc-news.webp')}}" alt="BBC News" loading="lazy" decoding="async" class="h-full w-full object-cover"></div>
-                        <div class="flex h-[86px] items-center justify-center border border-[#dfe4e8] bg-white sm:h-[94px]"><img src="{{asset('theme-assets/img/logo/reuters.webp')}}" alt="Reuters" loading="lazy" decoding="async" class="h-full w-full object-cover"></div>
-                        <div class="flex h-[86px] items-center justify-center border border-[#dfe4e8] bg-[#fdfdfd] sm:h-[94px]"><img src="{{asset('theme-assets/img/logo/the-himalayan.webp')}}" alt="The Himalayan" loading="lazy" decoding="async" class="h-full w-full object-contain p-1"></div>
-                        <div class="flex h-[86px] items-center justify-center border border-[#dfe4e8] bg-white sm:h-[94px]"><img src="{{asset('theme-assets/img/logo/everest-news.webp')}}" alt="The Everest News" loading="lazy" decoding="async" class="h-full w-full object-cover p-1"></div>
-                        <div class="flex h-[86px] items-center justify-center border border-[#dfe4e8] bg-white sm:h-[94px]"><img src="{{asset('theme-assets/img/logo/yatra.webp')}}" alt="Yatra Magazine" loading="lazy" decoding="async" class="h-full w-full object-contain p-1"></div>
-                        <div class="flex h-[86px] items-center justify-center border border-[#dfe4e8] bg-[#fdfdfd] sm:h-[94px]"><img src="{{asset('theme-assets/img/logo/uiaa.webp')}}" alt="UIAA" loading="lazy" decoding="async" class="h-full w-full object-cover p-1"></div>
+                <div>
+                    <h3 class="mb-3 text-center text-[20px] font-bold text-[var(--text-primary)] sm:text-[22px] md:text-[24px] lg:text-[25px]">
+                        FEATURED ON
+                    </h3>
+                    <div class="flex items-center justify-center flex-wrap gap-2">
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/nepal-government.webp') }}" alt="Nepal Government" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/ntb.webp') }}" alt="Nepal Tourism Board" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/nma.webp') }}" alt="Nepal Mountaineering Association" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/explore-nepal.webp') }}" alt="Explore Nepal" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/uiaa.webp') }}" alt="International Climbing and Mountaineering Federation (UIAA)" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
                     </div>
                 </div>
-
                 <!-- AFFILIATED WITH -->
-                <div class="flex min-w-0 flex-col">
-                    <h3 class="mb-4 text-center text-[20px] font-bold leading-none text-[var(--text-primary)] sm:text-[22px] lg:text-[25px]">AFFILIATED WITH</h3>
-                    <div class="grid flex-1 grid-cols-2 items-stretch gap-3 sm:grid-cols-4">
-                        <div class="flex min-h-[100px] items-center justify-center border border-[#e1e5e9] bg-white lg:min-h-0"><img src="{{asset('theme-assets/img/logo/petit-fute.webp')}}" alt="Petit Futé" loading="lazy" decoding="async" class="h-full w-full object-contain"></div>
-                        <div class="flex min-h-[100px] items-center justify-center border-2 border-[#FFEBCF] bg-white lg:min-h-0"><img src="{{asset('theme-assets/img/logo/tripadvisor.webp')}}" alt="TripAdvisor Travellers' Choice" loading="lazy" decoding="async" class="h-full w-full object-contain p-1"></div>
-                        <div class="flex min-h-[100px] items-center justify-center border-2 border-[#FFD0D7] bg-white lg:min-h-0"><img src="{{asset('theme-assets/img/logo/rise-shield.webp')}}" alt="Rise and Shield" loading="lazy" decoding="async" class="h-full w-full object-contain p-1"></div>
-                        <div class="flex min-h-[100px] items-center justify-center border border-[#212026] bg-[#212026] lg:min-h-0"><img src="{{asset('theme-assets/img/logo/hero.webp')}}" alt="Content Safety Hero" loading="lazy" decoding="async" class="h-full w-full object-contain"></div>
+                <div>
+                    <h3 class="mb-3 text-center text-[20px] font-bold text-[var(--text-primary)] sm:text-[22px] md:text-[24px] lg:text-[25px]">
+                        AFFILIATED WITH
+                    </h3>
+                    <div class="flex items-center justify-center flex-wrap gap-2">
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/petit-fute.webp') }}" alt="Petit Futé" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/tripadvisor.webp') }}" alt="TripAdvisor" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
+                        <div class="h-[110px] rounded-md flex items-center justify-center gap-1">
+                            <img src="{{ asset('theme-assets/img/logo/hero.webp') }}" alt="Hero" loading="lazy" decoding="async" class="w-[110px] h-[90px] object-contain">
+                        </div>
                     </div>
                 </div>
             </div>
-
         </div>
         <!-- Mountain -->
         <div class="relative mt-4 w-full">
             @include('themes.default.layouts.footer_mountain')
-
-            <div class="absolute z-20 right-[5%] bottom-[-5.6rem] sm:right-[5%] sm:bottom-[-3rem] md:right-[6%] md:bottom-[-4.8rem] lg:right-[7%] lg:bottom-[-6.7rem]">
-                <a href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer" class="block transition-transform duration-300 hover:scale-105">
-                    <div class="relative w-[96px] h-[96px] sm:w-[108px] sm:h-[108px] md:w-[118px] md:h-[118px] lg:w-[128px] lg:h-[128px] rounded-full overflow-hidden">
-                        <!-- White background ONLY in top half -->
-                        <div class="absolute inset-0 bg-white [clip-path:inset(0_0_50%_0)] z-0"></div>
-                        <!-- TripAdvisor Image -->
-                        <img src="{{asset('theme-assets/img/background/tripadvisor.webp')}}" alt="Recommended on TripAdvisor" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[125%] h-[125%] max-w-none object-contain z-[5] p-2 sm:p-2.5">
-                        <!-- White semicircle border ONLY on top -->
-                        <div class="absolute inset-[1px] rounded-full border-[1.5px] border-white [clip-path:inset(0_0_50%_0)] pointer-events-none z-10"></div>
-                        <!-- Blue semicircle border ONLY on top -->
-                        <div class="absolute inset-0 rounded-full border-[3px] sm:border-[3.5px] border-[var(--primary)] [clip-path:inset(0_0_50%_0)] pointer-events-none z-20"></div>
-                    </div>
+            <div class="absolute z-20 right-[4%] bottom-[-1.5rem] sm:right-[4%] sm:bottom-[-2.5rem] md:right-[5%] md:bottom-[-4rem] lg:right-[5%] lg:bottom-[-5rem]">
+                <a href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="{{ asset('theme-assets/img/background/tripadvisor.webp') }}" alt="Recommended on TripAdvisor" class="block w-[55px] sm:w-[100px] md:w-[125px] lg:w-[160px] h-auto">
                 </a>
             </div>
         </div>
     </div>
 </section>
-<footer class="bg-[var(--primary)] text-white border-t-3 border-white mt-10 pt-8 sm:pt-0 pb-4 sm:pb-5 md:pb-6 lg:pb-8 relative overflow-hidden no-print before:absolute before:top-[3px] before:left-0 before:w-full before:h-[6px] before:bg-[var(--white)]">
+<footer class="bg-[#2d6f9b] text-white pt-16 pb-4 sm:pb-5 md:pb-6 lg:pb-8 relative overflow-hidden no-print">
+    <div class="absolute top-0 left-0 right-0 h-4/20 pointer-events-none">
+        <img src="{{ asset('theme-assets/img/footer/footer_fades.webp') }}" alt="Footer Mountain" loading="lazy" style="width: 100% !important;">
+    </div>
     <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 relative z-10 pt-2 lg:pt-12">
-        <div class="mt-4 grid grid-cols-2 pb-6 lg:pb-8 lg:grid-cols-5 gap-x-5 gap-y-10 sm:gap-x-8 lg:gap-x-8">
-            <div class="space-y-4 col-span-2 lg:col-span-2">
-                <h3 class="text-2xl md:text-[26px] font-semibold uppercase text-white tracking-wide leading-tight">
+        <div class="grid grid-cols-1 sm:grid-cols-2 pb-6 lg:pb-8 lg:grid-cols-5 gap-y-10 lg:gap-x-10 xl:gap-x-14">
+            <div class="space-y-4 sm:col-span-2 lg:col-span-2">
+                <h3 class="text-lg md:text-[31px] font-bold uppercase text-white tracking-wide leading-tight">
                     {{ $setting->site_name }}
                 </h3>
                 <div class="space-y-2 text-lg md:text-xl font-medium leading-relaxed">
@@ -82,7 +108,7 @@
                             <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
                         </svg>
                         <span>
-                            <a>
+                            <a href="tel:{{ $setting->phone }}">
                                 {{ $setting->phone }}
                             </a>
                         </span>
@@ -92,7 +118,7 @@
                             <path d="M17 1H7C5.9 1 5 1.9 5 3v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 20H7V3h10v18zM12 21.5a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z" />
                         </svg>
                         <span>
-                            <a>
+                            <a href="tel:{{ $setting->mobile }}">
                                 {{ $setting->mobile }}
                             </a>
                         </span>
@@ -101,55 +127,54 @@
                         <svg class="w-5 h-5 fill-current shrink-0 mt-0.5" viewBox="0 0 24 24">
                             <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                         </svg>
-                        <a class="hover:underline transition-all break-all">
+                        <a href="mailto:{{ $setting->email_primary }}"
+                            class="hover:underline transition-all break-all">
                             {{ $setting->email_primary }}
                         </a>
                     </p>
                     <p class="flex items-start gap-3">
-                        <svg class="w-5 h-5 fill-current shrink-0 mt-0.5" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M5 20.5h14c.55 0 1-.45 1-1v-.5c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v.5c0 .55.45 1 1 1Zm2-4h10c1.1 0 2-.9 2-2V7c0-2.21-1.79-4-4-4H9C6.79 3 5 4.79 5 7v7.5c0 1.1.9 2 2 2Zm1-9.5h8c.55 0 1 .45 1 1s-.45 1-1 1H8c-.55 0-1-.45-1-1s.45-1 1-1Zm1 3h6c.55 0 1 .45 1 1s-.45 1-1 1H9c-.55 0-1-.45-1-1s.45-1 1-1Z" />
+                        <svg class="w-5 h-5 fill-current shrink-0 mt-0.5" viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.11.89 2 2 2h14c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" />
                         </svg>
-                        <span>P. O. Box- {{ $setting->po_box }}</span>
+                        <span>P. O. Box-{{ $setting->po_box }}</span>
                     </p>
                 </div>
             </div>
             <!-- Column 2: COMPANY -->
             <div class="space-y-4">
-                <h3 class="text-2xl md:text-[26px] font-semibold uppercase text-white tracking-wide">
+                <h3 class="text-xl md:text-2xl font-bold uppercase text-white tracking-wide">
                     COMPANY
                 </h3>
                 <ul class="space-y-2 text-lg md:text-xl font-medium capitalize leading-relaxed">
                     @foreach($company as $row)
                         <li>
-                            <a href="{{route('page.posttype_detail',$row->uri)}}" class="hover:underline transition-all">{{ $row->post_type }}</a>
+                            <a href="{{ route('page.posttype_detail', $row->uri) }}" class="hover:underline transition-all">{{ $row->post_type }}</a>
                         </li>
                     @endforeach
                 </ul>
             </div>
             <!-- Column 3: PEAK CLIMBING -->
             <div class="space-y-4">
-                <!-- <div class="space-y-4 text-center lg:text-left"> -->
-                <h3 class="text-2xl md:text-[26px] font-semibold uppercase text-white tracking-wide">
+                <h3 class="text-xl md:text-2xl font-bold uppercase text-white tracking-wide">
                     PEAK CLIMBING
                 </h3>
                 <ul class="space-y-2 text-lg md:text-xl font-medium capitalize leading-relaxed">
                     @foreach ($expedition as $row)
                         <li>
-                            <a href="{{ route('expedition-list',$row->uri) }}" class="hover:underline transition-all">{{$row->title}}</a>
+                            <a href="{{ route('expedition-list', $row->uri) }}" class="hover:underline transition-all">{{ $row->title }}</a>
                         </li>
                     @endforeach
                 </ul>
             </div>
-            <!-- Column 4: 8000M EXPEDITION -->
+            <!-- Column 4: TREKKING REGIONS -->
             <div class="space-y-4">
-                <!-- <div class="space-y-4 text-center lg:text-left"> -->
-                <h3 class="text-xl md:text-2xl font-semibold uppercase text-white tracking-wide">
+                <h3 class="text-xl md:text-2xl font-bold uppercase text-white tracking-wide">
                     TREKKING REGIONS
                 </h3>
                 <ul class="space-y-2 text-lg md:text-xl font-medium capitalize leading-relaxed">
                     @foreach ($trekking as $row)
                         <li>
-                            <a href="{{ route('trekking-list',$row->uri) }}" class="hover:underline transition-all">{{$row->title}}</a>
+                            <a href="{{ route('trekking-list', $row->uri) }}" class="hover:underline transition-all">{{ $row->title }}</a>
                         </li>
                     @endforeach
                 </ul>
@@ -158,34 +183,29 @@
         <!-- Middle Row: Newsletter & Payment Method -->
         <div class="py-4 border-t border-b border-white flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
             <div class="flex flex-col sm:flex-row items-center gap-4 w-full lg:w-auto">
-                <span class="text-[16px] sm:text-[18px] font-semibold uppercase text-white tracking-wider text-center sm:text-left">
-                    SUBSCRIBE TO OUR <br class="hidden sm:flex"> NEWSLETTER
-                </span>
-                <form action="{{ route('subscribe-newsletter') }}" method="POST" class="relative flex items-center w-full sm:w-[350px] h-[56px] border border-white rounded-full p-[4px]">
+                <span class="text-[16px] sm:text-[18px] lg:text-[20px] font-semibold uppercase text-white tracking-wider text-center sm:text-left whitespace-wrap">SUBSCRIBE TO OUR <br>
+                    NEWSLETTER</span>
+                <form action="{{ route('subscribe-newsletter') }}" method="POST" class="relative flex items-center w-full sm:w-[350px] h-[40px]">
                     @csrf
-                    
                     <input type="hidden" id="g_recaptcha_response3" name="g_recaptcha_response3"/>
-                    <input type="email" placeholder="Enter your email" required class="w-full h-full bg-transparent border-0 outline-none text-white text-[14px] sm:text-[15px] pl-4 pr-[125px] rounded-full placeholder:text-white/90 focus:ring-0" >
-
-                    <button type="submit" class="absolute right-[4px] top-[4px] h-[46px] text-[var(--primary)] bg-white font-medium text-[13px] sm:text-[14px] uppercase px-5 rounded-full shadow-md hover:bg-slate-100 transition-all whitespace-nowrap">
-                        SUBSCRIBE
-                    </button>
+                    <input type="email" name="email" placeholder="Enter your email" required class="w-full h-full border border-white text-[14px] sm:text-[15px] py-0 pl-4 pr-[95px] rounded-full text-white placeholder:text-white/90 bg-transparent outline-none focus:bg-white/10 transition-all">
+                    <button type="submit" class="absolute right-0 top-0 h-full text-[var(--primary)] bg-white font-medium text-[13px] sm:text-[14px] uppercase px-4 rounded-full shadow-md hover:bg-slate-100 transition-all">SUBSCRIBE</button>
                 </form>
             </div>
             <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full lg:w-auto">
-                <span class="text-[16px] sm:text-[18px] font-semibold uppercase text-white tracking-wider text-left sm:text-left text-left whitespace-wrap">
-                    PAYMENT <br class="hidden sm:flex"> METHODS
+                <span class="text-[16px] sm:text-[18px] lg:text-[20px] font-semibold uppercase text-white tracking-wider text-left sm:text-left whitespace-wrap">PAYMENT <br>
+                    METHODS
                 </span>
                 <div class="flex items-center justify-center gap-2">
-                    <div class="rounded-lg shadow-sm flex items-center justify-center"><img src="{{asset('theme-assets/img/footer/visa.png')}}" alt="Visa payment" title="Visa" width="48" height="30" loading="lazy" decoding="async" class="h-10 sm:h-11 lg:h-12 w-auto object-contain"></div>
-                    <div class="rounded-lg shadow-sm flex items-center justify-center"><img src="{{asset('theme-assets/img/footer/mastercard.png')}}" alt="Mastercard payment" title="Mastercard" width="48" height="30" loading="lazy" decoding="async" class="h-10 sm:h-11 lg:h-12 w-auto object-contain"></div>
-                    <div class="rounded-lg shadow-sm flex items-center justify-center"><img src="{{asset('theme-assets/img/footer/americanexpress.png')}}" alt="American Express payment" title="American Express" width="48" height="30" loading="lazy" decoding="async" class="h-10 sm:h-11 lg:h-12 w-auto object-contain"></div>
-                    <div class="rounded-lg shadow-sm flex items-center justify-center"><img src="{{asset('theme-assets/img/footer/unionpay.png')}}" alt="UnionPay payment" title="UnionPay" width="48" height="30" loading="lazy" decoding="async" class="h-10 sm:h-11 lg:h-12 w-auto object-contain"></div>
+                    <div class="rounded-lg shadow-sm flex items-center justify-center"><img src="{{ asset('theme-assets/img/footer/visa.png') }}" alt="Visa payment" title="Visa" width="48" height="30" loading="lazy" decoding="async" class="h-10 sm:h-11 lg:h-12 w-auto object-contain"></div>
+                    <div class="rounded-lg shadow-sm flex items-center justify-center"><img src="{{ asset('theme-assets/img/footer/mastercard.png') }}" alt="Mastercard payment" title="Mastercard" width="48" height="30" loading="lazy" decoding="async" class="h-10 sm:h-11 lg:h-12 w-auto object-contain"></div>
+                    <div class="rounded-lg shadow-sm flex items-center justify-center"><img src="{{ asset('theme-assets/img/footer/americanexpress.png') }}" alt="American Express payment" title="American Express" width="48" height="30" loading="lazy" decoding="async" class="h-10 sm:h-11 lg:h-12 w-auto object-contain"></div>
+                    <div class="rounded-lg shadow-sm flex items-center justify-center"><img src="{{ asset('theme-assets/img/footer/unionpay.png') }}" alt="UnionPay payment" title="UnionPay" width="48" height="30" loading="lazy" decoding="async" class="h-10 sm:h-11 lg:h-12 w-auto object-contain"></div>
                 </div>
             </div>
         </div>
         <!-- Bottom Copyright Row -->
-        <div class="pt-6 sm:8 text-center space-y-1 text-sm sm:text-base font-medium text-white">
+        <div class="pt-8 text-center space-y-1 text-[20px] font-medium text-white">
             <p>{{ $setting->copyright_text }}</p>
             <p>{{ $setting->footer_brief }} <span class="hidden sm:inline">|</span> <br class="sm:hidden">
                 Design &amp; Developed By
@@ -196,15 +216,13 @@
         </div>
     </div>
 </footer>
-
 <!-- Floating Scroll-To-Top Button -->
 <button id="scroll-to-top" aria-label="Scroll to top"
-    class="hidden fixed right-6 bottom-6 z-50 w-14 h-14 rounded-full bg-[var(--region-dark)] border-2 border-slate-700 text-white flex items-center justify-center shadow-2xl transition-all">
+    class="hidden fixed right-6 bottom-6 z-50 w-14 h-14 rounded-full bg-[var(--region-dark)] border-2 border-slate-700 text-white flex items-center justify-center shadow-2xl transition-all no-print">
     <i class="fa-solid fa-angles-up text-2xl"></i>
 </button>
-
 <!-- Flow 1: Floating WhatsApp & Viber Buttons Placed at the Far Right Edge of Screen -->
-<div id="floating-contact-widget" class="fixed right-0 bottom-28 z-50 flex flex-col gap-2.5 items-end">
+<div id="floating-contact-widget" class="fixed right-0 bottom-28 z-50 flex flex-col gap-2.5 items-end no-print">
     <a href="https://wa.me/{{ $setting->whatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp" class="floating-edge-widget w-12 h-12 rounded-l-2xl bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-2xl border-l-2 border-y-2 border-white/20 no-print">
         <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
             <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.705 1.754zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
@@ -241,10 +259,6 @@
 </script>
 
 <!-- External JavaScript File -->
-<!-- jQuery -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<!-- Toastr JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 <script src="{{ asset('theme-assets/js/scripts.js')}}"></script>
 </body>

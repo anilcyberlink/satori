@@ -2879,10 +2879,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     /*OPEN BUTTON */
     if (satoriOpenReviewModal) {
-        satoriOpenReviewModal.addEventListener(
-            "click",
-            satoriOpenTravellerReviewModal,
-        );
+        satoriOpenReviewModal.addEventListener("click", function (event) {
+            event.preventDefault();
+            satoriOpenTravellerReviewModal();
+        });
     }
     /* CLOSE BUTTON */
     if (satoriCloseReviewModal) {
@@ -3007,7 +3007,7 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", function () {
     new Swiper(".package-gallery-swiper", {
         slidesPerView: 1.35,
-        spaceBetween: 10,
+        spaceBetween: 6,
         speed: 700,
         grabCursor: true,
         watchOverflow: true,
@@ -3018,19 +3018,19 @@ document.addEventListener("DOMContentLoaded", function () {
         breakpoints: {
             640: {
                 slidesPerView: 2.2,
-                spaceBetween: 12,
+                spaceBetween: 6,
             },
             768: {
                 slidesPerView: 3.15,
-                spaceBetween: 14,
+                spaceBetween: 8,
             },
             1024: {
                 slidesPerView: 4.15,
-                spaceBetween: 16,
+                spaceBetween: 8,
             },
             1280: {
                 slidesPerView: 4.35,
-                spaceBetween: 18,
+                spaceBetween: 8,
             },
         },
     });
@@ -5570,102 +5570,8 @@ document.addEventListener("DOMContentLoaded", function () {
         fullReviewModal.addEventListener("click", function (event) {
             if (event.target === fullReviewModal) closeFullReviewModal();
         });
-    const reviewModal = document.getElementById("review-modal");
-    const reviewModalPanel = document.getElementById("review-modal-panel");
-    const openReviewModalButton = document.getElementById("open-review-modal");
-    const closeReviewModalButton =
-        document.getElementById("close-review-modal");
-    const cancelReviewButton = document.getElementById("cancel-review");
-    function openReviewModal() {
-        if (!reviewModal) return;
-        reviewModal.classList.remove("hidden");
-        reviewModal.classList.add("flex");
-        document.body.classList.add("overflow-hidden");
-    }
-    function closeReviewModal() {
-        if (!reviewModal) return;
-        reviewModal.classList.add("hidden");
-        reviewModal.classList.remove("flex");
-        document.body.classList.remove("overflow-hidden");
-    }
-    if (openReviewModalButton)
-        openReviewModalButton.addEventListener("click", openReviewModal);
-    if (closeReviewModalButton)
-        closeReviewModalButton.addEventListener("click", closeReviewModal);
-    if (cancelReviewButton)
-        cancelReviewButton.addEventListener("click", closeReviewModal);
-    if (reviewModal)
-        reviewModal.addEventListener("click", function (event) {
-            if (event.target === reviewModal) closeReviewModal();
-        });
-    const ratingStars = document.querySelectorAll(".rating-star");
-    const ratingValue = document.getElementById("review-rating-value");
-    const ratingError = document.getElementById("rating-error");
-    ratingStars.forEach(function (star) {
-        star.addEventListener("click", function () {
-            const value = Number(this.dataset.value);
-            if (ratingValue) ratingValue.value = value;
-            if (ratingError) ratingError.classList.add("hidden");
-            ratingStars.forEach(function (item) {
-                const itemValue = Number(item.dataset.value);
-                if (itemValue <= value) {
-                    item.classList.remove("text-slate-300");
-                    item.classList.add(
-                        "border-[#f59e0b]",
-                        "bg-[#fff8e7]",
-                        "text-[#f59e0b]",
-                    );
-                } else {
-                    item.classList.remove(
-                        "border-[#f59e0b]",
-                        "bg-[#fff8e7]",
-                        "text-[#f59e0b]",
-                    );
-                    item.classList.add("text-slate-300");
-                }
-            });
-        });
-    });
-    const messageInput = document.getElementById("review-message");
-    const characterCount = document.getElementById("review-character-count");
-    if (messageInput && characterCount)
-        messageInput.addEventListener("input", function () {
-            characterCount.textContent = this.value.length;
-        });
-    const reviewForm = document.getElementById("review-form");
-    if (reviewForm)
-        reviewForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            if (ratingValue && Number(ratingValue.value) === 0) {
-                if (ratingError) ratingError.classList.remove("hidden");
-                return;
-            }
-            const submitButton = this.querySelector('button[type="submit"]');
-            if (!submitButton) return;
-            submitButton.disabled = true;
-            submitButton.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i>Submitting...`;
-            setTimeout(function () {
-                submitButton.disabled = false;
-                submitButton.innerHTML = "Submit Review";
-                alert(
-                    "Thank you! Your review has been submitted for approval.",
-                );
-                reviewForm.reset();
-                if (ratingValue) ratingValue.value = 0;
-                ratingStars.forEach(function (star) {
-                    star.classList.remove(
-                        "border-[#f59e0b]",
-                        "bg-[#fff8e7]",
-                        "text-[#f59e0b]",
-                    );
-                    star.classList.add("text-slate-300");
-                });
-                closeReviewModal();
-            }, 1000);
-        });
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
-            closeReviewModal();
             closeFullReviewModal();
         }
     });

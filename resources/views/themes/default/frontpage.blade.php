@@ -234,16 +234,16 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             @foreach ($eighters->trips->take(6) as $row)
                                 <div
-                                    class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
-                                    <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
-                                        <div class="relative aspect-[1.78/1] w-full overflow-hidden">
+                                    class="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
+                                    <a href="{{ route('trip.tripdetail', $row->uri) }}" class="flex h-full flex-col">
+                                        <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                                             <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
                                                 alt="{{ $row->thumbnail_alt }}"
                                                 class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                         </div>
-                                        <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                        <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
                                             <h3
-                                                class="break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
+                                                class="line-clamp-2 min-h-[2.5em] break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
                                                 {{ $row->trip_title }}
                                             </h3>
                                             <div
@@ -313,16 +313,16 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                                 @foreach ($eighters->trips->skip(6)->take(3) as $row)
                                     <div
-                                        class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
-                                        <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
-                                            <div class="relative aspect-[1.78/1] w-full overflow-hidden">
+                                        class="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
+                                        <a href="{{ route('trip.tripdetail', $row->uri) }}" class="flex h-full flex-col">
+                                            <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                                                 <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
                                                     alt="{{ $row->thumbnail_alt }}"
                                                     class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                             </div>
-                                            <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                            <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
                                                 <h3
-                                                    class="break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
+                                                    class="line-clamp-2 min-h-[2.5em] break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
                                                     {{ $row->trip_title }}
                                                 </h3>
                                                 <div
@@ -407,16 +407,16 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         @foreach ($seveners->trips->take(6) as $row)
                             <div
-                                class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
-                                <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
-                                    <div class="relative aspect-[1.78/1] w-full overflow-hidden">
+                                class="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
+                                <a href="{{ route('trip.tripdetail', $row->uri) }}" class="flex h-full flex-col">
+                                    <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                                         <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
                                             alt="{{ $row->thumbnail_alt }}"
                                             class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                     </div>
-                                    <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                    <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
                                         <h3
-                                            class="break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
+                                            class="line-clamp-2 min-h-[2.5em] break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
                                             {{ $row->trip_title }}
                                         </h3>
                                         <div
@@ -527,16 +527,16 @@
                             @foreach ($sixers->trips as $row)
                                 <div class="swiper-slide h-auto">
                                     <div
-                                        class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
-                                        <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
-                                            <div class="relative aspect-[1.78/1] w-full overflow-hidden">
+                                        class="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
+                                        <a href="{{ route('trip.tripdetail', $row->uri) }}" class="flex h-full flex-col">
+                                            <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                                                 <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
                                                     alt="{{ $row->thumbnail_alt }}"
                                                     class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                             </div>
-                                            <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                            <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
                                                 <h3
-                                                    class="break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
+                                                    class="line-clamp-2 min-h-[2.5em] break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
                                                     {{ $row->trip_title }}
                                                 </h3>
                                                 <div
@@ -693,16 +693,16 @@
                         @foreach ($featured as $row)
                             <div class="swiper-slide h-auto">
                                 <div
-                                    class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
-                                    <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
-                                        <div class="relative aspect-[1.78/1] w-full overflow-hidden">
+                                    class="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
+                                    <a href="{{ route('trip.tripdetail', $row->uri) }}" class="flex h-full flex-col">
+                                        <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                                             <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
                                                 alt="{{ $row->thumbnail_alt }}"
                                                 class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                         </div>
-                                        <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                        <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
                                             <h3
-                                                class="break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
+                                                class="line-clamp-2 min-h-[2.5em] break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
                                                 {{ $row->trip_title }}
                                             </h3>
                                             <div
@@ -805,16 +805,16 @@
                             @foreach ($tours as $row)
                                 <div class="swiper-slide h-auto">
                                     <div
-                                        class="group w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
-                                        <a href="{{ route('trip.tripdetail', $row->uri) }}" class="block">
-                                            <div class="relative aspect-[1.78/1] w-full overflow-hidden">
+                                        class="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-md transition-all duration-300 hover:shadow-xl">
+                                        <a href="{{ route('trip.tripdetail', $row->uri) }}" class="flex h-full flex-col">
+                                            <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                                                 <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
                                                     alt="{{ $row->thumbnail_alt }}"
                                                     class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                             </div>
-                                            <div class="space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                            <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
                                                 <h3
-                                                    class="break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
+                                                    class="line-clamp-2 min-h-[2.5em] break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
                                                     {{ $row->trip_title }}
                                                 </h3>
                                                 <div
@@ -1675,11 +1675,16 @@
                     <div class="swiper satori-events-swiper">
                         <div class="swiper-wrapper">
                             @foreach ($all_events as $event)
-                                <div class="swiper-slide event-slide" data-event-title="{{ $event->post_title }}" data-event-date="2027-03-18" data-event-status="UPCOMING EVENT" data-event-description="Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering, trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan" data-event-image="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) :  asset('theme-assets/default.jpg')}}">
-                                    <div class="relative flex h-[380px] cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
+                                <div class="swiper-slide event-slide"
+                                    data-event-title="{{ $event->post_title }}"
+                                    data-event-date="{{ $event->sub_title ?: ($event->created_at ? $event->created_at->format('Y-m-d') : '') }}"
+                                    data-event-status="UPCOMING EVENT"
+                                    data-event-description="{{ trim(strip_tags($event->post_content)) }}"
+                                    data-event-image="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) : asset('theme-assets/img/background/submit-events.webp') }}">
+                                    <div class="group relative flex h-[380px] cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
                                         <!-- IMAGE -->
                                         <div class="relative h-[270px] shrink-0 overflow-hidden">
-                                            <img src="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) : asset('theme-assets/img/background/submit-events.webp')}}" alt="{{ $event->post_title }}" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                            <img src="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) : asset('theme-assets/img/background/submit-events.webp') }}" alt="{{ $event->post_title }}" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                             <!-- UPCOMING -->
                                             <div class="absolute left-6 top-5 z-10">
                                                 <span class="rounded-md bg-white/90 px-3 py-1.5 text-[13px] font-normal uppercase text-slate-900 shadow-sm">
@@ -1691,10 +1696,10 @@
                                         <div class="flex flex-1 flex-col justify-center bg-[#0B3853] px-6 py-3 text-white">
                                             <p class="flex items-center gap-1.5 text-[15px] font-normal">
                                                 <i class="fa-solid fa-calendar-days"></i>
-                                                {{ $event->sub_title }}
+                                                {{ $event->sub_title ?: ($event->created_at ? $event->created_at->format('Y-m-d') : '') }}
                                             </p>
-                                            <h3 class="mt-2 text-lg font-semibold uppercase leading-tight">
-                                                {!! $event->post_content !!}
+                                            <h3 class="mt-2 text-lg font-semibold uppercase leading-tight line-clamp-2">
+                                                {{ $event->post_title }}
                                             </h3>
                                         </div>
                                     </div>
@@ -1709,7 +1714,8 @@
             </section>
         @endif
         <!-- SATORI EVENT DETAILS MODAL -->
-        <div id="eventDetailsModal" class="event-modal rounded-md fixed inset-0 z-[9999] hidden" aria-hidden="true">
+        <div id="eventDetailsModal" class="event-modal fixed inset-0 z-[9999] hidden" aria-hidden="true" role="dialog"
+            aria-modal="true" aria-labelledby="eventModalHeading">
             <!-- Backdrop -->
             <div id="eventModalBackdrop" class="absolute inset-0 bg-[#071b2d]/75 backdrop-blur-sm">
             </div>
@@ -1719,29 +1725,28 @@
                 <div id="eventModalBox"
                     class="relative w-full max-w-4xl bg-white overflow-hidden rounded-md shadow-2xl opacity-0 scale-95 transition-all duration-300">
                     <!-- MODAL HEADER -->
-                    <div class="relative flex items-center justify-center bg-[#0b2a43] px-12 py-5 sm:py-6">
-                        <h2
-                            class="text-xl sm:text-xl md:text-[22px] font-black text-white uppercase tracking-tight text-center">
+                    <div class="relative flex items-center justify-center bg-[#0b2a43] px-12 py-4 sm:py-6">
+                        <h2 id="eventModalHeading"
+                            class="text-lg sm:text-xl md:text-[22px] font-black text-white uppercase tracking-tight text-center">
                             SATORI ADVENTURES EVENTS
                         </h2>
                         <!-- Close -->
                         <button type="button" id="closeEventModal"
-                            class="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#0b2a43] flex items-center justify-center transition-all duration-300 hover:rotate-90"
+                            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#0b2a43] flex items-center justify-center transition-all duration-300 hover:rotate-90"
                             aria-label="Close event details">
-                            <i class="fa-solid fa-xmark">
-                            </i>
+                            <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
                     <!-- MODAL BODY -->
-                    <div class="p-6 sm:p-8 lg:p-10">
-                        <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-7 lg:gap-9 items-center">
+                    <div class="p-5 sm:p-8 lg:p-10">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 lg:gap-9 items-center">
                             <!-- EVENT IMAGE -->
-                            <div class="w-full rounded-lg overflow-hidden bg-slate-100">
+                            <div class="w-full rounded-lg overflow-hidden bg-slate-100 aspect-[315/193]">
                                 <img id="eventModalImage" src="" alt=""
-                                    class="w-[315px] h-[193px] object-cover transition-opacity duration-300">
+                                    class="w-full h-full object-cover transition-opacity duration-300">
                             </div>
                             <!-- EVENT DETAILS -->
-                            <div class="flex flex-col items-start justify-center">
+                            <div class="flex flex-col items-start justify-center min-w-0">
                                 <!-- Status -->
                                 <span id="eventModalStatus"
                                     class="inline-flex items-center bg-[#3b82b6] text-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium uppercase">
@@ -1749,21 +1754,21 @@
                                 </span>
                                 <!-- Title -->
                                 <h3 id="eventModalTitle"
-                                    class="mt-2 text-xl sm:text-2xl lg:text-[22px] font-black font-semibold text-[#102f49] uppercase leading-tight">
+                                    class="mt-2.5 text-lg sm:text-2xl lg:text-[22px] font-bold text-[#102f49] uppercase leading-tight break-words">
                                     EVEREST EXPEDITION ON 2026 EVENT
                                 </h3>
                                 <!-- Date -->
-                                <div class="flex items-center gap-3">
-                                    <span class="text-[var(--teal-brand)] text-lg">
+                                <div class="mt-2 flex items-center gap-2.5 sm:gap-3">
+                                    <span class="text-[var(--teal-brand)] text-base sm:text-lg">
                                         <i class="fa-solid fa-calendar-days"></i>
                                     </span>
-                                    <span id="eventModalDate" class="text-base sm:text-base text-slate-800 font-medium">
+                                    <span id="eventModalDate" class="text-sm sm:text-base text-slate-800 font-medium">
                                         2027-03-18
                                     </span>
                                 </div>
                                 <!-- Description -->
                                 <p id="eventModalDescription"
-                                    class="mt-4 text-base sm:text-base text-slate-900 leading-relaxed">
+                                    class="mt-3 sm:mt-4 text-sm sm:text-base text-slate-900 leading-relaxed break-words">
                                     Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering,
                                     trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan
                                 </p>
@@ -1806,7 +1811,7 @@
                                                     decoding="async"
                                                     class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
                                                 <span
-                                                    class="absolute left-2 top-2 rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] font-black uppercase text-white sm:text-[11px]">
+                                                    class="absolute left-2 top-2 rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] uppercase text-white sm:text-[11px]">
                                                     {{ $blog->blog_type }}
                                                 </span>
                                             </div>
@@ -1870,11 +1875,10 @@
                                                     class="faq-trigger flex w-full min-w-0 items-center justify-between gap-3 py-4 text-left"
                                                     aria-expanded="false">
                                                     <span class="min-w-0">
-                                                        <span
-                                                            class="mb-2 inline-block rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] font-normal uppercase text-white sm:text-[11px]">
+                                                        <span class="mb-2 inline-block rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] font-normal uppercase text-white sm:text-[11px]">
+                                                            {{ $faq->sub_title }}
                                                         </span>
-                                                        <span
-                                                            class="block break-words text-[14px] font-semibold leading-snug sm:text-[15px] lg:text-[16px]">
+                                                        <span class="block break-words text-[14px] font-semibold leading-snug sm:text-[15px] lg:text-[16px]">
                                                             {{ $faq->post_title }}
                                                         </span>
                                                     </span>
@@ -1883,8 +1887,9 @@
                                                 <div
                                                     class="faq-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
                                                     <div class="min-h-0 overflow-hidden">
-                                                        <p class="pb-4 text-[12px] font-normal leading-relaxed text-[#f1f1f2] sm:text-[13px] lg:text-[14px]">{!! $faq->post_content !!}
-                                                        </p>
+                                                        <div class="pb-4 text-[12px] font-normal leading-relaxed text-[#f1f1f2] sm:text-[13px] lg:text-[14px]">
+                                                            {!! $faq->post_content !!}
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
