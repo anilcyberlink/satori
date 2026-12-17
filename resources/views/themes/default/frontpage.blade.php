@@ -913,7 +913,7 @@
                             class="review-toggle w-[55px] h-[55px] rounded-md bg-[#D9D9D9] flex items-center justify-center hover:bg-slate-200 transition-colors"
                             data-review="tripadvisor">
                             <img src="{{ asset('theme-assets/img/logo/icon-trip-advisor.webp') }}" alt="Trip Advisor Icon" loading="lazy">
-                        </button>
+                        </button> --}}
                     </div>
                 </div>
                 <div id="googleReviews" class="review-content">
