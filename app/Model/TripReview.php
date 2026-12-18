@@ -42,4 +42,18 @@ class TripReview extends Model
     {
         return $this->belongsTo('App\Models\Travels\TripModel', 'trip_id');
     }
+
+    /**
+     * Resolve the public URL for the reviewer's profile image.
+     */
+    public function getImageUrlAttribute(): ?string
+    {
+        if (empty($this->image)) {
+            return null;
+        }
+
+        return strpos($this->image, 'reviews/') === 0
+            ? asset('storage/' . $this->image)
+            : asset('uploads/reviews/' . $this->image);
+    }
 }

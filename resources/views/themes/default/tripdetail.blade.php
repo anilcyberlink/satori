@@ -1631,8 +1631,8 @@
                                     <article
                                         class="h-full rounded-[5px] border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-5  flex flex-col justify-between space-y-4 flex flex-col justify-between space-y-4 flex flex-col justify-between space-y-4">
                                         <div class="flex items-center gap-3">
-                                            @if($rev->image)
-                                                <img src="{{ asset('storage/' . $rev->image) }}" alt="{{ $rev->full_name }}" class="h-12 w-12 shrink-0 rounded-full object-cover">
+                                            @if($rev->image_url)
+                                                <img src="{{ $rev->image_url }}" alt="{{ $rev->full_name }}" class="h-12 w-12 shrink-0 rounded-full object-cover">
                                             @else
                                                 <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d7ebf3] text-[var(--figma-blue)]">
                                                     <i class="fa-solid fa-user text-3xl" aria-hidden="true"></i>
@@ -1655,7 +1655,7 @@
                                         @if($rev->images->count())
                                             <div class="mt-4 grid grid-cols-2 gap-2">
                                                 @foreach($rev->images->take(4) as $img)
-                                                    <img src="{{ asset('storage/' . $img->image) }}" alt="Travel experience shared by {{ $rev->full_name }}" width="400" height="260" loading="lazy" decoding="async" class="h-[75px] w-full rounded-[3px] object-cover sm:h-[65px]">
+                                                    <img src="{{ $img->image_url }}" alt="Travel experience shared by {{ $rev->full_name }}" width="400" height="260" loading="lazy" decoding="async" class="h-[75px] w-full rounded-[3px] object-cover sm:h-[65px]">
                                                 @endforeach
                                             </div>
                                         @endif
@@ -1663,12 +1663,12 @@
                                         <button type="button"
                                             class="review-details-btn mt-2 text-sm font-semibold text-[var(--teal-brand)] hover:underline"
                                             data-reviewer="{{ $rev->full_name }}"
-                                            data-reviewer-image="{{ $rev->image ? asset('storage/' . $rev->image) : '' }}"
+                                            data-reviewer-image="{{ $rev->image_url ?? '' }}"
                                             data-rating="{{ $rev->rating }}"
                                             data-platform="Website"
                                             data-date="{{ $rev->created_at->format('F d, Y') }}"
                                             data-review="{{ $rev->message }}"
-                                            data-images="{{ json_encode($rev->images->map(function($img) { return asset('storage/' . $img->image); })->values()) }}">
+                                            data-images="{{ json_encode($rev->images->pluck('image_url')->filter()->values()) }}">
                                             Read full review
                                         </button>
                                     </article>

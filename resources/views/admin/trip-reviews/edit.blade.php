@@ -104,12 +104,9 @@
                 <div class="sid_bvijay mb10">
                     <h4>Profile Image</h4>
                     <div class="hd_show_con">
-                        @if ($data->image)
-                            @php
-                                $profileImageUrl = strpos($data->image, 'reviews/') === 0 ? asset('storage/' . $data->image) : asset('uploads/reviews/' . $data->image);
-                            @endphp
+                        @if ($data->image_url)
                             <div style="margin-bottom:10px;">
-                                <img src="{{ $profileImageUrl }}" alt="Profile" style="width:90px;height:90px;object-fit:cover;border-radius:6px;">
+                                <img src="{{ $data->image_url }}" alt="Profile" style="width:90px;height:90px;object-fit:cover;border-radius:6px;">
                             </div>
                         @endif
                         <input type="file" name="photo" accept="image/jpeg,image/png,image/webp">
@@ -122,12 +119,9 @@
                     <div class="hd_show_con">
                         <ul id="existing_photos" style="list-style:none;padding:0;margin:0 0 10px;">
                             @foreach ($data->images as $img)
-                                @php
-                                    $tripImageUrl = strpos($img->image, 'reviews/') === 0 ? asset('storage/' . $img->image) : asset('uploads/reviews/' . $img->image);
-                                @endphp
                                 <li data-id="{{ $img->id }}" style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;margin-bottom:5px;border:1px solid #ddd;border-radius:4px;">
                                     <span style="display:flex;align-items:center;overflow:hidden;margin-right:10px;">
-                                        <img src="{{ $tripImageUrl }}" alt="" style="width:36px;height:36px;object-fit:cover;border-radius:4px;margin-right:8px;">
+                                        <img src="{{ $img->image_url }}" alt="" style="width:36px;height:36px;object-fit:cover;border-radius:4px;margin-right:8px;">
                                         <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ basename($img->image) }}</span>
                                     </span>
                                     <button type="button" class="remove-existing" title="Remove" style="border:0;background:none;color:#dc3545;font-size:20px;line-height:1;cursor:pointer;">&times;</button>

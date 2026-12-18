@@ -53,9 +53,11 @@
                                     {{ $data->post_excerpt }}
                                 </p>
                             </div>
-                            <div class="relative aspect-[16/8] overflow-hidden">
+                            <div class="relative w-full h-[220px] sm:h-[300px] md:h-[360px] lg:h-[420px] overflow-hidden bg-slate-100">
                                 <img src="{{ $data->page_thumbnail ? asset('uploads/original/' . $data->page_thumbnail) : asset('theme-assets/about-banner.jpg') }}"
-                                    alt="{{ $data->post_title }}" class="h-full w-full object-cover">
+                                    alt="{{ $data->post_title }}"
+                                    style="width: 100%; height: 100%; object-fit: cover;"
+                                    class="absolute inset-0 block w-full h-full object-cover object-center">
                                 <div
                                     class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-5 sm:p-7">
                                     <span
@@ -79,7 +81,7 @@
                         <div class="w-full overflow-hidden rounded-[10px] border border-slate-200 bg-[#E2E2E2]">
                             <!-- Header -->
                             <div class="rounded-t-sm bg-[var(--header)] px-4 py-3">
-                                <h2 class="text-center text-xl font-medium uppercase tracking-[0.08em] text-white">
+                                <h2 class="text-center text-lg sm:text-xl font-medium uppercase tracking-[0.08em] text-white">
                                     Related Information
                                 </h2>
                             </div>

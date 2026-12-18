@@ -220,7 +220,7 @@
                                         class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-3 font-bold text-xl">
                                         ✓
                                     </div>
-                                    <h2 class="text-xl font-bold text-slate-900">Message Sent Successfully!</h2>
+                                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">Message Sent Successfully!</h2>
                                     <p class="text-sm text-slate-600 mt-2">
                                         Thank you for contacting {{ $setting->site_name }}. We have received your message
                                         and our team will get back to you as soon as possible.

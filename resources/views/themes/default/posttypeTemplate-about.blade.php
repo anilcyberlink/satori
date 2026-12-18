@@ -68,7 +68,7 @@
                         <!-- Header -->
                         <div class="rounded-t-sm bg-[var(--header)] px-4 py-3">
                             <h2 id="about-navigation-title"
-                                class="text-center text-xl font-medium capitalize tracking-[0.08em] text-white">
+                                class="text-center text-lg sm:text-xl font-medium capitalize tracking-[0.08em] text-white">
                                 RELATED  
                             </h2>
                         </div>

@@ -12,8 +12,8 @@
 
         <div class="review-header">
             <div class="review-user">
-                @if ($data->image)
-                    <img src="{{ asset('storage/' . $data->image) }}" class="review-avatar" alt="{{ $data->full_name }}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                @if ($data->image_url)
+                    <img src="{{ $data->image_url }}" class="review-avatar" alt="{{ $data->full_name }}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
                     <div class="review-avatar-placeholder" style="display:none;">{{ strtoupper(substr($data->full_name ?: 'G',0,1)) }}</div>
                 @else
                     <div class="review-avatar-placeholder">{{ strtoupper(substr($data->full_name ?: 'G',0,1)) }}</div>
@@ -96,8 +96,8 @@
             <div class="section-content">
                 @forelse ($data->images as $img)
                     <div class="gallery-grid" style="display:inline-grid;vertical-align:top;width:150px;margin:0 10px 10px 0;">
-                        <a href="{{ asset('storage/' . $img->image) }}">
-                            <img src="{{ asset('storage/' . $img->image) }}" alt="Trip photo" loading="lazy">
+                        <a href="{{ $img->image_url }}">
+                            <img src="{{ $img->image_url }}" alt="Trip photo" loading="lazy">
                         </a>
                     </div>
                 @empty

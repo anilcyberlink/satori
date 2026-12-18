@@ -205,7 +205,7 @@
             </div>
         </div>
         <!-- Bottom Copyright Row -->
-        <div class="pt-8 text-center space-y-1 text-[20px] font-medium text-white">
+        <div class="pt-6 sm:pt-8 text-center space-y-1.5 sm:space-y-1 text-[13px] sm:text-[16px] lg:text-[20px] leading-relaxed font-medium text-white">
             <p>{{ $setting->copyright_text }}</p>
             <p>{{ $setting->footer_brief }} <span class="hidden sm:inline">|</span> <br class="sm:hidden">
                 Design &amp; Developed By
@@ -240,31 +240,74 @@
         visibility: hidden !important;
     }
 </style>
-<script src="https://www.google.com/recaptcha/api.js?render={{env('SITE_KEY')}}"></script>
 <script>
-    grecaptcha.ready(function () {
-        function executeRecaptcha() {
-            grecaptcha.execute('<?php echo env("SITE_KEY"); ?>', {action: 'homepage'}).then(function (token) {
-                document.getElementById('g_recaptcha_response3').value = token;
+    (function () {
+        const recaptchaInput = document.getElementById('g_recaptcha_response3');
+        const newsletterForm = recaptchaInput ? recaptchaInput.closest('form') : null;
+        if (!recaptchaInput || !newsletterForm) return;
+
+        const siteKey = @json(env('SITE_KEY'));
+        let scriptPromise = null;
+
+        function loadRecaptchaScript() {
+            if (window.grecaptcha && typeof window.grecaptcha.ready === 'function') {
+                return Promise.resolve();
+            }
+            if (scriptPromise) return scriptPromise;
+
+            scriptPromise = new Promise(function (resolve, reject) {
+                const script = document.createElement('script');
+                script.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(siteKey || '');
+                script.async = true;
+                script.defer = true;
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+            return scriptPromise;
+        }
+
+        function refreshToken() {
+            return loadRecaptchaScript().then(function () {
+                return new Promise(function (resolve) {
+                    window.grecaptcha.ready(function () {
+                        window.grecaptcha.execute(siteKey, { action: 'homepage' }).then(function (token) {
+                            recaptchaInput.value = token;
+                            resolve(token);
+                        });
+                    });
+                });
             });
         }
 
-        // Initial execution of reCAPTCHA
-        executeRecaptcha();
+        newsletterForm.addEventListener('focusin', function () {
+            loadRecaptchaScript().catch(function () {});
+        }, { once: true });
 
-        // Refresh the reCAPTCHA token every 100 seconds (less than 2 minutes)
-        setInterval(executeRecaptcha, 900000);
-    });
-
+        let isSubmitting = false;
+        newsletterForm.addEventListener('submit', function (event) {
+            if (isSubmitting || recaptchaInput.value) return;
+            event.preventDefault();
+            refreshToken()
+                .then(function () {
+                    isSubmitting = true;
+                    newsletterForm.submit();
+                })
+                .catch(function () {
+                    isSubmitting = true;
+                    newsletterForm.submit();
+                });
+        });
+    })();
 </script>
 
 <!-- External JavaScript File -->
 <!-- jQuery -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
 <!-- Toastr JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-<script src="{{ asset('theme-assets/js/scripts.js')}}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
+<script src="{{ asset('theme-assets/js/scripts.js')}}" defer></script>
 </body>
 
 </html>

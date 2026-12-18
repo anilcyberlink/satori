@@ -55,7 +55,7 @@
                         <div
                             class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-2 font-bold text-xl">
                             ✓</div>
-                        <h2 class="text-xl font-bold text-slate-900">Custom Trip Request Received!</h2>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Custom Trip Request Received!</h2>
                         <p class="text-xs text-slate-500 mt-1">Thank you for submitting your plan. Our travel experts will
                             tailor an itinerary and contact you shortly.</p>
                     </div>

@@ -254,8 +254,8 @@
                             <!-- REVIEWER -->
                             <div class="flex items-start justify-between gap-3">
                                 <div class="flex min-w-0 items-center gap-3">
-                                    @if (!empty($review->image))
-                                        <img src="{{ asset('storage/' . $review->image) }}"
+                                    @if ($review->image_url)
+                                        <img src="{{ $review->image_url }}"
                                             alt="{{ $review->full_name }}"
                                             class="h-14 w-14 shrink-0 rounded-full border-2 border-white object-cover shadow-md ring-1 ring-slate-200">
                                     @else
@@ -300,10 +300,7 @@
                             <!-- IMAGES -->
                             <div class="mt-4 grid grid-cols-2 gap-2">
                                 @foreach ($review->images as $img)
-                                    @php
-                                        $tripImageUrl = strpos($img->image, 'reviews/') === 0 ? asset('storage/' . $img->image) : asset('uploads/reviews/' . $img->image);
-                                    @endphp
-                                    <img src="{{ $tripImageUrl }}" alt="{{ $review->full_name }}" loading="lazy" class="h-20 w-full rounded-lg object-cover transition duration-300 group-hover:brightness-95">
+                                    <img src="{{ $img->image_url }}" alt="{{ $review->full_name }}" loading="lazy" class="h-20 w-full rounded-lg object-cover transition duration-300 group-hover:brightness-95">
                                 @endforeach
                             </div>
 
@@ -311,14 +308,14 @@
                             @php
                                 $reviewData = [
                                     'name' => $review->full_name,
-                                    'avatar' => $review->image ? asset('storage/' . $review->image) : null,
+                                    'avatar' => $review->image_url,
                                     'country' => $review->country,
                                     'date' => $review->created_at->format('F d, Y'),
                                     'rating' => $review->rating,
                                     'title' => $review->title,
                                     'text' => $review->message,
                                     'source' => 'google',
-                                    'images' => $review->images->map(fn($img) => strpos($img->image, 'reviews/') === 0 ? asset('storage/' . $img->image) : asset('uploads/reviews/' . $img->image))->values()->toArray(),
+                                    'images' => $review->images->pluck('image_url')->filter()->values()->toArray(),
                                 ];
                             @endphp
                             <div class="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-4">

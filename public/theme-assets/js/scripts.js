@@ -749,27 +749,34 @@ document.addEventListener("DOMContentLoaded", () => {
                 eventModalImage.src = "";
             }, 300);
         };
-        const attachEventCardListeners = () => {
-            const eventSlides = document.querySelectorAll(".event-slide");
-            eventSlides.forEach((slide) => {
-                if (slide.dataset.modalBound === "true") {
-                    return;
+        const syncEventSlideA11y = () => {
+            document.querySelectorAll(".event-slide").forEach((slide) => {
+                if (!slide.hasAttribute("tabindex")) {
+                    slide.setAttribute("tabindex", "0");
+                    slide.setAttribute("role", "button");
                 }
-                slide.dataset.modalBound = "true";
-                slide.addEventListener("click", function () {
-                    openEventModal(this);
-                });
-                slide.setAttribute("tabindex", "0");
-                slide.setAttribute("role", "button");
-                slide.addEventListener("keydown", (event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        openEventModal(slide);
-                    }
-                });
             });
         };
-        attachEventCardListeners();
+        syncEventSlideA11y();
+        const eventSwiper = document.querySelector(".satori-events-swiper");
+        if (eventSwiper) {
+            eventSwiper.addEventListener("click", (event) => {
+                const slide = event.target.closest(".event-slide");
+                if (slide) {
+                    openEventModal(slide);
+                }
+            });
+            eventSwiper.addEventListener("keydown", (event) => {
+                if (event.key !== "Enter" && event.key !== " ") {
+                    return;
+                }
+                const slide = event.target.closest(".event-slide");
+                if (slide) {
+                    event.preventDefault();
+                    openEventModal(slide);
+                }
+            });
+        }
         closeEventModal.addEventListener("click", closeEventDetailsModal);
         eventModalBackdrop.addEventListener("click", closeEventDetailsModal);
         document.addEventListener("keydown", (event) => {
@@ -780,19 +787,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 closeEventDetailsModal();
             }
         });
-        /* Observe dynamically added event slides. */
-        const eventSwiper = document.querySelector(".satori-events-swiper");
-        const eventSwiperWrapper =
-            eventSwiper?.querySelector(".swiper-wrapper");
-        if (eventSwiperWrapper) {
-            const observer = new MutationObserver(() => {
-                attachEventCardListeners();
-            });
-            observer.observe(eventSwiperWrapper, {
-                childList: true,
-                subtree: true,
-            });
-        }
     }
 });
 /* LANGUAGE DROPDOWN */

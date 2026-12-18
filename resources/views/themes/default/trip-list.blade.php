@@ -133,7 +133,7 @@
                         aria-labelledby="other-destinations-title">
                         <div class="rounded-t-sm bg-[var(--header)] px-4 py-3">
                             <h2 id="other-destinations-title"
-                                class="text-center text-xl font-medium uppercase tracking-[0.08em] text-white">
+                                class="text-center text-lg sm:text-xl font-medium uppercase tracking-[0.08em] text-white">
                                 OTHER {{ $data->activity_parent }}
                             </h2>
                         </div>

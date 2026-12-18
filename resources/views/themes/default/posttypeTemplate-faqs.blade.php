@@ -85,9 +85,9 @@
                             class="related-faq-card group overflow-hidden rounded-lg bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                             data-related-faq data-title="{{ $row->post_title }}" data-category="{{ $row->uri }}"
                             data-date="{{ $row->created_at }}">
-                            <a href="{{ route('page.pagedetail', ['parentUri' => $data->uri, 'uri' => $row->uri]) }}" class="block h-full" aria-label="Read {{ $row->post_title }}">
+                            <a href="{{ route('page.pagedetail', ['parentUri' => $data->uri, 'uri' => $row->uri]) }}" class="flex h-full flex-col" aria-label="Read {{ $row->post_title }}">
                                 <!-- Image -->
-                                <div class="relative h-[270px] overflow-hidden bg-slate-100">
+                                <div class="relative h-[270px] shrink-0 overflow-hidden bg-slate-100">
                                     <img src="{{ $row->page_thumbnail ? asset('uploads/medium/' . $row->page_thumbnail) : asset('theme-assets/document-placeholder.webp') }}"
                                         alt="{{ $row->post_title }}" loading="lazy" decoding="async"
                                         class="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105">
@@ -101,7 +101,7 @@
                                     @endif
                                 </div>
                                 <!-- Card footer -->
-                                <div class="bg-white px-4 py-3.5">
+                                <div class="flex-1 bg-white px-4 py-3.5">
                                     <div class="flex items-center gap-3 text-sm font-normal text-black sm:text-[15px]">
                                         <span class="flex items-center gap-1.5">
                                             <i class="fa-regular fa-calendar text-[var(--teal-brand)]"
@@ -114,8 +114,7 @@
                                         ADMIN
                                     </span> --}}
                                     </div>
-                                    <h3
-                                        class="mt-2 text-2xl font-semibold capitalize leading-tight tracking-wide text-[var(--teal-brand)] transition group-hover:text-[var(--figma-navy)] sm:text-[25px]">
+                                    <h3 class="mt-2 line-clamp-2 min-h-[2.5em] text-2xl font-semibold capitalize leading-tight tracking-wide text-[var(--teal-brand)] transition group-hover:text-[var(--figma-navy)] sm:text-[25px]">
                                         {{ $row->post_title }}
                                     </h3>
                                 </div>
@@ -130,7 +129,7 @@
                 @else
                     <div class="mt-8 rounded-lg bg-white px-5 py-12 text-center shadow-sm">
                         <i class="fa-regular fa-circle-question mb-3 text-3xl text-slate-400"></i>
-                        <h3 class="text-xl font-semibold text-[var(--text-primary)]">No FAQs found</h3>
+                        <h3 class="text-lg sm:text-xl font-semibold text-[var(--text-primary)]">No FAQs found</h3>
                         <p class="mt-2 text-sm text-slate-500">Try searching with a different keyword.</p>
                         @if (request()->filled('q'))
                             <a href="{{ url()->current() }}" class="mt-4 inline-block font-semibold text-[var(--teal-brand)] hover:underline">Clear Search</a>

@@ -88,11 +88,11 @@
                         <div class="px-5 pt-3.5 sm:px-6 sm:pt-4">
                             <div class="flex items-center gap-3">
                                 <h2 id="booking-form-title"
-                                    class="shrink-0 text-[29px] font-semibold uppercase tracking-wide text-[var(--figma-navy)]">
+                                    class="shrink-0 text-xl sm:text-2xl md:text-[29px] font-semibold uppercase tracking-wide text-[var(--figma-navy)]">
                                     PERSONAL DETAILS
                                 </h2>
                                 <div class="h-px flex-1 bg-[#D9D9D9]"></div>
-                                <i class="fa-solid fa-mountain text-[29px] text-[var(--figma-navy)]" aria-hidden="true"></i>
+                                <i class="fa-solid fa-mountain text-xl sm:text-2xl md:text-[29px] text-[var(--figma-navy)]" aria-hidden="true"></i>
                             </div>
                         </div>
                         <!-- Form -->
@@ -103,7 +103,7 @@
                                 <label for="package"
                                     class="mb-1.5 block sm:text-[18px] text-[20px] font-normal text-[#343434]">
                                     Select A Package
-                                    <span class="text-red-500 text-[24px]" aria-hidden="true">*</span>
+                                    <span class="text-red-500 text-lg sm:text-xl md:text-[24px]" aria-hidden="true">*</span>
                                 </label>
                                 <div class="relative">
                                     <select id="package" name="package" required aria-describedby="package-error"
@@ -127,7 +127,7 @@
                                     <label for="full-name"
                                         class="mb-1.5 block sm:text-[18px] text-[20px] font-normal text-[#343434]">
                                         Full Name
-                                        <span class="text-red-500 text-[24px]" aria-hidden="true">*</span>
+                                        <span class="text-red-500 text-lg sm:text-xl md:text-[24px]" aria-hidden="true">*</span>
                                     </label>
                                     <input id="full-name" name="full_name" type="text" autocomplete="name" required
                                         aria-describedby="full-name-error"
@@ -140,7 +140,7 @@
                                     <label for="email"
                                         class="mb-1.5 block sm:text-[18px] text-[20px] font-normal text-[#343434]">
                                         Email
-                                        <span class="text-red-500 text-[24px]" aria-hidden="true">*</span>
+                                        <span class="text-red-500 text-lg sm:text-xl md:text-[24px]" aria-hidden="true">*</span>
                                     </label>
                                     <input id="email" name="email" type="email" autocomplete="email" required
                                         aria-describedby="email-error"
@@ -156,7 +156,7 @@
                                     <label for="phone"
                                         class="mb-1.5 block sm:text-[18px] text-[20px] font-normal text-[#343434]">
                                         Phone/Mobile Number
-                                        <span class="text-red-500 text-[24px]" aria-hidden="true">*</span>
+                                        <span class="text-red-500 text-lg sm:text-xl md:text-[24px]" aria-hidden="true">*</span>
                                     </label>
                                     <input id="phone" name="phone" type="tel" autocomplete="tel" required
                                         aria-describedby="phone-error"
@@ -169,7 +169,7 @@
                                     <label for="travellers"
                                         class="mb-1.5 block sm:text-[18px] text-[20px] font-normal text-[#343434]">
                                         No Of Travellers
-                                        <span class="text-red-500 text-[24px]" aria-hidden="true">*</span>
+                                        <span class="text-red-500 text-lg sm:text-xl md:text-[24px]" aria-hidden="true">*</span>
                                     </label>
                                     <input id="travellers" name="travellers" type="number" min="1"
                                         max="50" value="1" required aria-describedby="travellers-error"
@@ -183,7 +183,7 @@
                                 <div>
                                     <label for="adult-pax"
                                         class="mb-1.5 block sm:text-[18px] text-[20px] font-normal text-[#343434]">Adult
-                                        Pax <span class="text-red-500 text-[24px]" aria-hidden="true">*</span></label>
+                                        Pax <span class="text-red-500 text-lg sm:text-xl md:text-[24px]" aria-hidden="true">*</span></label>
                                     <div
                                         class="flex h-10 w-full items-stretch overflow-hidden rounded-[2px] border border-[#D9D9D9] bg-white">
                                         <button type="button" data-pax-target="adult-pax" data-step="-1"
@@ -224,7 +224,7 @@
                                 <div>
                                     <label for="address"
                                         class="mb-1.5 block sm:text-[18px] text-[20px] font-normal text-[#343434]">Address
-                                        <span class="text-red-500 text-[24px]" aria-hidden="true">*</span></label>
+                                        <span class="text-red-500 text-lg sm:text-xl md:text-[24px]" aria-hidden="true">*</span></label>
                                     <input id="address" name="address" type="text" autocomplete="street-address"
                                         required aria-describedby="address-error"
                                         class="h-10 w-full rounded-[2px] border border-[#D9D9D9] bg-white px-3 text-[17px] font-normal text-black outline-none transition placeholder:text-[#343434] focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10 sm:h-10 sm:text-base"
@@ -235,7 +235,7 @@
                                 <div>
                                     <label for="country"
                                         class="mb-1.5 block sm:text-[18px] text-[20px] font-normal text-[#343434]">Country
-                                        <span class="text-red-500 text-[24px]" aria-hidden="true">*</span></label>
+                                        <span class="text-red-500 text-lg sm:text-xl md:text-[24px]" aria-hidden="true">*</span></label>
                                     <select id="country" name="country" autocomplete="country-name" required
                                         aria-describedby="country-error"
                                         class="h-10 w-full rounded-[2px] border border-[#D9D9D9] bg-white px-3 text-[16px] font-medium text-slate-600 outline-none transition focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10">
@@ -306,7 +306,7 @@
                                 <div>
                                     <label for="payment-method"
                                         class="mb-1.5 block sm:text-[18px] text-[20px] font-normal text-[#343434]">Payment
-                                        Method <span class="text-red-500 text-[24px]" aria-hidden="true">*</span></label>
+                                        Method <span class="text-red-500 text-lg sm:text-xl md:text-[24px]" aria-hidden="true">*</span></label>
                                     <select id="payment-method" name="payment_method" required
                                         aria-describedby="payment-method-error"
                                         class="h-10 w-full rounded-[2px] border border-[#D9D9D9] bg-white px-3 text-[16px] font-medium text-slate-600 outline-none transition focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10">
@@ -323,7 +323,7 @@
                                 <div>
                                     <label for="payment-option"
                                         class="mb-1.5 block sm:text-[18px] text-[20px] font-normal text-[#343434]">Payment
-                                        Option <span class="text-red-500 text-[24px]" aria-hidden="true">*</span></label>
+                                        Option <span class="text-red-500 text-lg sm:text-xl md:text-[24px]" aria-hidden="true">*</span></label>
                                     <select id="payment-option" name="payment_option" required
                                         aria-describedby="payment-option-error"
                                         class="h-10 w-full rounded-[2px] border border-[#D9D9D9] bg-white px-3 text-[16px] font-medium text-slate-600 outline-none transition focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-[var(--teal-brand)]/10">
@@ -342,7 +342,7 @@
                                     <label for="arrival-date"
                                         class="mb-1.5 block sm:text-[18px] text-[20px] font-normal text-[#343434]">
                                         Arrival Date
-                                        <span class="text-red-500 text-[24px]" aria-hidden="true">*</span>
+                                        <span class="text-red-500 text-lg sm:text-xl md:text-[24px]" aria-hidden="true">*</span>
                                     </label>
                                     <input id="arrival-date" name="arrival_date" type="date" required
                                         aria-describedby="arrival-date-error"
@@ -354,7 +354,7 @@
                                     <label for="departure-date"
                                         class="mb-1.5 block sm:text-[18px] text-[20px] font-normal text-[#343434]">
                                         Departure Date
-                                        <span class="text-red-500 text-[24px]" aria-hidden="true">*</span>
+                                        <span class="text-red-500 text-lg sm:text-xl md:text-[24px]" aria-hidden="true">*</span>
                                     </label>
                                     <input id="departure-date" name="departure_date" type="date" required
                                         aria-describedby="departure-date-error"

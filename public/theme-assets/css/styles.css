@@ -1034,7 +1034,7 @@ body {
   overflow: hidden;
   background: #eef2f4;
 }
-/* .tour-nepal-flags {
+.tour-nepal-flags {
   position: absolute;
   top: clamp(-125px, -10vw, -100px);
   left: clamp(-70px, -3vw, -80px);
@@ -1054,7 +1054,7 @@ body {
     width: 470px;
     height: 415px;
   }
-} */
+}
 .tour-nepal-flags-nepal-page {
   position: absolute;
   top: clamp(-180px, -12vw, -140px);

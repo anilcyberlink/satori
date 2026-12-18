@@ -111,7 +111,7 @@
                                 class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[7px] bg-white/15 text-white">
                                 <i class="fa-solid fa-person-hiking text-lg" aria-hidden="true"></i>
                             </div>
-                            <h2 id="faq-toc-title" class="text-xl font-medium uppercase tracking-[0.08em] text-white">
+                            <h2 id="faq-toc-title" class="text-lg sm:text-xl font-medium uppercase tracking-[0.08em] text-white">
                                 ON THIS PAGE
                             </h2>
                         </div>

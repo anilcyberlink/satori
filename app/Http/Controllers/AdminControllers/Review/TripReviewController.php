@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class TripReviewController extends Controller
 {
@@ -72,13 +73,7 @@ class TripReviewController extends Controller
 
                 // PROFILE PHOTO
                 if ($request->hasFile('photo')) {
-                    $file = $request->file('photo');
-
-                    $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
-                    $filename = Str::slug($originalName) . '-' . Str::random(5) . '.webp';
-
-                    Image::make($file)->encode('webp', 80)->save($destinationPath . '/' . $filename);
-
+                    $filename = $this->storeReviewImage($request->file('photo'), $destinationPath);
                     $uploadedFiles[] = $filename;
                     $review->image = $filename;
                 }
@@ -88,16 +83,11 @@ class TripReviewController extends Controller
                 // MULTIPLE TRIP PHOTOS
                 if ($request->hasFile('trip_photos')) {
                     foreach ($request->file('trip_photos') as $photo) {
-
-                        $originalName = pathinfo($photo->getClientOriginalName(), PATHINFO_FILENAME);
-                        $filename = Str::slug($originalName) . '-' . Str::random(5) . '.webp';
-
-                        Image::make($photo)->encode('webp', 80)->save($destinationPath . '/' . $filename);
-
+                        $filename = $this->storeReviewImage($photo, $destinationPath);
                         $uploadedFiles[] = $filename;
 
                         $review->images()->create([
-                            'image' => $filename
+                            'image' => $filename,
                         ]);
                     }
                 }
@@ -144,10 +134,7 @@ class TripReviewController extends Controller
     public function delete_trip_review_image($id)
     {
         $img = TripReviewImage::findOrFail($id);
-        $path = public_path('uploads/reviews/' . $img->image);
-        if (file_exists($path)) {
-            unlink($path);
-        }
+        $this->deleteReviewImageFile($img->image);
         $img->delete();
 
         return response()->json(['success' => true]);
@@ -204,29 +191,23 @@ class TripReviewController extends Controller
                 $review->message = $request->message;
 
                 if ($request->hasFile('photo')) {
-                    $file = $request->file('photo');
-                    $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
-                    $filename = Str::slug($originalName) . '-' . Str::random(5) . '.webp';
+                    $filename = $this->storeReviewImage($request->file('photo'), $destinationPath);
                     $uploadedFiles[] = $filename;
-                    Image::make($file)->encode('webp', 80)->save($destinationPath . '/' . $filename);
                     $review->image = $filename;
                 }
 
                 $review->save();
 
                 foreach ($newPhotos as $photo) {
-                    $originalName = pathinfo($photo->getClientOriginalName(), PATHINFO_FILENAME);
-                    $filename = Str::slug($originalName) . '-' . Str::random(5) . '.webp';
+                    $filename = $this->storeReviewImage($photo, $destinationPath);
                     $uploadedFiles[] = $filename;
-                    Image::make($photo)->encode('webp', 80)->save($destinationPath . '/' . $filename);
                     $review->images()->create(['image' => $filename]);
                 }
             });
 
             // Delete the old profile image only after successful database update.
             if ($request->hasFile('photo') && $oldProfileImage) {
-                $oldPath = $destinationPath . '/' . $oldProfileImage;
-                if (file_exists($oldPath)) unlink($oldPath);
+                $this->deleteReviewImageFile($oldProfileImage);
             }
 
             return redirect()->back()->with('success', 'Review Updated Successfully');
@@ -247,23 +228,50 @@ class TripReviewController extends Controller
         $id = $request->id;
         $review = TripReview::with('images')->findOrFail($id);
 
-        $destinationPath = public_path('uploads/reviews');
-
         // Delete profile image file
-        if ($review->image && file_exists($destinationPath . '/' . $review->image)) {
-            unlink($destinationPath . '/' . $review->image);
-        }
+        $this->deleteReviewImageFile($review->image);
 
         // Delete trip photo files and their rows
         foreach ($review->images as $img) {
-            if (file_exists($destinationPath . '/' . $img->image)) {
-                unlink($destinationPath . '/' . $img->image);
-            }
+            $this->deleteReviewImageFile($img->image);
             $img->delete();
         }
 
         $review->delete();
 
         return redirect()->back()->with('success', 'Review deleted successfully');
+    }
+
+    /**
+     * Store a review image as WebP in the public reviews folder and return only its filename.
+     */
+    private function storeReviewImage($file, string $destinationPath): string
+    {
+        $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+        $filename = Str::slug($originalName) . '-' . Str::random(5) . '.webp';
+
+        Image::make($file)->encode('webp', 80)->save($destinationPath . '/' . $filename);
+
+        return $filename;
+    }
+
+    /**
+     * Delete a review image from either the public storage disk or public/uploads/reviews.
+     */
+    private function deleteReviewImageFile(?string $imagePath): void
+    {
+        if (empty($imagePath)) {
+            return;
+        }
+
+        if (strpos($imagePath, 'reviews/') === 0) {
+            Storage::disk('public')->delete($imagePath);
+            return;
+        }
+
+        $fullPath = public_path('uploads/reviews/' . $imagePath);
+        if (file_exists($fullPath)) {
+            unlink($fullPath);
+        }
     }
 }

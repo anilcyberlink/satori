@@ -50,7 +50,7 @@
                         <div class="w-full overflow-hidden rounded-[10px] border border-slate-200 bg-[#E2E2E2]">
                             <!-- Header -->
                             <div class="rounded-t-sm bg-[var(--figma-navy)] px-4 py-3">
-                                <h2 class="text-center text-xl font-medium uppercase tracking-[0.08em] text-white"
+                                <h2 class="text-center text-lg sm:text-xl font-medium uppercase tracking-[0.08em] text-white"
                                     style="color:white !important;font-size: 20px !important;">
                                     QUICK NAVIGATION
                                 </h2>

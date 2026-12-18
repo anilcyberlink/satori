@@ -68,7 +68,7 @@
                                     </a>
                                     <div class="pt-3 text-center">
                                         <h3
-                                            class="text-[var(--text-primary)] text-[24px] font-semibold uppercase leading-tight capitalize">
+                                            class="text-[var(--text-primary)] text-base sm:text-lg md:text-[24px] font-semibold uppercase leading-tight capitalize">
                                             {{ $row->name }}
                                         </h3>
                                         <p

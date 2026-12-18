@@ -212,7 +212,7 @@
                         <!-- Header -->
                         <div class="rounded-t-sm bg-[var(--header)] px-4 py-3">
                             <h2 id="blog-categories-title"
-                                class="text-center text-xl font-medium uppercase tracking-[0.08em] text-white">
+                                class="text-center text-lg sm:text-xl font-medium uppercase tracking-[0.08em] text-white">
                                 Company Informations
                             </h2>
                         </div>

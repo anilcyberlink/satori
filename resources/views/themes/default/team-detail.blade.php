@@ -41,7 +41,7 @@
                             @if($data->phone)
                                 <a class="flex items-center gap-2.5 text-black hover:text-[var(--teal-brand)] transition-colors">
                                     <i class="fa-solid fa-phone text-[var(--teal-brand)] text-base w-4 text-center" aria-hidden="true"></i>
-                                    <span class="text-[20px] font-medium">
+                                    <span class="text-base sm:text-lg md:text-[20px] font-medium">
                                         {{ $data->phone }}
                                     </span>
                                 </a>
@@ -50,7 +50,7 @@
                                 <a class="flex items-center gap-2.5 text-black hover:text-[var(--teal-brand)] transition-colors">
                                     <i class="fa-solid fa-envelope text-[var(--teal-brand)] text- w-4 base text-center"
                                         aria-hidden="true"></i>
-                                    <span class="text-[20px] font-medium break-all">
+                                    <span class="text-base sm:text-lg md:text-[20px] font-medium break-all">
                                         {{ $data->email }}
                                     </span>
                                 </a>
@@ -158,7 +158,7 @@
                                         <img src="{{ asset('uploads/team/' . $image->image) }}" alt="{{ $image->title }}" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                         <div class="absolute inset-0 bg-black/20"></div>
                                         <div class="absolute inset-x-0 bottom-0 flex items-center justify-center pb-7">
-                                            <span class="text-[20px] font-bold uppercase leading-none text-white drop-shadow-md">{{ $image->title }}</span>
+                                            <span class="text-base sm:text-lg md:text-[20px] font-bold uppercase leading-none text-white drop-shadow-md">{{ $image->title }}</span>
                                         </div>
                                     </button>
                                 @endforeach

@@ -47,13 +47,13 @@
                         class="flex flex-wrap items-center sm:justify-center gap-2 px-1 sm:gap-2.5 md:gap-3" role="tablist"
                         aria-label="Team categories">
                         <button type="button"
-                            class="team-filter-btn shrink-0 rounded-full bg-[#12334a] px-4 py-2 text-sm font-semibold leading-none text-white whitespace-nowrap transition-all duration-200 hover:bg-[#0c293d] sm:px-5 sm:py-2.5 sm:text-[15px] md:px-6 md:py-3 md:text-[17px]"
+                            class="team-filter-btn shrink-0 rounded-full bg-[#12334a] px-3.5 py-2 text-xs font-semibold leading-none text-white whitespace-nowrap transition-all duration-200 hover:bg-[#0c293d] sm:px-5 sm:py-2.5 sm:text-[15px] md:px-6 md:py-3 md:text-[17px]"
                             data-filter="all" role="tab" aria-selected="true">ALL</button>
 
                         @foreach($data as $category)
                             @if($category->teams->isNotEmpty())
                                 <button type="button"
-                                    class="team-filter-btn shrink-0 rounded-full bg-[#e5edf5] px-4 py-2.5 text-sm font-semibold leading-none text-[var(--text-primary)] whitespace-nowrap transition-all duration-200 hover:bg-[#d8e5f0] sm:px-5 sm:py-2.5 sm:text-[15px] md:px-6 md:py-3 md:text-base"
+                                    class="team-filter-btn shrink-0 rounded-full bg-[#e5edf5] px-3.5 py-2 text-xs font-semibold leading-none text-[var(--text-primary)] whitespace-nowrap transition-all duration-200 hover:bg-[#d8e5f0] sm:px-5 sm:py-2.5 sm:text-[15px] md:px-6 md:py-3 md:text-base"
                                     data-filter="{{ $category->uri }}" role="tab" aria-selected="false">{{ strtoupper($category->category) }}</button>
                             @endif
                         @endforeach
@@ -81,7 +81,7 @@
                                     aria-labelledby="{{ $category->uri }}-team-title">
                                     <div class="mb-5 flex items-center">
                                         <h2 id="{{ $category->uri }}-team-title"
-                                            class="border-l-8 border-[var(--text-primary)] pl-3 text-[var(--text-primary)] text-[34px] font-bold uppercase tracking-tight leading-[1]">
+                                            class="border-l-[5px] md:border-l-8 border-[var(--text-primary)] pl-2.5 md:pl-3 text-[var(--text-primary)] text-[22px] sm:text-[26px] md:text-[34px] font-bold uppercase tracking-tight leading-tight md:leading-[1]">
                                             {{ $category->category }}</h2>
                                     </div>
                                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-8 sm:gap-x-10 lg:gap-x-12 gap-y-10">
@@ -98,7 +98,7 @@
                                                 </a>
                                                 <div class="pt-3 text-center">
                                                     <h3
-                                                        class="text-[var(--text-primary)] text-[24px] font-semibold uppercase leading-tight capitalize">
+                                                        class="text-[var(--text-primary)] text-base sm:text-lg md:text-[24px] font-semibold uppercase leading-tight capitalize">
                                                         {{ $team->name }}
                                                     </h3>
                                                     <p
@@ -117,5 +117,4 @@
             </div>
         </section>
     </main>
-
 @stop
