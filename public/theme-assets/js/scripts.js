@@ -4230,9 +4230,9 @@ document.addEventListener("DOMContentLoaded", () => {
         address: document.getElementById("address"),
         country: document.getElementById("country"),
         whatsappViber: document.getElementById("whatsapp-viber"),
-        preferredContactDetail: document.getElementById(
-            "preferred-contact-detail",
-        ),
+        // preferredContactDetail: document.getElementById(
+        //     "preferred-contact-detail",
+        // ),
         paymentMethod: document.getElementById("payment-method"),
         paymentOption: document.getElementById("payment-option"),
         arrivalDate: document.getElementById("arrival-date"),
@@ -4255,9 +4255,9 @@ document.addEventListener("DOMContentLoaded", () => {
         preferredContactMethod: document.getElementById(
             "preferred-contact-method-error",
         ),
-        preferredContactDetail: document.getElementById(
-            "preferred-contact-detail-error",
-        ),
+        // preferredContactDetail: document.getElementById(
+        //     "preferred-contact-detail-error",
+        // ),
         paymentMethod: document.getElementById("payment-method-error"),
         paymentOption: document.getElementById("payment-option-error"),
         arrivalDate: document.getElementById("arrival-date-error"),
@@ -4366,22 +4366,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? ""
                 : "Please enter a valid WhatsApp/Viber number.";
         },
-        preferredContactDetail: () => {
-            const value = fields.preferredContactDetail.value.trim();
-            const method = getContactMethod();
-            if (!value) return "Please enter your preferred contact detail.";
-            if (method === "email")
-                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
-                    ? ""
-                    : "Please enter a valid email address.";
-            if (["whatsapp", "viber", "phone_call"].includes(method)) {
-                const digits = value.replace(/\D/g, "");
-                return digits.length >= 7 && digits.length <= 15
-                    ? ""
-                    : "Please enter a valid contact number.";
-            }
-            return "";
-        },
+        // preferredContactDetail: () => {
+        //     const value = fields.preferredContactDetail.value.trim();
+        //     const method = getContactMethod();
+        //     if (!value) return "Please enter your preferred contact detail.";
+        //     if (method === "email")
+        //         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+        //             ? ""
+        //             : "Please enter a valid email address.";
+        //     if (["whatsapp", "viber", "phone_call"].includes(method)) {
+        //         const digits = value.replace(/\D/g, "");
+        //         return digits.length >= 7 && digits.length <= 15
+        //             ? ""
+        //             : "Please enter a valid contact number.";
+        //     }
+        //     return "";
+        // },
         paymentMethod: () =>
             fields.paymentMethod.value ? "" : "Please select a payment method.",
         paymentOption: () =>
@@ -4532,27 +4532,15 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         clearFormMessage();
+
         if (!validateForm()) {
-            showFormMessage(
-                "Please correct the highlighted fields before submitting.",
-            );
-            const firstInvalidField = form.querySelector(
-                '[aria-invalid="true"]',
-            );
-            if (firstInvalidField) {
-                if (firstInvalidField.focus) firstInvalidField.focus();
-                else
-                    form.querySelector(
-                        'input[name="preferred_contact_method"]',
-                    )?.focus();
-            }
+            showFormMessage("Please correct the highlighted fields before submitting.");
+            const firstInvalidField = form.querySelector('[aria-invalid="true"]');
+            if (firstInvalidField) firstInvalidField.focus();
             return;
         }
-        showFormMessage(
-            "Your trip request is ready to be submitted.",
-            "success",
-        );
-        // Connect the backend endpoint here before enabling actual submission.
+
+        form.submit();
     });
 });
 // Contact form JS validation

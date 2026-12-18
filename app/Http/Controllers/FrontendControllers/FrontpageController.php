@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\FrontendControllers;
 
 use App\Models\Team\TeamCategory;
-use App\Mail\BookTrip;
 use App\Mail\AdminCustomizeTrip;
 use App\Mail\AdminContactMail;
 use App\Mail\UserCustomizeTrip;
@@ -12,6 +11,7 @@ use App\Model\TripReview;
 use App\Model\VerifyUser;
 use Illuminate\Http\Request;
 use App\Mail\AdminBookingMail;
+use App\Mail\UserBookingMail;
 use App\Mail\AdminInquiryMail;
 use App\Models\Team\TeamModel;
 use App\Models\Posts\PostModel;
@@ -827,7 +827,7 @@ class FrontpageController extends Controller
 
                 $setting = SettingModel::where('id', 1)->first();
                 // return new AdminInquiryMail($data);
-                Mail::to($setting->email_primary)->send(new AdminInquiryMail($data));
+                // Mail::to($setting->email_primary)->send(new AdminInquiryMail($data));
 
                 return back()->with([
                     'success' => true,
@@ -943,159 +943,130 @@ class FrontpageController extends Controller
 
     public function join_group()
     {
-        $schedule = TripScheduleModel::with('trip')->get();
-        $trips = TripModel::where('status', 1)
-            ->whereHas('schedules')
-            ->with(['schedules' => function ($query) {
-                $query->orderBy('ordering', 'asc');
-            }])
-            ->get();
+        $schedules = TripScheduleModel::where('availability', 'AVAILABLE')
+            ->whereHas('trip', function ($query) {
+                $query->where('status', 1);
+            })
+            ->with(['trip.activities'])
+            ->orderBy('ordering', 'asc')
+            ->paginate(9);
 
-        // dd($schedule, $trips);
+        // dd($schedules);
 
-        return view('themes.default.join-group',compact('trips'));
+        return view('themes.default.join-group',compact('schedules'));
     }
 
-    public function book_trip()
+    public function book_trip(Request $request)
     {
-        return view('themes.default.booking');
+        $request->validate([
+            'schedule' => 'nullable|integer|exists:cl_trip_schedule,id',
+            'trip_uri' => 'nullable|string|max:255|exists:cl_trip_details,uri',
+            'booking_type' => 'nullable|in:full_board,base_camp',
+        ]);
+
+        $schedule = null;
+        $trip = null;
+        $bookingType = $request->booking_type;
+
+        if ($request->filled('schedule')) {
+            $schedule = TripScheduleModel::with('trip')->findOrFail($request->schedule);
+            $trip = $schedule->trip;
+        } elseif ($request->filled('trip_uri')) {
+            $trip = TripModel::where('uri', $request->trip_uri)->firstOrFail();
+        }
+        $terms = PostTypeModel::where('id' ,7)->first();
+
+        // dd($request->all(), $schedule, $trip);
+
+        return view('themes.default.booking', compact('schedule', 'trip', 'terms', 'bookingType'));
     }
 
     public function post_tripbooking(Request $request)
     {
-        // dd($request->all());
         if ($request->isMethod('post')) {
-            $request->validate([
+            $validator = Validator::make($request->all(), [
                 // Trip
-                'trip_uri' => 'required|string',
+                'schedule_id' => 'nullable|integer|exists:cl_trip_schedule,id',
+                'trip_uri' => 'required|string|exists:cl_trip_details,uri',
+                'booking_type' => 'nullable|in:full_board,base_camp',
 
-                // Lead Traveler
-                'lead-fullname' => 'required|string|max:255',
-                'lead-gender' => 'required|string|in:male,female,Male,Female',
-                'lead-email' => 'required|email|max:255',
-                'lead-nationality' => 'required|string|max:100',
-                'lead-dob' => 'required|date|before:today',
-                'lead-mobile' => 'required|string|max:50',
-                'lead-passport' => 'required|string|max:100',
+                // Personal details
+                'full_name' => 'required|string|min:2|max:255',
+                'email' => 'required|email|max:255',
+                'phone' => 'required|string|max:30',
+                'address' => 'required|string|max:500',
+                'country' => 'required|string|max:150',
 
-                // Additional Travelers
-                'travelers' => 'nullable|array',
+                // Travellers
+                'travellers' => 'required|integer|min:1|max:50',
+                'adult_pax' => 'required|integer|min:1|max:50',
+                'children_pax' => 'required|integer|min:0|max:50',
 
-                'travelers.*.full_name' => 'required|string|max:255',
-                'travelers.*.gender' => 'required|string|in:male,female,Male,Female',
-                'travelers.*.email' => 'required|email|max:255',
-                'travelers.*.nationality' => 'required|string|max:100',
-                'travelers.*.dob' => 'required|date|before:today',
-                'travelers.*.mobile' => 'nullable|string|max:50',
-                'travelers.*.passport' => 'nullable|string|max:100',
-
-                // Flight
-                'flight-status' => 'required|in:booked,not-booked',
-
-                'arrival_date' => 'nullable|date',
-                'arrival_flight_number' => 'nullable|string|max:100',
-                'pickup' => 'nullable|in:yes,no',
-
-                'departure_date' => 'nullable|date',
-                'departure_flight_number' => 'nullable|string|max:100',
-                'dropoff' => 'nullable|in:yes,no',
-
-                // Insurance
-                'insurance' => 'required|in:yes,no',
-
-                // Find Us
-                'find_us' => 'nullable|string|max:255',
-                'find_us_specify' => 'nullable|string|max:255',
-
-                // Terms
-                'agree_terms' => 'required|accepted',
-            ]);
-            $trip = TripModel::where('uri', $request->trip_uri)->first();
-            $setting = SettingModel::where('id', 1)->first();
-
-            $data = BookingModel::create([
-
-                'trip_id' => $trip->id,
-                'title' => $trip->trip_title,
-                'price' => $trip->price,
-
-                // Lead traveler
-                'full_name' => $request->input('lead-fullname'),
-                'email' => $request->input('lead-email'),
-                'gender' => $request->input('lead-gender'),
-                'nationality' => $request->input('lead-nationality'),
-                'phone' => $request->input('lead-mobile'),
-                'dob' => $request->input('lead-dob'),
-                'passport_number' => $request->input('lead-passport'),
-                'message' => $request->input('message'),
-
-                // Total travelers
-                'total_travellers' => count($request->travelers ?? []) + 1,
-
-                // Existing booking table fields
-                'country' => $request->input('lead-nationality'),
-
-                // Optional / not currently available in form
-                'address' => null,
-                'zip' => null,
-                'tshirt_size' => null,
-                'medication' => null,
-                'restrictions' => null,
-                'trip_start_date' => null,
-                'trip_end_date' => null,
-                'trip_days' => null,
-                'passport_expire' => null,
+                // Contact details
+                'whatsapp_viber' => 'nullable|string|max:30',
+                'preferred_contact_method' => 'required|in:whatsapp,viber,phone_call,email',
+                'preferred_contact_detail' => 'nullable|string|max:255',
 
                 // Payment
-                'payment_type' => null,
+                'payment_method' => 'nullable',
+                'payment_option' => 'nullable',
 
-                // Hear about us
-                'hear' => $request->find_us == 'Others'
-                    ? $request->find_us_specify
-                    : $request->find_us,
+                // Travel dates
+                'arrival_date' => 'required|date|after_or_equal:today',
+                'departure_date' => 'required|date|after:arrival_date',
 
-                // Payment status
-                'paid_status' => 0,
-                // Flight
-                'flight_status' => $request->input('flight-status'),
+                // Additional details
+                'remark' => 'nullable|string|max:2000',
 
-                'arrival_date' => $request->input('arrival_date'),
-                'arrival_flight_number' => $request->input('arrival_flight_number'),
-                'pickup' => $request->input('pickup'),
-
-                'departure_date' => $request->input('departure_date'),
-                'departure_flight_number' => $request->input('departure_flight_number'),
-                'dropoff' => $request->input('dropoff'),
-
-                // Insurance
-                'insurance' => $request->input('insurance'),
-
-                // Terms
-                'agree_terms' => $request->has('agree_terms') ? 1 : 0,
+                // Agreements
+                'terms' => 'required|accepted',
+                'captcha_check' => 'required|accepted',
             ]);
-            if (!empty($request->travelers)) {
-                foreach ($request->travelers as $traveler) {
 
-                    TripBookingTraveler::create([
-                        'trip_booking_id' => $data->id,
-
-                        'full_name' => $traveler['full_name'] ?? null,
-                        'gender' => $traveler['gender'] ?? null,
-                        'email' => $traveler['email'] ?? null,
-                        'nationality' => $traveler['nationality'] ?? null,
-                        'dob' => $traveler['dob'] ?? null,
-                        'mobile' => $traveler['mobile'] ?? null,
-                        'passport_no' => $traveler['passport'] ?? null,
-                    ]);
-                }
+            if ($validator->fails()) {
+                return back()->with([
+                    'error' => true,
+                    'message' => $validator->errors()->first()
+                ])->withInput();
             }
 
+            $validated = $validator->validated();
+            // dd($request->all(), $validated);
+
+
+            $trip = TripModel::where('uri', $validated['trip_uri'])->firstOrFail();
+
+            $data = BookingModel::create([
+                'trip_id' => $trip->id,
+                'schedule_id' => $validated['schedule_id'] ?? null,
+                'type' => $validated['booking_type'] ?? null,
+                'trip_title' => $trip->trip_title,
+                'full_name' => $validated['full_name'],
+                'email' => $validated['email'],
+                'phone' => $validated['phone'],
+                'address' => $validated['address'],
+                'country' => $validated['country'],
+                'total_travellers' => $validated['travellers'],
+                'adult_pax' => $validated['adult_pax'],
+                'children_pax' => $validated['children_pax'],
+                'whatsapp_viber' => $validated['whatsapp_viber'] ?? null,
+                'preferred_contact_method' => $validated['preferred_contact_method'],
+                'preferred_contact_detail' => $validated['preferred_contact_detail'] ?? null,
+                'payment_method' => $validated['payment_method'] ?? null,
+                'payment_option' => $validated['payment_option'] ?? null,
+                'arrival_date' => $validated['arrival_date'],
+                'departure_date' => $validated['departure_date'],
+                'remark' => $validated['remark'] ?? null,
+                'terms_accepted' => 1,
+                'status' => 'pending',
+            ]);
+
             // return new AdminBookingMail($data);
-            // return new BookTrip($data);
-            Mail::to('info@summit8000.com')->send(new AdminBookingMail($data));
+            // Mail::to('test@test.com')->send(new AdminBookingMail($data));
 
             try {
-                Mail::to($data->email)->send(new BookTrip($data));
+                // return new UserBookingMail($data);
+                // Mail::to($data->email)->send(new UserBookingMail($data));
             } catch (\Exception $e) {
                 Log::warning('User email failed: ' . $e->getMessage());
             }
@@ -1104,13 +1075,12 @@ class FrontpageController extends Controller
                 'success' => true,
                 'message' => 'Booking form submitted successfully'
             ]);
-            // return view('themes.default.booking-success', compact('name', 'message'));
 
         } else {
 
             return back()->with([
                 'error' => true,
-                'message' => 'You are robot.'
+                'message' => 'Please Try Again!'
             ]);
         }
     }

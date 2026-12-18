@@ -224,178 +224,197 @@
                                 </div>
                             </div>
                         </div>
+                        
                         <!-- Result Header -->
                         <div class="mb-3 mt-4 flex items-center justify-between">
                             <p id="results-count" class="text-sm font-semibold text-slate-700 sm:text-base">
-                                {{ $trips->sum(fn($trip) => $trip->schedules->count()) }} departures found</p>
+                                {{ $schedules->total() }} departures found</p>
                             <span
-                                class="hidden text-sm font-semibold uppercase tracking-wide text-slate-700 sm:block">Fixed
-                                group departures</span>
+                                class="hidden text-sm font-semibold uppercase tracking-wide text-slate-700 sm:block">Fixed group departures</span>
                         </div>
+
                         <!-- Cards -->
                         <div id="departures-grid" class="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
-                            @foreach ($trips as $departure)
-                                <article
-                                    class="departure-card group flex min-w-0 w-full flex-col overflow-hidden rounded-[12px] border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                                    data-id="{{ $loop->iteration }}"
-                                    data-name="{{ $departure->trip_title }}"
-                                    data-category="{{ $departure->trip_title }}"
-                                    data-region="{{ $departure->trip_title }}"
-                                    data-difficulty="{{ $departure->trip_title }}"
-                                    data-duration="{{ $departure->trip_title }}" 
-                                    data-price="{{ $departure->trip_title }}"
-                                    data-date="{{ $departure->trip_title }}"
-                                    data-seats="{{ $departure->trip_title }}">
-                                    <!-- IMAGE -->
-                                    <div
-                                        class="departure-image relative h-[190px] w-full shrink-0 overflow-hidden sm:h-[215px]">
-                                        <img src=""
-                                            alt="{{ $departure->trip_title }}" loading="lazy" decoding="async"
-                                            class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                        <div
-                                            class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent">
-                                        </div>
-                                        
-                                        <span
-                                            class="absolute left-3 top-3 rounded-full bg-[var(--primary-dark)] px-2 py-1 text-xs font-semibold uppercase tracking-wide text-white shadow-lg sm:left-4 sm:top-4 sm:px-2.5 sm:py-1.5 sm:text-sm"
-                                            aria-label="22% off">
-                                            10% Off
-                                        </span>
+                            @foreach ($schedules as $schedule)
+                                @php
+                                    $departure = $schedule->trip;
+                                @endphp
 
-                                        <span
-                                            class="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white px-2 py-1 text-xs font-semibold text-[var(--teal-brand)] shadow-lg sm:right-4 sm:top-4 sm:px-2.5 sm:py-1.5 sm:text-sm"
-                                            aria-label="Rated 4 out of 5">
-                                            <i class="fa-solid fa-star text-xs text-amber-500 sm:text-sm"></i>
-                                            4.0
-                                        </span>
-                                        <span
-                                            class="absolute bottom-3 left-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm sm:bottom-4 sm:left-4 sm:px-3 sm:text-sm">
-                                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
-                                            <span class="truncate">11 seats remaining</span>
-                                        </span>
-                                    </div>
-                                    <!-- CARD CONTENT -->
-                                    <div class="departure-content flex min-w-0 flex-1 flex-col p-4 sm:p-6">
-                                        <!-- CATEGORY + TITLE -->
-                                        <div class="mb-2 min-w-0 sm:mb-3">
-                                            <p
-                                                class="mb-1 truncate text-xs font-bold uppercase tracking-[0.15em] text-black sm:text-sm">
-                                                {{ $departure->trip_title }}
-                                            </p>
-                                            <h3
-                                                class="break-words text-[18px] font-bold uppercase leading-tight text-[var(--teal-brand)] sm:text-[22px]">
-                                                {{ $departure->trip_title }}
-                                            </h3>
-                                        </div>
-                                        <!-- STAR RATING BELOW TITLE -->
-                                        <div class="departure-rating mb-3 flex items-center gap-0.5 text-xs text-amber-500 sm:mb-4 sm:text-sm"
-                                            aria-label="Rated 5 out of 5">
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                            <i class="fa-solid fa-star"></i>
-                                        </div>
-                                        <!-- DETAILS -->
-                                        <div
-                                            class="departure-details min-w-0 space-y-2.5 text-[13px] font-semibold text-slate-800 sm:space-y-3 sm:text-[15px]">
-                                            <!-- DURATION | DEPARTURE -->
-                                            <div
-                                                class="departure-row grid min-w-0 grid-cols-2 gap-3 border-b border-slate-100 pb-2 sm:gap-2 sm:pb-3">
-                                                <!-- DURATION -->
-                                                <div class="departure-info flex min-w-0 items-center gap-2 sm:gap-2.5">
-                                                    <span
-                                                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-[var(--teal-brand)] sm:h-8 sm:w-8">
-                                                        <i class="fa-solid fa-stopwatch text-xs sm:text-sm"></i>
-                                                    </span>
-                                                    <div class="min-w-0 flex-1">
-                                                        <span
-                                                            class="block text-xs font-medium uppercase tracking-wide text-black sm:text-sm">
-                                                            Duration
-                                                        </span>
-                                                        <span class="block truncate">
-                                                            {{ $departure->duration }} Days
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                                <!-- DEPARTURE -->
-                                                <div class="departure-info flex min-w-0 items-center gap-2 sm:gap-2.5">
-                                                    <span
-                                                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-[var(--teal-brand)] sm:h-8 sm:w-8">
-                                                        <i class="fa-solid fa-calendar-days text-xs sm:text-sm"></i>
-                                                    </span>
-                                                    <div class="min-w-0 flex-1">
-                                                        <span
-                                                            class="block text-xs font-medium uppercase tracking-wide text-black sm:text-sm">
-                                                            Departure
-                                                        </span>
-                                                        <span
-                                                            class="block text-[13px] font-semibold leading-tight text-slate-800 sm:text-[14px] 2xl:text-[15px]">
-                                                            {{ \Carbon\Carbon::parse($departure->created_at)->format('M d, Y') }}
-                                                        </span>
-                                                    </div>
-                                                </div>
+                                @if($departure)
+                                    <article
+                                        class="departure-card group flex min-w-0 w-full flex-col overflow-hidden rounded-[12px] border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                                        data-id="{{ $loop->iteration }}"
+                                        data-name="{{ $departure->trip_title }}"
+                                        data-category="{{ $departure->trip_title }}"
+                                        data-region="{{ $departure->trip_title }}"
+                                        data-difficulty="{{ $departure->trip_title }}"
+                                        data-duration="{{ $departure->trip_title }}" 
+                                        data-price="{{ $departure->trip_title }}"
+                                        data-date="{{ $departure->trip_title }}"
+                                        data-seats="{{ $departure->trip_title }}">
+
+                                        <!-- IMAGE -->
+                                        <div class="departure-image relative h-[190px] w-full shrink-0 overflow-hidden sm:h-[215px]">
+                                            <img src="{{ $departure->thumbnail ? asset('uploads/thumbnails/' . $departure->thumbnail) : asset('theme-assets/thumbnail.jpg') }}" alt="{{ $departure->trip_title }}" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+
+                                            <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent">
                                             </div>
-                                            <!-- ALTITUDE | PRICE -->
-                                            <div class="departure-row flex min-w-0 items-start justify-between gap-2 sm:gap-3">
-                                                <!-- ALTITUDE -->
-                                                <div class="departure-info flex shrink-0 items-center gap-2 sm:gap-2.5">
-                                                    <span
-                                                        class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-[var(--teal-brand)] sm:h-8 sm:w-8">
-                                                        <i class="fa-solid fa-mountain text-xs sm:text-sm"></i>
-                                                    </span>
-                                                    <div class="min-w-0">
+                                            
+                                            @if($schedule->price > 0 && $schedule->discount_price > 0 && $schedule->discount_price < $schedule->price)
+                                                @php
+                                                    $discountPercent = round((($schedule->price - $schedule->discount_price) / $schedule->price) * 100);
+                                                @endphp
+                                                <span
+                                                    class="absolute left-3 top-3 rounded-full bg-[var(--primary-dark)] px-2 py-1 text-xs font-semibold uppercase tracking-wide text-white shadow-lg sm:left-4 sm:top-4 sm:px-2.5 sm:py-1.5 sm:text-sm"
+                                                    aria-label="{{ $discountPercent }}% off">
+                                                    {{ $discountPercent }}% Off
+                                                </span>
+                                            @endif
+
+                                            <span
+                                                class="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white px-2 py-1 text-xs font-semibold text-[var(--teal-brand)] shadow-lg sm:right-4 sm:top-4 sm:px-2.5 sm:py-1.5 sm:text-sm"
+                                                aria-label="Rated 4 out of 5">
+                                                <i class="fa-solid fa-star text-xs text-amber-500 sm:text-sm"></i>
+                                                4.0
+                                            </span>
+                                            <span
+                                                class="absolute bottom-3 left-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm sm:bottom-4 sm:left-4 sm:px-3 sm:text-sm">
+                                                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+                                                <span class="truncate">{{ $schedule->seats }} seats remaining</span>
+                                            </span>
+                                        </div>
+
+                                        <!-- CARD CONTENT -->
+                                        <div class="departure-content flex min-w-0 flex-1 flex-col p-4 sm:p-6">
+
+                                            <!-- CATEGORY + TITLE -->
+                                            <div class="mb-2 min-w-0 sm:mb-3">
+                                                <p
+                                                    class="mb-1 truncate text-xs font-bold uppercase tracking-[0.15em] text-black sm:text-sm">
+                                                    {{ $departure->activities->first()?->title }}
+                                                </p>
+                                                <h3
+                                                    class="break-words text-[18px] font-bold uppercase leading-tight text-[var(--teal-brand)] sm:text-[22px]">
+                                                    {{ $departure->trip_title }}
+                                                </h3>
+                                            </div>
+                                            <!-- STAR RATING BELOW TITLE -->
+                                            <div class="departure-rating mb-3 flex items-center gap-0.5 text-xs text-amber-500 sm:mb-4 sm:text-sm"
+                                                aria-label="Rated 5 out of 5">
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                            </div>
+                                            <!-- DETAILS -->
+                                            <div class="departure-details min-w-0 space-y-2.5 text-[13px] font-semibold text-slate-800 sm:space-y-3 sm:text-[15px]">
+                                                <!-- DURATION | DEPARTURE -->
+                                                <div
+                                                    class="departure-row grid min-w-0 grid-cols-2 gap-3 border-b border-slate-100 pb-2 sm:gap-2 sm:pb-3">
+                                                    <!-- DURATION -->
+                                                    <div class="departure-info flex min-w-0 items-center gap-2 sm:gap-2.5">
                                                         <span
-                                                            class="block text-xs font-medium uppercase tracking-wide text-black sm:text-sm">
-                                                            Altitude
+                                                            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-[var(--teal-brand)] sm:h-8 sm:w-8">
+                                                            <i class="fa-solid fa-stopwatch text-xs sm:text-sm"></i>
                                                         </span>
-                                                        <span class="block truncate">
-                                                            {{ $departure->duration }}
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                                <!-- PRICE -->
-                                                <div class="departure-price min-w-0 text-right">
-                                                    <span class="block text-xs font-medium uppercase tracking-wide text-black sm:text-sm">
-                                                        Price
-                                                    </span>
-                                                    @if($departure->price)
-                                                        <div
-                                                            class="flex items-center justify-end gap-1.5 whitespace-nowrap text-sm sm:text-base">
-                                                            <span class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ $departure->price }}</span>
-                                                            <span class="font-bold text-[var(--text-red)]">${{ $departure->price }}</span>
+                                                        <div class="min-w-0 flex-1">
+                                                            <span
+                                                                class="block text-xs font-medium uppercase tracking-wide text-black sm:text-sm">
+                                                                Duration
+                                                            </span>
+                                                            <span class="block truncate">
+                                                                {{ $schedule->end_date ? \Carbon\Carbon::parse($schedule->start_date)->diffInDays(\Carbon\Carbon::parse($schedule->end_date)) + 1 : 'N/A' }} {{ $schedule->end_date ? 'Days' : '' }}
+                                                            </span>
                                                         </div>
-                                                        <span class="block text-right text-xs font-medium text-black sm:text-sm">per
-                                                            person</span>
-                                                    @else
-                                                        <div
-                                                            class="flex items-center justify-end gap-1 whitespace-nowrap text-sm sm:text-base font-bold text-[var(--primary-dark)]">
-                                                            ${{ $departure->price }}
+                                                    </div>
+                                                    <!-- DEPARTURE -->
+                                                    <div class="departure-info flex min-w-0 items-center gap-2 sm:gap-2.5">
+                                                        <span
+                                                            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-[var(--teal-brand)] sm:h-8 sm:w-8">
+                                                            <i class="fa-solid fa-calendar-days text-xs sm:text-sm"></i>
+                                                        </span>
+                                                        <div class="min-w-0 flex-1">
+                                                            <span
+                                                                class="block text-xs font-medium uppercase tracking-wide text-black sm:text-sm">
+                                                                Departure
+                                                            </span>
+                                                            <span
+                                                                class="block text-[13px] font-semibold leading-tight text-slate-800 sm:text-[14px] 2xl:text-[15px]">
+                                                                {{ $schedule->start_date ? \Carbon\Carbon::parse($schedule->start_date)->format('M d, Y') : 'N/A' }}
+                                                            </span>
                                                         </div>
-                                                        <span class="block text-right text-xs font-medium text-black sm:text-sm">per
-                                                            person</span>
-                                                    @endif
+                                                    </div>
+                                                </div>
+                                                <!-- ALTITUDE | PRICE -->
+                                                <div class="departure-row flex min-w-0 items-start justify-between gap-2 sm:gap-3">
+
+                                                    <!-- ALTITUDE -->
+                                                    <div class="departure-info flex shrink-0 items-center gap-2 sm:gap-2.5">
+                                                        <span
+                                                            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-[var(--teal-brand)] sm:h-8 sm:w-8">
+                                                            <i class="fa-solid fa-mountain text-xs sm:text-sm"></i>
+                                                        </span>
+                                                        <div class="min-w-0">
+                                                            <span
+                                                                class="block text-xs font-medium uppercase tracking-wide text-black sm:text-sm">
+                                                                Altitude
+                                                            </span>
+                                                            <span class="block truncate">
+                                                                {{ $departure->max_altitude }}m
+                                                            </span>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- PRICE -->
+                                                    <div class="departure-price min-w-0 text-right">
+                                                        <span class="block text-xs font-medium uppercase tracking-wide text-black sm:text-sm">
+                                                            Price
+                                                        </span>
+                                                        @if($schedule->discount_price)
+                                                            <div
+                                                                class="flex items-center justify-end gap-1.5 whitespace-nowrap text-sm sm:text-base">
+                                                                <span class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ $schedule->price }}</span>
+                                                                <span class="font-bold text-[var(--text-red)]">{{ $schedule->discount_price }}</span>
+                                                            </div>
+                                                            <span class="block text-right text-xs font-medium text-black sm:text-sm">per
+                                                                person</span>
+                                                        @else
+                                                            <div
+                                                                class="flex items-center justify-end gap-1 whitespace-nowrap text-sm sm:text-base font-bold text-[var(--primary-dark)]">
+                                                                ${{ $departure->price }}
+                                                            </div>
+                                                            <span class="block text-right text-xs font-medium text-black sm:text-sm">per
+                                                                person</span>
+                                                        @endif
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <!-- ACTION BUTTONS -->
-                                        <div class="mt-auto pt-3 sm:pt-4">
-                                            <div
-                                                class="departure-actions flex min-w-0 items-stretch gap-2 border-t border-slate-100 pt-3 sm:pt-4">
-                                                <a href=""
-                                                    class="departure-button inline-flex h-10 min-w-0 flex-1 items-center justify-center rounded-lg border-2 border-[var(--teal-brand)] px-2 py-1 text-xs font-bold uppercase tracking-wide text-[var(--teal-brand)] transition-all duration-200 hover:bg-[var(--teal-brand)] hover:text-white sm:px-3 sm:text-sm">
-                                                    Details
-                                                </a>
-                                                <a href="{{route('page.book-now')}}"
-                                                    class="departure-button inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border-2 border-[var(--teal-brand)] bg-[var(--teal-brand)] px-2 py-1 text-xs font-bold uppercase tracking-wide text-white transition-all duration-200 hover:bg-[var(--primary-dark)] sm:gap-2 sm:px-3 sm:text-sm">
-                                                    Book Now
-                                                    <i class="fa-solid fa-arrow-right text-[10px] sm:text-sm"></i>
-                                                </a>
+
+                                            <!-- ACTION BUTTONS -->
+                                            <div class="mt-auto pt-3 sm:pt-4">
+                                                <div
+                                                    class="departure-actions flex min-w-0 items-stretch gap-2 border-t border-slate-100 pt-3 sm:pt-4">
+                                                    <a href="{{ route('trip.tripdetail',$departure->uri )}}"
+                                                        class="departure-button inline-flex h-10 min-w-0 flex-1 items-center justify-center rounded-lg border-2 border-[var(--teal-brand)] px-2 py-1 text-xs font-bold uppercase tracking-wide text-[var(--teal-brand)] transition-all duration-200 hover:bg-[var(--teal-brand)] hover:text-white sm:px-3 sm:text-sm">
+                                                        Details
+                                                    </a>
+                                                    <a href="{{ route('page.book-now', ['schedule' => $schedule->id]) }}"
+                                                        class="departure-button inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border-2 border-[var(--teal-brand)] bg-[var(--teal-brand)] px-2 py-1 text-xs font-bold uppercase tracking-wide text-white transition-all duration-200 hover:bg-[var(--primary-dark)] sm:gap-2 sm:px-3 sm:text-sm">
+                                                        Book Now
+                                                        <i class="fa-solid fa-arrow-right text-[10px] sm:text-sm"></i>
+                                                    </a>
+                                                </div>
                                             </div>
+
                                         </div>
-                                    </div>
-                                </article>
+
+                                    </article>
+                                @endif
                             @endforeach
+                        </div>
+                        <div class="mt-8">
+                            {{ $schedules->links('themes.default.common.pagination') }}
                         </div>
 
                         <!-- Empty State -->

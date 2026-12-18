@@ -522,7 +522,7 @@
                         </div>
                         <!-- Buttons -->
                         <div class="grid grid-cols-2 gap-2 px-0 pt-2 no-print">
-                            <a href="{{ route('page.book-now', $data->uri) }}"
+                            <a href="{{ route('page.book-now', ['trip_uri' => $data->uri]) }}"
                                 class="inline-flex h-11 items-center justify-center rounded-[6px] bg-[#06243a] text-sm font-medium uppercase text-white transition-colors duration-300 hover:bg-[var(--figma-blue)] sm:text-base">
                                 BOOK NOW
                             </a>
@@ -888,7 +888,7 @@
                                             </div>
                                             <!-- ACTIONS -->
                                             <div class="flex flex-wrap gap-2 no-print">
-                                                <a href="{{ route('page.book-now', $data->uri) }}"
+                                                <a href="{{ route('page.book-now', ['trip_uri' => $data->uri, 'booking_type' => 'full_board']) }}"
                                                     class="inline-flex h-9 items-center justify-center rounded-lg bg-[var(--text-primary)] px-4 text-lg font-medium capitalize tracking-wide text-white transition hover:bg-[var(--figma-blue)] sm:text-[19px]">
                                                     Book Full Board
                                                 </a>
@@ -1007,7 +1007,7 @@
 
                                             <!-- ACTIONS -->
                                             <div class="flex flex-wrap gap-2 no-print">
-                                                <a href="{{ route('page.book-now', $data->uri) }}"
+                                                <a href="{{ route('page.book-now', ['trip_uri' => $data->uri, 'booking_type' => 'base_camp']) }}"
                                                     class="inline-flex h-9 items-center justify-center rounded-lg bg-[var(--text-primary)] px-4 text-lg font-medium tracking-wide text-white transition hover:bg-[var(--figma-blue)] sm:text-[19px]">
                                                     Book Base Camp
                                                 </a>
@@ -1141,15 +1141,20 @@
                                     <span class="mb-1 flex h-5 w-5 items-center justify-center text-[#17354a]">
                                         <i class="fa-solid fa-square-check text-base"></i>
                                     </span>
+                                    @php
+                                        $duration = $schedules->count() > 0 && $schedules[0]->end_date
+                                            ? \Carbon\Carbon::parse($schedules[0]->start_date)->diffInDays(\Carbon\Carbon::parse($schedules[0]->end_date)) + 1
+                                            : $data->duration;
+                                    @endphp
                                     <span class="text-sm font-bold uppercase leading-none text-[#111] sm:text-base">
-                                        {{ $data->duration }} DAYS
+                                        {{ $duration ? $duration . ' DAYS' : 'N/A' }}
                                     </span>
                                 </div>
                             </div>
                         </div>
                         <!-- Buttons -->
                         <div class="grid grid-cols-2 gap-2 px-0 pt-2 no-print">
-                            <a href="{{ route('page.book-now', $data->uri) }}"
+                            <a href="{{ $schedules->count() > 0 ? route('page.book-now', ['schedule' => $schedules[0]->id]) : route('page.book-now', ['trip_uri' => $data->uri]) }}"
                                 class="inline-flex h-11 items-center justify-center rounded-[6px] bg-[#06243a] text-sm font-medium uppercase text-white transition-colors duration-300 hover:bg-[var(--figma-blue)] sm:text-base">
                                 BOOK NOW
                             </a>
@@ -1499,7 +1504,7 @@
                                     </div>
                                     <!-- BOOK NOW -->
                                     <div class="flex min-w-0 justify-end pt-1 xl:justify-start xl:pt-0 no-print">
-                                        <a href="{{ route('page.book-now', $data->uri) }}"
+                                        <a href="{{ route('page.book-now', ['schedule' => $schedule->id]) }}"
                                             class="inline-flex h-8 w-fit max-w-full shrink-0 items-center gap-2 bg-[#0785B5] px-4 text-sm font-medium uppercase text-white transition duration-300 hover:bg-[#066f96] sm:h-9 sm:px-3">
                                             <span
                                                 class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[#0785B5]">
