@@ -52,7 +52,7 @@
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    {{ $row->type }}
+                                                    {{ $row->type === 'full_board' ? 'Full Board' : ($row->type === 'base_camp' ? 'Base Camp' : 'N/A') }}
                                                 </td>
                                                 <td class="text-center">
                                                     <a href="{{ route('view-trip-booking', $row->id) }}">

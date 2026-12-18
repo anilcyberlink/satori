@@ -52,7 +52,7 @@ Route::get('page/{parentUri}/{uri}', 'FrontendControllers\FrontpageController@pa
 Route::get('customize-trip', 'FrontendControllers\FrontpageController@customize_trip')->name('customize-trip');
 Route::post('customize-trip', 'FrontendControllers\FrontpageController@customize_trip')->name('customize-trip.submit');
 Route::get('join-group', 'FrontendControllers\FrontpageController@join_group')->name('page.join-group');
-Route::get('book-trip/{uri?}', 'FrontendControllers\FrontpageController@book_trip')->name('page.book-now');
+Route::get('book-trip', 'FrontendControllers\FrontpageController@book_trip')->name('page.book-now');
 Route::post('book-trip-success', 'FrontendControllers\FrontpageController@post_tripbooking')->name('book-trip-success');
 Route::post('subscribe-now', 'FrontendControllers\FrontpageController@subscribe')->name('subscribe-newsletter');
 Route::post('contact-us', 'FrontendControllers\FrontpageController@contact_us')->name('post.contact');
