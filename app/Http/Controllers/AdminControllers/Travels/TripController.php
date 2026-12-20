@@ -26,6 +26,7 @@ use App\Models\Faqs\FaqModel;
 use App\Models\Travels\PackageService;
 use App\Models\Travels\PackageDetail;
 use App\Services\SeoService;
+use App\Models\Models\Travels\TripFactModel;
 
 
 class TripController extends Controller
@@ -49,7 +50,7 @@ class TripController extends Controller
         // })->sortByDesc('ordering')->values();
 
         $data = TripModel::orderBy('ordering', 'desc')->get();
-        
+
         // dd($data);
         return view('admin.trips.index', compact('data'));
     }
@@ -76,14 +77,14 @@ class TripController extends Controller
         $ordering += 1;
         $all_trips = TripModel::get();
         $grades = TripGradeModel::all();
-        $trip_type = TripTypeModel::where('status','1')->get();
+        $trip_type = TripTypeModel::where('status', '1')->get();
         $trek = TripGradeModel::get();
         $trekking = ActivityModel::where('activity_parent', 'trekking')->get();
         $expeditions = ActivityModel::where('activity_parent', 'expedition')->get();
         $activity = ActivityModel::where('activity_parent', 'activity')->get();
         $packages = ActivityModel::where('activity_parent', 'package')->get();
+        $tripFacts = TripFactModel::where('status', 1)->orderBy('id', 'asc')->get();
 
-        // dd($expeditions);
         return view('admin.trips.create', compact(
             'trek',
             'all_trips',
@@ -98,7 +99,8 @@ class TripController extends Controller
             'trekking',
             'availability',
             'activity',
-            'packages'
+            'packages',
+            'tripFacts'
         ));
     }
 
@@ -168,7 +170,9 @@ class TripController extends Controller
             }
             // dd($request->all());
 
-            $data = $request->all();
+            // $data = $request->all();
+
+            $data = $request->except('trip_facts');
 
             /*************Banner Upload************/
             $file = $request->file('banner');
@@ -244,7 +248,7 @@ class TripController extends Controller
             $result = TripModel::create($data);
 
             // SEO
-            $this->seoService->save($result,$request);
+            $this->seoService->save($result, $request);
 
 
             $last_id = $result->id;
@@ -513,6 +517,25 @@ class TripController extends Controller
                     }
                 }
             }
+            // Insert Trip Facts Details
+            $activeFactIds = TripFactModel::where('status', 1)->pluck('id')->toArray();
+            $factValues = [];
+
+            foreach ($request->input('trip_facts', []) as $factId => $value) {
+                if (in_array($factId, $activeFactIds)) {
+                    $factValues[] = [
+                        'trip_id' => $last_id,
+                        'trip_fact_id' => $factId,
+                        'value' => $value,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ];
+                }
+            }
+
+            if (!empty($factValues)) {
+                DB::table('trip_fact_values')->insert($factValues);
+            }
 
             /************Attach******************/
             $_data = TripModel::find($last_id);
@@ -586,7 +609,7 @@ class TripController extends Controller
         $costexcludes = $data->costexcludes()->orderBy('ordering', 'asc')->get();
         $all_trips = TripModel::get();
         $grades = TripGradeModel::all();
-        $trip_type = TripTypeModel::where('status','1')->get();
+        $trip_type = TripTypeModel::where('status', '1')->get();
         $trek = TripGradeModel::get();
         $trekking = ActivityModel::where('activity_parent', 'trekking')->get();
         $expeditions = ActivityModel::where('activity_parent', 'expedition')->get();
@@ -654,6 +677,12 @@ class TripController extends Controller
             $trip_type = TripTypeModel::where('trip_type', 'Package')->get();
             return view('admin.training-package.edit', compact('trek', 'all_trips', 'data', 'trip_type', 'destinations', 'regions', 'activities', 'trip_groups', 'checked_destinations', 'checked_regions', 'checked_activities', 'checked_tripgroups', 'schedules', 'itineraries', 'gears', 'costincludes', 'costexcludes', 'grades', 'banner', 'expeditions', 'trekking', 'availability', 'faqs', 'activity', 'packages', 'multi_itineraries'));
         }
+        $tripFacts = TripFactModel::where('status', 1)->orderBy('id', 'asc')->get();
+
+        $tripFactValues = DB::table('trip_fact_values')
+            ->where('trip_id', $id)
+            ->pluck('value', 'trip_fact_id');
+
         return view('admin.trips.edit', compact(
             'trek',
             'all_trips',
@@ -680,7 +709,9 @@ class TripController extends Controller
             'faqs',
             'activity',
             'packages',
-            'multi_itineraries'
+            'multi_itineraries',
+            'tripFacts',
+            'tripFactValues'
         ));
     }
 
@@ -704,6 +735,8 @@ class TripController extends Controller
                     'destination_id' => 'required|exists:cl_trip_destinations,id',
                     'dest_cat_id' => 'nullable|exists:cl_trip_destination_categories,id',
                     'activity' => 'required|array|min:1',
+                    'trip_facts' => 'nullable|array',
+                    'trip_facts.*' => 'nullable|string|max:1000',
 
                     // Thumbnail
                     'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:max_width=1500,max_height=1500',
@@ -742,6 +775,8 @@ class TripController extends Controller
                     'gear_thumbnail.*.max' => 'Each Photos must be less than 2MB.',
 
                 ]
+
+
             );
 
             if ($validator->fails()) {
@@ -897,6 +932,25 @@ class TripController extends Controller
             $_data->tripgroups()->attach($request->tripgroup);
             $_data->relatedtrips()->detach();
             $_data->relatedtrips()->attach($request->related_trips);
+
+            // Update Trip Facts
+            $activeFactIds = TripFactModel::where('status', 1)->pluck('id')->toArray();
+
+            foreach ($request->input('trip_facts', []) as $factId => $value) {
+                if (in_array($factId, $activeFactIds)) {
+                    DB::table('trip_fact_values')->updateOrInsert(
+                        [
+                            'trip_id' => $data->id,
+                            'trip_fact_id' => $factId,
+                        ],
+                        [
+                            'value' => $value !== '' ? $value : null,
+                            'updated_at' => now(),
+                            'created_at' => now(),
+                        ]
+                    );
+                }
+            }
 
             // Update Schedule
             if (isset($request->schedule_ordering)) {
@@ -1073,7 +1127,6 @@ class TripController extends Controller
                         $bannerData->ordering = $request->banner_ordering[$key];
                         $bannerData->title = $request->banner_title[$key];
                         $bannerData->save();
-
                     } elseif ($request->banner_id[$value] !== null && $request->banner_id[$value] !== "") {
                         $banner_id = $request->banner_id[$value];
                         $bannerData = TripBanner::find($banner_id);
@@ -1354,7 +1407,7 @@ class TripController extends Controller
 
 
             $data->save();
-            $this->seoService->save($data,$request);
+            $this->seoService->save($data, $request);
 
             return response()->json(['status' => 'success', 'message' => 'Trip Update Successful!']);
         }

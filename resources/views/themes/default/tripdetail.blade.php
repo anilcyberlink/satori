@@ -6,12 +6,9 @@
 @section('content')
 
     @php
-        $activeSeason = collect($multi_itinerary)
-            ->filter(fn($items) => count($items) > 0)
-            ->keys()
-            ->first();
+        $activeSeason = collect($multi_itinerary)->filter(fn($items) => count($items) > 0)->keys()->first();
 
-        $chartItinerary = $activeSeason ? ($multi_itinerary[$activeSeason][0] ?? null) : null;
+        $chartItinerary = $activeSeason ? $multi_itinerary[$activeSeason][0] ?? null : null;
 
         $altitudeChartData = collect($chartItinerary['days'] ?? [])
             ->map(function ($day, $index) {
@@ -84,14 +81,14 @@
                         </div>
                     @empty
                         <div class="swiper-slide !h-full !w-full">
-                            <img src="{{$data->banner ? asset('uploads/banners/' . $data->banner) : asset('theme-assets/about-banner.jpg') }}" alt="{{ $data->banner_alt }}"
-                                width="1920" height="700" fetchpriority="high" decoding="async"
-                                class="h-full w-full object-cover object-center">
+                            <img src="{{ $data->banner ? asset('uploads/banners/' . $data->banner) : asset('theme-assets/about-banner.jpg') }}"
+                                alt="{{ $data->banner_alt }}" width="1920" height="700" fetchpriority="high"
+                                decoding="async" class="h-full w-full object-cover object-center">
                         </div>
                     @endforelse
                 </div>
             </div>
-            @if($banners->count() > 0)
+            @if ($banners->count() > 0)
                 <button type="button"
                     class="hero-swiper-prev pointer-events-auto absolute left-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:left-5 sm:opacity-0 sm:group-hover:opacity-100 md:left-8 lg:left-16"
                     aria-label="Previous image">
@@ -115,13 +112,14 @@
                                         Home
                                     </a>
                                 </li>
-                                @if($destination)
+                                @if ($destination)
                                     <li aria-hidden="true" class="shrink-0 text-white/50">
                                         /
                                     </li>
                                     <li class="min-w-0 truncate">
-                                        <a href="{{ route('destination-list',$destination->uri) }}" class="transition-colors hover:text-[#39b8e8]">
-                                            {{$destination->title}}
+                                        <a href="{{ route('destination-list', $destination->uri) }}"
+                                            class="transition-colors hover:text-[#39b8e8]">
+                                            {{ $destination->title }}
                                         </a>
                                     </li>
                                 @endif
@@ -231,7 +229,7 @@
                             COSTS
                         </a>
                     @endif
-                    @if($photo_videos->count() > 0)
+                    @if ($photo_videos->count() > 0)
                         <a href="#gallery"
                             class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-regular uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
                             <i class="fa-solid fa-image">
@@ -239,8 +237,8 @@
                             GALLERY
                         </a>
                     @endif
-                    
-                    @if ($schedules->count() > 0)    
+
+                    @if ($schedules->count() > 0)
                         <a href="#departure"
                             class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-regular uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
                             <i class="fa-solid fa-plane-departure"></i>
@@ -266,12 +264,13 @@
 
         <!-- MAIN CONTENT -->
         <div class="package-print-content mx-auto max-w-8xl px-5 py-8 sm:px-8 sm:py-10 lg:px-12 xl:px-16">
-            <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_381px] xl:grid-cols-[minmax(0,1fr)_400px]">
+            <div
+                class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_381px] xl:grid-cols-[minmax(0,1fr)_400px]">
                 <!-- LEFT CONTENT -->
                 <div class="min-w-0">
 
                     <!-- INTRODUCTION QUOTE -->
-                    @if($data->sub_title)
+                    @if ($data->sub_title)
                         <div
                             class="relative min-h-[174px] overflow-hidden rounded-lg bg-[var(--text-primary)] px-6 py-5 shadow-[0_12px_6px_-3px_rgba(0,111,162,0.35)] sm:px-8 sm:py-6">
                             <!-- Left image -->
@@ -279,8 +278,9 @@
                                 aria-hidden="true"
                                 class="absolute left-0 top-1/2 -translate-y-1/2 -scale-x-100 -scale-y-100 object-cover">
                             <!-- Right image -->
-                            <img src="{{ asset('theme-assets/img/background/package-details-quote.webp') }}" alt=""
-                                aria-hidden="true" class="absolute right-1 top-1/2 -translate-y-1/2 object-cover sm:right-1">
+                            <img src="{{ asset('theme-assets/img/background/package-details-quote.webp') }}"
+                                alt="" aria-hidden="true"
+                                class="absolute right-1 top-1/2 -translate-y-1/2 object-cover sm:right-1">
                             <!-- Quote icon -->
                             <div class="absolute right-3 top-3 text-white sm:right-5 sm:top-4" aria-hidden="true">
                                 <i class="fa-solid fa-quote-right text-3xl sm:text-4xl"></i>
@@ -319,7 +319,30 @@
 
                             <!-- Trip Facts -->
                             <div class="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-3">
-                                <div class="flex items-center gap-3">
+
+                                @if (isset($tripFacts) && $tripFacts->isNotEmpty())
+                                    @foreach ($tripFacts as $fact)
+                                        @if ($fact->value)
+                                            <div class="flex items-center gap-3">
+                                                <span
+                                                    class="flex shrink-0 items-center justify-center text-[var(--teal-brand)]">
+                                                    <i class="{{ $fact->class }} text-3xl sm:text-4xl"></i>
+                                                </span>
+                                                <div class="min-w-0">
+                                                    <h3
+                                                        class="text-base font-bold capitalize tracking-wide text-[var(--teal-brand)] sm:text-[17px]">
+                                                        {{ $fact->title }}
+                                                    </h3>
+                                                    <p
+                                                        class="mt-0.5 text-base font-semibold capitalize text-[#535353] sm:text-[17px]">
+                                                        {{ $fact->value }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                @endif
+                                {{-- <div class="flex items-center gap-3">
                                     <span class="flex shrink-0 items-center justify-center text-[var(--teal-brand)]">
                                         <i class="fa-solid fa-location-dot text-3xl sm:text-4xl"></i>
                                     </span>
@@ -330,9 +353,9 @@
                                         <p class="mt-0.5 text-base font-semibold capitalize text-[#535353] sm:text-[17px]">
                                             {{ $data->location }}</p>
                                     </div>
-                                </div>
+                                </div> --}}
 
-                                <div class="flex items-center gap-3">
+                                {{-- <div class="flex items-center gap-3">
                                     <span class="flex shrink-0 items-center justify-center text-[var(--teal-brand)]">
                                         <i class="fa-solid fa-gauge-simple-high text-3xl sm:text-4xl"></i>
                                     </span>
@@ -473,7 +496,7 @@
                                         <p class="mt-0.5 text-base font-semibold capitalize text-[#535353] sm:text-[17px]">
                                             {{ $data->peak_name }}</p>
                                     </div>
-                                </div>
+                                </div> --}}
                             </div>
                         </div>
                     </section>
@@ -541,57 +564,43 @@
                             <div class="mb-4 flex items-center gap-3">
                                 <span class="h-8 w-2 shrink-0 bg-[var(--text-primary)]" aria-hidden="true">
                                 </span>
-                                <h2
-                                id="overview-title"
-                                class="shrink-0 text-3xl font-bold uppercase leading-none tracking-tight text-[var(--text-primary)] sm:text-[33px]"
-                                >
-                                OVERVIEW
+                                <h2 id="overview-title"
+                                    class="shrink-0 text-3xl font-bold uppercase leading-none tracking-tight text-[var(--text-primary)] sm:text-[33px]">
+                                    OVERVIEW
                                 </h2>
                                 <span class="h-px flex-1 bg-slate-300" aria-hidden="true"></span>
-                                <span
-                                class="flex h-7 w-7 shrink-0 items-center justify-center text-[var(--text-primary)]"
-                                aria-hidden="true"
-                                >
-                                <i class="fa-solid fa-mountain text-[22px]"></i>
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center text-[var(--text-primary)]"
+                                    aria-hidden="true">
+                                    <i class="fa-solid fa-mountain text-[22px]"></i>
                                 </span>
                             </div>
                             <article class="rounded-[5px] bg-[#F2F8FA] p-5 sm:p-6">
                                 <!-- Visible content -->
                                 <div class="space-y-4">
-                                <p class="text-base font-regular text-justify text-black sm:text-[17px]">
-                                    {!! $data->trip_content !!}
-                                </p>
+                                    <p class="text-base font-regular text-justify text-black sm:text-[17px]">
+                                        {!! $data->trip_content !!}
+                                    </p>
                                 </div>
                                 @if (!empty(strip_tags($data->trip_excerpt ?? '')))
-                                <!-- Hidden content -->
-                                    <div
-                                    id="overview-more-content"
-                                    class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out"
-                                    >
+                                    <!-- Hidden content -->
+                                    <div id="overview-more-content"
+                                        class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out">
                                         <div class="min-h-0 overflow-hidden">
                                             <div class="space-y-4 pt-4">
-                                                <p
-                                                    class="text-base font-regular text-justify text-black sm:text-[17px]"
-                                                >
+                                                <p class="text-base font-regular text-justify text-black sm:text-[17px]">
                                                     {!! $data->trip_excerpt !!}
                                                 </p>
                                             </div>
                                         </div>
                                     </div>
                                     <!-- Read More Button -->
-                                    <button
-                                    type="button"
-                                    id="overview-read-more"
-                                    class="mt-5 flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-[var(--teal-brand)] bg-[#d7ebf3] text-lg font-normal uppercase tracking-wide text-[var(--text-primary)] transition hover:bg-[#c4e3ed] focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30 sm:text-xl"
-                                    aria-expanded="false"
-                                    aria-controls="overview-more-content"
-                                    >
+                                    <button type="button" id="overview-read-more"
+                                        class="mt-5 flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-[var(--teal-brand)] bg-[#d7ebf3] text-lg font-normal uppercase tracking-wide text-[var(--text-primary)] transition hover:bg-[#c4e3ed] focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30 sm:text-xl"
+                                        aria-expanded="false" aria-controls="overview-more-content">
                                         <span id="overview-read-more-text"> READ MORE </span>
-                                        <i
-                                            id="overview-read-more-icon"
+                                        <i id="overview-read-more-icon"
                                             class="fa-solid fa-chevron-down text-xl transition-transform duration-300"
-                                            aria-hidden="true"
-                                        >
+                                            aria-hidden="true">
                                         </i>
                                     </button>
                                 @endif
@@ -623,12 +632,14 @@
                                         <div class="overflow-hidden rounded-[4px] border border-slate-200 bg-white">
                                             <a href="{{ $data->trip_map ? asset('uploads/original/' . $data->trip_map) : asset('theme-assets/img/packages/everest-route-map.webp') }}"
                                                 target="_blank">
-                                                <img src="{{$data->trip_map ? asset('uploads/original/' . $data->trip_map) : asset('theme-assets/img/packages/everest-route-map.webp') }}"
-                                                    alt="{{ $data->tripmap_alt }}" width="1000" height="600" loading="lazy"
-                                                    decoding="async" class="h-[220px] w-full object-cover sm:h-[242px]">
+                                                <img src="{{ $data->trip_map ? asset('uploads/original/' . $data->trip_map) : asset('theme-assets/img/packages/everest-route-map.webp') }}"
+                                                    alt="{{ $data->tripmap_alt }}" width="1000" height="600"
+                                                    loading="lazy" decoding="async"
+                                                    class="h-[220px] w-full object-cover sm:h-[242px]">
                                             </a>
                                         </div>
-                                        <figcaption class="mt-2 text-center text-3xl font-bold uppercase text-[var(--teal-brand)]">
+                                        <figcaption
+                                            class="mt-2 text-center text-3xl font-bold uppercase text-[var(--teal-brand)]">
                                             ROUTE MAP
                                         </figcaption>
                                     </figure>
@@ -637,17 +648,21 @@
                                     <figure>
                                         <div class="overflow-hidden rounded-[4px] border border-slate-200 bg-white">
                                             @if ($hasDynamicAltitude)
-                                                <div id="altitude-chart-container" class="relative h-[220px] w-full sm:h-[242px]">
+                                                <div id="altitude-chart-container"
+                                                    class="relative h-[220px] w-full sm:h-[242px]">
                                                     <canvas id="trip-altitude-chart"></canvas>
                                                 </div>
                                             @endif
-                                            <a href="{{ $altitudeImage }}" target="_blank" id="altitude-fallback-image" class="{{ $hasDynamicAltitude ? 'hidden' : 'block' }}">
-                                                <img src="{{$data->trip_chart ? asset('uploads/original/' . $data->trip_chart) : asset('theme-assets/img/packages/everest-altitude-map.webp') }}"
-                                                    alt="{{ $data->trip_title }}" width="1000" height="600" loading="lazy"
-                                                    decoding="async" class="h-[220px] w-full object-contain sm:h-[242px]">
+                                            <a href="{{ $altitudeImage }}" target="_blank" id="altitude-fallback-image"
+                                                class="{{ $hasDynamicAltitude ? 'hidden' : 'block' }}">
+                                                <img src="{{ $data->trip_chart ? asset('uploads/original/' . $data->trip_chart) : asset('theme-assets/img/packages/everest-altitude-map.webp') }}"
+                                                    alt="{{ $data->trip_title }}" width="1000" height="600"
+                                                    loading="lazy" decoding="async"
+                                                    class="h-[220px] w-full object-contain sm:h-[242px]">
                                             </a>
                                         </div>
-                                        <figcaption class="mt-2 text-center text-3xl font-bold uppercase text-[var(--teal-brand)]">
+                                        <figcaption
+                                            class="mt-2 text-center text-3xl font-bold uppercase text-[var(--teal-brand)]">
                                             ALTITUDE MAP
                                         </figcaption>
                                     </figure>
@@ -691,10 +706,10 @@
                                 <div class="flex w-full shrink-0 items-center justify-center gap-2 sm:justify-start sm:gap-3 lg:w-fit"
                                     role="tablist" aria-label="Season selection">
                                     @foreach ([
-                                        'summer' => ['label' => 'Summer', 'icon' => 'fa-sun'],
-                                        'winter' => ['label' => 'Winter', 'icon' => 'fa-snowflake'],
-                                        'autumn' => ['label' => 'Autumn', 'icon' => 'fa-leaf'],
-                                    ] as $season => $seasonData)
+            'summer' => ['label' => 'Summer', 'icon' => 'fa-sun'],
+            'winter' => ['label' => 'Winter', 'icon' => 'fa-snowflake'],
+            'autumn' => ['label' => 'Autumn', 'icon' => 'fa-leaf'],
+        ] as $season => $seasonData)
                                         @if (!empty($multi_itinerary[$season]))
                                             <button type="button" id="season-tab-{{ $season }}"
                                                 class="season-tab flex h-[62px] w-[77px] shrink-0 flex-col items-center justify-center rounded-[9px] transition-all duration-200 {{ $activeSeason === $season ? 'bg-[#2D628F] text-white' : 'bg-[#F1F7FA] text-[var(--figma-blue)]' }}"
@@ -712,15 +727,18 @@
 
                             @foreach ($multi_itinerary as $season => $seasonItineraries)
                                 @if (count($seasonItineraries))
-                                    <div class="season-panel {{ $season !== $activeSeason ? 'hidden' : '' }}" data-season-panel="{{ $season }}">
+                                    <div class="season-panel {{ $season !== $activeSeason ? 'hidden' : '' }}"
+                                        data-season-panel="{{ $season }}">
                                         @foreach ($seasonItineraries as $itineraryNumber => $itinerary)
                                             <div id="{{ $season }}-itinerary-panel-{{ $itineraryNumber + 1 }}"
                                                 class="itinerary-panel {{ $itineraryNumber !== 0 ? 'hidden' : '' }}"
                                                 data-itinerary-panel="{{ $itineraryNumber + 1 }}" role="tabpanel">
 
-                                                <div class="overflow-hidden rounded-[5px] border border-slate-200 bg-white shadow-sm">
+                                                <div
+                                                    class="overflow-hidden rounded-[5px] border border-slate-200 bg-white shadow-sm">
                                                     <!-- TABLE HEADER -->
-                                                    <div class="relative grid grid-cols-[55px_95px_minmax(0,1fr)] gap-4 bg-[var(--header)] px-3 py-3 text-lg font-medium uppercase tracking-wide text-white sm:grid-cols-[65px_105px_minmax(0,1fr)] sm:px-4 sm:text-xl">
+                                                    <div
+                                                        class="relative grid grid-cols-[55px_95px_minmax(0,1fr)] gap-4 bg-[var(--header)] px-3 py-3 text-lg font-medium uppercase tracking-wide text-white sm:grid-cols-[65px_105px_minmax(0,1fr)] sm:px-4 sm:text-xl">
                                                         <span>DAY</span>
                                                         <span>DATE</span>
                                                         <span class="text-center">Description</span>
@@ -736,7 +754,8 @@
 
                                                         <div class="itinerary-item border-t border-[#d6e8ee] bg-white">
                                                             <!-- MAIN ROW -->
-                                                            <div class="grid grid-cols-[105px_minmax(0,1fr)] items-center gap-4 bg-[#f8fbfc] px-4 py-3.5 text-[var(--text-primary)] sm:grid-cols-[100px_140px_minmax(0,1fr)] sm:px-5 sm:py-4">
+                                                            <div
+                                                                class="grid grid-cols-[105px_minmax(0,1fr)] items-center gap-4 bg-[#f8fbfc] px-4 py-3.5 text-[var(--text-primary)] sm:grid-cols-[100px_140px_minmax(0,1fr)] sm:px-5 sm:py-4">
                                                                 <!-- DAY + DATE -->
                                                                 <div class="flex min-w-0 flex-col gap-1 sm:contents">
                                                                     <div class="text-[15px] font-semibold sm:text-[17px]">
@@ -748,47 +767,60 @@
                                                                     </div>
                                                                 </div>
                                                                 <!-- TITLE + ARROW -->
-                                                                <button type="button" class="itinerary-toggle flex min-w-0 w-full items-center justify-between gap-3 text-left sm:gap-4"
+                                                                <button type="button"
+                                                                    class="itinerary-toggle flex min-w-0 w-full items-center justify-between gap-3 text-left sm:gap-4"
                                                                     aria-expanded="{{ $isOpen ? 'true' : 'false' }}">
                                                                     <span
                                                                         class="min-w-0 text-[15px] font-medium leading-snug text-[var(--text-primary)] sm:text-[17px]">
                                                                         {{ $item['title'] }}
                                                                     </span>
-                                                                    <i class="itinerary-arrow fa-solid fa-chevron-down shrink-0 text-sm text-[var(--teal-brand)] transition-transform duration-500 ease-in-out {{ $isOpen ? 'rotate-180' : '' }}" aria-hidden="true"></i>
+                                                                    <i class="itinerary-arrow fa-solid fa-chevron-down shrink-0 text-sm text-[var(--teal-brand)] transition-transform duration-500 ease-in-out {{ $isOpen ? 'rotate-180' : '' }}"
+                                                                        aria-hidden="true"></i>
                                                                 </button>
                                                             </div>
 
                                                             <!-- EXPANDED DETAILS -->
 
-                                                            <div class="itinerary-details overflow-hidden opacity-0 transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]" style="{{ $isOpen ? 'max-height:1000px;opacity:1;' : 'max-height:0;opacity:0;' }}">
-                                                                <div class="mx-4 mb-4 overflow-hidden border border-[#c7dfe8] bg-[#f4f9fb] sm:mx-5">
+                                                            <div class="itinerary-details overflow-hidden opacity-0 transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
+                                                                style="{{ $isOpen ? 'max-height:1000px;opacity:1;' : 'max-height:0;opacity:0;' }}">
+                                                                <div
+                                                                    class="mx-4 mb-4 overflow-hidden border border-[#c7dfe8] bg-[#f4f9fb] sm:mx-5">
                                                                     <!-- META INFORMATION -->
-                                                                    <div class="grid grid-cols-[1.4fr_1fr] border-b border-[#c7dfe8] bg-[#e5f2f7] sm:grid-cols-[1.35fr_0.9fr_0.9fr_0.85fr]">
+                                                                    <div
+                                                                        class="grid grid-cols-[1.4fr_1fr] border-b border-[#c7dfe8] bg-[#e5f2f7] sm:grid-cols-[1.35fr_0.9fr_0.9fr_0.85fr]">
 
                                                                         @if (!empty($item['meals']))
-                                                                            <div class="flex items-center justify-center gap-2 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base">
-                                                                                <i class="fa-solid fa-utensils text-[var(--teal-brand)]"></i>
+                                                                            <div
+                                                                                class="flex items-center justify-center gap-2 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base">
+                                                                                <i
+                                                                                    class="fa-solid fa-utensils text-[var(--teal-brand)]"></i>
                                                                                 {{ $item['meals'] }}
                                                                             </div>
                                                                         @endif
 
                                                                         @if (!empty($item['accommodation']))
-                                                                            <div class="flex items-center justify-center gap-2 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base">
-                                                                                <i class="fa-solid fa-hotel text-[var(--teal-brand)]"></i>
+                                                                            <div
+                                                                                class="flex items-center justify-center gap-2 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base">
+                                                                                <i
+                                                                                    class="fa-solid fa-hotel text-[var(--teal-brand)]"></i>
                                                                                 {{ $item['accommodation'] }}
                                                                             </div>
                                                                         @endif
 
                                                                         @if (!empty($item['max_altitude']))
-                                                                            <div class="flex items-center justify-center gap-2 border-r border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base">
-                                                                                <i class="fa-solid fa-mountain text-[var(--teal-brand)]"></i>
+                                                                            <div
+                                                                                class="flex items-center justify-center gap-2 border-r border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base">
+                                                                                <i
+                                                                                    class="fa-solid fa-mountain text-[var(--teal-brand)]"></i>
                                                                                 {{ $item['max_altitude'] }}
                                                                             </div>
                                                                         @endif
 
                                                                         @if (!empty($item['activities']))
-                                                                            <div class="flex items-center justify-center gap-2 px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base">
-                                                                                <i class="fa-solid fa-person-walking text-[var(--teal-brand)]"></i>
+                                                                            <div
+                                                                                class="flex items-center justify-center gap-2 px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base">
+                                                                                <i
+                                                                                    class="fa-solid fa-person-walking text-[var(--teal-brand)]"></i>
                                                                                 {{ $item['activities'] }}
                                                                             </div>
                                                                         @endif
@@ -797,7 +829,8 @@
                                                                     <!-- DESCRIPTION -->
                                                                     @if (!empty($item['description']))
                                                                         <div class="px-4 py-4 sm:px-5 sm:py-4">
-                                                                            <p class="text-[15px] font-normal leading-7 text-slate-700 sm:text-[16px]">
+                                                                            <p
+                                                                                class="text-[15px] font-normal leading-7 text-slate-700 sm:text-[16px]">
                                                                                 {{ $item['description'] }}
                                                                             </p>
                                                                         </div>
@@ -862,8 +895,9 @@
 
                             <!-- FULL BOARD SERVICE -->
                             @if ($hasFullBoardData)
-                                <div id="package-panel-full-board" class="package-service-panel" data-package-panel="full-board"
-                                    role="tabpanel" aria-labelledby="package-tab-full-board">
+                                <div id="package-panel-full-board" class="package-service-panel"
+                                    data-package-panel="full-board" role="tabpanel"
+                                    aria-labelledby="package-tab-full-board">
                                     <div class="rounded-[5px] bg-[#edf5f8] p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
                                         <!-- PRICE HEADER -->
                                         <div id="costs"
@@ -877,7 +911,8 @@
                                                     <span class="text-2xl text-black font-medium line-through sm:text-3xl">
                                                         ${{ $full_board_services?->price_1 }}
                                                     </span>
-                                                    <strong class="text-2xl font-medium text-[var(--teal-brand)] sm:text-3xl">
+                                                    <strong
+                                                        class="text-2xl font-medium text-[var(--teal-brand)] sm:text-3xl">
                                                         ${{ $full_board_services?->price_2 }}
                                                     </strong>
                                                     <span
@@ -906,9 +941,12 @@
                                             </p>
                                         </div>
                                         <!-- PACKAGE DETAILS -->
-                                        @if ($fullBoardIncludes->contains(fn($item) => !empty(trim($item->title ?? ''))) || $fullBoardExcludes->contains(fn($item) => !empty(trim($item->title ?? ''))))
+                                        @if (
+                                            $fullBoardIncludes->contains(fn($item) => !empty(trim($item->title ?? ''))) ||
+                                                $fullBoardExcludes->contains(fn($item) => !empty(trim($item->title ?? ''))))
                                             <div class="mt-5 border-t border-slate-400 pt-5">
-                                                <h3 class="text-2xl font-bold uppercase text-[var(--text-primary)] sm:text-[25px]">
+                                                <h3
+                                                    class="text-2xl font-bold uppercase text-[var(--text-primary)] sm:text-[25px]">
                                                     PACKAGE DETAILS
                                                 </h3>
                                                 <p class="font-normal text-base text-black sm:text-[17px]">
@@ -931,7 +969,8 @@
                                                                         class="text-base font-semibold uppercase text-[var(--package-green)] sm:text-[17px]">
                                                                         {{ $loop->iteration }}. {{ $item->title }}
                                                                     </h5>
-                                                                    <p class="mt-1.5 text-base leading-[1.75] text-black sm:text-[17px]">
+                                                                    <p
+                                                                        class="mt-1.5 text-base leading-[1.75] text-black sm:text-[17px]">
                                                                         @foreach ($item->details as $detail)
                                                                             ✓ {{ $detail }}<br>
                                                                         @endforeach
@@ -958,7 +997,8 @@
                                                                         class="text-base font-semibold uppercase text-[var(--package-red)] sm:text-[17px]">
                                                                         {{ $loop->iteration }}. {{ $item->title }}
                                                                     </h5>
-                                                                    <p class="mt-1.5 text-base leading-[1.75] text-black sm:text-[17px]">
+                                                                    <p
+                                                                        class="mt-1.5 text-base leading-[1.75] text-black sm:text-[17px]">
                                                                         @foreach ($item->details as $detail)
                                                                             ✕ {{ $detail }}<br>
                                                                         @endforeach
@@ -977,7 +1017,8 @@
                             <!-- BASE CAMP SERVICE -->
                             @if ($hasBaseCampData)
                                 <div id="package-panel-base-camp" class="package-service-panel hidden"
-                                    data-package-panel="base-camp" role="tabpanel" aria-labelledby="package-tab-base-camp">
+                                    data-package-panel="base-camp" role="tabpanel"
+                                    aria-labelledby="package-tab-base-camp">
                                     <div class="rounded-[5px] bg-[#edf5f8] p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
                                         <!-- PRICE HEADER -->
                                         <div
@@ -993,7 +1034,8 @@
                                                         ${{ $base_camp_services?->price_1 }}
                                                     </span>
 
-                                                    <strong class="text-2xl font-medium text-[var(--teal-brand)] sm:text-3xl">
+                                                    <strong
+                                                        class="text-2xl font-medium text-[var(--teal-brand)] sm:text-3xl">
                                                         ${{ $base_camp_services?->price_2 }}
                                                     </strong>
                                                     <span
@@ -1026,9 +1068,12 @@
                                             </p>
                                         </div>
                                         <!-- PACKAGE DETAILS -->
-                                        @if ($baseCampIncludes->contains(fn($item) => !empty(trim($item->title ?? ''))) || $baseCampExcludes->contains(fn($item) => !empty(trim($item->title ?? ''))))
+                                        @if (
+                                            $baseCampIncludes->contains(fn($item) => !empty(trim($item->title ?? ''))) ||
+                                                $baseCampExcludes->contains(fn($item) => !empty(trim($item->title ?? ''))))
                                             <div class="mt-5 border-t border-[#C7C5C5] pt-5">
-                                                <h3 class="text-2xl font-bold uppercase text-[var(--text-primary)] sm:text-[25px]">
+                                                <h3
+                                                    class="text-2xl font-bold uppercase text-[var(--text-primary)] sm:text-[25px]">
                                                     PACKAGE DETAILS
                                                 </h3>
                                                 <p class="mt-1 font-normal text-base text-black sm:text-[17px]">
@@ -1037,7 +1082,8 @@
                                                 <!-- INCLUDED -->
                                                 @if ($baseCampIncludes->contains(fn($item) => !empty(trim($item->title ?? ''))))
                                                     <div class="mt-5">
-                                                        <h4 class="text-lg font-semibold uppercase text-[var(--package-green)] sm:text-xl">
+                                                        <h4
+                                                            class="text-lg font-semibold uppercase text-[var(--package-green)] sm:text-xl">
                                                             <i class="fa-solid fa-circle-check mr-1"></i>
                                                             BASE CAMP PACKAGE INCLUDES
                                                         </h4>
@@ -1049,7 +1095,8 @@
                                                                         class="text-base font-semibold uppercase text-[var(--package-green)] sm:text-[17px]">
                                                                         {{ $loop->iteration }}. {{ $item->title }}
                                                                     </h5>
-                                                                    <p class="mt-1.5 text-base leading-[1.75] text-black sm:text-[17px]">
+                                                                    <p
+                                                                        class="mt-1.5 text-base leading-[1.75] text-black sm:text-[17px]">
                                                                         @foreach ($item->details as $detail)
                                                                             ✓ {{ $detail }}<br>
                                                                         @endforeach
@@ -1063,7 +1110,8 @@
                                                 <!-- EXCLUDED -->
                                                 @if ($baseCampExcludes->contains(fn($item) => !empty(trim($item->title ?? ''))))
                                                     <div class="mt-6 border-t border-slate-300 pt-5">
-                                                        <h4 class="text-lg font-semibold uppercase text-[var(--package-red)] sm:text-xl">
+                                                        <h4
+                                                            class="text-lg font-semibold uppercase text-[var(--package-red)] sm:text-xl">
                                                             <i class="fa-solid fa-circle-xmark mr-1"></i>
                                                             BASE CAMP PACKAGE EXCLUDES
                                                         </h4>
@@ -1076,7 +1124,8 @@
                                                                         {{ $loop->iteration }}. {{ $item->title }}
                                                                     </h5>
 
-                                                                    <p class="mt-1.5 text-base leading-[1.75] text-black sm:text-[17px]">
+                                                                    <p
+                                                                        class="mt-1.5 text-base leading-[1.75] text-black sm:text-[17px]">
                                                                         @foreach ($item->details as $detail)
                                                                             ✕ {{ $detail }}<br>
                                                                         @endforeach
@@ -1120,7 +1169,7 @@
                                         STARTING PRICE
                                     </p>
                                     <div class="mt-0.5 flex items-baseline gap-2">
-                                        @if($schedules->count() > 0)
+                                        @if ($schedules->count() > 0)
                                             <strong
                                                 class="text-2xl font-bold leading-none text-[var(--teal-brand)] sm:text-[26px]">
                                                 US ${{ $schedules[0]->discount_price ?: $schedules[0]->price }}
@@ -1203,7 +1252,7 @@
                     @endif
 
                     <!-- EXPEDITION HIGHLIGHT -->
-                    @if($highlights->count() > 0)
+                    @if ($highlights->count() > 0)
                         <section class="overflow-hidden rounded-lg border border-slate-200 bg-[#f5f9fb] shadow-sm">
                             <!-- Header -->
                             <div class="flex items-center gap-4 bg-[var(--figma-blue)] px-5 py-3">
@@ -1234,8 +1283,9 @@
                     @endif
 
                     <!-- PAST EXPEDITIONS -->
-                    @if($past_trips->count() > 0)
-                        <section class="overflow-hidden rounded-lg border border-slate-200 bg-[#f5f9fb] shadow-sm no-print">
+                    @if ($past_trips->count() > 0)
+                        <section
+                            class="overflow-hidden rounded-lg border border-slate-200 bg-[#f5f9fb] shadow-sm no-print">
                             <!-- Header -->
                             <div class="flex items-center gap-4 bg-[var(--header)] px-5 py-3">
                                 <span
@@ -1265,7 +1315,7 @@
                     @endif
 
                     <!-- HISTORICAL MILESTONES -->
-                    @if($milestones->count() > 0)
+                    @if ($milestones->count() > 0)
                         <section class="overflow-hidden rounded-lg border border-slate-200 bg-[#f5f9fb] shadow-sm">
                             <div class="flex items-center gap-4 bg-[var(--header)] px-5 py-3">
                                 <span
@@ -1306,7 +1356,8 @@
                                             <div class="min-h-0 overflow-hidden">
                                                 <div class="border-t border-slate-300 bg-white px-4 py-4">
                                                     <div>
-                                                        <p class="text-[15px] leading-6 text-black text-justify font-medium">
+                                                        <p
+                                                            class="text-[15px] leading-6 text-black text-justify font-medium">
                                                             {!! $milestone->content !!}
                                                         </p>
                                                     </div>
@@ -1357,7 +1408,7 @@
 
                     <!-- ASK AN EXPERT -->
                     <section class="relative overflow-hidden rounded-[7px] text-white shadow-sm no-print">
-                        <a href="https://wa.me/{{$setting->whatsapp}}" class="block w-full">
+                        <a href="https://wa.me/{{ $setting->whatsapp }}" class="block w-full">
                             <img src="{{ asset('theme-assets/img/background/ask-an-expert.webp') }}"
                                 alt="Ask an Adventure Consultant" class="block w-full h-auto">
                         </a>
@@ -1382,13 +1433,13 @@
                             class="flex h-10 w-full items-center justify-center gap-1.5 sm:gap-2 px-2 rounded-[4px] border border-[var(--teal-brand)] bg-white text-xs sm:text-[13px] xl:text-sm font-semibold uppercase tracking-tight text-[var(--teal-brand)] transition hover:bg-[#edf5f8] whitespace-nowrap">
                             <i class="fa-solid fa-download text-[15px] sm:text-[17px] shrink-0"></i>
                             <span>DOWNLOAD PDF</span> 
-                        </a>--}}
+                        </a> --}}
                     </div>
                 </aside>
             </div>
 
             <!-- GALLERY -->
-            @if($photo_videos->count() > 0)
+            @if ($photo_videos->count() > 0)
                 <section id="gallery" class="scroll-mt-20 pt-9 no-print" aria-labelledby="gallery-title">
                     <div class="mb-4 flex items-center gap-4">
                         <span class="h-px flex-1 bg-slate-300" aria-hidden="true"></span>
@@ -1475,12 +1526,12 @@
                                             PRICE
                                         </span>
                                         <div class="flex min-w-0 items-center gap-2 whitespace-nowrap">
-                                            @if($schedule->price && $schedule->discount_price)
+                                            @if ($schedule->price && $schedule->discount_price)
                                                 <span class="line-through decoration-[#913E0A] decoration-2">
                                                     ${{ $schedule->price }}
                                                 </span>
                                             @endif
-                                            @if($schedule->price || $schedule->discount_price)
+                                            @if ($schedule->price || $schedule->discount_price)
                                                 <strong class="font-medium text-[#913E0A]">
                                                     ${{ $schedule->discount_price ?: $schedule->price }}
                                                 </strong>
@@ -1631,25 +1682,31 @@
                     <div class="swiper travellers-stories-swiper">
                         <div class="swiper-wrapper">
                             <!-- Review 1 -->
-                            @foreach($trip_review as $rev)
+                            @foreach ($trip_review as $rev)
                                 <div class="swiper-slide h-auto">
                                     <article
                                         class="h-full rounded-[5px] border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-5  flex flex-col justify-between space-y-4 flex flex-col justify-between space-y-4 flex flex-col justify-between space-y-4">
                                         <div class="flex items-center gap-3">
-                                            @if($rev->image_url)
-                                                <img src="{{ $rev->image_url }}" alt="{{ $rev->full_name }}" class="h-12 w-12 shrink-0 rounded-full object-cover">
+                                            @if ($rev->image_url)
+                                                <img src="{{ $rev->image_url }}"
+                                                    alt="{{ $rev->full_name }}"
+                                                    class="h-12 w-12 shrink-0 rounded-full object-cover">
                                             @else
-                                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d7ebf3] text-[var(--figma-blue)]">
+                                                <span
+                                                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d7ebf3] text-[var(--figma-blue)]">
                                                     <i class="fa-solid fa-user text-3xl" aria-hidden="true"></i>
                                                 </span>
                                             @endif
                                             <div class="min-w-0">
-                                                <h3 class="truncate text-2xl font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-[25px]">
+                                                <h3
+                                                    class="truncate text-2xl font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-[25px]">
                                                     {{ $rev->full_name }}
                                                 </h3>
-                                                <div class="mt-1 flex gap-0.5 text-amber-500" aria-label="5 out of 5 stars">
-                                                    @for($i = 1; $i <= 5; $i++)
-                                                        <i class="fa-{{ $i <= $rev->rating ? 'solid' : 'regular' }} fa-star text-base" aria-hidden="true"></i>
+                                                <div class="mt-1 flex gap-0.5 text-amber-500"
+                                                    aria-label="5 out of 5 stars">
+                                                    @for ($i = 1; $i <= 5; $i++)
+                                                        <i class="fa-{{ $i <= $rev->rating ? 'solid' : 'regular' }} fa-star text-base"
+                                                            aria-hidden="true"></i>
                                                     @endfor
                                                 </div>
                                             </div>
@@ -1657,23 +1714,26 @@
                                         <p class="mt-4 text-base leading-[1.75] text-black font-normal sm:text-[17px]">
                                             {{ $rev->title }}
                                         </p>
-                                        @if($rev->images->count())
+                                        @if ($rev->images->count())
+
                                             <div class="mt-4 grid grid-cols-2 gap-2">
-                                                @foreach($rev->images->take(4) as $img)
-                                                    <img src="{{ $img->image_url }}" alt="Travel experience shared by {{ $rev->full_name }}" width="400" height="260" loading="lazy" decoding="async" class="h-[75px] w-full rounded-[3px] object-cover sm:h-[65px]">
+                                                @foreach ($rev->images->take(4) as $img)
+                                                    <img src="{{ $img->image_url }}"
+                                                        alt="Travel experience shared by {{ $rev->full_name }}"
+                                                        width="400" height="260" loading="lazy" decoding="async"
+                                                        class="h-[75px] w-full rounded-[3px] object-cover sm:h-[65px]">
                                                 @endforeach
                                             </div>
                                         @endif
-                                            
+
                                         <button type="button"
                                             class="review-details-btn mt-2 text-sm font-semibold text-[var(--teal-brand)] hover:underline"
                                             data-reviewer="{{ $rev->full_name }}"
                                             data-reviewer-image="{{ $rev->image_url ?? '' }}"
-                                            data-rating="{{ $rev->rating }}"
-                                            data-platform="Website"
+                                            data-rating="{{ $rev->rating }}" data-platform="Website"
                                             data-date="{{ $rev->created_at->format('F d, Y') }}"
                                             data-review="{{ $rev->message }}"
-                                            data-images="{{ json_encode($rev->images->pluck('image_url')->filter()->values()) }}">
+                                            data-images="{{ json_encode($rev->images->map(function ($img) {return asset('storage/' . $img->image);})->values()) }}">
                                             Read full review
                                         </button>
                                     </article>
@@ -1696,7 +1756,7 @@
                         </span>
                     </button>
                 </div>
-                
+
                 <!-- model to write the review -->
                 @include('themes.default.layouts.review_form')
             </section>
@@ -1741,7 +1801,8 @@
                                             alt="{{ $row->trip_title }}"
                                             class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                     </div>
-                                    <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
+                                    <div
+                                        class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
                                         <h3
                                             class="line-clamp-2 min-h-[2.5em] break-words text-[clamp(14px,8.3cqw,24px)] font-semibold uppercase leading-tight text-[var(--teal-brand)]">
                                             {{ $row->trip_title }}
@@ -1860,14 +1921,15 @@
                 </div>
             </div>
         </section>
-        
+
     </main>
 
     <div id="package-print-footer" class="print-only">
         <div class="print-footer-line"></div>
         <div class="print-footer-content">
             <div class="print-footer-brand-wrap">
-                <img src="{{asset('theme-assets/img/logo/logo-print.webp')}}" alt="{{ $setting->site_name }}" class="print-footer-logo">
+                <img src="{{ asset('theme-assets/img/logo/logo-print.webp') }}" alt="{{ $setting->site_name }}"
+                    class="print-footer-logo">
                 <div class="print-footer-brand">
                     <strong>{{ $setting->site_name }}</strong>
                     <p>P. O. Box-{{ $setting->po_box }}, {{ $setting->address }}</p>
