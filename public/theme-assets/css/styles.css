@@ -1692,9 +1692,9 @@ body.gallery-lightbox-open {
   display: grid !important;
   grid-template-columns: 280px minmax(0, 1fr);
   width: 100%;
-  height: 280px;
   min-height: 280px;
-  max-height: 280px;
+  height: auto;
+  max-height: none;
   overflow: hidden;
 }
 /* LIST VIEW - IMAGE */
@@ -1702,7 +1702,7 @@ body.gallery-lightbox-open {
   width: 100%;
   height: 280px;
   min-height: 280px;
-  max-height: 280px;
+  max-height: none;
   overflow: hidden;
 }
 .list-layout .departure-image img {
@@ -1714,7 +1714,8 @@ body.gallery-lightbox-open {
 .list-layout .departure-content {
   min-width: 0;
   width: 100%;
-  height: 280px;
+  height: auto;
+  min-height: 280px;
   padding: 20px 26px;
 }
 /* LIST VIEW - TITLE */

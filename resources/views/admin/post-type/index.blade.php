@@ -19,6 +19,7 @@
                                     <tr class="bg-light">
                                         <th class="">SN</th>
                                         <th class="">Post Type</th>
+                                        <th class="">Status</th>
                                         <th class="">Is Header? </th>
                                         <th class="">Is Footer? </th>
                                         <th class=""> Ordering </th>
@@ -32,6 +33,16 @@
                                                 <td class="">{{ $loop->iteration }}</td>
                                                 <td class=""> <a
                                                         href="{{ url('admin/' . $row->uri) }}">{{ ucfirst($row->post_type) }}</a>
+                                                </td>
+                                                <td>
+                                                    <form action="{{ route('type.posttype.status', ['posttype' => request()->route('posttype'), 'id' => $row->id]) }}" method="POST">
+                                                        @csrf
+                                                        @method('PATCH')
+
+                                                        <input type="checkbox"
+                                                            {{ $row->status == 1 ? 'checked' : '' }}
+                                                            onchange="this.form.submit()">
+                                                    </form>
                                                 </td>
                                                 <td class="">{{ $row->is_menu == 1 ? 'Yes' : 'No' }}</td>
                                                 <td class="">{{ $row->is_footer == 1 ? 'Yes' : 'No' }}</td>

@@ -20,8 +20,7 @@
                                 <tr class="bg-light">
                                     <th class="text-center"> SN </th>
                                     <th>Post Name</th>
-                                    <th></th>
-                                    <th>Visiter</th>
+                                    <th>Status</th>
                                     <th></th>
                                     <th>Order</th>
                                     <th></th>
@@ -64,9 +63,17 @@
 
                                                 @endif
                                         </td>
-                                        <td></td>
-                                        <td class="text-center">{{ $row->visiter }}</td>
-                                        <td></td>
+                                        <td>
+                                            <form action="{{ route('admin.post.status', ['post' => request()->route('post'), 'id' => $row->id]) }}" method="POST">
+                                                @csrf
+                                                @method('PATCH')
+
+                                                <input type="checkbox"
+                                                    {{ $row->status == 1 ? 'checked' : '' }}
+                                                    onchange="this.form.submit()">
+                                            </form>
+                                        </td>
+                                        <td class="text-center"></td>
                                         <td> {{ $row->post_order }}</td>
                                         <td>
                                             {{-- @if ($row->id == '118' || $row->id == '121' || $row->id == '125' || $row->id ==

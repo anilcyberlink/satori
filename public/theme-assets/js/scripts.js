@@ -3242,6 +3242,8 @@ document.addEventListener("DOMContentLoaded", function () {
     initializeAccordion();
     createItineraryTabs("summer");
 });
+
+// JOin a group
 document.addEventListener("DOMContentLoaded", function () {
     const cards = Array.from(document.querySelectorAll(".departure-card"));
     const searchInput = document.getElementById("departure-search");
@@ -3249,7 +3251,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const grid = document.getElementById("departures-grid");
     const resultCount = document.getElementById("results-count");
     const emptyState = document.getElementById("empty-state");
-    if (!searchInput || !sortSelect || !grid || !resultCount || !emptyState) {
+    if (!searchInput || !sortSelect || !grid || !resultCount) {
         return;
     }
 
@@ -3285,37 +3287,46 @@ document.addEventListener("DOMContentLoaded", function () {
     function applyFilters() {
         const searchTerm = searchInput.value.trim().toLowerCase();
         let visibleCards = [];
-        cards.forEach(function (card) {
-            const name = card.dataset.name.toLowerCase();
-            const cardCategory = card.dataset.category;
-            const cardRegion = card.dataset.region;
-            const cardDifficulty = card.dataset.difficulty;
 
-            const cardDuration = Number(card.dataset.duration);
-            const cardPrice = Number(card.dataset.price);
-            const cardSeats = Number(card.dataset.seats);
+        cards.forEach(function (card) {
+            const searchData = card.dataset.search || "";
+
+            const cardCategory = card.dataset.category || "";
+            const cardRegion = card.dataset.region || "";
+            const cardDifficulty = card.dataset.difficulty || "";
+
+            const cardDuration = Number(card.dataset.duration) || 0;
+            const cardPrice = parseFloat(String(card.dataset.price || "0").replace(/[^0-9.-]/g, "")) || 0;
+            
+            const cardSeats = Number(card.dataset.seats) || 0;
 
             const matchesSearch =
-                !searchTerm ||
-                name.includes(searchTerm) ||
-                cardCategory.toLowerCase().includes(searchTerm) ||
-                cardRegion.toLowerCase().includes(searchTerm);
+                !searchTerm || searchData.includes(searchTerm);
 
             const matchesCategory =
                 !activeFilters.category ||
                 cardCategory === activeFilters.category;
+
             const matchesRegion =
-                !activeFilters.region || cardRegion === activeFilters.region;
+                !activeFilters.region ||
+                cardRegion === activeFilters.region;
+
             const matchesDifficulty =
                 !activeFilters.difficulty ||
                 cardDifficulty === activeFilters.difficulty;
+
             const matchesDuration =
-                cardDuration >= activeFilters.durationMin &&
-                cardDuration <= activeFilters.durationMax;
+                cardDuration === 0 ||
+                (cardDuration >= activeFilters.durationMin &&
+                cardDuration <= activeFilters.durationMax);
+
             const matchesBudget =
                 cardPrice >= activeFilters.budgetMin &&
                 cardPrice <= activeFilters.budgetMax;
-            const matchesSeats = !activeFilters.seatsOnly || cardSeats > 0;
+
+            const matchesSeats =
+                !activeFilters.seatsOnly || cardSeats > 0;
+
             const visible =
                 matchesSearch &&
                 matchesCategory &&
@@ -3324,6 +3335,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 matchesDuration &&
                 matchesBudget &&
                 matchesSeats;
+
             if (visible) {
                 card.classList.remove("hidden");
                 visibleCards.push(card);
@@ -3331,18 +3343,42 @@ document.addEventListener("DOMContentLoaded", function () {
                 card.classList.add("hidden");
             }
         });
+
         sortCards(visibleCards);
+
+        // Show pagination only when no search or filters are active
+        const pagination = document.getElementById("departure-pagination");
+
+        const isFiltering =
+            searchTerm !== "" ||
+            activeFilters.category !== "" ||
+            activeFilters.region !== "" ||
+            activeFilters.difficulty !== "" ||
+            activeFilters.durationMin !== 1 ||
+            activeFilters.durationMax !== 100 ||
+            activeFilters.budgetMin !== 0 ||
+            activeFilters.budgetMax !== 50000 ||
+            activeFilters.seatsOnly;
+
+        if (pagination) {
+            pagination.style.display = isFiltering ? "none" : "";
+        }
+
         resultCount.textContent =
             visibleCards.length +
             (visibleCards.length === 1
                 ? " departure found"
                 : " departures found");
-        if (visibleCards.length === 0) {
-            emptyState.classList.remove("hidden");
-        } else {
-            emptyState.classList.add("hidden");
+
+        if (emptyState) {
+            if (visibleCards.length === 0) {
+                emptyState.classList.remove("hidden");
+            } else {
+                emptyState.classList.add("hidden");
+            }
         }
     }
+
     function sortCards(visibleCards) {
         const sortValue = sortSelect.value;
         const sorted = [...visibleCards];
@@ -3367,58 +3403,61 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function readDesktopFilters() {
         activeFilters = {
-            category: category.value,
-            region: region.value,
-            difficulty: difficulty.value,
-            durationMin: Number(durationMin.value) || 1,
-            durationMax: Number(durationMax.value) || 100,
-            budgetMin: Number(budgetMin.value) || 0,
-            budgetMax: Number(budgetMax.value) || 500000,
-            seatsOnly: seatsOnly.checked,
+            category: category?.value || "",
+            region: "",
+            difficulty: difficulty?.value || "",
+            durationMin: Number(durationMin?.value) || 1,
+            durationMax: Number(durationMax?.value) || 100,
+            budgetMin: budgetMin?.value !== "" ? Number(budgetMin.value) : 0,
+            budgetMax: budgetMax?.value !== "" ? Number(budgetMax.value) : Infinity,
+            seatsOnly: seatsOnly?.checked || false,
         };
+
         applyFilters();
     }
     function readMobileFilters() {
         activeFilters = {
-            category: mobileCategory.value,
-            region: mobileRegion.value,
-            difficulty: mobileDifficulty.value,
-            durationMin: Number(mobileDurationMin.value) || 1,
-            durationMax: Number(mobileDurationMax.value) || 100,
-            budgetMin: Number(mobileBudgetMin.value) || 0,
-            budgetMax: Number(mobileBudgetMax.value) || 50000,
-            seatsOnly: mobileSeatsOnly.checked,
+            category: mobileCategory?.value || "",
+            region: "",
+            difficulty: mobileDifficulty?.value || "",
+            durationMin: Number(mobileDurationMin?.value) || 1,
+            durationMax: Number(mobileDurationMax?.value) || 100,
+            budgetMin: Number(mobileBudgetMin?.value) || 0,
+            budgetMax: Number(mobileBudgetMax?.value) || 50000,
+            seatsOnly: mobileSeatsOnly?.checked || false,
         };
-        category.value = activeFilters.category;
-        region.value = activeFilters.region;
-        difficulty.value = activeFilters.difficulty;
-        durationMin.value = activeFilters.durationMin;
-        durationMax.value = activeFilters.durationMax;
-        budgetMin.value = activeFilters.budgetMin;
-        budgetMax.value = activeFilters.budgetMax;
-        seatsOnly.checked = activeFilters.seatsOnly;
+
+        if (category) category.value = activeFilters.category;
+        if (difficulty) difficulty.value = activeFilters.difficulty;
+        if (durationMin) durationMin.value = activeFilters.durationMin;
+        if (durationMax) durationMax.value = activeFilters.durationMax;
+        if (budgetMin) budgetMin.value = activeFilters.budgetMin;
+        if (budgetMax) budgetMax.value = activeFilters.budgetMax;
+        if (seatsOnly) seatsOnly.checked = activeFilters.seatsOnly;
+
         applyFilters();
         closeMobileFilters();
     }
     function resetFilters() {
-        category.value = "";
-        region.value = "";
-        difficulty.value = "";
-        durationMin.value = 1;
-        durationMax.value = 100;
-        budgetMin.value = 0;
-        budgetMax.value = 500000;
-        seatsOnly.checked = false;
-        mobileCategory.value = "";
-        mobileRegion.value = "";
-        mobileDifficulty.value = "";
-        mobileDurationMin.value = 1;
-        mobileDurationMax.value = 100;
-        mobileBudgetMin.value = 0;
-        mobileBudgetMax.value = 50000;
-        mobileSeatsOnly.checked = false;
+        if (category) category.value = "";
+        if (difficulty) difficulty.value = "";
+        if (durationMin) durationMin.value = 1;
+        if (durationMax) durationMax.value = 100;
+        if (budgetMin) budgetMin.value = 0;
+        if (budgetMax) budgetMax.value = 50000;
+        if (seatsOnly) seatsOnly.checked = false;
+
+        if (mobileCategory) mobileCategory.value = "";
+        if (mobileDifficulty) mobileDifficulty.value = "";
+        if (mobileDurationMin) mobileDurationMin.value = 1;
+        if (mobileDurationMax) mobileDurationMax.value = 100;
+        if (mobileBudgetMin) mobileBudgetMin.value = 0;
+        if (mobileBudgetMax) mobileBudgetMax.value = 50000;
+        if (mobileSeatsOnly) mobileSeatsOnly.checked = false;
+
         searchInput.value = "";
         sortSelect.value = "soonest";
+
         activeFilters = {
             category: "",
             region: "",
@@ -3429,6 +3468,7 @@ document.addEventListener("DOMContentLoaded", function () {
             budgetMax: 50000,
             seatsOnly: false,
         };
+
         applyFilters();
     }
     searchInput.addEventListener("input", function () {
@@ -3443,38 +3483,56 @@ document.addEventListener("DOMContentLoaded", function () {
     document
         .getElementById("reset-filters-desktop")
         .addEventListener("click", resetFilters);
-    document
-        .getElementById("empty-reset")
-        .addEventListener("click", resetFilters);
+
+    const emptyReset = document.getElementById("empty-reset");
+    emptyReset?.addEventListener("click", resetFilters);
+
+    /* GRID / LIST VIEW */
     const gridButton = document.getElementById("grid-view");
     const listButton = document.getElementById("list-view");
+
+    function setView(view) {
+        const isGrid = view === "grid";
+
+        if (isGrid) {
+            grid.classList.remove("grid-cols-1");
+            grid.classList.add("grid-cols-1", "md:grid-cols-2", "xl:grid-cols-3");
+
+            gridButton.classList.add("bg-[var(--teal-brand)]", "text-white");
+            gridButton.classList.remove("text-[var(--text-primary)]");
+
+            listButton.classList.remove("bg-[var(--teal-brand)]", "text-white");
+            listButton.classList.add("text-[var(--text-primary)]");
+
+            cards.forEach(function (card) {
+                card.classList.remove("list-layout");
+            });
+        } else {
+            grid.classList.remove("md:grid-cols-2", "xl:grid-cols-3");
+            grid.classList.add("grid-cols-1");
+
+            listButton.classList.add("bg-[var(--teal-brand)]", "text-white");
+            listButton.classList.remove("text-[var(--text-primary)]");
+
+            gridButton.classList.remove("bg-[var(--teal-brand)]", "text-white");
+            gridButton.classList.add("text-[var(--text-primary)]");
+
+            cards.forEach(function (card) {
+                card.classList.add("list-layout");
+            });
+        }
+    }
+
     gridButton.addEventListener("click", function () {
-        grid.classList.remove("grid-cols-1", "md:grid-cols-1");
-        grid.classList.add("grid-cols-1", "md:grid-cols-2", "xl:grid-cols-3");
-        gridButton.classList.add("bg-[var(--teal-brand)]", "text-white");
-        gridButton.classList.remove("text-[var(--text-primary)]");
-        listButton.classList.remove("bg-[var(--teal-brand)]", "text-white");
-        listButton.classList.add("text-[var(--text-primary)]");
-        cards.forEach(function (card) {
-            card.classList.remove("list-layout");
-        });
+        setView("grid");
     });
 
     listButton.addEventListener("click", function () {
-        grid.classList.remove(
-            "grid-cols-1",
-            "md:grid-cols-2",
-            "xl:grid-cols-3",
-        );
-        grid.classList.add("grid-cols-1");
-        listButton.classList.add("bg-[var(--teal-brand)]", "text-white");
-        listButton.classList.remove("text-[var(--text-primary)]");
-        gridButton.classList.remove("bg-[var(--teal-brand)]", "text-white");
-        gridButton.classList.add("text-[var(--text-primary)]");
-        cards.forEach(function (card) {
-            card.classList.add("list-layout");
-        });
+        setView("list");
     });
+
+    /* DEFAULT VIEW */
+    setView("grid");
 
     /* MOBILE FILTER DRAWER*/
     const mobileFilter = document.getElementById("mobile-filter");
@@ -3509,6 +3567,7 @@ document.addEventListener("DOMContentLoaded", function () {
     /* INITIALIZE*/
     applyFilters();
 });
+
 document.addEventListener("DOMContentLoaded", function () {
     const heroSwiperElement = document.querySelector(".hero-image-swiper");
     if (!heroSwiperElement || typeof Swiper === "undefined") {

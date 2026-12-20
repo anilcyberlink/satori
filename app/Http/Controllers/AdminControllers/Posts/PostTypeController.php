@@ -102,6 +102,7 @@ class PostTypeController extends Controller
 
         $data['banner'] = $product_name;
         $data['uri'] = Str::slug($request->uri);
+        $data['status'] = $request->status;
         $result = PostTypeModel::create($data);
         // SEO
         $this->seoService->save($result,$request);
@@ -231,6 +232,25 @@ class PostTypeController extends Controller
         $data->delete();
     }
 
+    public function toggleStatus($posttype, $id)
+    {
+        try {
+            $data = PostTypeModel::findOrFail($id);
+
+            if ($data->status == 1) {
+                $data->status = 0;
+            } else {
+                $data->status = 1;
+            }
+
+            $data->save();
+
+            return redirect()->back()->with('success', 'Status updated successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Unable to update status.');
+        }
+    }
+    
     // Filter Template
     private function filter_template($template)
     {

@@ -127,8 +127,11 @@
                 <div class="sid_bvijay mb10">
                     <div class="hd_show_con">
                         <div class="publice_edi">
-                            Status: <a href="avoid:javascript;" data-toggle="collapse"
-                                data-target="#publish_1">Active</a>
+                            Status:
+                            <select name="status" id="status" class="form-control">
+                                <option value="0" selected>Inactive</option>
+                                <option value="1">Active</option>
+                            </select>
                         </div>
                     </div>
                     <footer>

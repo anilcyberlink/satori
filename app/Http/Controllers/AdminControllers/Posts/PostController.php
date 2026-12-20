@@ -165,6 +165,8 @@ class PostController extends Controller
         $data['page_thumbnail'] = $page_thumbnail;
         $isChecked = $request->has('show_in_home');
         $data['show_in_home'] = ($isChecked) ? '1' : '0';
+        $data['status'] = $request->status;
+
         $result = PostModel::create($data);
 
         // SEO
@@ -189,6 +191,24 @@ class PostController extends Controller
         //
     }
 
+    public function toggleStatus($post, $id)
+    {
+        try {
+            $data = PostModel::findOrFail($id);
+
+            if ($data->status == 1) {
+                $data->status = 0;
+            } else {
+                $data->status = 1;
+            }
+
+            $data->save();
+
+            return redirect()->back()->with('success', 'Status updated successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Unable to update status.');
+        }
+    }
     /**
      * Show the form for editing the specified resource.
      *
