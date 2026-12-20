@@ -163,8 +163,8 @@
                                 Request::segment(2) == 'tour-trip' ||
                                 Request::segment(2) == 'region' ||
                                 Request::segment(2) == 'trip-region' ||
-                                Request::segment(2) == 'activity' ||
                                 Request::segment(2) == 'trip' ||
+                                Request::segment(2) == 'trip-facts' ||
                                 Request::segment(2) == 'training-list' ||
                                 Request::segment(2) == 'past-trips' ||
                                 Request::segment(2) == 'past-images' ||
@@ -196,6 +196,12 @@
                                 <a href="{{ url('admin/activity') }}">
                                     <span class="fa fa fa-arrows-h"></span>
                                     <span class="sidebar-title"> Trip Categories </span>
+                                </a>
+                            </li>
+                            <li class="{{ Request::segment(2) == 'trip-facts' ? 'active' : '' }}">
+                                <a href="{{ url('admin/trip-facts') }}">
+                                    <span class="fa fa fa-arrows-h"></span>
+                                    <span class="sidebar-title"> Trip Facts </span>
                                 </a>
                             </li>
                             <li

@@ -14,6 +14,7 @@ class TripModel extends Model
 {
     use HasSeo;
     protected $table = 'cl_trip_details';
+    
     protected $fillable = [
         'trip_title',
         'sub_title',

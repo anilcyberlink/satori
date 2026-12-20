@@ -109,10 +109,7 @@
                 <div class="sid_bvijay mb10">
                     <div class="hd_show_con">
                         <div class="publice_edi">
-                            Status:
-                            <a href="avoid:javascript;" data-toggle="collapse" data-target="#publish_1">
-                                Active
-                            </a>
+                            Publish:
                         </div>
                     </div>
                     <footer>

@@ -92,19 +92,16 @@
                             </label>
                             <select id="filter-category"
                                 class="filter-input h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-base text-black outline-none transition focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-cyan-100">
-                                <option value="">
-                                    All
-                                </option>
-                                <option value="8000m Peaks">
-                                    8000m Peaks
-                                </option>
-                                <option value="7000m Peaks">
-                                    7000m Peaks
-                                </option>
+                                <option value="">All</option>
+                                @foreach ($schedules->pluck('trip.activities')->flatten()->unique('id')->sortBy('title') as $activity)
+                                    <option value="{{ strtolower($activity->title) }}">
+                                        {{ $activity->title }}
+                                    </option>
+                                @endforeach
                             </select>
                         </div>
                         <!-- Region -->
-                        <div class="mt-2 xl:mt-1 space-y-1">
+                        {{-- <div class="mt-2 xl:mt-1 space-y-1">
                             <label for="filter-region"
                                 class="text-base sm:text-lg font-semibold text-[var(--text-primary)]">
                                 Region
@@ -127,7 +124,7 @@
                                     Annapurna
                                 </option>
                             </select>
-                        </div>
+                        </div> --}}
                         <!-- Difficulty -->
                         <div class="mt-2 xl:mt-1 space-y-1">
                             <label for="filter-difficulty"
@@ -136,15 +133,10 @@
                             </label>
                             <select id="filter-difficulty"
                                 class="filter-input h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-base text-black outline-none transition focus:border-[var(--teal-brand)] focus:ring-2 focus:ring-cyan-100">
-                                <option value="">
-                                    Any
-                                </option>
-                                <option value="Hard">
-                                    Hard
-                                </option>
-                                <option value="Extreme">
-                                    Extreme
-                                </option>
+                                <option value="">Any</option>
+                                @for ($i = 1; $i <= 5; $i++)
+                                    <option value="{{ $i }}">{{ $i }} / 5</option>
+                                @endfor
                             </select>
                         </div>
                         <!-- Duration -->
@@ -238,20 +230,29 @@
                             @foreach ($schedules as $schedule)
                                 @php
                                     $departure = $schedule->trip;
+                                    $effectivePrice = ($schedule->discount_price && $schedule->discount_price > 0)
+                                        ? $schedule->discount_price
+                                        : $schedule->price;
                                 @endphp
 
                                 @if($departure)
                                     <article
                                         class="departure-card group flex min-w-0 w-full flex-col overflow-hidden rounded-[12px] border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                                        data-id="{{ $loop->iteration }}"
-                                        data-name="{{ $departure->trip_title }}"
-                                        data-category="{{ $departure->trip_title }}"
-                                        data-region="{{ $departure->trip_title }}"
-                                        data-difficulty="{{ $departure->trip_title }}"
-                                        data-duration="{{ $departure->trip_title }}" 
-                                        data-price="{{ $departure->trip_title }}"
-                                        data-date="{{ $departure->trip_title }}"
-                                        data-seats="{{ $departure->trip_title }}">
+                                        data-id="{{ $schedule->id }}"
+                                        data-name="{{ strtolower($departure->trip_title ?? '') }}"
+                                        data-search="{{ strtolower(implode(' ', array_filter([
+                                            $departure->trip_title ?? '',
+                                            $departure->peak_name ?? '',
+                                            $departure->route ?? '',
+                                            $departure->location ?? '',
+                                        ]))) }}"
+                                        data-category="{{ strtolower($departure->activities->first()?->title ?? '') }}"
+                                        data-region="{{ strtolower($departure->location ?? '') }}"
+                                        data-difficulty="{{ (int) ($departure->trip_grade ?? 0) }}"
+                                        data-duration="{{ $schedule->end_date ? \Carbon\Carbon::parse($schedule->start_date)->diffInDays(\Carbon\Carbon::parse($schedule->end_date)) + 1 : 0 }}"
+                                        data-price="{{ $effectivePrice }}"
+                                        data-seats="{{ max(0, (int) $schedule->seats - (int) $schedule->reserved_seats) }}"
+                                        data-category="{{ strtolower($departure->activities->first()?->title ?? '') }}">
 
                                         <!-- IMAGE -->
                                         <div class="departure-image relative h-[190px] w-full shrink-0 overflow-hidden sm:h-[215px]">
@@ -371,18 +372,18 @@
                                                         <span class="block text-xs font-medium uppercase tracking-wide text-black sm:text-sm">
                                                             Price
                                                         </span>
-                                                        @if($schedule->discount_price)
+                                                        @if($schedule->discount_price && $schedule->discount_price > 0)
                                                             <div
                                                                 class="flex items-center justify-end gap-1.5 whitespace-nowrap text-sm sm:text-base">
-                                                                <span class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ $schedule->price }}</span>
-                                                                <span class="font-bold text-[var(--text-red)]">{{ $schedule->discount_price }}</span>
+                                                                <span class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ number_format($schedule->price) }}</span>
+                                                                <span class="font-bold text-[var(--text-red)]">{{ number_format($schedule->discount_price) }}</span>
                                                             </div>
                                                             <span class="block text-right text-xs font-medium text-black sm:text-sm">per
                                                                 person</span>
                                                         @else
                                                             <div
                                                                 class="flex items-center justify-end gap-1 whitespace-nowrap text-sm sm:text-base font-bold text-[var(--primary-dark)]">
-                                                                ${{ $departure->price }}
+                                                                ${{ number_format($schedule->price) }}
                                                             </div>
                                                             <span class="block text-right text-xs font-medium text-black sm:text-sm">per
                                                                 person</span>
@@ -413,12 +414,12 @@
                                 @endif
                             @endforeach
                         </div>
-                        <div class="mt-8">
+                        <div id="departure-pagination" class="mt-8">
                             {{ $schedules->links('themes.default.common.pagination') }}
                         </div>
 
                         <!-- Empty State -->
-                        {{-- <div id="empty-state"
+                        <div id="empty-state"
                             class="hidden rounded-lg border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
                             <div
                                 class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#e8f4f7] text-[var(--teal-brand)]">
@@ -435,7 +436,7 @@
                                 class="mt-5 rounded-xl bg-[var(--teal-brand)] px-5 py-2.5 text-xs font-black uppercase text-white">
                                 RESET FILTERS
                             </button>
-                        </div> --}}
+                        </div>
 
                     </div>
                 </div>

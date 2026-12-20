@@ -950,13 +950,12 @@ class FrontpageController extends Controller
             ->whereHas('trip', function ($query) {
                 $query->where('status', 1);
             })
-            ->with(['trip.activities'])
+            ->with(['trip.activities', 'trip.regions'])
             ->orderBy('ordering', 'asc')
             ->paginate(9);
 
         // dd($schedules);
-
-        return view('themes.default.join-group',compact('schedules'));
+        return view('themes.default.join-group', compact('schedules'));
     }
 
     public function book_trip(Request $request)

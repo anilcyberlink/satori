@@ -235,7 +235,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('type/{posttype}/{id}/edit', 'AdminControllers\Posts\PostTypeController@edit')->name('type.posttype.edit');
     Route::delete('type/{posttype}/{id}', 'AdminControllers\Posts\PostTypeController@destroy')->name('type.posttype.destroy');
     Route::delete('delete_posttype_thumb/{id}', 'AdminControllers\Posts\PostTypeController@delete_posttype_thumb');
-
+    Route::patch('type/{posttype}/{id}/status', 'AdminControllers\Posts\PostTypeController@toggleStatus')->name('type.posttype.status');
 
     // For post
     Route::get('admin/{post}', 'AdminControllers\Posts\PostController@index')->name('admin.post.index');
@@ -245,6 +245,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('admin/{post}/{id}/edit', 'AdminControllers\Posts\PostController@edit')->name('admin.post.edit');
     Route::delete('admin/{post}/{id}', 'AdminControllers\Posts\PostController@destroy')->name('admin.post.destroy');
     Route::get('admin/{post}/{id}', 'AdminControllers\Posts\PostController@childlist')->name('post.childlist');
+    Route::patch('admin/{post}/{id}/status', 'AdminControllers\Posts\PostController@toggleStatus')->name('admin.post.status');
 
     // Delete Thumbnails, Banners, PDF
     // Route::delete('delete/trip','AdminControllers\Travels\TripController\destory')->name('delete-trip');
