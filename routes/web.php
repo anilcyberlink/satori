@@ -152,7 +152,7 @@ Route::middleware(['auth'])->group(function () {
         'training-enrollment' => 'AdminControllers\Inquiry\EnrollmentController',
         'contact-inquiry' => 'AdminControllers\Inquiry\TripBookingController',
         'admin.faq' => 'AdminControllers\Faqs\FaqController',
-
+        'admin/trip-facts' => 'AdminControllers\Travels\TripFactsController',
     ]);
     Route::delete('admin/imagecategory/{id}/banner', 'AdminControllers\Images\ImagecategoryController@removeBanner')->name('imagecategory.removeBanner');
     Route::delete('admin/images/{id}/image', 'AdminControllers\Images\ImageController@removeImage')->name('images.removeImage');
@@ -358,8 +358,6 @@ Route::middleware(['auth'])->group(function () {
         $posttype = App\Models\Posts\PostTypeModel::orderBy('ordering', 'asc')->get();
         $view->with('posttype', $posttype);
     });
-
-
 
     /************** Sangam Starts ****************/
     Route::get('/payment/index', [DirectPayController::class, 'index'])->name('payment.index');

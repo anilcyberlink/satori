@@ -35,6 +35,9 @@
                                 <ul class="nav nav-pills ml-auto p4 mb10 mt10 nav-custom">
                                     <li class="nav-item active"><a class="nav-link active" href="#tab_1"
                                             data-toggle="tab">GENERAL</a></li>
+                                                    <li class="nav-item"><a class="nav-link" href="#tab_11" data-toggle="tab"> TRIP FACTS
+                                        </a>
+                                    </li>
                                     <li class="nav-item"><a class="nav-link" href="#tab_6" data-toggle="tab"> BANNER</a></li>
                                     <li class="nav-item"><a class="nav-link" href="#tab_9" data-toggle="tab"> ITINERARY </a>
                                     </li>
@@ -84,6 +87,9 @@
                                     </div>
                                     <div class="tab-pane" id="tab_10">
                                         @include('admin.trips.edit.edit-packages')
+                                    </div>
+                                       <div class="tab-pane" id="tab_11">
+                                        @include('admin.trips.create.create-trip-facts')
                                     </div>
                                 </div>
                                 <!-- /.tab-content -->

@@ -30,7 +30,7 @@
             </div>
         </div>
 
-        <div class="panel">
+        {{-- <div class="panel">
             <div class="panel-heading">
                 <span class="panel-title"> Trip Facts </span>
             </div>
@@ -139,7 +139,7 @@
 
                 </div>
             </div>
-        </div>
+        </div> --}}
 
         <div class="panel">
             <div class="panel-heading">

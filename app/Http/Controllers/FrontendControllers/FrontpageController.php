@@ -63,7 +63,7 @@ class FrontpageController extends Controller
     public function index()
     {
         $banner = BannerModel::first();
-        $about = PostTypeModel::where('id' , 1)->first();
+        $about = PostTypeModel::where('id', 1)->first();
         $expeditions = ActivityModel::with('trips')->where(['activity_parent' => 'expedition', 'status' => '1'])->orderBy('ordering', 'asc')->get();
         $eighters = $expeditions[0] ?? null;
         $seveners = $expeditions[1] ?? null;
@@ -102,7 +102,7 @@ class FrontpageController extends Controller
         // dd($trip_review);
 
 
-        return view('themes.default.frontpage', compact('banner', 'about', 'eighters', 'seveners', 'sixers', 'trekking', 'featured', 'destination', 'tours', 'events', 'all_events', 'blogs','faqs', 'all_faqs', 'gallery', 'experienceVideos', 'diaryVideos', 'images', 'trip_review'));
+        return view('themes.default.frontpage', compact('banner', 'about', 'eighters', 'seveners', 'sixers', 'trekking', 'featured', 'destination', 'tours', 'events', 'all_events', 'blogs', 'faqs', 'all_faqs', 'gallery', 'experienceVideos', 'diaryVideos', 'images', 'trip_review'));
 
 
         $trekking = ActivityModel::where(['activity_parent' => 'trekking', 'status' => '1'])->orderBy('ordering', 'asc')->get();
@@ -134,7 +134,7 @@ class FrontpageController extends Controller
             ->get();
         // dd($test);
 
-        return view('themes.default.frontpage', compact('banner','about','expedition'));
+        return view('themes.default.frontpage', compact('banner', 'about', 'expedition'));
     }
 
     public function posttype(Request $request, $uri)
@@ -188,10 +188,10 @@ class FrontpageController extends Controller
         // $trips = TripModel::where('status', '1')->get();
 
 
-        return view('themes.default.' . $tmpl['template'] . '', compact('data', 'posts', 'sort','related', 'categories', 'images', 'videos'));
+        return view('themes.default.' . $tmpl['template'] . '', compact('data', 'posts', 'sort', 'related', 'categories', 'images', 'videos'));
     }
 
-    public function pagedetail($parentUri,$uri)
+    public function pagedetail($parentUri, $uri)
     {
         if (!check_uri($uri)) {
             abort(404);
@@ -216,7 +216,7 @@ class FrontpageController extends Controller
             'associated_posts',
             'related'
         ));
-        
+
         $data_child = PostModel::where('post_parent', $data['id'])->orderBy('post_order', 'desc')->paginate(9);
         $related_child = PostModel::where('post_parent', $data['post_parent'])->orderBy('post_order', 'desc')->take(5)->get();
         $multiphotos = PostImageModel::where('post_id', $data['id'])->orderBy('id', 'desc')->get();
@@ -226,7 +226,6 @@ class FrontpageController extends Controller
 
         $review = TripReview::where('status', '1')->orderBy('id', 'desc')->paginate(5);
         $setting = SettingModel::where('id', 1)->first();
-
     }
 
     public function pagedetail_child($parenturi, $uri)
@@ -289,7 +288,7 @@ class FrontpageController extends Controller
             $recentQuery->where('id', '!=', $featured->id);
         }
         $recent = $recentQuery->take(3)->get();
-        
+
         $excludedIds = collect([$featured?->id])->merge($recent->pluck('id'))->filter()->values()->all();
         $blogsQuery = clone $query;
 
@@ -297,7 +296,7 @@ class FrontpageController extends Controller
             $blogsQuery->whereNotIn('id', $excludedIds);
         }
         $blogs = $blogsQuery->paginate(6)->withQueryString();
-        
+
         $related = PostTypeModel::where('status', 1)->take(7)->orderBy('ordering', 'asc')->get();
 
 
@@ -338,14 +337,14 @@ class FrontpageController extends Controller
         // dd($data, $category,$images,$summits);
         return view('themes.default.team-detail', compact('data', 'category', 'images', 'summits'));
     }
-    
+
     public function tripdetail($uri)
     {
         $data = TripModel::where('uri', $uri)->orWhere('trip_code', $uri)->first();
         if (!$data) {
             abort(404);
         }
-        $destination = DestinationModel::where('id',$data->destination_id)->first();
+        $destination = DestinationModel::where('id', $data->destination_id)->first();
         $banners = TripBanner::where('trip_detail_id', $data->id)->orderBy('ordering', 'asc')->get();
         $schedules = $data->schedules()->orderBy('ordering', 'asc')->get();
         $faqs = $data->faqs()->orderBy('ordering', 'asc')->get();
@@ -449,9 +448,9 @@ class FrontpageController extends Controller
             $similar_trips = TripModel::where('uri', '!=', $uri)->orderBy('ordering', 'desc')->take(6)->get();
         }
 
-        $contact= PostTypeModel::where(['id' => '9'])->first();
-        $faq= PostTypeModel::where(['id' => '6'])->first();
-        $infos= PostTypeModel::where(['id' => '10'])->first();
+        $contact = PostTypeModel::where(['id' => '9'])->first();
+        $faq = PostTypeModel::where(['id' => '6'])->first();
+        $infos = PostTypeModel::where(['id' => '10'])->first();
         $info_post = collect();
         if ($infos) {
             $info_post = $infos->posts->take(7);
@@ -459,11 +458,18 @@ class FrontpageController extends Controller
         $trip_review = TripReview::with('images')->where('trip_id', $data->id)->where('status', 1)->get();
         // dd($data,$trip_review);
 
+        $tripFacts = DB::table('trip_fact_values')
+            ->join('trip_facts', 'trip_facts.id', '=', 'trip_fact_values.trip_fact_id')
+            ->where('trip_fact_values.trip_id', $data->id)
+            ->where('trip_facts.status', 1)
+            ->select('trip_facts.title', 'trip_facts.class', 'trip_fact_values.value')
+            ->get();
+
         $visiter = $data->visiter + 1;
         $data->visiter = $visiter;
         $data->save();
 
-        return view('themes.default.tripdetail', compact('data', 'banners', 'destination','fullBoardIncludes', 'fullBoardExcludes', 'baseCampIncludes', 'baseCampExcludes', 'full_board_services', 'base_camp_services', 'hasPackageOptions', 'hasFullBoardData', 'hasBaseCampData','highlights', 'milestones', 'similar_trips', 'schedules', 'faqs', 'photo_videos', 'multi_itinerary', 'past_trips', 'contact', 'faq', 'infos', 'info_post', 'trip_review'));
+        return view('themes.default.tripdetail', compact('data', 'banners', 'destination', 'fullBoardIncludes', 'fullBoardExcludes', 'baseCampIncludes', 'baseCampExcludes', 'full_board_services', 'base_camp_services', 'hasPackageOptions', 'hasFullBoardData', 'hasBaseCampData', 'highlights', 'milestones', 'similar_trips', 'schedules', 'faqs', 'photo_videos', 'multi_itinerary', 'past_trips', 'contact', 'faq', 'infos', 'info_post', 'trip_review', 'tripFacts'));
 
 
         $cost_excludes = CostExcludesModel::where('trip_detail_id', $data->id)->orderBy('ordering', 'asc')->get();
@@ -473,7 +479,6 @@ class FrontpageController extends Controller
         $banner = TripBanner::where('trip_detail_id', $data->id)->orderBy('ordering', 'asc')->get();
         $activity = TripModel::find($data->id)->activities()->first();
         $reviews = TripReview::where('status', 1)->where('trip_id', $data->id)->get();
-        
     }
 
     public function past_trip($trip_uri, $uri)
@@ -626,7 +631,6 @@ class FrontpageController extends Controller
             // Mail::to($setting->email_primary)->send(new AdminContactMail($contact));
 
             return back()->with('success', 'Your message has been sent successfully. Thank you for contacting us!');
-            
         } else {
             return back()->with([
                 'error' => true,
@@ -638,8 +642,8 @@ class FrontpageController extends Controller
     public function all_reviews()
     {
         $reviews = TripReview::with('images')->where('status', 1)->get();
-        $trips = TripModel::where('status',1)->get();
-        return view('themes.default.client-reviews',compact('reviews', 'trips'));
+        $trips = TripModel::where('status', 1)->get();
+        return view('themes.default.client-reviews', compact('reviews', 'trips'));
     }
 
     public function review_post(Request $request)
@@ -672,18 +676,18 @@ class FrontpageController extends Controller
         if ($validator->fails()) {
             return back()->with([
                 'error' => true,
-            'message' => $validator->errors()->first()
+                'message' => $validator->errors()->first()
             ])->withInput();
         }
-            
+
         // dd('test');
         $uploadedFiles = [];
 
         $trip = TripModel::where('uri', $request->trip_uri)->first();
-        if(!$trip){
+        if (!$trip) {
             return back()->with([
                 'error' => true,
-                'message' =>'No trip Found'
+                'message' => 'No trip Found'
             ])->withInput();
         }
         try {
@@ -693,8 +697,7 @@ class FrontpageController extends Controller
                 // PROFILE PHOTO
                 $profilePhoto = null;
 
-                if ($request->hasFile('profile_photo')) 
-                {
+                if ($request->hasFile('profile_photo')) {
                     $fileName = pathinfo($request->file('profile_photo')->getClientOriginalName(), PATHINFO_FILENAME);
                     $fileName = Str::slug($fileName) . '-' . Str::random(5) . '.webp';
                     $profilePhoto = 'reviews/profile/' . $fileName;
@@ -1131,7 +1134,7 @@ class FrontpageController extends Controller
 
         return redirect()->intended(url('/'))->with('success', $status);
     }
-    
+
     // Extra
     private function getCaptcha($secretKey)
     {
@@ -1174,5 +1177,4 @@ class FrontpageController extends Controller
 
         return $sitemap->toResponse(request());
     }
-
 }
