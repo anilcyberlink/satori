@@ -510,8 +510,8 @@
                                 <i class="fa-solid fa-person-hiking text-lg"></i>
                             </span>
 
-                            <h2 class="text-lg font-medium uppercase tracking-[0.08em] text-white sm:text-xl">
-                                LATEST UPCOMING DEPARTURE
+                            <h2 class="text-lg font-medium capitalize tracking-[0.08em] text-white sm:text-xl">
+                                Latest Upcoming Departure
                             </h2>
                         </div>
                         <!-- Content -->
@@ -519,16 +519,16 @@
                             <div class="flex items-start justify-between gap-4">
                                 <!-- Price -->
                                 <div>
-                                    <p class="text-base font-bold uppercase leading-tight text-[#111] sm:text-lg">
-                                        STARTING PRICE
+                                    <p class="text-base font-bold capitalize leading-tight text-[#111] sm:text-lg">
+                                        Starting Price
                                     </p>
                                     <div class="mt-0.5 flex items-baseline gap-2">
                                         <strong
                                             class="text-2xl font-bold leading-none text-[var(--teal-brand)] sm:text-[26px]">
                                             US ${{ $data->starting_price }}
                                         </strong>
-                                        <span class="text-xs font-bold uppercase text-[#575757] sm:text-sm">
-                                            PER PERSON
+                                        <span class="text-xs font-bold capitalize text-[#575757] sm:text-sm">
+                                            Per Person
                                         </span>
                                     </div>
                                 </div>
@@ -537,8 +537,8 @@
                                     <span class="mb-1 flex h-5 w-5 items-center justify-center text-[#17354a]">
                                         <i class="fa-solid fa-square-check text-base"></i>
                                     </span>
-                                    <span class="text-sm font-bold uppercase leading-none text-[#111] sm:text-base">
-                                        {{ $data->duration }} DAYS
+                                    <span class="text-sm font-bold capitalize leading-none text-[#111] sm:text-base">
+                                        {{ $data->duration }} Days
                                     </span>
                                 </div>
                             </div>
@@ -546,14 +546,14 @@
                         <!-- Buttons -->
                         <div class="grid grid-cols-2 gap-2 px-0 pt-2 no-print">
                             <a href="{{ route('page.book-now', ['trip_uri' => $data->uri]) }}"
-                                class="inline-flex h-11 items-center justify-center rounded-[6px] bg-[#06243a] text-sm font-medium uppercase text-white transition-colors duration-300 hover:bg-[var(--figma-blue)] sm:text-base">
-                                BOOK NOW
+                                class="inline-flex h-11 items-center justify-center rounded-[6px] bg-[#06243a] text-sm font-medium capitalize text-white transition-colors duration-300 hover:bg-[var(--figma-blue)] sm:text-base">
+                                Book Now
                             </a>
 
                             @if ($contact)
                                 <a href="{{ route('page.posttype_detail', $contact->uri) }}"
-                                    class="inline-flex h-11 items-center justify-center rounded-[6px] bg-[var(--teal-brand)] text-sm font-medium uppercase text-white transition-colors duration-300 hover:bg-[var(--figma-blue)] sm:text-base">
-                                    MAKE AN INQUIRY
+                                    class="inline-flex h-11 items-center justify-center rounded-[6px] bg-[var(--teal-brand)] text-sm font-medium capitalize text-white transition-colors duration-300 hover:bg-[var(--figma-blue)] sm:text-base">
+                                    Make An Inquiry
                                 </a>
                             @endif
                         </div>
@@ -1156,8 +1156,8 @@
                                 <i class="fa-solid fa-person-hiking text-lg"></i>
                             </span>
 
-                            <h2 class="text-lg font-medium uppercase tracking-[0.08em] text-white sm:text-xl">
-                                LATEST UPCOMING DEPARTURE
+                            <h2 class="text-lg font-medium capitalize tracking-[0.08em] text-white sm:text-xl">
+                                Latest Upcoming Departure
                             </h2>
                         </div>
                         <!-- Content -->
@@ -1165,8 +1165,8 @@
                             <div class="flex items-start justify-between gap-4">
                                 <!-- Price -->
                                 <div>
-                                    <p class="text-base font-bold uppercase leading-tight text-[#111] sm:text-lg">
-                                        STARTING PRICE
+                                    <p class="text-base font-bold capitalize leading-tight text-[#111] sm:text-lg">
+                                        Starting Price
                                     </p>
                                     <div class="mt-0.5 flex items-baseline gap-2">
                                         @if ($schedules->count() > 0)
@@ -1180,8 +1180,8 @@
                                                 US ${{ $data->starting_price }}
                                             </strong>
                                         @endif
-                                        <span class="text-xs font-bold uppercase text-[#575757] sm:text-sm">
-                                            PER PERSON
+                                        <span class="text-xs font-bold capitalize text-[#575757] sm:text-sm">
+                                            Per Person
                                         </span>
                                     </div>
                                 </div>
@@ -1195,8 +1195,8 @@
                                             ? \Carbon\Carbon::parse($schedules[0]->start_date)->diffInDays(\Carbon\Carbon::parse($schedules[0]->end_date)) + 1
                                             : $data->duration;
                                     @endphp
-                                    <span class="text-sm font-bold uppercase leading-none text-[#111] sm:text-base">
-                                        {{ $duration ? $duration . ' DAYS' : 'N/A' }}
+                                    <span class="text-sm font-bold capitalize leading-none text-[#111] sm:text-base">
+                                        {{ $duration ? $duration . ' Days' : 'N/A' }}
                                     </span>
                                 </div>
                             </div>
@@ -1204,17 +1204,25 @@
                         <!-- Buttons -->
                         <div class="grid grid-cols-2 gap-2 px-0 pt-2 no-print">
                             <a href="{{ $schedules->count() > 0 ? route('page.book-now', ['schedule' => $schedules[0]->id]) : route('page.book-now', ['trip_uri' => $data->uri]) }}"
-                                class="inline-flex h-11 items-center justify-center rounded-[6px] bg-[#06243a] text-sm font-medium uppercase text-white transition-colors duration-300 hover:bg-[var(--figma-blue)] sm:text-base">
-                                BOOK NOW
+                                class="inline-flex h-11 items-center justify-center rounded-[6px] bg-[#06243a] text-sm font-medium capitalize text-white transition-colors duration-300 hover:bg-[var(--figma-blue)] sm:text-base">
+                                Book Now
                             </a>
 
                             @if ($contact)
                                 <a href="{{ route('page.posttype_detail', $contact->uri) }}"
-                                    class="inline-flex h-11 items-center justify-center rounded-[6px] bg-[var(--teal-brand)] text-sm font-medium uppercase text-white transition-colors duration-300 hover:bg-[var(--figma-blue)] sm:text-base">
-                                    MAKE AN INQUIRY
+                                    class="inline-flex h-11 items-center justify-center rounded-[6px] bg-[var(--teal-brand)] text-sm font-medium capitalize text-white transition-colors duration-300 hover:bg-[var(--figma-blue)] sm:text-base">
+                                    Make An Inquiry
                                 </a>
                             @endif
                         </div>
+                    </section>
+
+                    <!-- ASK AN EXPERT -->
+                    <section class="relative overflow-hidden rounded-[7px] text-white shadow-sm no-print">
+                        <a href="https://wa.me/{{ $setting->whatsapp }}" class="block w-full">
+                            <img src="{{ asset('theme-assets/img/background/ask-an-expert.webp') }}"
+                                alt="Ask an Adventure Consultant" class="block w-full h-auto">
+                        </a>
                     </section>
 
                     <!--  CLIMBING ROUTE -->
@@ -1406,13 +1414,7 @@
                         });
                     </script>
 
-                    <!-- ASK AN EXPERT -->
-                    <section class="relative overflow-hidden rounded-[7px] text-white shadow-sm no-print">
-                        <a href="https://wa.me/{{ $setting->whatsapp }}" class="block w-full">
-                            <img src="{{ asset('theme-assets/img/background/ask-an-expert.webp') }}"
-                                alt="Ask an Adventure Consultant" class="block w-full h-auto">
-                        </a>
-                    </section>
+                    
 
                     <!-- Print + Download PDF -->
                     <div class="grid grid-cols-2 gap-2 no-print">
@@ -1581,15 +1583,15 @@
                             <div class="flex min-w-0 items-center gap-3">
                                 <span class="h-7 w-2 shrink-0 bg-[var(--text-primary)]" aria-hidden="true"></span>
                                 <h2 id="package-faq-title"
-                                    class="min-w-0 text-[24px] font-bold uppercase tracking-tight text-[var(--text-primary)] sm:text-[26px]">
-                                    FAQ
+                                    class="min-w-0 text-[24px] font-bold capitalize tracking-tight text-[var(--text-primary)] sm:text-[26px]">
+                                    Faq
                                 </h2>
                             </div>
 
                             @if ($faq)
                                 <a href="{{ route('page.posttype_detail', $faq->uri) }}"
-                                    class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 border-slate-200 pb-1 text-base font-semibold uppercase text-black transition hover:text-black/80 sm:text-[17px] no-print">
-                                    VIEW MORE
+                                    class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 border-slate-200 pb-1 text-base font-semibold capitalize text-black transition hover:text-black/80 sm:text-[17px] no-print">
+                                    View More
                                     <span
                                         class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#28639a] text-white">
                                         <i class="fa-solid fa-arrow-right text-[11px]"></i>

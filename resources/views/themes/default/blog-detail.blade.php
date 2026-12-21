@@ -36,7 +36,7 @@
                         <!-- ARTICLE HEADER -->
                         <header class="mb-3">
                             <h1 id="article-title"
-                                class="text-[var(--text-primary)] text-2xl sm:text-3xl lg:text-4xl xl:text-[39px] font-bold uppercase tracking-tight leading-[1.15]">
+                                class="text-[var(--text-primary)] text-2xl sm:text-3xl lg:text-4xl xl:text-[39px] font-bold capitalize tracking-tight leading-[1.15]">
                                 {{ $data->title }}
                             </h1>
                             <!-- Optional Subline Text -->
@@ -66,7 +66,7 @@
                                 height="800" fetchpriority="high" decoding="async"
                                 class="w-full h-[300px] sm:h-[430px] lg:h-[430px] object-cover transition-transform duration-700 group-hover:scale-[1.015]">
                             <span
-                                class="absolute top-3 left-3 bg-[var(--text-primary)] text-white px-2.5 py-1 rounded-md text-[13px] font-semibold uppercase shadow-sm">
+                                class="absolute top-3 left-3 bg-[var(--text-primary)] text-white px-2.5 py-1 rounded-md text-[13px] font-semibold capitalize shadow-sm">
                                 {{ $data->blog_type }}
                             </span>
                         </figure>
@@ -85,7 +85,7 @@
                         <div class="mt-9 pt-6 border-t border-slate-200">
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                                 <div>
-                                    <p class="text-black text-lg sm:text-[19px] font-semibold uppercase tracking-wide">
+                                    <p class="text-black text-lg sm:text-[19px] font-semibold capitalize tracking-wide">
                                         SHARE WITH FRIENDS
                                     </p>
                                     <!-- <p class="mt-1 text-xs sm:text-sm text-slate-500">
@@ -127,8 +127,8 @@
                             <div class="pb-4 flex items-center gap-3 bg-white">
                                 <span class="h-8 w-2 bg-[var(--teal-brand)] flex-shrink-0"></span>
                                 <h2 id="related-packages-title"
-                                    class="text-[var(--primary-dark)] text-3xl sm:text-[33px] font-bold uppercase tracking-tight leading-none">
-                                    RELATED BLOGS
+                                    class="text-[var(--primary-dark)] text-3xl sm:text-[33px] font-bold capitalize tracking-tight leading-none">
+                                    Related Blogs
                                 </h2>
                             </div>
                             <!-- Package List -->

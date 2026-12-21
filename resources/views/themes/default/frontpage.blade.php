@@ -624,7 +624,7 @@
         @if($trekking->count() > 0)
             <section class="py-8 text-white relative">
                 <div
-                    class="absolute left-0 right-0 top-[80px] sm:top-[-100px] md:top-[-150px] lg:top-[-220px] pointer-events-none -z-10">
+                    class="absolute left-0 right-0 top-[80px] sm:top-[-100px] md:top-[-150px] lg:top-[-180px] pointer-events-none -z-10">
                     <img src="{{ asset('theme-assets/img/background/trekking-in-nepal.webp') }}" alt="TREKKING REGIONS" aria-hidden="true"
                         width="1200" height="250" loading="lazy" decoding="async"
                         class="w-full h-full object-cover object-center">
@@ -1373,8 +1373,8 @@
             <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
                 <!-- SECTION HEADER -->
                 <div class="mx-auto mb-10 max-w-2xl space-y-2 text-center sm:mb-12 lg:mb-14">
-                    <h2 class="text-3xl font-black uppercase tracking-tight text-white md:text-4xl">
-                        LATEST NEWS & BLOGS
+                    <h2 class="text-3xl font-black capitalize tracking-tight text-white md:text-4xl">
+                        Latest News &amp; Blogs
                     </h2>
                     <p class="text-base font-medium text-white md:text-[17px]">
                         Tips, Guides And Stories From Himalayas
@@ -1400,7 +1400,7 @@
                                                     decoding="async"
                                                     class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
                                                 <span
-                                                    class="absolute left-2 top-2 rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] uppercase text-white sm:text-[11px]">
+                                                    class="absolute left-2 top-2 rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] capitalize text-white sm:text-[11px]">
                                                     {{ $blog->blog_type }}
                                                 </span>
                                             </div>
@@ -1464,7 +1464,7 @@
                                                     class="faq-trigger flex w-full min-w-0 items-center justify-between gap-3 py-4 text-left"
                                                     aria-expanded="false">
                                                     <span class="min-w-0">
-                                                        <span class="mb-2 inline-block rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] font-normal uppercase text-white sm:text-[11px]">
+                                                        <span class="mb-2 inline-block rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] font-normal capitalize text-white sm:text-[11px]">
                                                             {{ $faq->sub_title }}
                                                         </span>
                                                         <span class="block break-words text-[14px] font-semibold leading-snug sm:text-[15px] lg:text-[16px]">

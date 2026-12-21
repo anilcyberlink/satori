@@ -18,7 +18,7 @@
                     <!-- Page Title & Description -->
                     <div class="min-w-0 max-w-6xl">
                         <h1 id="about-page-title"
-                            class="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[54px] font-bold uppercase tracking-tight leading-none break-words">
+                            class="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[54px] font-bold capitalize tracking-tight leading-none break-words">
                             News & Blogs
                         </h1>
                         <p class="mt-2 text-white text-xs sm:text-sm md:text-[15px] lg:text-[17px] font-semibold capitalize tracking-wide leading-snug break-words"
@@ -61,7 +61,7 @@
                                         class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
                                     @if ($featured->blog_type)
                                         <span
-                                            class="absolute top-4 left-4 bg-white text-[var(--text-primary)] px-3 py-1.5 rounded-md text-[13px] font-normal uppercase tracking-wide shadow-md">
+                                            class="absolute top-4 left-4 bg-white text-[var(--text-primary)] px-3 py-1.5 rounded-md text-[13px] font-normal capitalize tracking-wide shadow-md">
                                             {{ $featured->blog_type }}
                                         </span>
                                     @endif
@@ -76,7 +76,7 @@
                                         </time>
                                     </div>
                                     <h3
-                                        class="mt-2 line-clamp-2 text-[20px] font-semibold uppercase leading-[1.15] text-white sm:text-[21px] lg:text-[22px]">
+                                        class="mt-2 line-clamp-2 text-[20px] font-semibold capitalize leading-[1.15] text-white sm:text-[21px] lg:text-[22px]">
                                         {{ $featured->title }}
                                     </h3>
                                 </div>
@@ -97,8 +97,8 @@
                             <div class="relative min-w-0 flex-1">
                                 <label for="blog-search" class="sr-only">Search blogs</label>
                                 <input id="blog-search" name="q" type="search" value="{{ request('q') }}"
-                                    placeholder="SEARCH HERE" autocomplete="off"
-                                    class="h-10 w-full min-w-0 rounded-full border border-transparent bg-[#E2EBF5] px-4 pr-9 text-sm font-semibold uppercase tracking-wide text-black outline-none transition placeholder:text-[var(--text-primary)] focus:border-[#8ab9ca] focus:bg-white sm:w-[200px] sm:px-8 sm:pr-6 sm:text-base">
+                                    placeholder="Search Here" autocomplete="off"
+                                    class="h-10 w-full min-w-0 rounded-full border border-transparent bg-[#E2EBF5] px-4 pr-9 text-sm font-semibold capitalize tracking-wide text-black outline-none transition placeholder:text-[var(--text-primary)] focus:border-[#8ab9ca] focus:bg-white sm:w-[200px] sm:px-8 sm:pr-6 sm:text-base">
                                 <button type="submit" aria-label="Search blogs"
                                     class="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-primary)] transition-colors hover:text-[var(--teal-brand)]">
                                     <i class="fa-solid fa-magnifying-glass text-sm sm:text-base" aria-hidden="true"></i>
@@ -108,10 +108,10 @@
                             <label class="relative shrink-0">
                                 <span class="sr-only">Sort blogs</span>
                                 <select name="sort" id="related-blogs" onchange="this.form.submit()"
-                                    class="h-10 w-[125px] appearance-none rounded-full border bg-[#D6DEE8] pl-3 pr-8 text-sm font-semibold uppercase tracking-wide text-[var(--text-primary)] outline-none transition focus:border-[#8ab9ca] focus:bg-white sm:w-[140px] sm:pl-4 sm:pr-4 sm:text-base">
-                                    <option value="default" {{ $sort == 'default' ? 'selected' : '' }}>SORT BY</option>
-                                    <option value="newest" {{ $sort == 'newest' ? 'selected' : '' }}>NEWEST</option>
-                                    <option value="oldest" {{ $sort == 'oldest' ? 'selected' : '' }}>OLDEST</option>
+                                    class="h-10 w-[125px] appearance-none rounded-full border bg-[#D6DEE8] pl-3 pr-8 text-sm font-semibold capitalize tracking-wide text-[var(--text-primary)] outline-none transition focus:border-[#8ab9ca] focus:bg-white sm:w-[140px] sm:pl-4 sm:pr-4 sm:text-base">
+                                    <option value="default" {{ $sort == 'default' ? 'selected' : '' }}>Sort By</option>
+                                    <option value="newest" {{ $sort == 'newest' ? 'selected' : '' }}>Newest</option>
+                                    <option value="oldest" {{ $sort == 'oldest' ? 'selected' : '' }}>Oldest</option>
                                     <option value="az" {{ $sort == 'az' ? 'selected' : '' }}>A - Z</option>
                                 </select>
                                 <span
@@ -169,7 +169,7 @@
                                                         class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
                                                 @if ($row->blog_type)
                                                     <span
-                                                        class="absolute top-3 left-3 rounded-md bg-[var(--text-primary)] px-2.5 py-1 text-[13px] font-semibold uppercase text-white shadow-sm">
+                                                        class="absolute top-3 left-3 rounded-md bg-[var(--text-primary)] px-2.5 py-1 text-[13px] font-semibold capitalize text-white shadow-sm">
                                                         {{ $row->blog_type }}
                                                     </span>
                                                 @endif
@@ -212,7 +212,7 @@
                         <!-- Header -->
                         <div class="rounded-t-sm bg-[var(--header)] px-4 py-3">
                             <h2 id="blog-categories-title"
-                                class="text-center text-lg sm:text-xl font-medium uppercase tracking-[0.08em] text-white">
+                                class="text-center text-lg sm:text-xl font-medium capitalize tracking-[0.08em] text-white">
                                 Company Informations
                             </h2>
                         </div>

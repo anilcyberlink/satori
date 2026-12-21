@@ -19,7 +19,7 @@
                     <!-- Page Title & Description -->
                     <div class="min-w-0 max-w-6xl">
                         <h1 id="about-page-title"
-                            class="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[54px] font-bold uppercase tracking-tight leading-none break-words">
+                            class="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[54px] font-bold capitalize tracking-tight leading-none break-words">
                             {{ $data->post_type }}
                         </h1>
                         <p class="mt-2 text-white text-xs sm:text-sm md:text-[15px] lg:text-[17px] font-semibold capitalize tracking-wide leading-snug break-words"
@@ -55,7 +55,7 @@
                             <!-- Search -->
                             <div class="relative min-w-0 flex-1 sm:flex-none">
                                 <label for="faq-search" class="sr-only">Search FAQs</label>
-                                <input id="faq-search" name="q" type="search" value="{{ request('q') }}" placeholder="SEARCH HERE" autocomplete="off" class="h-10 w-full min-w-0 rounded-full border border-transparent bg-[#E2EBF5] px-4 pr-9 text-sm font-semibold uppercase tracking-wide text-black outline-none transition placeholder:text-[var(--text-primary)] focus:border-[#8ab9ca] focus:bg-white sm:w-[200px] sm:px-8 sm:pr-6 sm:text-base">
+                                <input id="faq-search" name="q" type="search" value="{{ request('q') }}" placeholder="Search Here" autocomplete="off" class="h-10 w-full min-w-0 rounded-full border border-transparent bg-[#E2EBF5] px-4 pr-9 text-sm font-semibold capitalize tracking-wide text-black outline-none transition placeholder:text-[var(--text-primary)] focus:border-[#8ab9ca] focus:bg-white sm:w-[200px] sm:px-8 sm:pr-6 sm:text-base">
                                 <button type="submit" aria-label="Search FAQs" class="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-primary)] transition-colors hover:text-[var(--teal-brand)]">
                                     <i class="fa-solid fa-magnifying-glass text-sm sm:text-base" aria-hidden="true"></i>
                                 </button>
@@ -63,10 +63,10 @@
                             <!-- Sort -->
                             <label class="relative shrink-0">
                                 <span class="sr-only">Sort FAQs</span>
-                                <select name="sort" onchange="this.form.submit()" class="h-10 w-[125px] appearance-none rounded-full border bg-[#D6DEE8] pl-3 pr-8 text-sm font-semibold uppercase tracking-wide text-[var(--text-primary)] outline-none transition focus:border-[#8ab9ca] focus:bg-white sm:w-[140px] sm:pl-4 sm:pr-4 sm:text-base">
-                                    <option value="default" {{ $sort == 'default' ? 'selected' : '' }}>SORT BY</option>
-                                    <option value="newest" {{ $sort == 'newest' ? 'selected' : '' }}>NEWEST</option>
-                                    <option value="oldest" {{ $sort == 'oldest' ? 'selected' : '' }}>OLDEST</option>
+                                <select name="sort" onchange="this.form.submit()" class="h-10 w-[125px] appearance-none rounded-full border bg-[#D6DEE8] pl-3 pr-8 text-sm font-semibold capitalize tracking-wide text-[var(--text-primary)] outline-none transition focus:border-[#8ab9ca] focus:bg-white sm:w-[140px] sm:pl-4 sm:pr-4 sm:text-base">
+                                    <option value="default" {{ $sort == 'default' ? 'selected' : '' }}>Sort By</option>
+                                    <option value="newest" {{ $sort == 'newest' ? 'selected' : '' }}>Newest</option>
+                                    <option value="oldest" {{ $sort == 'oldest' ? 'selected' : '' }}>Oldest</option>
                                     <option value="az" {{ $sort == 'az' ? 'selected' : '' }}>A - Z</option>
                                 </select>
                                 <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--teal-brand)]" aria-hidden="true">
@@ -95,7 +95,7 @@
                                     <!-- Category -->
                                     @if($row->sub_title)
                                         <span
-                                            class="absolute left-3 top-3 rounded-full bg-[var(--text-primary)] px-2 py-1 text-[13px] font-semibold uppercase tracking-wide text-white">
+                                            class="absolute left-3 top-3 rounded-full bg-[var(--text-primary)] px-2 py-1 text-[13px] font-semibold capitalize tracking-wide text-white">
                                             {{ $row->sub_title }}
                                         </span>
                                     @endif

@@ -405,7 +405,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
     /* HERO MEDIA MODE - Hero Slider */
-    const showVideo = true;
+    const showVideo = false;
     /* HERO VIDEO */
     const heroVideo = {
         src: "assets/video/hero-video.mp4",

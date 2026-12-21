@@ -20,7 +20,7 @@
                     <!-- Page Title & Description -->
                     <div class="min-w-0 max-w-6xl">
                         <h1 id="about-page-title"
-                            class="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[54px] font-bold uppercase tracking-tight leading-none break-words">
+                            class="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[54px] font-bold capitalize tracking-tight leading-none break-words">
                             {{ $data->post_title }}
                         </h1>
                         <p class="mt-2 text-white text-xs sm:text-sm md:text-[15px] lg:text-[17px] font-semibold capitalize tracking-wide leading-snug break-words"
@@ -50,12 +50,12 @@
                         <!-- Section title -->
                         <div class="mb-6 flex items-center justify-between gap-3">
                             <h2 id="faq-content-title"
-                                class="text-[28px] font-semibold uppercase leading-none tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-[32px]">
-                                TREKKING RELATED QUESTION
+                                class="text-[28px] font-semibold capitalize leading-none tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-[32px]">
+                                Trekking Related Question
                             </h2>
                             @if($associated_posts->isNotEmpty())
                                 <button type="button" id="faq-toggle-all"
-                                    class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#c5e0eb] bg-[#f2f8fa] px-3 py-2 text-sm font-medium uppercase tracking-wide text-[var(--text-primary)] transition-all duration-200 hover:bg-[#d7ebf3] focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30"
+                                    class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#c5e0eb] bg-[#f2f8fa] px-3 py-2 text-sm font-medium capitalize tracking-wide text-[var(--text-primary)] transition-all duration-200 hover:bg-[#d7ebf3] focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30"
                                     aria-expanded="false" aria-controls="faq-accordion">
                                     <i class="fa-solid fa-angles-down text-xs" aria-hidden="true"></i>
                                     <span>Open All</span>
@@ -77,7 +77,7 @@
                                             {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
                                         </span>
 
-                                        <span class="min-w-0 flex-1 text-base font-medium uppercase sm:text-lg lg:text-xl">
+                                        <span class="min-w-0 flex-1 text-base font-medium capitalize sm:text-lg lg:text-xl">
                                             {{ $row->title }}
                                         </span>
 
@@ -111,7 +111,7 @@
                                 class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[7px] bg-white/15 text-white">
                                 <i class="fa-solid fa-person-hiking text-lg" aria-hidden="true"></i>
                             </div>
-                            <h2 id="faq-toc-title" class="text-lg sm:text-xl font-medium uppercase tracking-[0.08em] text-white">
+                            <h2 id="faq-toc-title" class="text-lg sm:text-xl font-medium capitalize tracking-[0.08em] text-white">
                                 ON THIS PAGE
                             </h2>
                         </div>
@@ -179,7 +179,7 @@
                                     <!-- Category -->
                                     @if ($row->sub_title)
                                         <span
-                                            class="absolute left-3 top-3 rounded-full bg-[var(--text-primary)] px-2 py-1 text-[13px] font-semibold uppercase tracking-wide text-white">
+                                            class="absolute left-3 top-3 rounded-full bg-[var(--text-primary)] px-2 py-1 text-[13px] font-semibold capitalize tracking-wide text-white">
                                             {{ $row->sub_title }}
                                         </span>
                                     @endif
