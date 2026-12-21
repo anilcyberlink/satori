@@ -17,15 +17,6 @@
                     data-src="https://www.youtube-nocookie.com/embed/{{ $banner->youtube_link }}?autoplay=1&mute=1&loop=1&playlist={{ $banner->youtube_link }}&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3"
                     title="Hero Background" frameborder="0" allow="autoplay; encrypted-media" loading="lazy">
                 </iframe>
-            @else
-                <div id="hero-bg"
-                    class="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
-                    style="background-image: url('{{ $banner && $banner->picture ? asset('uploads/banners/' . $banner->picture) : asset('theme-assets/about-banner.jpg') }}');">
-                </div>
-                {{-- <video id="hero-video" class="hidden absolute inset-0 w-full h-full object-cover z-0" autoplay muted loop
-                    playsinline>
-                    <source src="{{ asset('theme-assets/video/hero-video.mp4') }}" type="video/mp4">
-                </video> --}}
             @endif
             <div class="hero-top-vignette absolute top-0 left-0 right-0 h-56 z-10 pointer-events-none"></div>
             <div class="hero-bottom-vignette absolute bottom-0 left-0 right-0 h-80 z-10 pointer-events-none"></div>
@@ -38,7 +29,7 @@
                             <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-0 md:gap-6">
                                 <div class="space-y-1 flex-1 p-4 sm:p-5 md:p-4">
                                     <span id="hero-tag"
-                                        class="block text-[15px] sm:text-[18px] md:text-[20px] lg:text-[23px] font-semibold font-black uppercase tracking-wider text-[var(--figma-navy)]">{{ $banner->title }}</span>
+                                        class="block text-[15px] sm:text-[18px] md:text-[20px] lg:text-[23px] font-black uppercase tracking-wider text-[var(--figma-navy)]">{{ $banner->title }}</span>
                                     <h1 id="hero-title"
                                         class="text-xl sm:text-2xl md:text-2xl lg:text-[34px] font-bold text-[var(--teal-brand)] leading-tight tracking-tight">
                                         {{ $banner->sub_title }}</h1>
@@ -62,9 +53,9 @@
         </section>
 
         <!--  2. WELCOME TO SATORI ADVENTURES SECTION -->
-        <section class="py-2 sm:py-4 md:py-6 lg:py-8 bg-white relative">
+        <section class="py-8 sm:py-10 md:py-12 lg:py-14 bg-white relative">
             <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-                <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
                     <div class="flex items-center gap-6 w-full lg:w-1/2">
                         <div class="hidden sm:block text-[20px] font-bold vertical-experience-text shrink-0 pr-4 py-2">
                             <span class="text-[var(--teal-brand)]">
@@ -75,7 +66,7 @@
                             </span>
                         </div>
                         <!-- Trust & Recognition Grid -->
-                        <div class="grid grid-cols-3 sm:grid-cols-3 gap-x-3 gap-y-8 sm:gap-x-12 sm:gap-y-12 flex-1">
+                        <div class="grid grid-cols-3 sm:grid-cols-3 gap-x-3 gap-y-5 sm:gap-x-8 sm:gap-y-8 lg:gap-x-12 lg:gap-y-10 flex-1">
                             <!-- BEST PRICES -->
                             <div class="text-center">
                                 <div
@@ -86,7 +77,7 @@
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-xs sm:text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     BEST
                                     <span class="text-[var(--teal-brand)]">PRICES</span>
                                 </span>
@@ -102,7 +93,7 @@
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-xs sm:text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     EXPERT
                                     <span class="text-[var(--teal-brand)]">TEAM</span>
                                 </span>
@@ -118,7 +109,7 @@
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-xs sm:text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     RECOMMEND
                                     <span class="text-[var(--teal-brand)]">ON</span>
                                 </span>
@@ -133,7 +124,7 @@
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-xs sm:text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     MEDIA
                                     <span class="text-[var(--teal-brand)]">COVERAGE</span>
                                 </span>
@@ -149,7 +140,7 @@
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-xs sm:text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     CLIENT
                                     <span class="text-[var(--teal-brand)]">SATISFACTION</span>
                                 </span>
@@ -165,7 +156,7 @@
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-xs sm:text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     FEATURED
                                     <span class="text-[var(--teal-brand)]">ON</span>
                                 </span>
@@ -175,10 +166,10 @@
                     @if($about)
                         <div class="w-full lg:w-1/2 space-y-6">
                             <div class="space-y-1">
-                                <h2 class="text-xl lg:text-[35px] font-black text-slate-900 uppercase">
+                                <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-[35px] font-black text-slate-900 uppercase">
                                     WELCOME TO
                                 </h2>
-                                <h2 class="text-3xl lg:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight">
+                                <h2 class="text-2xl sm:text-3xl md:text-[38px] lg:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight">
                                     SATORI ADVENTURES
                                 </h2>
                             </div>
@@ -216,10 +207,10 @@
                         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
                             <div class="space-y-2 border-l-8 border-[var(--teal-brand)] pl-4">
                                 <h2
-                                    class="text-2xl md:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight">
+                                    class="text-2xl sm:text-3xl md:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight">
                                     {{ $eighters->title }}
                                 </h2>
-                                <p class="text-[17px] md:text-[17px] text-black font-normal">
+                                <p class="text-sm sm:text-base md:text-[17px] text-black font-normal">
                                     {{ $eighters->sub_title }}
                                 </p>
                             </div>
@@ -495,7 +486,7 @@
         <!-- MOUNTAIN TRANSITION -->
         @if ($sixers)
             <!-- 5. 6000M MOUNTAIN EXPEDITION SECTION -->
-            <section class="relative bg-white py-6 sm:py-8 md:py-10 lg:py-12">
+            <section class="relative bg-white py-8 sm:py-10 md:py-12 lg:py-14">
                 <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
                     <!-- SECTION HEADER -->
                     <div class="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -517,10 +508,10 @@
                         <!-- Section Heading -->
                         <div class="order-1 space-y-1 border-r-8 border-[var(--brown-brand)] pr-4 text-right md:order-2">
                             <h2
-                                class="text-2xl font-bold uppercase tracking-tight text-[var(--brown-brand)] md:text-[42px]">
+                                class="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[var(--brown-brand)] md:text-[42px]">
                                 {{ $sixers->title }}
                             </h2>
-                            <p class="text-[17px] font-normal text-[var(--brown-brand)] md:text-[17px]">
+                            <p class="text-sm sm:text-base font-normal text-[var(--brown-brand)] md:text-[17px]">
                                 {{ $sixers->sub_title }}
                             </p>
                         </div>
@@ -621,7 +612,7 @@
 
         <!-- 6. TREKKING REGIONS SECTION (Clear Text-Only Overlays) -->
         @if($trekking->count() > 0)
-            <section class="py-8 text-white relative">
+            <section class="py-8 sm:py-10 md:py-12 lg:py-14 text-white relative">
                 <div
                     class="absolute left-0 right-0 top-[80px] sm:top-[-100px] md:top-[-150px] lg:top-[-180px] pointer-events-none -z-10">
                     <img src="{{ asset('theme-assets/img/background/trekking-in-nepal.webp') }}" alt="TREKKING REGIONS" aria-hidden="true"
@@ -629,11 +620,11 @@
                         class="w-full h-full object-cover object-center">
                 </div>
                 <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 relative z-10">
-                    <div class="space-y-1 border-l-8 border-[var(--brown-brand)] pl-4 mb-28 sm:mb-44">
-                        <h2 class="text-3xl md:text-[42px] font-bold text-[var(--brown-brand)] uppercase tracking-tight">
+                    <div class="space-y-1 border-l-8 border-[var(--brown-brand)] pl-4 mb-24 sm:mb-40">
+                        <h2 class="text-2xl sm:text-3xl md:text-[42px] font-bold text-[var(--brown-brand)] uppercase tracking-tight">
                             TREKKING REGIONS
                         </h2>
-                        <p class="text-[17px] font-normal text-[var(--brown-brand)] md:text-[17px]">
+                        <p class="text-sm sm:text-base font-normal text-[var(--brown-brand)] md:text-[17px]">
                             Explore the Himalayan Adventures
                         </p>
                     </div>
@@ -642,7 +633,7 @@
                         @foreach($trekking as $row)
                             @if($loop->first)
                                 <div
-                                    class="lg:col-span-1 lg:row-span-2 min-h-[500px] rounded-[10px] overflow-hidden relative group region-card">
+                                    class="lg:col-span-1 lg:row-span-2 h-60 lg:h-full lg:min-h-[500px] rounded-[10px] overflow-hidden relative group region-card">
                                     <a href="{{ route('trekking-list',$row->uri) }}" aria-label="Explore the Everest Region trekking destinations">
                                         <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
                                             alt="Mount Everest region and Himalayan landscape in Nepal"
@@ -677,17 +668,17 @@
 
         <!-- 7. FEATURED TREKS SECTION -->
         @if($featured->count() > 0)
-            <section class="py-6 sm:py-8 md:py-10 lg:py-12 bg-white relative">
+            <section class="py-8 sm:py-10 md:py-12 lg:py-14 bg-white relative">
                 <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-                    <div class="text-center mb-12">
-                        <div class="inline-flex items-center justify-center gap-4">
-                            <svg class="w-9 h-9 text-[var(--primary)] fill-current" viewBox="0 0 24 24">
+                    <div class="text-center mb-10 sm:mb-12">
+                        <div class="inline-flex items-center justify-center gap-3 sm:gap-4">
+                            <svg class="w-8 h-8 sm:w-9 sm:h-9 text-[var(--primary)] fill-current" viewBox="0 0 24 24">
                                 <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />
                             </svg>
-                            <h2 class="text-3xl md:text-[42px] font-bold text-[var(--primary)] uppercase tracking-tight">
+                            <h2 class="text-2xl sm:text-3xl md:text-[42px] font-bold text-[var(--primary)] uppercase tracking-tight">
                                 FEATURED TREKS
                             </h2>
-                            <svg class="w-9 h-9 text-[var(--primary)] fill-current" viewBox="0 0 24 24">
+                            <svg class="w-8 h-8 sm:w-9 sm:h-9 text-[var(--primary)] fill-current" viewBox="0 0 24 24">
                                 <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />
                             </svg>
                         </div>
@@ -770,7 +761,7 @@
 
         <!-- 8. TOUR IN NEPAL SECTION -->
         @if($destination)
-            <section class="py-16 relative overflow-hidden tour-nepal-section">
+            <section class="py-10 sm:py-12 lg:py-16 relative overflow-hidden tour-nepal-section">
                 <div class="absolute inset-0 bg-cover bg-center pointer-events-none"
                     style="background-image: url('{{ asset('theme-assets/img/background/bg-tours.webp') }}');">
                 </div>
@@ -786,10 +777,10 @@
                                 <!-- Heading and Subtitle -->
                                 <div class="space-y-1 border-r-8 border-[var(--brown-brand)] pr-4">
                                     <h2
-                                        class="text-3xl md:text-[42px] font-bold text-[var(--brown-brand)] uppercase tracking-tight">
+                                        class="text-2xl sm:text-3xl md:text-[42px] font-bold text-[var(--brown-brand)] uppercase tracking-tight">
                                         TOUR IN {{ $destination->title }}
                                     </h2>
-                                    <p class="text-[17px] font-normal text-[var(--brown-brand)] md:text-[17px]">
+                                    <p class="text-sm sm:text-base font-normal text-[var(--brown-brand)] md:text-[17px]">
                                         {{ $destination->brief }}
                                     </p>
                                 </div>
@@ -886,14 +877,14 @@
         @endif
 
         <!-- 9. WHAT OUR CLIENT SAYS SECTION -->
-        <section class="py-16 bg-white relative">
+        <section class="py-10 sm:py-12 lg:py-16 bg-white relative">
             <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-12">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 sm:mb-12">
                     <div class="space-y-1 border-l-8 border-[var(--teal-brand)] pl-4">
-                        <h2 class="text-3xl md:text-[42px] font-bold text-[var(--teal-brand)] uppercase tracking-tight">
+                        <h2 class="text-2xl sm:text-3xl md:text-[42px] font-bold text-[var(--teal-brand)] uppercase tracking-tight">
                             WHAT OUR CLIENT SAYS
                         </h2>
-                        <p class="text-[17px] md:text-[17px] text-black font-normal">
+                        <p class="text-sm sm:text-base md:text-[17px] text-black font-normal">
                             Real Experience With Real Adventures
                         </p>
                     </div>
@@ -939,7 +930,7 @@
                                         </div>
                                         <div class="min-w-0">
                                             <h3
-                                                class="truncate font-semibold text-lg sm:text-xl md:text-[25px] text-[var(--teal-brand)] uppercase">
+                                                class="truncate font-semibold text-lg sm:text-xl lg:text-[22px] text-[var(--teal-brand)] uppercase">
                                                 {{ $rev->full_name }}
                                             </h3>
                                             <div class="flex gap-1 text-amber-500 text-[13px]">
@@ -949,7 +940,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <p class="text-[17px] text-black font-normal leading-relaxed line-clamp-3">
+                                    <p class="text-sm sm:text-base lg:text-[16px] text-black font-normal leading-relaxed line-clamp-3">
                                         {{ $rev->title }}
                                     </p>
                                 </div>
@@ -995,22 +986,22 @@
 
         <!-- 10. SATORI EXPERIENCE SECTION -->
         @if($gallery)
-            <section id="satori-experience" class="relative py-16">
+            <section id="satori-experience" class="relative py-10 sm:py-12 lg:py-16">
                 <!-- Background Image -->
                 <div class="absolute inset-0">
                     <img src="{{ asset('theme-assets/img/background/bg-tours.webp') }}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover">
                     <!-- Screenshot-style white overlay -->
-                    <div class="absolute inset-0 opacity-0.3"></div>
+                    <div class="absolute inset-0 bg-white/30"></div>
                 </div>
                 <!-- Main Content -->
                 <div class="relative z-10 max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
                     <div class="text-center max-w-4xl mx-auto mb-10 md:mb-12">
                         <h2
-                            class="text-3xl sm:text-[#42px] md:text-[42px] font-bold text-[var(--teal-brand)] uppercase tracking-tight leading-none">
+                            class="text-2xl sm:text-3xl md:text-[42px] font-bold text-[var(--teal-brand)] uppercase tracking-tight leading-none">
                             SATORI EXPERIENCE
                         </h2>
                         <!-- Subtitle -->
-                        <p class="text-[17px] md:text-[17px] text-black font-normal">
+                        <p class="mt-2 text-sm sm:text-base md:text-[17px] text-black font-normal">
                             {{ $gallery->associated_title }}
                         </p>
                         <div class="mt-8 inline-flex max-w-full flex-nowrap items-center justify-center gap-1 rounded-full p-1 text-[11px] font-semibold uppercase sm:gap-1.5 sm:p-1.5 sm:text-sm md:text-sm lg:text-[16px]">
@@ -1031,7 +1022,7 @@
                             @endif
                         </div>
                         <!-- Description -->
-                        <p class="mt-7 text-[19px] sm:text-[19px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
+                        <p class="mt-7 text-base sm:text-[17px] md:text-[18px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
                             {!! $gallery->content !!}
                         </p>
                     </div>
@@ -1047,7 +1038,7 @@
                                             data-video="https://www.youtube.com/embed/{{ $vid->video_link }}?autoplay=1&rel=0&playsinline=1&enablejsapi=1"
                                             data-title="{{ $vid->title }}">
                                             <div
-                                                class="relative h-[198px] rounded-lg overflow-hidden border border-slate-300 shadow-lg">
+                                                class="relative aspect-video rounded-lg overflow-hidden border border-slate-300 shadow-lg">
                                                 <img src="https://img.youtube.com/vi/{{ $vid->video_link }}/hqdefault.jpg"
                                                     alt="{{ $vid->title }}" loading="lazy" decoding="async"
                                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
@@ -1086,7 +1077,7 @@
                                             data-video="https://www.youtube.com/embed/{{ $vid->video_link }}?autoplay=1&rel=0&playsinline=1&enablejsapi=1"
                                             data-title="{{ $vid->title }}">
                                             <div
-                                                class="relative h-[198px] rounded-lg overflow-hidden border border-slate-300 shadow-lg">
+                                                class="relative aspect-video rounded-lg overflow-hidden border border-slate-300 shadow-lg">
                                                 <img src="https://img.youtube.com/vi/{{ $vid->video_link }}/hqdefault.jpg"
                                                     alt="{{ $vid->title }}" loading="lazy" decoding="async"
                                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
@@ -1123,7 +1114,7 @@
                                             data-gallery-image="{{ asset('uploads/images/' . $vid->image) }}"
                                             data-gallery-title="{{ $vid->title }}">
                                             <div
-                                                class="relative h-[198px] rounded-lg overflow-hidden shadow-lg border border-slate-300">
+                                                class="relative aspect-video rounded-lg overflow-hidden shadow-lg border border-slate-300">
                                                 <img src="{{ asset('uploads/images/' . $vid->image) }}"
                                                     alt="{{ $vid->title }}" loading="lazy" decoding="async"
                                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
@@ -1236,16 +1227,16 @@
 
         <!-- 11. SATORI SUMMITS EVENTS SECTION -->
         @if ($events)
-            <section class="py-6 sm:py-8 md:py-10 lg:py-12 bg-white relative overflow-hidden">
+            <section class="py-8 sm:py-10 md:py-12 lg:py-14 bg-white relative overflow-hidden">
                 <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
                     <!-- SECTION HEADER -->
-                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
                         <!-- LEFT -->
                         <div class="space-y-1 border-l-8 border-[var(--teal-brand)] pl-4">
-                            <h2 class="text-3xl md:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight leading-none">
+                            <h2 class="text-2xl sm:text-3xl md:text-[42px] font-black text-[var(--teal-brand)] uppercase tracking-tight leading-none">
                                 {{ $events->post_type }}
                             </h2>
-                            <p class="text-[17px] md:text-[17px] text-black font-normal">
+                            <p class="text-sm sm:text-base md:text-[17px] text-black font-normal">
                                 {{ $events->associated_title }}
                             </p>
                         </div>
@@ -1269,9 +1260,9 @@
                                     data-event-status="UPCOMING EVENT"
                                     data-event-description="{{ trim(strip_tags($event->post_content)) }}"
                                     data-event-image="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) : asset('theme-assets/img/background/submit-events.webp') }}">
-                                    <div class="group relative flex h-[380px] cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
+                                    <div class="group relative flex min-h-[360px] h-full cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
                                         <!-- IMAGE -->
-                                        <div class="relative h-[270px] shrink-0 overflow-hidden">
+                                        <div class="relative h-[240px] sm:h-[260px] shrink-0 overflow-hidden">
                                             <img src="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) : asset('theme-assets/img/background/submit-events.webp') }}" alt="{{ $event->post_title }}" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                             <!-- UPCOMING -->
                                             <div class="absolute left-6 top-5 z-10">
@@ -1368,14 +1359,14 @@
         </div>
 
         <!-- 12. LATEST NEWS & BLOGS + FAQ SECTION -->
-        <section class="relative bg-blog-blue py-6 sm:py-8 md:py-10 lg:py-12 text-white sm:py-14 lg:py-16">
+        <section class="relative bg-blog-blue py-10 sm:py-12 lg:py-16 text-white">
             <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
                 <!-- SECTION HEADER -->
                 <div class="mx-auto mb-10 max-w-2xl space-y-2 text-center sm:mb-12 lg:mb-14">
-                    <h2 class="text-3xl font-black capitalize tracking-tight text-white md:text-4xl">
+                    <h2 class="text-2xl sm:text-3xl font-black capitalize tracking-tight text-white md:text-[42px]">
                         Latest News &amp; Blogs
                     </h2>
-                    <p class="text-base font-medium text-white md:text-[17px]">
+                    <p class="text-sm sm:text-base font-medium text-white md:text-[17px]">
                         Tips, Guides And Stories From Himalayas
                     </p>
                 </div>
@@ -1393,7 +1384,7 @@
                                             class="flex min-w-0 flex-col gap-4 rounded-[10px] border border-white/20 bg-faq-box p-3 shadow-xl sm:flex-row sm:items-center sm:gap-5 sm:p-4">
                                             <!-- IMAGE -->
                                             <div
-                                                class="relative h-32 w-full shrink-0 overflow-hidden rounded-xl sm:h-36 sm:w-40 md:h-36 md:w-40 lg:w-44">
+                                                class="relative h-48 w-full shrink-0 overflow-hidden rounded-xl sm:h-36 sm:w-40 md:h-36 md:w-40 lg:w-44">
                                                 <img src="{{ $blog->thumbnail ? asset('uploads/blogs/' . $blog->thumbnail) : asset('theme-assets/default.jpg') }}"
                                                     alt="Rare High-Altitude Rescue In Dhaulagiri 2026" loading="lazy"
                                                     decoding="async"
