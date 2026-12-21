@@ -297,10 +297,11 @@
                     <section id="trip-facts" class="relative scroll-mt-20 overflow-hidden pt-8"
                         aria-labelledby="trip-facts-title">
                         <!-- Background Image -->
-                        <div class="absolute inset-x-0 top-16 bottom-0 z-0 bg-[url('{{ asset('theme-assets/img/background/mountain-bg.webp') }}')]] bg-auto sm:bg-cover bg-center bg-no-repeat"
+                        <div class="pointer-events-none absolute inset-x-0 top-14 bottom-0 z-0 bg-cover bg-center bg-no-repeat"
+                            style="background-image: url('{{ asset('theme-assets/img/background/mountain-bg.webp') }}');"
                             aria-hidden="true"></div>
-                        <!-- Optional dark/white overlay for better text readability -->
-                        <div class="absolute inset-0 z-0 bg-white/10" aria-hidden="true"></div>
+                        <!-- Subtle overlay for text readability -->
+                        <div class="pointer-events-none absolute inset-0 z-0 bg-white/10" aria-hidden="true"></div>
                         <!-- Content -->
                         <div class="relative z-10">
                             <!-- Heading -->

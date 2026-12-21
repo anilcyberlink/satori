@@ -202,7 +202,7 @@
                                 </select>
 
                                 <!-- View -->
-                                <div class="hidden h-11 rounded-xl border border-slate-200 bg-slate-50 p-1 sm:flex">
+                                <div class="hidden h-11 rounded-xl border border-slate-200 bg-slate-50 p-1 md:flex">
                                     <button type="button" id="grid-view"
                                         class="view-button flex flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--teal-brand)] px-3 text-sm font-medium text-white sm:text-base">
                                         <i class="fa-solid fa-grip" aria-hidden="true"></i>
@@ -251,8 +251,7 @@
                                         data-difficulty="{{ (int) ($departure->trip_grade ?? 0) }}"
                                         data-duration="{{ $schedule->end_date ? \Carbon\Carbon::parse($schedule->start_date)->diffInDays(\Carbon\Carbon::parse($schedule->end_date)) + 1 : 0 }}"
                                         data-price="{{ $effectivePrice }}"
-                                        data-seats="{{ max(0, (int) $schedule->seats - (int) $schedule->reserved_seats) }}"
-                                        data-category="{{ strtolower($departure->activities->first()?->title ?? '') }}">
+                                        data-seats="{{ max(0, (int) $schedule->seats - (int) $schedule->reserved_seats) }}">
 
                                         <!-- IMAGE -->
                                         <div class="departure-image relative h-[190px] w-full shrink-0 overflow-hidden sm:h-[215px]">
@@ -374,19 +373,17 @@
                                                         </span>
                                                         @if($schedule->discount_price && $schedule->discount_price > 0)
                                                             <div
-                                                                class="flex items-center justify-end gap-1.5 whitespace-nowrap text-sm sm:text-base">
-                                                                <span class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ number_format($schedule->price) }}</span>
-                                                                <span class="font-bold text-[var(--text-red)]">{{ number_format($schedule->discount_price) }}</span>
+                                                                class="flex flex-wrap items-baseline justify-end gap-x-1.5 gap-y-0.5 text-sm sm:text-base">
+                                                                <span class="whitespace-nowrap font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ number_format($schedule->price) }}</span>
+                                                                <span class="whitespace-nowrap font-bold text-[var(--text-red)]">{{ number_format($schedule->discount_price) }}</span>
+                                                                <span class="whitespace-nowrap text-xs font-medium text-black sm:text-sm">per person</span>
                                                             </div>
-                                                            <span class="block text-right text-xs font-medium text-black sm:text-sm">per
-                                                                person</span>
                                                         @else
                                                             <div
-                                                                class="flex items-center justify-end gap-1 whitespace-nowrap text-sm sm:text-base font-bold text-[var(--primary-dark)]">
-                                                                ${{ number_format($schedule->price) }}
+                                                                class="flex flex-wrap items-baseline justify-end gap-x-1 gap-y-0.5 text-sm sm:text-base">
+                                                                <span class="whitespace-nowrap font-bold text-[var(--primary-dark)]">${{ number_format($schedule->price) }}</span>
+                                                                <span class="whitespace-nowrap text-xs font-medium text-black sm:text-sm">per person</span>
                                                             </div>
-                                                            <span class="block text-right text-xs font-medium text-black sm:text-sm">per
-                                                                person</span>
                                                         @endif
                                                     </div>
                                                 </div>

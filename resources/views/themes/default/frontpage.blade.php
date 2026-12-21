@@ -81,12 +81,12 @@
                                 <div
                                     class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] p-2.5 sm:p-3 flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
                                     <img src="{{ asset('theme-assets/img/trust/best-price-guarantee.webp') }}"
-                                        alt="Best Price Guarantee" width="125" height="100" loading="lazy"
-                                        decoding="async" style="image-rendering: -webkit-optimize-contrast;"
+                                        alt="Best Price Guarantee" width="92" height="92" loading="lazy"
+                                        decoding="async"
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     BEST
                                     <span class="text-[var(--teal-brand)]">PRICES</span>
                                 </span>
@@ -97,12 +97,12 @@
                                 <div
                                     class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] p-2.5 sm:p-3 flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
                                     <img src="{{ asset('theme-assets/img/trust/expert-travel-team.webp') }}"
-                                        alt="Expert Travel Team" width="125" height="100" loading="lazy"
-                                        decoding="async" style="image-rendering: -webkit-optimize-contrast;"
+                                        alt="Expert Travel Team" width="92" height="92" loading="lazy"
+                                        decoding="async"
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     EXPERT
                                     <span class="text-[var(--teal-brand)]">TEAM</span>
                                 </span>
@@ -113,12 +113,12 @@
                                 <div
                                     class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] p-2.5 sm:p-3 flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
                                     <img src="{{ asset('theme-assets/img/trust/tripadvisor-recommended.webp') }}"
-                                        alt="Recommended on Tripadvisor" width="125" height="100" loading="lazy"
-                                        decoding="async" style="image-rendering: -webkit-optimize-contrast;"
+                                        alt="Recommended on Tripadvisor" width="92" height="92" loading="lazy"
+                                        decoding="async"
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     RECOMMEND
                                     <span class="text-[var(--teal-brand)]">ON</span>
                                 </span>
@@ -129,12 +129,11 @@
                                 <div
                                     class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] p-2.5 sm:p-3 flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
                                     <img src="{{ asset('theme-assets/img/trust/media-coverage.webp') }}"
-                                        alt="Media Coverage" width="125" height="100" loading="lazy" decoding="async"
-                                        style="image-rendering: -webkit-optimize-contrast;"
+                                        alt="Media Coverage" width="92" height="92" loading="lazy" decoding="async"
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     MEDIA
                                     <span class="text-[var(--teal-brand)]">COVERAGE</span>
                                 </span>
@@ -145,12 +144,12 @@
                                 <div
                                     class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] p-2.5 sm:p-3 flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
                                     <img src="{{ asset('theme-assets/img/trust/client-satisfaction.webp') }}"
-                                        alt="Client Satisfaction" width="125" height="100" loading="lazy"
-                                        decoding="async" style="image-rendering: -webkit-optimize-contrast;"
+                                        alt="Client Satisfaction" width="92" height="92" loading="lazy"
+                                        decoding="async"
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     CLIENT
                                     <span class="text-[var(--teal-brand)]">SATISFACTION</span>
                                 </span>
@@ -161,12 +160,12 @@
                                 <div
                                     class="h-[90px] sm:h-[120px] bg-[#EDEDED] rounded-[14px] p-2.5 sm:p-3 flex items-center justify-center hover:bg-slate-200/70 transition-colors duration-300">
                                     <img src="{{ asset('theme-assets/img/trust/petit-fute-featured.webp') }}"
-                                        alt="Featured on Petit Futé" width="125" height="100" loading="lazy"
-                                        decoding="async" style="image-rendering: -webkit-optimize-contrast;"
+                                        alt="Featured on Petit Futé" width="92" height="92" loading="lazy"
+                                        decoding="async"
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-[14px] leading-none font-semibold text-[--var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     FEATURED
                                     <span class="text-[var(--teal-brand)]">ON</span>
                                 </span>
