@@ -643,7 +643,30 @@ class FrontpageController extends Controller
     {
         $reviews = TripReview::with('images')->where('status', 1)->get();
         $trips = TripModel::where('status', 1)->get();
-        return view('themes.default.client-reviews', compact('reviews', 'trips'));
+        $countries = TripReview::where('status', 1)
+            ->whereNotNull('country')
+            ->where('country', '!=', '')
+            ->distinct()
+            ->orderBy('country', 'asc')
+            ->pluck('country');
+
+        return view('themes.default.client-reviews', compact('reviews', 'trips', 'countries'));
+    }
+    
+    public function review_helpful($id)
+    {
+        $review = TripReview::where('status', 1)->findOrFail($id);
+
+        TripReview::where('id', $review->id)->update([
+            'usefulness' => DB::raw('COALESCE(usefulness, 0) + 1')
+        ]);
+
+        $review->refresh();
+
+        return response()->json([
+            'success' => true,
+            'usefulness' => $review->usefulness
+        ]);
     }
 
     public function review_post(Request $request)
@@ -666,9 +689,9 @@ class FrontpageController extends Controller
             'safety_rating'        => 'nullable|integer|min:1|max:5',
             'recommend'            => 'nullable|in:yes,maybe,no',
             'social_url'           => 'nullable|url|max:300',
-            'profile_photo'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'profile_photo'        => 'nullable|image|mimes:jpg,jpeg,png,webp',
             'photos'               => 'nullable|array|max:6',
-            'photos.*'             => 'image|mimes:jpg,jpeg,png,webp|max:5120',
+            'photos.*'             => 'image|mimes:jpg,jpeg,png,webp',
             'publish_consent'      => 'required|accepted',
             'contact_consent'      => 'nullable',
         ]);
@@ -724,6 +747,7 @@ class FrontpageController extends Controller
                     'message'              => $request->message,
                     'travel_date'          => $request->travel_date,
                     'travel_type'          => $request->travel_type,
+                    'review_type'          => 'Google',
                     'highlight'            => $request->highlight,
                     'guide_rating'         => $request->guide_rating,
                     'accommodation_rating' => $request->accommodation_rating,
@@ -743,7 +767,7 @@ class FrontpageController extends Controller
                         $fileName = Str::slug($fileName) . '-' . Str::random(5) . '.webp';
                         $photoPath = 'reviews/travel/' . $fileName;
 
-                        $image = Image::make($photo)->encode('webp', 80);
+                        $image = Image::make($photo)->encode('webp', 85);
 
                         if (!Storage::disk('public')->put($photoPath, (string) $image)) {
                             throw new \Exception('Unable to upload travel photo.');

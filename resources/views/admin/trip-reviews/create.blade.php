@@ -40,6 +40,21 @@
                             <input type="text" name="country" class="form-control" placeholder="Country" value="{{ old('country') }}" maxlength="100" required>
                         </div>
                     </div>
+                    <div class="form-group">
+                        <label class="col-lg-2 control-label">Review Type <span class="text-danger">*</span></label>
+                        <div class="col-lg-8">
+                            <label class="radio-inline">
+                                <input type="radio" name="review_type" value="Google"
+                                    {{ old('review_type', 'Google') == 'Google' ? 'checked' : '' }} required>
+                                Google
+                            </label>
+                            <label class="radio-inline">
+                                <input type="radio" name="review_type" value="Other"
+                                    {{ old('review_type') == 'Other' ? 'checked' : '' }}>
+                                Trip Advisor
+                            </label>
+                        </div>
+                    </div>
                     <!-- EMAIL -->
                     <div class="form-group">
                         <label class="col-lg-2 control-label">Email</label>
@@ -59,6 +74,13 @@
                         <label class="col-lg-2 control-label">Review Title <span class="text-danger">*</span></label>
                         <div class="col-lg-8">
                             <input type="text" name="title" class="form-control" placeholder="Review Title" value="{{ old('title') }}" maxlength="255" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-lg-2 control-label">Usefulness</label>
+                        <div class="col-lg-8">
+                            <input type="number" name="usefulness" class="form-control"
+                                value="{{ old('usefulness', 0) }}" min="0">
                         </div>
                     </div>
                     <!-- RATING -->

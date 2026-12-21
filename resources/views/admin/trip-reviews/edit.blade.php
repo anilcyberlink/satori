@@ -46,6 +46,22 @@
                         </div>
                     </div>
                     <div class="form-group">
+                        <label class="col-lg-2 control-label">Review Type <span class="text-danger">*</span></label>
+                        <div class="col-lg-8">
+                            <label class="radio-inline">
+                                <input type="radio" name="review_type" value="Google"
+                                    {{ old('review_type', $data->review_type) == 'Google' ? 'checked' : '' }} required>
+                                Google
+                            </label>
+
+                            <label class="radio-inline">
+                                <input type="radio" name="review_type" value="Other"
+                                    {{ old('review_type', $data->review_type) == 'Other' ? 'checked' : '' }}>
+                                Trip Advisor
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
                         <label class="col-lg-2 control-label">Contact</label>
                         <div class="col-lg-8">
                             <input type="text" name="contact" class="form-control" placeholder="Contact" value="{{ old('contact', $data->contact) }}">
@@ -57,6 +73,14 @@
                         <div class="col-lg-8">
                             <input type="text" name="title" class="form-control" placeholder="Review Title" value="{{ old('title', $data->title) }}" required>
                             @error('title') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-lg-2 control-label">Usefulness</label>
+                        <div class="col-lg-8">
+                            <input type="number" name="usefulness" class="form-control"
+                                value="{{ old('usefulness', $data->usefulness ?? 0) }}" min="0">
+                            @error('usefulness') <small class="text-danger">{{ $message }}</small> @enderror
                         </div>
                     </div>
                     <div class="form-group">

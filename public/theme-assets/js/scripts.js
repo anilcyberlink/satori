@@ -5355,6 +5355,8 @@ document.addEventListener("DOMContentLoaded", function () {
 // Review model js of clients review page
 document.addEventListener("DOMContentLoaded", function () {
     const reviewCards = Array.from(document.querySelectorAll(".review-card"));
+    const reviewsGrid = document.getElementById("reviews-grid");
+    const resetReviewFilters = document.getElementById("reset-review-filters");
     const searchInput = document.getElementById("review-search");
     const countrySelect = document.getElementById("country-select");
     const ratingSelect = document.getElementById("rating-select");
@@ -5382,6 +5384,24 @@ document.addEventListener("DOMContentLoaded", function () {
         clientReviewFormModal.classList.remove("hidden");
         clientReviewFormModal.classList.add("flex");
         document.body.classList.add("overflow-hidden");
+    }
+    
+    if (resetReviewFilters) {
+        resetReviewFilters.addEventListener("click", function () {
+            if (searchInput) searchInput.value = "";
+            if (countrySelect) countrySelect.value = "all";
+            if (ratingSelect) ratingSelect.value = "all";
+            if (sortSelect) sortSelect.value = "newest";
+
+            activeSource = "all";
+            visibleLimit = 6;
+
+            sourceButtons.forEach(button => {
+                button.setAttribute("aria-pressed", "false");
+            });
+
+            updateReviews();
+        });
     }
 
     function hideClientReviewForm() {
@@ -5416,21 +5436,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
     function parseReviewDate(value) {
-        if (!value) return 0;
-        const parts = value.split("/");
-        if (parts.length === 3) {
-            const month = Number(parts[0]);
-            const day = Number(parts[1]);
-            const year = Number(parts[2]);
-            if (
-                Number.isFinite(month) &&
-                Number.isFinite(day) &&
-                Number.isFinite(year)
-            )
-                return new Date(year, month - 1, day).getTime();
-        }
-        const timestamp = Date.parse(value);
-        return Number.isNaN(timestamp) ? 0 : timestamp;
+        const timestamp = Number(value);
+        return Number.isFinite(timestamp) ? timestamp : 0;
     }
     function getFilteredReviews() {
         const search = searchInput
@@ -5489,25 +5496,31 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function updateReviews() {
         const filteredReviews = getFilteredReviews();
-        reviewCards.forEach((card) => card.classList.add("hidden"));
+
+        reviewCards.forEach(card => card.classList.add("hidden"));
+
         filteredReviews.forEach(function (card, index) {
-            if (index < visibleLimit) card.classList.remove("hidden");
+            reviewsGrid.appendChild(card);
+
+            if (index < visibleLimit) {
+                card.classList.remove("hidden");
+            }
         });
+
         const visibleCount = Math.min(visibleLimit, filteredReviews.length);
-        if (resultCount)
+
+        if (resultCount) {
             resultCount.textContent =
-                "Showing " +
-                visibleCount +
-                " of " +
-                filteredReviews.length +
-                " matching reviews";
-        if (noReviews)
+                "Showing " + visibleCount + " of " + filteredReviews.length + " matching reviews";
+        }
+
+        if (noReviews) {
             noReviews.classList.toggle("hidden", filteredReviews.length !== 0);
-        if (loadMoreButton)
-            loadMoreButton.classList.toggle(
-                "hidden",
-                filteredReviews.length <= visibleLimit,
-            );
+        }
+
+        if (loadMoreButton) {
+            loadMoreButton.classList.toggle("hidden", filteredReviews.length <= visibleLimit);
+        }
     }
     sourceButtons.forEach(function (button) {
         button.addEventListener("click", function () {

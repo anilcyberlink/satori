@@ -32,7 +32,14 @@
                                         <tr class="bg-light">
                                             <td>{{ $key + 1 }}</td>
                                             <td>{{ $row->trips ? $row->trips->trip_title : $row->trip_title }}</td>
-                                            <td>{{ ucfirst($row->full_name) }}</td>
+                                            <td>
+                                                <strong>{{ ucfirst($row->full_name) }}</strong>
+                                                @if ($row->review_type === 'Google')
+                                                    (Google)
+                                                @else
+                                                    (Trip Advisor)
+                                                @endif
+                                            </td>
                                             <td class="text-center">
                                                 <input type="checkbox" class="CheckStatus"
                                                     data-rowid="{{ $row->id }}"
