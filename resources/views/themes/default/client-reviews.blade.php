@@ -46,29 +46,27 @@
                 <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                     <div class="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)_260px]">
                         <!-- OVERALL RATING -->
+                        @php
+                            $totalReviews = $reviews->count();
+                            $averageRating = $totalReviews > 0 ? round($reviews->avg('rating'), 1) : 0;
+                            $fullStars = (int) floor($averageRating);
+                        @endphp
                         <div class="border-b border-slate-200 p-5 text-center lg:border-b-0 lg:border-r sm:p-6">
                             <p class="text-base font-bold uppercase tracking-[0.16em] text-black">
                                 Overall Rating
                             </p>
                             <div class="mt-2 text-4xl font-bold leading-none text-[var(--text-primary)] sm:text-5xl">
-                                4.9
+                                {{ number_format($averageRating, 1) }}
                             </div>
                             <div class="mt-2 flex justify-center gap-1 text-lg text-[#f59e0b]">
-                                <i class="fa-solid fa-star">
-                                </i>
-                                <i class="fa-solid fa-star">
-                                </i>
-                                <i class="fa-solid fa-star">
-                                </i>
-                                <i class="fa-solid fa-star">
-                                </i>
-                                <i class="fa-solid fa-star">
-                                </i>
+                                @for ($i = 1; $i <= 5; $i++)
+                                    <i class="{{ $i <= $fullStars ? 'fa-solid' : 'fa-regular' }} fa-star"></i>
+                                @endfor
                             </div>
                             <p class="mt-2 text-base text-black/90">
                                 Based on
                                 <strong class="text-black">
-                                    248 reviews
+                                    {{ $totalReviews }} reviews
                                 </strong>
                             </p>
                         </div>
@@ -76,28 +74,29 @@
                         <!-- RATING BREAKDOWN -->
                         <div class="p-5 sm:p-6">
                             <div class="space-y-3">
-                                <?php
-                            $ratingBreakdown = [['rating' => 5, 'percentage' => 92, 'count' => 228], ['rating' => 4, 'percentage' => 5, 'count' => 13], ['rating' => 3, 'percentage' => 2, 'count' => 5], ['rating' => 2, 'percentage' => 1, 'count' => 2], ['rating' => 1, 'percentage' => 0, 'count' => 0],];
-                            foreach ($ratingBreakdown as $rating):
-                            ?>
-                                <button type="button" data-rating-filter="<?= $rating['rating'] ?>"
-                                    class="rating-filter group flex w-full items-center gap-3 text-left">
-                                    <span class="w-10 shrink-0 text-base font-bold text-[var(--text-primary)]">
-                                        <?= $rating['rating'] ?>
-                                        <i class="fa-solid fa-star ml-0.5 text-xs text-[#f59e0b]">
-                                        </i>
-                                    </span>
-                                    <span class="h-2 flex-1 overflow-hidden rounded-full bg-black/30">
-                                        <span
-                                            class="block h-full rounded-full bg-[var(--region-heading)] transition-all duration-500 group-hover:bg-[#006f91]"
-                                            style="width: <?= $rating['percentage'] ?>%">
+                                @for ($rating = 5; $rating >= 1; $rating--)
+                                    @php
+                                        $count = $reviews->where('rating', $rating)->count();
+                                        $percentage = $totalReviews > 0 ? ($count / $totalReviews) * 100 : 0;
+                                    @endphp
+                                    <button type="button" data-rating-filter="{{ $rating }}"
+                                        class="rating-filter group flex w-full items-center gap-3 text-left">
+                                        <span class="w-10 shrink-0 text-base font-bold text-[var(--text-primary)]">
+                                            {{ $rating }}
+                                            <i class="fa-solid fa-star ml-0.5 text-xs text-[#f59e0b]">
+                                            </i>
                                         </span>
-                                    </span>
-                                    <span class="w-8 text-right text-base font-semibold text-black">
-                                        <?= $rating['count'] ?>
-                                    </span>
-                                </button>
-                                <?php endforeach; ?>
+                                        <span class="h-2 flex-1 overflow-hidden rounded-full bg-black/30">
+                                            <span
+                                                class="block h-full rounded-full bg-[var(--region-heading)] transition-all duration-500 group-hover:bg-[#006f91]"
+                                                style="width: {{ $percentage }}%">
+                                            </span>
+                                        </span>
+                                        <span class="w-8 text-right text-base font-semibold text-black">
+                                            {{ $count }}
+                                        </span>
+                                    </button>
+                                @endfor
                             </div>
                         </div>
 
@@ -148,8 +147,9 @@
                             <select id="country-select"
                                 class="h-11 rounded-lg border border-slate-200 bg-white px-4 text-base font-medium text-[var(--text-primary)] outline-none transition focus:border-[var(--region-heading)] focus:ring-2 focus:ring-[var(--region-heading)]/10">
                                 <option value="all">All countries</option>
-                                <option value="">Nepal</option>
-                                <option value="India">India</option>
+                                @foreach ($countries as $country)
+                                    <option value="{{ $country }}">{{ $country }}</option>
+                                @endforeach
                             </select>
 
                             {{-- Sort star --}}
@@ -166,7 +166,17 @@
                         </div>
 
                         <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
-                            {{-- <div class="flex items-center gap-2">
+                            
+                            <div class="flex items-center gap-2">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button"
+                                    id="reset-review-filters"
+                                    class="flex h-11 items-center justify-center gap-2 rounded-lg bg-white/50 px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-200"
+                                    title="Reset review filters">
+                                    <i class="fa fa-refresh"></i>
+                                    Reset
+                                </button>
                                 <button type="button"
                                     class="review-source-toggle flex h-11 w-11 items-center justify-center rounded-lg bg-sky-100 transition-colors hover:bg-sky-200/80"
                                     data-review-source="google" aria-label="Show Google reviews" aria-pressed="false"
@@ -184,12 +194,12 @@
                                 </button>
                                 <button type="button"
                                     class="review-source-toggle flex h-11 w-11 items-center justify-center rounded-lg bg-[#D9D9D9] transition-colors hover:bg-slate-200"
-                                    data-review-source="tripadvisor" aria-label="Show TripAdvisor reviews"
+                                    data-review-source="other" aria-label="Show TripAdvisor reviews"
                                     aria-pressed="false" title="TripAdvisor reviews">
                                     <img src="{{asset('theme-assets/img/logo/icon-trip-advisor.webp')}}" alt="TripAdvisor" loading="lazy"
                                         class="h-5 w-5 object-contain">
                                 </button>
-                            </div> --}}
+                            </div>
 
                             {{-- Sort --}}
                             <label for="review-sort"
@@ -224,16 +234,16 @@
                         <article
                             class="relative review-card group flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#b8dce7] hover:shadow-lg sm:p-6"
                             data-review-id="{{ $index }}"
-                            data-review-date="{{ $review->created_at->format('F d, Y') }}"
+                            data-review-date="{{ $review->created_at->timestamp }}"
                             data-rating="{{ $review->rating }}"
-                            data-source="google"
+                            data-source="{{ $review->review_type }}"
                             data-country="{{ $review->country }}"
                             data-name="{{ $review->full_name }}"
                             data-title="{{ $review->title }}"
                             data-text="{{ $review->message }}">
 
                             <div class="absolute right-3 top-3 z-10">
-                                @if ($loop->odd)
+                                @if ($review->review_type === 'Google')
                                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
                                         aria-label="Google review">
                                         <path fill="#4285F4"
@@ -299,7 +309,7 @@
 
                             <!-- IMAGES -->
                             <div class="mt-4 grid grid-cols-2 gap-2">
-                                @foreach ($review->images as $img)
+                                @foreach ($review->images->take(4) as $img)
                                     <img src="{{ $img->image_url }}" alt="{{ $review->full_name }}" loading="lazy" class="h-20 w-full rounded-lg object-cover transition duration-300 group-hover:brightness-95">
                                 @endforeach
                             </div>
@@ -325,11 +335,15 @@
                                     Read full review
                                     <i class="fa-solid fa-arrow-right ml-1 text-sm"></i>
                                 </button>
-                                <button type="button"
+                                <button type="button" data-review-id="{{ $review->id }}"
+                                    data-url="{{ route('review.helpful', $review->id) }}"
                                     class="helpful-button flex items-center gap-1.5 text-sm font-medium text-black transition hover:text-[var(--region-heading)]">
                                     <i class="fa-regular fa-thumbs-up">
                                     </i>
                                     Helpful
+                                    @if ($review->usefulness > 0)
+                                        <span class="helpful-count tabular-nums">({{ $review->usefulness }})</span>
+                                    @endif
                                 </button>
                             </div>
                         </article>
@@ -980,6 +994,49 @@
                     });
                 });
             }
+        });
+        document.querySelectorAll(".helpful-button").forEach(button => {
+            const reviewId = button.dataset.reviewId;
+            const storageKey = `helpful_review_${reviewId}`;
+
+            if (localStorage.getItem(storageKey)) {
+                button.classList.add("text-sky-600");
+                button.querySelector("i").classList.replace("fa-regular", "fa-solid");
+            }
+
+            button.addEventListener("click", async function () {
+                if (localStorage.getItem(storageKey)) return;
+
+                const icon = button.querySelector("i");
+                const countElement = button.querySelector(".helpful-count");
+
+                button.disabled = true;
+
+                try {
+                    const response = await fetch(button.dataset.url, {
+                        method: "POST",
+                        headers: {
+                            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content,
+                            "Accept": "application/json"
+                        }
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok || !data.success) {
+                        throw new Error(data.message || "Unable to submit vote.");
+                    }
+
+                    countElement.textContent = `(${data.usefulness})`;
+                    icon.classList.replace("fa-regular", "fa-solid");
+                    button.classList.add("text-sky-600");
+                    localStorage.setItem(storageKey, "1");
+                } catch (error) {
+                    console.error(error);
+                } finally {
+                    button.disabled = false;
+                }
+            });
         });
     </script>
 @stop

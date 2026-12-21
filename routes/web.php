@@ -61,6 +61,7 @@ Route::post('contact-us', 'FrontendControllers\FrontpageController@contact_us')-
 Route::get('search/trips', 'FrontendControllers\FrontpageController@searchTrips')->name('trip.search');
 Route::get('reviews', 'FrontendControllers\FrontpageController@all_reviews')->name('review.get');
 Route::post('reviews', 'FrontendControllers\FrontpageController@review_post')->name('review.post');
+Route::post('reviews/{id}/helpful', 'FrontendControllers\FrontpageController@review_helpful')->name('review.helpful')->middleware('throttle:10,1');
 
 
 //only used routes Till here

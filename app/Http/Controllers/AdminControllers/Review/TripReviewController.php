@@ -28,7 +28,7 @@ class TripReviewController extends Controller
             $trip = TripModel::all();
             return view('admin.trip-reviews.create', compact('trip'));
         }
-
+        
         $request->validate([
             'trip_id'       => 'required|integer|exists:cl_trip_details,id',
             'full_name'     => 'required|string|max:255',
@@ -63,6 +63,7 @@ class TripReviewController extends Controller
                 $review->full_name = $request->full_name;
                 $review->country = $request->country;
                 $review->email = $request->email;
+                $review->review_type = $request->review_type;
                 $review->contact = $request->contact;
                 $review->title = $request->title;
                 $review->rating = $request->rating;
@@ -183,6 +184,7 @@ class TripReviewController extends Controller
                 $review->trip_title = $trip->trip_title;
                 $review->full_name = $request->full_name;
                 $review->country = $request->country;
+                $review->review_type = $request->review_type;
                 $review->email = $request->email;
                 $review->contact = $request->contact;
                 $review->title = $request->title;

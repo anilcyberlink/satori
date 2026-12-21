@@ -13,20 +13,43 @@
         <div class="review-header">
             <div class="review-user">
                 @if ($data->image_url)
-                    <img src="{{ $data->image_url }}" class="review-avatar" alt="{{ $data->full_name }}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                    <div class="review-avatar-placeholder" style="display:none;">{{ strtoupper(substr($data->full_name ?: 'G',0,1)) }}</div>
+                    <img src="{{ $data->image_url }}" class="review-avatar" alt="{{ $data->full_name }}"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                    <div class="review-avatar-placeholder" style="display:none;">
+                        {{ strtoupper(substr($data->full_name ?: 'G', 0, 1)) }}
+                    </div>
                 @else
-                    <div class="review-avatar-placeholder">{{ strtoupper(substr($data->full_name ?: 'G',0,1)) }}</div>
+                    <div class="review-avatar-placeholder">
+                        {{ strtoupper(substr($data->full_name ?: 'G', 0, 1)) }}
+                    </div>
                 @endif
+
                 <div>
                     <h3>{{ $data->full_name ?: 'Guest Reviewer' }}</h3>
                     <p><i class="fa fa-map-marker"></i> {{ $data->country ?: 'Country not specified' }}</p>
-                    <p style="margin-top:4px;">Review #{{ $data->id }} &nbsp;|&nbsp; Submitted {{ $data->created_at ? $data->created_at->format('d M Y') : '-' }}</p>
+
+                    <p style="margin-top:4px;">
+                        Review
+                        @if ($data->review_type === 'Google')
+                            <strong>Google</strong>
+                        @else
+                            <strong>TripAdvisor</strong>
+                        @endif
+                        &nbsp;|&nbsp;
+                        Submitted {{ $data->created_at ? $data->created_at->format('d M Y') : '-' }}
+                    </p>
                 </div>
             </div>
+
             <div class="review-header-right">
-                <div class="review-rating">{{ $data->rating ?: 0 }}/5 <small>Overall rating</small></div>
-                <div class="stars">{{ str_repeat('★',max(0,min(5,(int) $data->rating))) }}{{ str_repeat('☆',5-max(0,min(5,(int) $data->rating))) }}</div>
+                <div class="review-rating">
+                    {{ $data->rating ?: 0 }}/5 <small>Overall rating</small>
+                </div>
+
+                <div class="stars">
+                    {{ str_repeat('★', max(0, min(5, (int) $data->rating))) }}{{ str_repeat('☆', 5 - max(0, min(5, (int) $data->rating))) }}
+                </div>
+
                 @if ($data->status == 1)
                     <span class="review-status active">Published</span>
                 @else

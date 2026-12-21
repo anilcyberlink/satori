@@ -24,6 +24,7 @@ class TripReview extends Model
         'usefulness',
         'travel_date',
         'travel_type',
+        'review_type',
         'highlight',
         'guide_rating',
         'accommodation_rating',
