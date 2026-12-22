@@ -95,7 +95,7 @@
         </section>
 
         @if($posts->count() > 0)
-            <section class="relative bg-[#d7ebf3] py-14 sm:py-16 lg:py-20 overflow-hidden" aria-labelledby="mission-title">
+            <section class="relative bg-[#d7ebf3] py-10 sm:py-12 lg:py-14 overflow-hidden" aria-labelledby="mission-title">
                 <div class="absolute -top-1 left-0 right-0 z-10 h-[10px] sm:h-[20px] lg:h-[30px] pointer-events-none"
                     aria-hidden="true">
                     <img src="{{ asset('theme-assets/img/background/decorative-design.webp')}}" alt="Decorative design"
@@ -103,7 +103,7 @@
                 </div>
                 <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 pt-5">
                     <h2 id="mission-title"
-                        class="text-center text-[var(--text-primary)] text-3xl sm:text-4xlxl lg:text-[39px] font-bold uppercase tracking-tight">
+                        class="text-center text-[var(--text-primary)] text-2xl sm:text-3xl lg:text-[39px] font-bold uppercase tracking-tight">
                         {{$posts[0]->post_title}}
                     </h2>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-8">
@@ -135,7 +135,7 @@
         @endif
 
         @if($posts->count() > 1)
-            <section class="relative bg-white py-14 sm:py-16 lg:py-20" aria-labelledby="philosophy-title">
+            <section class="relative bg-white py-10 sm:py-12 lg:py-14" aria-labelledby="philosophy-title">
                 <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
                     <div class="grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)] gap-8 lg:gap-10">
                         <div class="lg:sticky lg:top-28 lg:self-start">
@@ -143,7 +143,7 @@
                                 class="text-[var(--teal-brand)] text-4xl sm:text-[42px] font-bold uppercase tracking-tight leading-tight">
                                 {{$posts[1]->post_title}}
                             </h2>
-                            <p class="mt-4 text-base sm:text-[17px] text-base font-normal text-justify leading-7">
+                            <p class="mt-4 text-base sm:text-[17px] font-normal text-justify leading-7">
                                 {!! $posts[1]->post_content !!}
                             </p>
                         </div>

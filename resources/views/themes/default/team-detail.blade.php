@@ -77,7 +77,7 @@
                     <!-- TITLE  -->
                     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                         <div>
-                            <h1 class="text-[var(--text-primary)] text-[39px] sm:text-[39px] lg:text-[39px] xl:text-[39px] font-bold uppercase tracking-tight leading-tight">
+                            <h1 class="text-[var(--text-primary)] text-2xl sm:text-3xl lg:text-[39px] font-bold uppercase tracking-tight leading-tight">
                                 MEET {{ $data->name }}
                             </h1>
                             <p class="mt-1 text-black text-base sm:text-[17px] font-medium uppercase tracking-wide">

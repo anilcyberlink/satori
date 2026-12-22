@@ -18,7 +18,7 @@
                     <!-- Page Title & Description -->
                     <div class="min-w-0 max-w-6xl">
                         <h1 id="about-page-title"
-                            class="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[54px] font-bold capitalize tracking-tight leading-none break-words">
+                            class="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[54px] font-bold uppercase tracking-tight leading-none break-words">
                             News & Blogs
                         </h1>
                         <p class="mt-2 text-white text-xs sm:text-sm md:text-[15px] lg:text-[17px] font-semibold capitalize tracking-wide leading-snug break-words"

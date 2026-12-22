@@ -105,7 +105,7 @@
         <!-- 02. NEPAL OVERVIEW -->
         <section class="relative bg-white overflow-hidden" aria-labelledby="nepal-overview-title">
             <div class="tour-nepal-flags-nepal-page"></div>
-            <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-20 sm:py-24 lg:py-28">
+            <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-10 sm:py-12 lg:py-14">
                 <div
                     class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_350px] gap-10 lg:gap-14 items-start">
                     <!-- LEFT: OVERVIEW -->
@@ -159,7 +159,7 @@
 
         </section>
         <!-- 03. NEPAL ADVENTURE CATEGORIES -->
-        <section class="relative bg-[#d7ebf3] py-14 sm:py-16 lg:py-20 overflow-hidden"
+        <section class="relative bg-[#d7ebf3] py-10 sm:py-12 lg:py-14 overflow-hidden"
             aria-labelledby="nepal-adventures-title">
             <!-- Bottom decorative transition -->
             <div class="absolute -top-1 left-0 right-0 z-10 h-[10px] sm:h-[20px] lg:h-[30px] pointer-events-none"

@@ -101,11 +101,11 @@
         </section>
 
         <!-- 02. NEPAL OVERVIEW -->
-        <section class="relative bg-white py-12 overflow-hidden" aria-labelledby="nepal-overview-title">
+        <section class="relative bg-white py-8 sm:py-10 lg:py-12 overflow-hidden" aria-labelledby="nepal-overview-title">
             <!-- Mountain Background -->
             <div class="absolute inset-x-0 top-0 bottom-0 scale-x-[-1] bg-[url('./assets/img/background/8000-mountain-bg.webp')] bg-cover bg-no-repeat bg-[position:center_-30px]"
                 aria-hidden="true"></div>
-            <div class="relative max-w-8xl items-end px-5 pb-7 sm:px-8 sm:pb-10 lg:px-12 xl:px-16">
+            <div class="relative mx-auto max-w-8xl items-end px-5 pb-7 sm:px-8 sm:pb-10 lg:px-12 xl:px-16">
                 <div
                     class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_350px] gap-10 lg:gap-14 items-start">
                     <!-- LEFT: OVERVIEW -->
@@ -162,7 +162,7 @@
                 <img src="{{ asset('theme-assets/img/background/decorative-design.webp') }}"
                     class="absolute bottom-0 left-0 h-full w-full object-cover object-bottom">
             </div>
-            <div class="mx-auto w-full max-w-8xl px-4 py-10 sm:px-6 sm:py-12 md:px-8 lg:px-12 lg:py-14 xl:px-16">
+            <div class="mx-auto w-full max-w-8xl px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-14 xl:px-16">
                 <div class="my-8 flex flex-col gap-5 sm:my-10 md:flex-row md:items-end md:justify-between md:gap-6">
                     <div class="flex min-w-0 items-start gap-3 sm:gap-4">
                         <div class="min-w-0 border-l-8 border-[var(--teal-brand)] pl-3">

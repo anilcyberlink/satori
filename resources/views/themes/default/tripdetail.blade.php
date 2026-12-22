@@ -192,14 +192,14 @@
             <div class="mx-auto max-w-8xl overflow-x-auto px-5 sm:px-8 lg:px-12 xl:px-16">
                 <div class="flex min-w-max items-center">
                     <a href="#trip-facts"
-                        class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-regular uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
+                        class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-normal uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
                         <i class="fa-solid fa-list-check">
                         </i>
                         TRIP FACTS
                     </a>
                     @if (!empty(strip_tags($data->trip_content ?? '')))
                         <a href="#overview"
-                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-regular uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
+                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-normal uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
                             <i class="fa-solid fa-mountain">
                             </i>
                             OVERVIEW
@@ -207,7 +207,7 @@
                     @endif
                     @if (!empty($data->trip_map) || !empty($data->trip_chart) || $hasDynamicAltitude)
                         <a href="#route"
-                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-regular uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
+                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-normal uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
                             <i class="fa-solid fa-map">
                             </i>
                             MAP
@@ -215,7 +215,7 @@
                     @endif
                     @if ($activeSeason)
                         <a href="#itinerary"
-                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-regular uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
+                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-normal uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
                             <i class="fa-solid fa-list">
                             </i>
                             ITINERARY
@@ -223,7 +223,7 @@
                     @endif
                     @if ($hasPackageOptions)
                         <a href="#costs"
-                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-regular uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
+                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-normal uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
                             <i class="fa-solid fa-wallet">
                             </i>
                             COSTS
@@ -231,7 +231,7 @@
                     @endif
                     @if ($photo_videos->count() > 0)
                         <a href="#gallery"
-                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-regular uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
+                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-normal uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
                             <i class="fa-solid fa-image">
                             </i>
                             GALLERY
@@ -240,21 +240,21 @@
 
                     @if ($schedules->count() > 0)
                         <a href="#departure"
-                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-regular uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
+                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-normal uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
                             <i class="fa-solid fa-plane-departure"></i>
                             DEPARTURE DATE
                         </a>
                     @endif
                     @if ($faqs->count() > 0)
                         <a href="#faq"
-                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-regular uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
+                            class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-normal uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
                             <i class="fa-solid fa-circle-question">
                             </i>
                             FAQ
                         </a>
                     @endif
                     <a href="#reviews"
-                        class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-regular uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
+                        class="package-nav-link flex h-11 items-center gap-2 border-b-2 border-transparent px-4 text-lg font-normal uppercase tracking-wide text-white transition hover:bg-white/10 hover:border-[var(--teal-border)] sm:px-4 sm:text-[19px]">
                         <i class="fa-solid fa-star"></i>
                         REVIEW
                     </a>
@@ -578,7 +578,7 @@
                             <article class="rounded-[5px] bg-[#F2F8FA] p-5 sm:p-6">
                                 <!-- Visible content -->
                                 <div class="space-y-4">
-                                    <p class="text-base font-regular text-justify text-black sm:text-[17px]">
+                                    <p class="text-base font-normal text-justify text-black sm:text-[17px]">
                                         {!! $data->trip_content !!}
                                     </p>
                                 </div>
@@ -588,7 +588,7 @@
                                         class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out">
                                         <div class="min-h-0 overflow-hidden">
                                             <div class="space-y-4 pt-4">
-                                                <p class="text-base font-regular text-justify text-black sm:text-[17px]">
+                                                <p class="text-base font-normal text-justify text-black sm:text-[17px]">
                                                     {!! $data->trip_excerpt !!}
                                                 </p>
                                             </div>
@@ -1237,7 +1237,7 @@
                                     <i class="fa-solid fa-person-hiking text-lg"></i>
                                 </span>
 
-                                <h2 class="text-xl font-medium uppercase tracking-[0.08em] text-white">
+                                <h2 class="text-lg sm:text-xl font-medium uppercase tracking-[0.08em] text-white">
                                     CLIMBING INFORMATION
                                 </h2>
                             </div>
@@ -1270,7 +1270,7 @@
                                     <i class="fa-solid fa-person-hiking text-lg"></i>
                                 </span>
 
-                                <h2 class="text-xl font-medium uppercase tracking-[0.08em] text-white">
+                                <h2 class="text-lg sm:text-xl font-medium uppercase tracking-[0.08em] text-white">
                                     EXPEDITION HIGHLIGHT
                                 </h2>
                             </div>
@@ -1281,7 +1281,7 @@
                                     <a
                                         class="flex items-start gap-3 border-b border-slate-200 px-1 py-3.5 text-lg font-medium leading-[1.55] text-[var(--text-primary)] transition-colors duration-200 last:border-b-0 hover:bg-white">
                                         <i
-                                            class="fa-solid fa-caret-right mt-1 shrink-0 text-smm text-[var(--text-primary)]"></i>
+                                            class="fa-solid fa-caret-right mt-1 shrink-0 text-sm text-[var(--text-primary)]"></i>
                                         <span>
                                             {{ $highlight->title }}
                                         </span>
@@ -1301,7 +1301,7 @@
                                     class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[7px] bg-[var(--teal-brand)] text-white">
                                     <i class="fa-solid fa-person-hiking text-lg"></i>
                                 </span>
-                                <h2 class="text-xl font-medium uppercase tracking-[0.08em] text-white">
+                                <h2 class="text-lg sm:text-xl font-medium uppercase tracking-[0.08em] text-white">
                                     PAST EXPEDITIONS
                                 </h2>
                             </div>
@@ -1332,7 +1332,7 @@
                                     <i class="fa-solid fa-person-hiking text-lg"></i>
                                 </span>
 
-                                <h2 class="text-xl font-medium uppercase tracking-[0.08em] text-white">
+                                <h2 class="text-lg sm:text-xl font-medium uppercase tracking-[0.08em] text-white">
                                     HISTORICAL MILESTONES
                                 </h2>
                             </div>
@@ -1688,7 +1688,7 @@
                             @foreach ($trip_review as $rev)
                                 <div class="swiper-slide h-auto">
                                     <article
-                                        class="h-full rounded-[5px] border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-5  flex flex-col justify-between space-y-4 flex flex-col justify-between space-y-4 flex flex-col justify-between space-y-4">
+                                        class="h-full rounded-[5px] border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-5 flex flex-col justify-between space-y-4">
                                         <div class="flex items-center gap-3">
                                             @if ($rev->image_url)
                                                 <img src="{{ $rev->image_url }}"
@@ -1775,7 +1775,7 @@
                     class="absolute bottom-0 left-0 h-full w-full object-cover object-bottom">
             </div>
 
-            <div class="mx-auto w-full max-w-8xl px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+            <div class="mx-auto w-full max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
                 <!-- SECTION HEADER -->
                 <div
                     class="mb-8 mt-8 flex flex-col gap-5 sm:mb-10 sm:mt-10 md:flex-row md:items-end md:justify-between md:gap-6">

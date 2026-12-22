@@ -44,7 +44,7 @@
             <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
 
                 <!-- PAGE HEADER  -->
-                <div class="mb7 sm:mb-2 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <div class="mb-4 sm:mb-2 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <!-- <div>
                         <div class="flex items-center gap-2">
                             <span class="h-20 sm:h-14 w-2 bg-[var(--teal-brand)]">

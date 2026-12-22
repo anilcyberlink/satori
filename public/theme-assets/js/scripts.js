@@ -5522,6 +5522,7 @@ document.addEventListener("DOMContentLoaded", function () {
             loadMoreButton.classList.toggle("hidden", filteredReviews.length <= visibleLimit);
         }
     }
+    updateReviews();
     sourceButtons.forEach(function (button) {
         button.addEventListener("click", function () {
             const source = String(

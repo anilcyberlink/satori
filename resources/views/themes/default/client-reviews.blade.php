@@ -40,7 +40,7 @@
             </div>
         </section>
 
-        <section class="py-6 sm:py-8 lg:py-10">
+        <section class="py-8 sm:py-10 lg:py-12">
             <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
 
                 <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -130,7 +130,7 @@
                 <div class="mt-8 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                     <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
 
-                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(220px,1fr)_160px_160px] lg:flex">
+                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(200px,1fr)_170px_170px] lg:flex lg:items-center">
                             {{-- Search --}}
                             <label class="relative block">
                                 <span class="sr-only">
@@ -140,21 +140,29 @@
                                     class="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[var(--text-primary)]">
                                 </i>
                                 <input type="search" id="review-search" placeholder="Search reviews..."
-                                    class="h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-4 text-base font-medium text-black outline-none transition placeholder:text-[var(--text-primary)] focus:border-[var(--region-heading)] focus:ring-2 focus:ring-[var(--region-heading)]/10 lg:w-[280px]">
+                                    class="h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-4 text-sm sm:text-base font-medium text-black outline-none transition placeholder:text-[var(--text-primary)] focus:border-[var(--region-heading)] focus:ring-2 focus:ring-[var(--region-heading)]/10 lg:w-[260px] xl:w-[280px]">
                             </label>
 
-                            {{-- Sort country --}}
+                            {{-- Filter country --}}
+                            @php
+                                $reviewCountries = $reviews
+                                    ->pluck('country')
+                                    ->map(fn ($country) => trim((string) $country))
+                                    ->filter()
+                                    ->unique(fn ($country) => strtolower($country))
+                                    ->sort(fn ($a, $b) => strcasecmp($a, $b));
+                            @endphp
                             <select id="country-select"
-                                class="h-11 rounded-lg border border-slate-200 bg-white px-4 text-base font-medium text-[var(--text-primary)] outline-none transition focus:border-[var(--region-heading)] focus:ring-2 focus:ring-[var(--region-heading)]/10">
+                                class="h-11 rounded-lg border border-slate-200 bg-white px-4 text-sm sm:text-base font-medium text-[var(--text-primary)] outline-none transition focus:border-[var(--region-heading)] focus:ring-2 focus:ring-[var(--region-heading)]/10">
                                 <option value="all">All countries</option>
                                 @foreach ($countries as $country)
                                     <option value="{{ $country }}">{{ $country }}</option>
                                 @endforeach
                             </select>
 
-                            {{-- Sort star --}}
+                            {{-- Filter star --}}
                             <select id="rating-select"
-                                class="h-11 rounded-lg border border-slate-200 bg-white px-4 text-base font-medium text-[var(--text-primary)] outline-none transition focus:border-[var(--region-heading)] focus:ring-2 focus:ring-[var(--region-heading)]/10">
+                                class="h-11 rounded-lg border border-slate-200 bg-white px-4 text-sm sm:text-base font-medium text-[var(--text-primary)] outline-none transition focus:border-[var(--region-heading)] focus:ring-2 focus:ring-[var(--region-heading)]/10">
                                 <option value="all">All ratings</option>
                                 <option value="5">★★★★★ 5 stars</option>
                                 <option value="4">★★★★ 4 stars</option>
@@ -178,7 +186,7 @@
                                     Reset
                                 </button>
                                 <button type="button"
-                                    class="review-source-toggle flex h-11 w-11 items-center justify-center rounded-lg bg-sky-100 transition-colors hover:bg-sky-200/80"
+                                    class="review-source-toggle flex h-11 w-11 items-center justify-center rounded-lg bg-sky-100 transition-all hover:bg-sky-200/80"
                                     data-review-source="google" aria-label="Show Google reviews" aria-pressed="false"
                                     title="Google reviews">
                                     <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
@@ -202,17 +210,19 @@
                             </div>
 
                             {{-- Sort --}}
-                            <label for="review-sort"
-                                class="text-base font-bold uppercase tracking-wide text-[var(--text-primary)]">
-                                Sort by
-                            </label>
+                            <div class="flex items-center gap-2.5">
+                                <label for="review-sort"
+                                    class="whitespace-nowrap text-sm sm:text-base font-bold uppercase tracking-wide text-[var(--text-primary)]">
+                                    Sort by
+                                </label>
 
-                            <select id="review-sort"
-                                class="h-11 rounded-lg border border-slate-200 bg-white px-4 text-base font-medium text-[var(--text-primary)] outline-none transition focus:border-[var(--region-heading)] focus:ring-2 focus:ring-[var(--region-heading)]/10">
-                                <option value="newest">Newest first</option>
-                                <option value="highest">Highest rated</option>
-                                <option value="lowest">Lowest rated</option>
-                            </select>
+                                <select id="review-sort"
+                                    class="h-11 rounded-lg border border-slate-200 bg-white px-4 text-sm sm:text-base font-medium text-[var(--text-primary)] outline-none transition focus:border-[var(--region-heading)] focus:ring-2 focus:ring-[var(--region-heading)]/10">
+                                    <option value="newest">Newest first</option>
+                                    <option value="highest">Highest rated</option>
+                                    <option value="lowest">Lowest rated</option>
+                                </select>
+                            </div>
                         </div>
 
                     </div>
@@ -220,7 +230,7 @@
 
                 <div class="mt-8 flex items-center justify-between gap-4">
                     <div>
-                        <h2 class="text-3xl font-bold uppercase tracking-tight text-[var(--text-primary)] sm:text-[33px]">
+                        <h2 class="text-2xl sm:text-3xl lg:text-[33px] font-bold uppercase tracking-tight text-[var(--text-primary)]">
                             Traveler Experiences
                         </h2>
                         <p id="review-result-count" class="mt-1 text-base text-black sm:text-[17px]">

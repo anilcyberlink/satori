@@ -20,7 +20,7 @@
                     <!-- Page Title & Description -->
                     <div class="min-w-0 max-w-6xl">
                         <h1 id="about-page-title"
-                            class="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[54px] font-bold capitalize tracking-tight leading-none break-words">
+                            class="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[54px] font-bold uppercase tracking-tight leading-none break-words">
                             {{ $data->post_title }}
                         </h1>
                         <p class="mt-2 text-white text-xs sm:text-sm md:text-[15px] lg:text-[17px] font-semibold capitalize tracking-wide leading-snug break-words"
@@ -43,7 +43,7 @@
             </div>
         </section>
 
-        <section class="relative bg-white py-9 sm:py-11 lg:py-13" aria-labelledby="faq-content-title">
+        <section class="relative bg-white py-8 sm:py-10 lg:py-12" aria-labelledby="faq-content-title">
             <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
                 <div class="grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_350px] lg:gap-9">
                     <div class="min-w-0">
@@ -139,7 +139,7 @@
         </section>
 
         <!-- RELATED FAQS -->
-        <section id="related-faqs" class="relative overflow-hidden bg-[#d7ebf3] py-9 sm:py-11 lg:py-13"
+        <section id="related-faqs" class="relative overflow-hidden bg-[#d7ebf3] py-8 sm:py-10 lg:py-12"
             aria-labelledby="related-faqs-title">
             <div class="absolute -top-1 left-0 right-0 z-10 h-[10px] sm:h-[20px] lg:h-[30px] pointer-events-none"
                 aria-hidden="true">
