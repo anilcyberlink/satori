@@ -23,7 +23,7 @@
                         'icon' => 'fa-sun'
                     ],
                     'winter' => [
-                        'label' => 'Winter',
+                        'label' => 'Spring',
                         'icon' => 'fa-snowflake'
                     ],
                     'autumn' => [
@@ -60,7 +60,7 @@
 
                 @foreach ([
                     'summer' => 'Summer',
-                    'winter' => 'Winter',
+                    'winter' => 'Spring',
                     'autumn' => 'Autumn'
                 ] as $seasonKey => $seasonLabel)
 
@@ -431,14 +431,14 @@
                                                             <div class="mi-field">
 
                                                                 <label>
-                                                                    Activities
+                                                                    Distance/Time
                                                                 </label>
 
                                                                 <input type="text"
                                                                        name="itineraries[{{ $seasonKey }}][{{ $i }}][days][{{ $d }}][activities]"
                                                                        class="mi-input"
                                                                        value="{{ $day['activities'] ?? '' }}"
-                                                                       placeholder="e.g. Trekking, Sightseeing">
+                                                                       placeholder="e.g. 6 km / 2-3 hrs">
 
                                                             </div>
 
@@ -758,13 +758,13 @@
                 <div class="mi-field">
 
                     <label>
-                        Activities
+                        Distance/Time
                     </label>
 
                     <input type="text"
                            name="itineraries[__SEASON__][__I_INDEX__][days][__D_INDEX__][activities]"
                            class="mi-input"
-                           placeholder="e.g. Trekking, Sightseeing">
+                           placeholder="e.g. 6 km / 2-3 hrs">
 
                 </div>
 

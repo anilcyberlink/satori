@@ -456,7 +456,6 @@ class FrontpageController extends Controller
             $info_post = $infos->posts->take(7);
         }
         $trip_review = TripReview::with('images')->where('trip_id', $data->id)->where('status', 1)->get();
-        // dd($data,$trip_review);
 
         $tripFacts = DB::table('trip_fact_values')
             ->join('trip_facts', 'trip_facts.id', '=', 'trip_fact_values.trip_fact_id')
@@ -468,6 +467,8 @@ class FrontpageController extends Controller
         $visiter = $data->visiter + 1;
         $data->visiter = $visiter;
         $data->save();
+
+        // dd($data);
 
         return view('themes.default.tripdetail', compact('data', 'banners', 'destination', 'fullBoardIncludes', 'fullBoardExcludes', 'baseCampIncludes', 'baseCampExcludes', 'full_board_services', 'base_camp_services', 'hasPackageOptions', 'hasFullBoardData', 'hasBaseCampData', 'highlights', 'milestones', 'similar_trips', 'schedules', 'faqs', 'photo_videos', 'multi_itinerary', 'past_trips', 'contact', 'faq', 'infos', 'info_post', 'trip_review', 'tripFacts'));
 
@@ -545,24 +546,33 @@ class FrontpageController extends Controller
     public function trip_list($uri)
     {
         $data = ActivityModel::where('uri', $uri)->firstOrFail();
+
         $related = ActivityModel::where('activity_parent', $data->activity_parent)
             ->where('uri', '!=', $uri)
             ->orderBy('ordering', 'asc')
             ->get();
 
         $sort = request('sort', 'featured');
-        $tripsQuery = $data->trips()->where('status', 1);
+        
+        $tripsQuery = $data->trips()->where('status', 1)->reorder();
+
         switch ($sort) {
             case 'price-low':
-                $tripsQuery->orderBy('price', 'asc');
+                // $tripsQuery->orderBy('price', 'asc');
+                $tripsQuery->orderByRaw('CAST(cl_trip_details.price AS DECIMAL(10,2)) ASC');
                 break;
 
             case 'price-high':
-                $tripsQuery->orderBy('price', 'desc');
+                // $tripsQuery->orderBy('price', 'desc');
+                $tripsQuery->orderByRaw('CAST(cl_trip_details.price AS DECIMAL(10,2)) DESC');
                 break;
 
             case 'name':
                 $tripsQuery->orderBy('trip_title', 'asc');
+                break;
+
+            case 'name-desc':
+                $tripsQuery->orderBy('trip_title', 'desc');
                 break;
 
             default:
@@ -570,8 +580,9 @@ class FrontpageController extends Controller
                 $sort = 'featured';
                 break;
         }
-        $trips = $tripsQuery->paginate(6)->appends(request()->query());
 
+        $trips = $tripsQuery->paginate(6)->appends(request()->query());
+        
         if (request()->ajax()) {
             return view('themes.default.layouts.trip-results', compact('trips'));
         }
@@ -1128,7 +1139,7 @@ class FrontpageController extends Controller
 
                 return back()->with([
                     'success' => true,
-                    'message' => 'Subscribed Successfully!'
+                    'message' => 'Newsletter Subscribed Successfully!'
                 ]);
             }
         } else {

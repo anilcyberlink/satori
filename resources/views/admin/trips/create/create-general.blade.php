@@ -29,102 +29,57 @@
                 </div>
             </div>
         </div>
-        {{-- <div class="panel">
+
+
+        <div class="panel">
             <div class="panel-heading">
-                <span class="panel-title">Trip Facts</span>
+                <span class="panel-title"> Facts</span>
             </div>
             <div class="panel-body">
                 <div class="form-group">
                     <div class="col-lg-6">
                         <div class="bs-component">
-                            <label>Location</label>
-                            <input type="text" name="location" class="form-control" value="{{ old('location') }}" />
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="bs-component">
-                            <label>Max Elevation</label>
+                            <label>Max Elevation (In meter)</label>
                             <input type="text" name="max_altitude" class="form-control"
                                 value="{{ old('max_altitude') }}" />
                         </div>
                     </div>
                     <div class="col-lg-6">
                         <div class="bs-component">
-                            <label>Starts</label>
-                            <input type="text" name="start_date" class="form-control"
-                                value="{{ old('start_date') }}" />
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="bs-component">
-                            <label>Ends</label>
-                            <input type="text" name="end_date" class="form-control" value="{{ old('end_date') }}" />
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="bs-component">
-                            <label>Route</label>
-                            <input type="text" name="route" class="form-control" value="{{ old('route') }}" />
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="bs-component">
-                            <label>Meals</label>
-                            <input type="text" name="meals" class="form-control" value="{{ old('meals') }}" />
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="bs-component">
-                            <label>Duration</label>
-                            <input type="text" min="1" name="duration" class="form-control"
+                            <label>Duration (In Days)</label>
+                            <input type="number" min="1" name="duration" class="form-control"
                                 value="{{ old('duration') }}" />
                         </div>
                     </div>
                     <div class="col-lg-6">
                         <div class="bs-component">
-                            <label>Culture</label>
-                            <input type="text" name="accommodation" class="form-control"
-                                value="{{ old('accommodation') }}" />
+                            <label>Starts Date</label>
+                            <input type="date" name="start_date" class="form-control"
+                                value="{{ old('start_date') }}" />
                         </div>
                     </div>
                     <div class="col-lg-6">
                         <div class="bs-component">
-                            <label>Trip Difficulty</label>
-                            @if ($trek->count() > 0)
-                                <select class="form-control" name="trip_grade">
-                                    <option value=""> Select Grade </option>
-                                    @foreach ($trek as $row)
-                                        <option value="{{ $row->id }}">{{ $row->trip_grade }} </option>
-                                    @endforeach
-                                </select>
-                            @endif
+                            <label>Rating</label>
+                            <input type="number" name="rating" class="form-control"
+                                value="{{ old('rating', 1) }}" min="1" max="5" />
                         </div>
                     </div>
                     <div class="col-lg-6">
                         <div class="bs-component">
-                            <label>Group Size</label>
-                            <input type="text" name="group_size" class="form-control"
-                                value="{{ old('group_size') }}">
+                            <label>Confirmed Seats</label>
+                            <input type="number" name="confirmed_seats" class="form-control" value="{{ old('confirmed_seats') }}" min="0" />
                         </div>
                     </div>
                     <div class="col-lg-6">
                         <div class="bs-component">
-                            <label>Activity</label>
-                            <input type="text" name="walking_per_day" class="form-control"
-                                value="{{ old('walking_per_day') }}" />
+                            <label>Remaining Seats</label>
+                            <input type="number" name="remaining_seats" class="form-control" value="{{ old('remaining_seats') }}" min="0" />
                         </div>
                     </div>
-                    <div class="col-lg-6">
-                        <div class="bs-component">
-                            <label>Transportation</label>
-                            <input type="text" name="peak_name" class="form-control"
-                                value="{{ old('peak_name') }}" />
-                        </div>
-                    </div>
-
                 </div>
             </div>
-        </div> --}}
+        </div>
 
         <div class="panel">
             <div class="panel-heading">
@@ -195,6 +150,7 @@
                 </div>
             </div>
         </div>
+
         <div class="panel">
             <div class="panel-heading">
                 <span class="panel-title"> Trip Content</span>
@@ -443,7 +399,8 @@
                         value="{{ $ordering }}" />
                 </label>
             </div>
-            <div class="sid_bvijay mb10">
+
+            {{-- <div class="sid_bvijay mb10">
                 <h4> Trip Video </h4>
                 <div class="hd_show_con">
                     <label class="field text">
@@ -452,7 +409,7 @@
                     </label>
                     <label for="">www.youtube.com/watch?v=<strong>bFy6jTEHlzQ</strong></label>
                 </div>
-            </div>
+            </div> --}}
 
             <div class="sid_bvijay mb10">
                 <h4> Thumbnail </h4>
@@ -482,7 +439,7 @@
             </div>
 
             <div class="sid_bvijay mb10">
-                <h4> Trip map </h4>
+                <h4> Route map </h4>
                 <div class="hd_show_con">
                     <div id="xedit" class="bs-component">
                         <label class="field prepend-icon append-button file mb20">
@@ -508,7 +465,7 @@
                 </div>
             </div>
 
-            <div class="sid_bvijay mb10">
+            {{-- <div class="sid_bvijay mb10">
                 <h4> Altitude Chart </h4>
                 <div class="hd_show_con">
                     <div id="xedit" class="bs-component">
@@ -526,7 +483,7 @@
                     </div>
                     <small> (Width: 1500px Height: 1500px) </small>
                 </div>
-            </div>
+            </div> --}}
 
             <div class="sid_bvijay mb10">
                 <h4> Trip Banner </h4>
@@ -555,22 +512,22 @@
                 </div>
             </div>
 
-            <!-- <div class="sid_bvijay mb10">-->
-            <!--    <h4> Upload PDF </h4>-->
-            <!--    <div class="hd_show_con">-->
-            <!--        <div id="xedit" class="bs-component">-->
-            <!--         <label class="field prepend-icon append-button file mb20">-->
-            <!--            <span class="button btn btn-primary">Choose File</span>-->
-            <!--            <input type="file" class="gui-file" name="upload_pdf" id="file2" onChange="document.getElementById('upload_pdf').value = this.value;">-->
-            <!--            <input type="text" class="gui-input" id="upload_pdf" placeholder="Please select a File">-->
-            <!--            <label class="field-icon">-->
-            <!--              <i class="fa fa-upload"></i>-->
-            <!--            </label>-->
-            <!--          </label>-->
-            <!--        </div>-->
-            <!--       <small> (Less Than 2MB) </small>-->
-            <!--    </div>-->
-            <!--</div>-->
+            <div class="sid_bvijay mb10">
+                <h4> Upload PDF </h4>
+                <div class="hd_show_con">
+                    <div id="xedit" class="bs-component">
+                     <label class="field prepend-icon append-button file mb20">
+                        <span class="button btn btn-primary">Choose File</span>
+                        <input type="file" class="gui-file" name="upload_pdf" id="file2" onChange="document.getElementById('upload_pdf').value = this.value;" accept=".pdf,application/pdf">
+                        <input type="text" class="gui-input" id="upload_pdf" placeholder="Please select a File">
+                        <label class="field-icon">
+                          <i class="fa fa-upload"></i>
+                        </label>
+                      </label>
+                    </div>
+                   <small> (Less Than 2MB) </small>
+                </div>
+            </div>
 
         </div>
     </div>

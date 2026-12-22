@@ -8,6 +8,7 @@
         <!-- 01. NEPAL HERO -->
         <section class="group relative h-[60vh] overflow-hidden sm:h-[70vh] lg:h-[80vh] no-print"
             aria-labelledby="package-title">
+
             <div class="swiper hero-image-swiper absolute inset-0 z-10 h-full w-full">
                 <div class="swiper-wrapper h-full">
                     @forelse($data->multiBanners as $banner)
@@ -25,16 +26,19 @@
                     @endforelse
                 </div>
             </div>
-            <button type="button"
-                class="hero-swiper-prev pointer-events-auto absolute left-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:left-5 sm:opacity-0 sm:group-hover:opacity-100 md:left-8 lg:left-16"
-                aria-label="Previous image">
-                <i class="fa-solid fa-caret-left pointer-events-none text-xl"></i>
-            </button>
-            <button type="button"
-                class="hero-swiper-next pointer-events-auto absolute right-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:right-5 sm:opacity-0 sm:group-hover:opacity-100 md:right-8 lg:right-16"
-                aria-label="Next image">
-                <i class="fa-solid fa-caret-right pointer-events-none text-xl"></i>
-            </button>
+
+            @if($data->multiBanners->count() > 1)
+                <button type="button"
+                    class="hero-swiper-prev pointer-events-auto absolute left-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:left-5 sm:opacity-0 sm:group-hover:opacity-100 md:left-8 lg:left-16"
+                    aria-label="Previous image">
+                    <i class="fa-solid fa-caret-left pointer-events-none text-xl"></i>
+                </button>
+                <button type="button"
+                    class="hero-swiper-next pointer-events-auto absolute right-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:right-5 sm:opacity-0 sm:group-hover:opacity-100 md:right-8 lg:right-16"
+                    aria-label="Next image">
+                    <i class="fa-solid fa-caret-right pointer-events-none text-xl"></i>
+                </button>
+            @endif
 
             <div class="absolute inset-x-0 bottom-0 z-30 px-4 pb-4 sm:px-8 sm:pb-5 lg:px-12 lg:pb-6 xl:px-16">
                 <div class="mx-auto max-w-8xl">
@@ -103,29 +107,31 @@
         <!-- 02. NEPAL OVERVIEW -->
         <section class="relative bg-white py-8 sm:py-10 lg:py-12 overflow-hidden" aria-labelledby="nepal-overview-title">
             <!-- Mountain Background -->
-            <div class="absolute inset-x-0 top-0 bottom-0 scale-x-[-1] bg-[url('./assets/img/background/8000-mountain-bg.webp')] bg-cover bg-no-repeat bg-[position:center_-30px]"
-                aria-hidden="true"></div>
+            <div class="absolute inset-x-0 top-0 bottom-0 scale-x-[-1] bg-[url('{{ asset('theme-assets/img/background/8000-mountain-bg.webp')}}')] bg-cover bg-no-repeat bg-[position:center_-30px]" aria-hidden="true"></div>
+
             <div class="relative mx-auto max-w-8xl items-end px-5 pb-7 sm:px-8 sm:pb-10 lg:px-12 xl:px-16">
                 <div
                     class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_350px] gap-10 lg:gap-14 items-start">
                     <!-- LEFT: OVERVIEW -->
                     <article class="relative overflow-visible">
                         <!-- Heading -->
-                        <div class="relative z-10">
-                            <div class="flex items-start gap-3 mb-5">
-                                <span class="h-10 w-2 shrink-0 bg-[var(--teal-brand)]" aria-hidden="true"> </span>
-                                <h2 id="nepal-overview-title"
-                                    class="pt-1 font-bold uppercase leading-none tracking-tight text-[var(--text-primary)] text-3xl sm:text-4xl lg:text-[39px]">
-                                    Overview
-                                </h2>
+                        @if($data->description)
+                            <div class="relative z-10">
+                                <div class="flex items-start gap-3 mb-5">
+                                    <span class="h-10 w-2 shrink-0 bg-[var(--teal-brand)]" aria-hidden="true"> </span>
+                                    <h2 id="nepal-overview-title"
+                                        class="pt-1 font-bold uppercase leading-none tracking-tight text-[var(--text-primary)] text-3xl sm:text-4xl lg:text-[39px]">
+                                        Overview
+                                    </h2>
+                                </div>
+                                <div
+                                    class="max-w-5xl space-y-4 text-justify text-sm leading-5 text-black font-normal sm:text-base sm:leading-7 lg:text-lg">
+                                    <p>
+                                        {!! $data->description !!}
+                                    </p>
+                                </div>
                             </div>
-                            <div
-                                class="max-w-5xl space-y-4 text-justify text-sm leading-5 text-black font-normal sm:text-base sm:leading-7 lg:text-lg">
-                                <p>
-                                    {!! $data->description !!}
-                                </p>
-                            </div>
-                        </div>
+                        @endif
                     </article>
 
                     <!-- RIGHT: OTHER DESTINATIONS -->
@@ -134,7 +140,7 @@
                         <div class="rounded-t-sm bg-[var(--header)] px-4 py-3">
                             <h2 id="other-destinations-title"
                                 class="text-center text-xl font-medium uppercase tracking-[0.08em] text-white">
-                                OTHER {{ $data->activity_parent }}
+                                OTHER
                             </h2>
                         </div>
                         <nav aria-label="Other destinations" class="bg-[#E2E2E2]">
@@ -155,6 +161,7 @@
                 </div>
             </div>
         </section>
+
         <!-- 03. NEPAL ADVENTURE CATEGORIES -->
         <section class="relative overflow-hidden bg-[#D4E8F0]">
             <div class="pointer-events-none absolute -top-1 left-0 right-0 z-10 h-[10px] sm:h-[20px] lg:h-[30px]"
@@ -174,6 +181,7 @@
                                 {{ $data->sub_title }}</p>
                         </div>
                     </div>
+                    
                     <div class="w-full sm:w-auto">
                         <label for="tour-sort" class="sr-only">Sort Everest Region tours</label>
                         <div class="relative w-full sm:w-40">

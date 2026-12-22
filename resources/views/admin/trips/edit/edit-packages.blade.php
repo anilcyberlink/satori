@@ -112,7 +112,7 @@
                                         <label>Description</label>
 
                                         <textarea name="package_service[{{ $serviceKey }}][description]"
-                                                  class="form-control"
+                                                  class="form-control my-editor"
                                                   rows="4"
                                                   placeholder="Describe the {{ $serviceMeta['label'] }}">{{ old("package_service.$serviceKey.description", $serviceModel->description ?? '') }}</textarea>
 
