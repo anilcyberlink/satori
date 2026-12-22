@@ -25,13 +25,18 @@
                             </div>
                         </div>
                     </div>
-                 <div class="form-group">
+                    <div class="form-group">
                         <label class="col-lg-2 control-label" for="banner">Icon Class</label>
                         <div class="col-lg-6">
                             <div class="bs-component">
                                 <input type="text" class="form-control" name="class" />
                             </div>
-                         (Visit Fontawesome website for reference)
+                            <div class="text-muted">
+                                Enter only the icon class names (e.g. <code>fa-sharp fa-solid fa-camera</code>). Do not
+                                include the <code>&lt;i&gt;</code> HTML tag.
+                                (Visit <a href="https://fontawesome.com/search?s=solid" target="_blank">Font Awesome</a> for
+                                reference.)
+                            </div>
                         </div>
                     </div>
 

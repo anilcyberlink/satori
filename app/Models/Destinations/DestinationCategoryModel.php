@@ -14,7 +14,7 @@ class DestinationCategoryModel extends Model
 
     protected $table = 'cl_trip_destination_categories';
 
-    protected $fillable = ['destination_id', 'title', 'uri', 'sub_title', 'brief', 'description', 'ordering', 'status', 'thumbnail', 'banner'];
+    protected $fillable = ['destination_id', 'title', 'uri', 'tag', 'sub_title', 'brief', 'description', 'ordering', 'status', 'thumbnail', 'banner'];
 
     public function destination()
     {

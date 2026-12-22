@@ -163,10 +163,7 @@ class TripController extends Controller
                 ]
             );
             if ($validator->fails()) {
-                return response()->json([
-                    'status' => 'error',
-                    'errors' => $validator->errors()->all()
-                ]);
+                return response()->json(['status' => 'error', 'errors' => $validator->errors()->toArray()]);
             }
             // dd($request->all());
 
@@ -782,7 +779,7 @@ class TripController extends Controller
             if ($validator->fails()) {
                 return response()->json([
                     'status' => 'error',
-                    'errors' => $validator->errors()->all()
+                    'errors' => $validator->errors()->toArray()
                 ]);
             }
 
@@ -896,6 +893,9 @@ class TripController extends Controller
             $data->accommodation = $request->accommodation;
             $data->meals = $request->meals;
             $data->route = $request->route;
+            $data->rating = $request->rating;
+            $data->confirmed_seats = $request->confirmed_seats;
+            $data->remaining_seats = $request->remaining_seats;
             $data->trip_highlight = $request->trip_highlight;
             $data->peak_name = $request->peak_name;
             $data->trip_type = $request->trip_type;
@@ -1104,11 +1104,12 @@ class TripController extends Controller
                 $banner_keys = array_keys($request->banner_id);
                 $sn_banner = 1;
                 $sn_banner_count = count($request->banner_id);
+                $banner_file = $request->file('banner_banner');
 
                 foreach ($banner_keys as $key => $value) {
                     if ($key + 1 >= $sn_banner_count) continue;
+                    if (empty($request->banner_id[$value]) && empty($request->banner_ordering[$key]) && empty($request->banner_title[$key]) && !isset($banner_file[$key])) continue;
 
-                    $banner_file = $request->file('banner_banner');
 
                     if ($request->banner_id[$value] == "") {
                         $bannerData = new TripBanner();
@@ -1124,7 +1125,7 @@ class TripController extends Controller
                             $bannerData->banner = $banner;
                         }
 
-                        $bannerData->ordering = $request->banner_ordering[$key];
+                        $bannerData->ordering = !empty($request->banner_ordering[$key]) ? $request->banner_ordering[$key] : 0;
                         $bannerData->title = $request->banner_title[$key];
                         $bannerData->save();
                     } elseif ($request->banner_id[$value] !== null && $request->banner_id[$value] !== "") {
@@ -1144,7 +1145,7 @@ class TripController extends Controller
                         }
 
                         $bannerData->trip_detail_id = $data->id;
-                        $bannerData->ordering = $request->banner_ordering[$key];
+                        $bannerData->ordering = !empty($request->banner_ordering[$key]) ? $request->banner_ordering[$key] : 0;
                         $bannerData->title = $request->banner_title[$key];
                         $bannerData->save();
                     }
@@ -1181,6 +1182,7 @@ class TripController extends Controller
                     $sn_testimonial++;
                 }
             }
+
             // Update cost excludes
             if (isset($request->info_id)) {
                 $info_keys = array_keys($request->info_id);

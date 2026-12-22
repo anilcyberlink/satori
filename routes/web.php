@@ -77,7 +77,7 @@ Route::get('/contact-verify/{token}', 'FrontendControllers\FrontpageController@v
 // Route::get('team/{uri}', 'FrontendControllers\FrontpageController@pagedetail')->name('page.teamdetail');
 // Route::get('company/{uri}', 'FrontendControllers\FrontpageController@posttype')->name('page.posttype_detail');
 
-Route::get('tours/{uri}', 'FrontendControllers\FrontpageController@trip_lists')->name('tour-list');
+// Route::get('tours/{uri}', 'FrontendControllers\FrontpageController@trip_lists')->name('tour-list');
 // Route::get('reviews', 'FrontendControllers\FrontpageController@all_reviews')->name('reviews');
 // Route::post('reviews', 'FrontendControllers\FrontpageController@review_post')->name('review.post');
 

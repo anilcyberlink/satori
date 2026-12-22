@@ -25,16 +25,18 @@
                     @endforelse
                 </div>
             </div>
-            <button type="button"
-                class="hero-swiper-prev pointer-events-auto absolute left-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:left-5 sm:opacity-0 sm:group-hover:opacity-100 md:left-8 lg:left-16"
-                aria-label="Previous image">
-                <i class="fa-solid fa-caret-left pointer-events-none text-xl"></i>
-            </button>
-            <button type="button"
-                class="hero-swiper-next pointer-events-auto absolute right-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:right-5 sm:opacity-0 sm:group-hover:opacity-100 md:right-8 lg:right-16"
-                aria-label="Next image">
-                <i class="fa-solid fa-caret-right pointer-events-none text-xl"></i>
-            </button>
+            @if($data->multiBanners->count() > 1)
+                <button type="button"
+                    class="hero-swiper-prev pointer-events-auto absolute left-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:left-5 sm:opacity-0 sm:group-hover:opacity-100 md:left-8 lg:left-16"
+                    aria-label="Previous image">
+                    <i class="fa-solid fa-caret-left pointer-events-none text-xl"></i>
+                </button>
+                <button type="button"
+                    class="hero-swiper-next pointer-events-auto absolute right-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:right-5 sm:opacity-0 sm:group-hover:opacity-100 md:right-8 lg:right-16"
+                    aria-label="Next image">
+                    <i class="fa-solid fa-caret-right pointer-events-none text-xl"></i>
+                </button>
+            @endif
 
             <div class="absolute inset-x-0 bottom-0 z-30 px-4 pb-4 sm:px-8 sm:pb-5 lg:px-12 lg:pb-6 xl:px-16">
                 <div class="mx-auto max-w-8xl">
@@ -51,9 +53,7 @@
                                     /
                                 </li>
                                 <li class="min-w-0 truncate">
-                                    <a class="transition-colors hover:text-[#39b8e8]">
-                                        {{ ucFirst($data->activity_parent) }}
-                                    </a>
+                                    {{ ucFirst($data->activity_parent) }}
                                 </li>
                                 <li aria-hidden="true" class="shrink-0 text-white/50">
                                     /
@@ -103,7 +103,7 @@
         <!-- 02. NEPAL OVERVIEW -->
         <section class="relative bg-white py-8 sm:py-10 lg:py-12 overflow-hidden" aria-labelledby="nepal-overview-title">
             <!-- Mountain Background -->
-            <div class="absolute inset-x-0 top-0 bottom-0 scale-x-[-1] bg-[url('./assets/img/background/8000-mountain-bg.webp')] bg-cover bg-no-repeat bg-[position:center_-30px]"
+            <div class="absolute inset-x-0 top-0 bottom-0 scale-x-[-1] bg-[url('{{ asset('theme-assets/img/background/8000-mountain-bg.webp')}}')] bg-cover bg-no-repeat bg-[position:center_-30px]"
                 aria-hidden="true"></div>
             <div class="relative mx-auto max-w-8xl items-end px-5 pb-7 sm:px-8 sm:pb-10 lg:px-12 xl:px-16">
                 <div
@@ -139,7 +139,8 @@
                         </div>
                         <nav aria-label="Other destinations" class="bg-[#E2E2E2]">
                             @foreach ($related as $row)
-                                <a href="{{ route('trekking-list', $row->uri) }}" aria-current="page"
+                                <a href="{{ $data->activity_parent == 'trekking' ? route('trekking-list', $row->uri) : route('expedition-list', $row->uri) }}"
+                                    aria-current="page"
                                     class="group flex items-center justify-between border-b-2 border-slate-200 bg-white px-4 py-3 text-lg font-medium text-[var(--text-primary)] transition-all duration-200 hover:bg-[#f5f9fb] hover:text-[var(--teal-brand)]">
                                     <span class="flex items-center gap-2">
                                         <span class="flex h-4 w-4 items-center justify-center text-[var(--text-primary)]">
@@ -185,6 +186,7 @@
                                 <option value="price-high" {{ $sort == 'price-high' ? 'selected' : '' }}>Price: High to
                                     Low</option>
                                 <option value="name" {{ $sort == 'name' ? 'selected' : '' }}>Name: A to Z</option>
+                                <option value="name-desc" {{ $sort == 'name-desc' ? 'selected' : '' }}>Name: Z to A</option>
                             </select>
                             <i class="fa-solid fa-chevron-down pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm text-[var(--teal-brand)]"
                                 aria-hidden="true"></i>

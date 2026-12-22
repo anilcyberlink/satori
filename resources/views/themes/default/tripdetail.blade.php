@@ -88,7 +88,7 @@
                     @endforelse
                 </div>
             </div>
-            @if ($banners->count() > 0)
+            @if ($banners->count() > 1)
                 <button type="button"
                     class="hero-swiper-prev pointer-events-auto absolute left-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:left-5 sm:opacity-0 sm:group-hover:opacity-100 md:left-8 lg:left-16"
                     aria-label="Previous image">
@@ -320,6 +320,49 @@
 
                             <!-- Trip Facts -->
                             <div class="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-3">
+                                @if($data->max_altitude)
+                                    <div class="flex items-center gap-3">
+                                        <span class="flex shrink-0 items-center justify-center text-[var(--teal-brand)]">
+                                            <i class="fa-solid fa-mountain text-3xl sm:text-4xl"></i>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <h3
+                                                class="text-base font-bold capitalize tracking-wide text-[var(--teal-brand)] sm:text-[17px]">
+                                                Max Elevation</h3>
+                                            <p class="mt-0.5 text-base font-semibold capitalize text-[#535353] sm:text-[17px]">
+                                                {{ $data->max_altitude }} m</p>
+                                        </div>
+                                    </div>
+                                @endif
+
+                                @if($data->duration)
+                                    <div class="flex items-center gap-3">
+                                        <span class="flex shrink-0 items-center justify-center text-[var(--teal-brand)]">
+                                            <i class="fa-solid fa-clock text-3xl sm:text-4xl"></i>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <h3
+                                                class="text-base font-bold capitalize tracking-wide text-[var(--teal-brand)] sm:text-[17px]">
+                                                Trip Length</h3>
+                                            <p class="mt-0.5 text-base font-semibold capitalize text-[#535353] sm:text-[17px]">
+                                                {{ $data->duration }} Days</p>
+                                        </div>
+                                    </div>
+                                @endif
+                                @if($data->start_date)
+                                    <div class="flex items-center gap-3">
+                                        <span class="flex shrink-0 items-center justify-center text-[var(--teal-brand)]">
+                                            <i class="fa-solid fa-calendar-days text-3xl sm:text-4xl"></i>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <h3
+                                                class="text-base font-bold capitalize tracking-wide text-[var(--teal-brand)] sm:text-[17px]">
+                                                Start Date</h3>
+                                            <p class="mt-0.5 text-base font-semibold capitalize text-[#535353] sm:text-[17px]">
+                                                {{ $data->start_date }}</p>
+                                        </div>
+                                    </div>
+                                @endif
 
                                 @if (isset($tripFacts) && $tripFacts->isNotEmpty())
                                     @foreach ($tripFacts as $fact)
@@ -587,7 +630,7 @@
                                     <div id="overview-more-content"
                                         class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out">
                                         <div class="min-h-0 overflow-hidden">
-                                            <div class="space-y-4 pt-4">
+                                            <div class="space-y-4 -mt-2">
                                                 <p class="text-base font-normal text-justify text-black sm:text-[17px]">
                                                     {!! $data->trip_excerpt !!}
                                                 </p>
@@ -707,10 +750,10 @@
                                 <div class="flex w-full shrink-0 items-center justify-center gap-2 sm:justify-start sm:gap-3 lg:w-fit"
                                     role="tablist" aria-label="Season selection">
                                     @foreach ([
-            'summer' => ['label' => 'Summer', 'icon' => 'fa-sun'],
-            'winter' => ['label' => 'Winter', 'icon' => 'fa-snowflake'],
-            'autumn' => ['label' => 'Autumn', 'icon' => 'fa-leaf'],
-        ] as $season => $seasonData)
+                                        'summer' => ['label' => 'Summer', 'icon' => 'fa-sun'],
+                                        'winter' => ['label' => 'Spring', 'icon' => 'fa-seedling'],
+                                        'autumn' => ['label' => 'Autumn', 'icon' => 'fa-leaf'],
+                                    ] as $season => $seasonData)
                                         @if (!empty($multi_itinerary[$season]))
                                             <button type="button" id="season-tab-{{ $season }}"
                                                 class="season-tab flex h-[62px] w-[77px] shrink-0 flex-col items-center justify-center rounded-[9px] transition-all duration-200 {{ $activeSeason === $season ? 'bg-[#2D628F] text-white' : 'bg-[#F1F7FA] text-[var(--figma-blue)]' }}"
@@ -781,50 +824,41 @@
                                                             </div>
 
                                                             <!-- EXPANDED DETAILS -->
-
                                                             <div class="itinerary-details overflow-hidden opacity-0 transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
                                                                 style="{{ $isOpen ? 'max-height:1000px;opacity:1;' : 'max-height:0;opacity:0;' }}">
-                                                                <div
-                                                                    class="mx-4 mb-4 overflow-hidden border border-[#c7dfe8] bg-[#f4f9fb] sm:mx-5">
+                                                                <div class="mx-4 mb-4 overflow-hidden border border-[#c7dfe8] bg-[#f4f9fb] sm:mx-5">
+
                                                                     <!-- META INFORMATION -->
-                                                                    <div
-                                                                        class="grid grid-cols-[1.4fr_1fr] border-b border-[#c7dfe8] bg-[#e5f2f7] sm:grid-cols-[1.35fr_0.9fr_0.9fr_0.85fr]">
+                                                                    <div class="flex flex-wrap border-b border-[#c7dfe8] bg-[#e5f2f7]">
 
                                                                         @if (!empty($item['meals']))
-                                                                            <div
-                                                                                class="flex items-center justify-center gap-2 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base">
-                                                                                <i
-                                                                                    class="fa-solid fa-utensils text-[var(--teal-brand)]"></i>
+                                                                            <div class="flex flex-1 min-w-[50%] sm:min-w-0 items-center justify-center gap-2 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base">
+                                                                                <i class="fa-solid fa-utensils text-[var(--teal-brand)]"></i>
                                                                                 {{ $item['meals'] }}
                                                                             </div>
                                                                         @endif
 
                                                                         @if (!empty($item['accommodation']))
-                                                                            <div
-                                                                                class="flex items-center justify-center gap-2 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base">
-                                                                                <i
-                                                                                    class="fa-solid fa-hotel text-[var(--teal-brand)]"></i>
+                                                                            <div class="flex flex-1 min-w-[50%] sm:min-w-0 items-center justify-center gap-2 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base">
+                                                                                <i class="fa-solid fa-hotel text-[var(--teal-brand)]"></i>
                                                                                 {{ $item['accommodation'] }}
                                                                             </div>
                                                                         @endif
 
                                                                         @if (!empty($item['max_altitude']))
-                                                                            <div
-                                                                                class="flex items-center justify-center gap-2 border-r border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base">
-                                                                                <i
-                                                                                    class="fa-solid fa-mountain text-[var(--teal-brand)]"></i>
+                                                                            <div class="flex flex-1 min-w-[50%] sm:min-w-0 items-center justify-center gap-2 border-r border-b border-[#a9cbd8] px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:border-b-0 sm:px-4 sm:text-base">
+                                                                                <i class="fa-solid fa-mountain text-[var(--teal-brand)]"></i>
                                                                                 {{ $item['max_altitude'] }}
                                                                             </div>
                                                                         @endif
 
                                                                         @if (!empty($item['activities']))
-                                                                            <div
-                                                                                class="flex items-center justify-center gap-2 px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base">
-                                                                                <i
-                                                                                    class="fa-solid fa-person-walking text-[var(--teal-brand)]"></i>
+                                                                            <div class="flex flex-1 min-w-[50%] sm:min-w-0 items-center justify-center gap-2 px-2 py-2.5 text-[13px] font-medium text-[var(--text-primary)] sm:px-4 sm:text-base">
+                                                                                <i class="fa-solid fa-person-walking text-[var(--teal-brand)]"></i>
                                                                                 {{ $item['activities'] }}
                                                                             </div>
                                                                         @endif
+
                                                                     </div>
 
                                                                     <!-- DESCRIPTION -->
@@ -838,6 +872,7 @@
                                                                     @endif
                                                                 </div>
                                                             </div>
+                                                            
                                                         </div>
                                                     @endforeach
                                                 </div>
@@ -938,7 +973,7 @@
                                         <!-- INTRODUCTION -->
                                         <div class="space-y-3">
                                             <p class="mt-4 text-base leading-[1.8] text-black sm:text-[17px]">
-                                                {{ $full_board_services?->description }}
+                                                {!! $full_board_services?->description !!}
                                             </p>
                                         </div>
                                         <!-- PACKAGE DETAILS -->
@@ -963,15 +998,17 @@
                                                                 EXPEDITION PACKAGE INCLUDES
                                                             </span>
                                                         </h4>
-                                                        <div class="mt-4 space-y-4">
+                                                        
+                                                        <div class="mt-4 {{ $data->trip_type == 2 ? 'space-y-4' : 'space-y-0' }}">
                                                             @foreach ($fullBoardIncludes as $item)
                                                                 <div>
-                                                                    <h5
-                                                                        class="text-base font-semibold uppercase text-[var(--package-green)] sm:text-[17px]">
-                                                                        {{ $loop->iteration }}. {{ $item->title }}
-                                                                    </h5>
-                                                                    <p
-                                                                        class="mt-1.5 text-base leading-[1.75] text-black sm:text-[17px]">
+                                                                    @if($data->trip_type == 2)
+                                                                        <h5
+                                                                            class="text-base font-semibold uppercase text-[var(--package-green)] sm:text-[17px]">
+                                                                            {{ $loop->iteration }}. {{ $item->title }}
+                                                                        </h5>
+                                                                    @endif
+                                                                    <p class="{{ $data->trip_type == 2 ? 'mt-1.5' : '' }} text-base leading-[1.75] text-black sm:text-[17px]">
                                                                         @foreach ($item->details as $detail)
                                                                             ✓ {{ $detail }}<br>
                                                                         @endforeach
@@ -991,15 +1028,16 @@
                                                                 EXPEDITION PACKAGE EXCLUDES
                                                             </span>
                                                         </h4>
-                                                        <div class="mt-4 space-y-4">
+                                                        <div class="mt-4 {{ $data->trip_type == 2 ? 'space-y-4' : 'space-y-0' }}">
                                                             @foreach ($fullBoardExcludes as $item)
                                                                 <div>
-                                                                    <h5
-                                                                        class="text-base font-semibold uppercase text-[var(--package-red)] sm:text-[17px]">
-                                                                        {{ $loop->iteration }}. {{ $item->title }}
-                                                                    </h5>
-                                                                    <p
-                                                                        class="mt-1.5 text-base leading-[1.75] text-black sm:text-[17px]">
+                                                                    @if($data->trip_type == 2)
+                                                                        <h5
+                                                                            class="text-base font-semibold uppercase text-[var(--package-red)] sm:text-[17px]">
+                                                                            {{ $loop->iteration }}. {{ $item->title }}
+                                                                        </h5>
+                                                                    @endif
+                                                                    <p class="{{ $data->trip_type == 2 ? 'mt-1.5' : '' }} text-base leading-[1.75] text-black sm:text-[17px]">
                                                                         @foreach ($item->details as $detail)
                                                                             ✕ {{ $detail }}<br>
                                                                         @endforeach
@@ -1426,17 +1464,19 @@
                             <span>PRINT THIS PAGE</span>
                         </button>
 
-                        <button type="button" id="download-package-pdf"
-                            class="flex h-10 w-full items-center justify-center gap-1.5 sm:gap-2 px-2 rounded-[4px] border border-[var(--teal-brand)] bg-white text-xs sm:text-[13px] xl:text-sm font-semibold uppercase tracking-tight text-[var(--teal-brand)] transition hover:bg-[#edf5f8] whitespace-nowrap">
-                            <i class="fa-solid fa-download text-[15px] sm:text-[17px] shrink-0"></i>
-                            <span>DOWNLOAD PDF</span>
-                        </button>
-
-                        {{-- <a href="./assets/documents/legal/document-01.pdf" download
-                            class="flex h-10 w-full items-center justify-center gap-1.5 sm:gap-2 px-2 rounded-[4px] border border-[var(--teal-brand)] bg-white text-xs sm:text-[13px] xl:text-sm font-semibold uppercase tracking-tight text-[var(--teal-brand)] transition hover:bg-[#edf5f8] whitespace-nowrap">
-                            <i class="fa-solid fa-download text-[15px] sm:text-[17px] shrink-0"></i>
-                            <span>DOWNLOAD PDF</span> 
-                        </a> --}}
+                        @if(!empty($data->trip_pdf) && file_exists(public_path('uploads/pdf/' . $data->trip_pdf)))
+                            <a href="{{ asset('uploads/pdf/' . $data->trip_pdf) }}" target="_blank"
+                                class="flex h-10 w-full items-center justify-center gap-1.5 sm:gap-2 px-2 rounded-[4px] border border-[var(--teal-brand)] bg-white text-xs sm:text-[13px] xl:text-sm font-semibold uppercase tracking-tight text-[var(--teal-brand)] transition hover:bg-[#edf5f8] whitespace-nowrap">
+                                <i class="fa-solid fa-download text-[15px] sm:text-[17px] shrink-0"></i>
+                                <span>DOWNLOAD PDF</span> 
+                            </a>
+                        @else
+                            <button type="button" id="download-package-pdf"
+                                class="flex h-10 w-full items-center justify-center gap-1.5 sm:gap-2 px-2 rounded-[4px] border border-[var(--teal-brand)] bg-white text-xs sm:text-[13px] xl:text-sm font-semibold uppercase tracking-tight text-[var(--teal-brand)] transition hover:bg-[#edf5f8] whitespace-nowrap">
+                                <i class="fa-solid fa-download text-[15px] sm:text-[17px] shrink-0"></i>
+                                <span>DOWNLOAD PDF</span>
+                            </button>
+                        @endif
                     </div>
                 </aside>
             </div>
@@ -1618,7 +1658,7 @@
                                         <!-- NUMBER -->
                                         <span
                                             class="shrink-0 rounded-lg bg-[var(--teal-brand)] p-1 text-base font-normal tracking-wide text-white sm:text-lg">
-                                            {{ $loop->iteration }}
+                                            {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}
                                         </span>
                                         <!-- QUESTION -->
                                         <span
@@ -1817,14 +1857,13 @@
                                                     <span class="shrink-0 text-[var(--teal-brand)]">
                                                         <i class="fa-solid fa-mountain"></i>
                                                     </span>
-                                                    <span class="min-w-0 break-words">{{ $row->max_altitude }}</span>
+                                                    <span class="min-w-0 break-words">{{ $row->max_altitude }} </span>
                                                 </div>
                                                 <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500"
                                                     aria-label="4 out of 5 stars">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
+                                                    @for ($i = 1; $i <= $row->rating; $i++)
+                                                        <i class="fa-solid fa-star"></i>
+                                                    @endfor
                                                 </div>
                                             </div>
                                             <div
@@ -1835,28 +1874,35 @@
                                                     </span>
                                                     <span class="whitespace-nowrap">{{ $row->duration }} Days</span>
                                                 </div>
-                                                <div class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
-                                                    <span
-                                                        class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ $row->starting_price }}</span>
-                                                    <span>
-                                                        <span
-                                                            class="text-[var(--text-red)]">{{ $row->starting_price }}</span>
-                                                        <span class="text-[var(--primary-dark)]"> per person</span>
-                                                    </span>
-                                                </div>
+                                                @if($row->starting_price || $row->price)
+                                                    <div class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
+                                                        @if (!empty($row->starting_price) && $row->starting_price > $row->price)
+                                                            <span class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ $row->starting_price }}</span>
+                                                        @endif
+                                                        <span>
+                                                            <span
+                                                                class="text-[var(--text-red)]">${{ $row->price }}</span>
+                                                            <span class="text-[var(--primary-dark)]"> per person</span>
+                                                        </span>
+                                                    </div>
+                                                @endif
                                             </div>
                                             <div
                                                 class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
                                                 <div class="flex min-w-0 items-center gap-[0.8cqw]">
-                                                    <span class="shrink-0 text-[var(--teal-brand)]">
-                                                        <i class="fa-solid fa-calendar-days"></i>
-                                                    </span>
-                                                    <span class="whitespace-nowrap">2027-03-18</span>
+                                                    @if($row->start_date )
+                                                        <span class="shrink-0 text-[var(--teal-brand)]">
+                                                            <i class="fa-solid fa-calendar-days"></i>
+                                                        </span>
+                                                        <span class="whitespace-nowrap">{{ $row->start_date }}</span>
+                                                    @endif
                                                 </div>
-                                                <span
-                                                    class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
-                                                    Confirmed: 4 | Remaining: 2
-                                                </span>
+                                                @if($row->confirmed_seats || $row->remaining_seats )
+                                                    <span
+                                                        class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
+                                                        Confirmed: {{ $row->confirmed_seats }} | Remaining: {{ $row->remaining_seats }}
+                                                    </span>
+                                                @endif
                                             </div>
                                         </div>
                                     </div>

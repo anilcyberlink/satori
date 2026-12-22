@@ -24,7 +24,7 @@
 
                 <button type="button" class="mi-season-tab-btn" data-mi-season="winter">
                     <i class="fa fa-snowflake"></i>
-                    Winter
+                    Spring
                     <span class="mi-count-badge" data-mi-count-for="winter">0/3</span>
                 </button>
 
@@ -39,7 +39,7 @@
 
             <div class="mi-season-panels">
 
-                @foreach (['summer' => 'Summer', 'winter' => 'Winter', 'autumn' => 'Autumn'] as $seasonKey => $seasonLabel)
+                @foreach (['summer' => 'Summer', 'winter' => 'Spring', 'autumn' => 'Autumn'] as $seasonKey => $seasonLabel)
 
                     <div class="mi-season-panel {{ $loop->first ? 'active' : '' }}"
                          data-mi-season-panel="{{ $seasonKey }}">
@@ -243,11 +243,11 @@
                 </div>
 
                 <div class="mi-field">
-                    <label>Activities</label>
+                    <label>Distance/Time</label>
                     <input type="text"
                            name="itineraries[__SEASON__][__I_INDEX__][days][__D_INDEX__][activities]"
                            class="mi-input"
-                           placeholder="e.g. Trekking, Sightseeing">
+                           placeholder="e.g. 6 km / 2-3 hrs">
                 </div>
 
             </div>

@@ -86,6 +86,7 @@ class DestinationCategoryController extends Controller
         $result->destination_id = $request->destination_id;
         $result->title = $request->title;
         $result->uri = $request->uri;
+        $result->tag = $request->tag;
         $result->sub_title = $request->sub_title;
         $result->brief = $request->brief;
         $result->description = $request->description;
@@ -172,6 +173,7 @@ class DestinationCategoryController extends Controller
         $result->destination_id = $request->destination_id;
         $result->title = $request->title;
         $result->uri = $request->uri;
+        $result->tag = $request->tag;
         $result->sub_title = $request->sub_title;
         $result->brief = $request->brief;
         $result->description = $request->description;

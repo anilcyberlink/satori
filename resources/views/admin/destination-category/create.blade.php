@@ -37,6 +37,13 @@
                         </div>
                     </div>
 
+                    <div class="form-group">
+                        <label class="col-lg-2 control-label">Tag</label>
+                        <div class="col-lg-9">
+                            <input type="text" name="tag" class="form-control" />
+                        </div>
+                    </div>
+
                     {{-- Brief --}}
                     <div class="form-group">
                         <label class="col-lg-2 control-label">Brief</label>

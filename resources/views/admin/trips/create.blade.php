@@ -10,7 +10,7 @@
 @endsection
 
 @section('content')
-    <form class="form-horizontal" role="form" id="tripData" method="post" enctype="multipart/form-data">
+    <form class="form-horizontal" role="form" id="tripData" method="post" enctype="multipart/form-data" novalidate>
         @csrf
         <section class="content">
             <div class="container-fluid">
@@ -49,7 +49,7 @@
                                     </li>
                                     <li class="nav-item"><a class="nav-link" href="#tab_2" data-toggle="tab">MILESTONES</a>
                                     </li>
-                                    <li class="nav-item"><a class="nav-link" href="#tab_3" data-toggle="tab"> HIGHTLIGHTS
+                                    <li class="nav-item"><a class="nav-link" href="#tab_3" data-toggle="tab"> HIGHLIGHTS
                                         </a></li>
                                     {{-- <li class="nav-item"><a class="nav-link" href="#tab_4" data-toggle="tab"> COST
                                             EXCLUDES</a></li> --}}
@@ -315,6 +315,40 @@
             }
         });
 
+
+        function validateTripForm() {
+            let form = document.getElementById('tripData');
+            let invalidField = null;
+
+            $(form).find(':input').each(function () {
+                if (this.disabled || this.type === 'hidden' || !this.willValidate) return;
+
+                if (!this.checkValidity()) {
+                    invalidField = this;
+                    return false;
+                }
+            });
+
+            if (invalidField) {
+                // Get the outermost/main tab instead of nested tab-pane
+                let tabPane = $(invalidField).parents('.tab-pane').last();
+
+                if (tabPane.length) {
+                    $('a[href="#' + tabPane.attr('id') + '"]').tab('show');
+                }
+
+                setTimeout(function () {
+                    invalidField.focus();
+                    invalidField.reportValidity();
+                    invalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 300);
+
+                return false;
+            }
+
+            return true;
+        }
+
         $(function() {
             $.ajaxSetup({
                 headers: {
@@ -324,6 +358,10 @@
             $("#tripData").on('submit', function(e) {
                 tinymce.triggerSave();
                 e.preventDefault();
+
+                if (!validateTripForm()) {
+                    return false;
+                }
 
                 // Disable button on submit
                 let btn = document.getElementById("publishBtn");
@@ -356,9 +394,35 @@
 
                         // Re-enable if validation errors returned
                         if (data.errors) {
-                            jQuery.each(data.errors, function(key, value) {
-                                toastr.error(value);
+                            let firstErrorField = null;
+
+                            $.each(data.errors, function(key, messages) {
+                                let fieldName = key.replace(/\.\d+$/, '');
+                                let field = Array.from(tripData.elements).find(el => {
+                                    let name = el.name.replace(/\[\]$/, '').replace(/\[\d+\]$/, '');
+                                    return name === fieldName;
+                                });
+
+                                if (!firstErrorField && field) {
+                                    firstErrorField = field;
+                                }
+
+                                toastr.error(Array.isArray(messages) ? messages[0] : messages);
                             });
+
+                            if (firstErrorField) {
+                                let tabPane = $(firstErrorField).parents('.tab-pane').last();
+
+                                if (tabPane.length) {
+                                    $('a[href="#' + tabPane.attr('id') + '"]').tab('show');
+                                }
+
+                                setTimeout(function() {
+                                    firstErrorField.focus();
+                                    firstErrorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                }, 300);
+                            }
+
                             btn.disabled = false;
                             btn.innerHTML = "Publish";
                         }
