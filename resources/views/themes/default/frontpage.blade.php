@@ -6,15 +6,38 @@
 
     <main>
         <!--  1. BANNER SECTION -->
-        <section class="relative min-h-[80svh] md:min-h-[85vh] lg:min-h-[85vh] overflow-hidden bg-slate-900">
-            @foreach ($banners as $banner)
+        @php
+            $videoBanner = null;
+            $heroSlidesData = [];
+
+            foreach ($banners as $item) {
+                if (!empty($item->youtube_link)) {
+                    $videoBanner = $item;
+                    break;
+                }
+
+                $heroSlidesData[] = [
+                    'title' => $item->sub_title ?? '',
+                    'tag' => $item->title ?? '',
+                    'desc' => $item->caption ?? '',
+                    'bg' => $item->picture ? asset('uploads/banners/' . $item->picture) : asset('theme-assets/about-banner.jpg'),
+                    'link' => $item->link ?? '',
+                ];
+            }
+
+            $activeBanner = $videoBanner ?? $banners->first();
+        @endphp
+        @if ($activeBanner)
+            <section id="hero-section"
+                class="relative min-h-[80svh] md:min-h-[85vh] lg:min-h-[85vh] overflow-hidden bg-slate-900"
+                @if (!$videoBanner && !empty($heroSlidesData)) data-hero-slides='@json($heroSlidesData)' @endif>
                 <div id="hero-bg"
                     class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 z-0 opacity-100"
-                    style="background-image: url('{{ $banner->picture ? asset('uploads/banners/' . $banner->picture) : asset('theme-assets/about-banner.jpg') }}');">
+                    style="background-image: url('{{ $activeBanner->picture ? asset('uploads/banners/' . $activeBanner->picture) : asset('theme-assets/about-banner.jpg') }}');">
                 </div>
-                @if ($banner && !empty($banner->youtube_link))
+                @if ($videoBanner)
                     <iframe id="hero-video" class="hero-youtube-bg"
-                        data-src="https://www.youtube-nocookie.com/embed/{{ $banner->youtube_link }}?autoplay=1&mute=1&loop=1&playlist={{ $banner->youtube_link }}&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3"
+                        data-src="https://www.youtube-nocookie.com/embed/{{ $videoBanner->youtube_link }}?autoplay=1&mute=1&loop=1&playlist={{ $videoBanner->youtube_link }}&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3"
                         title="Hero Background" frameborder="0" allow="autoplay; encrypted-media" loading="lazy">
                     </iframe>
                 @endif
@@ -23,35 +46,32 @@
                 <div class="relative z-10"></div>
                 <div class="absolute bottom-0 left-0 right-0 z-20 pb-4 sm:pb-6 lg:pb-8">
                     <div class="max-w-8xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
-                        <div
-                            class="w-full bg-white/95 border border-white shadow-[0_15px_15px_-5px_rgba(0,0,0,0.20)]">
+                        <div class="w-full bg-white/95 border border-white shadow-[0_15px_15px_-5px_rgba(0,0,0,0.20)]">
                             <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-0 md:gap-6">
                                 <div class="space-y-1 flex-1 p-4 sm:p-5 md:p-4">
                                     <span id="hero-tag"
-                                        class="block text-[15px] sm:text-[18px] md:text-[20px] lg:text-[23px] font-black uppercase tracking-wider text-[var(--figma-navy)]">{{ $banner->title }}</span>
+                                        class="block text-[15px] sm:text-[18px] md:text-[20px] lg:text-[23px] font-black uppercase tracking-wider text-[var(--figma-navy)]">{{ $activeBanner->title }}</span>
                                     <h1 id="hero-title"
-                                        class="text-xl sm:text-2xl md:text-2xl lg:text-[34px] font-bold text-[var(--teal-brand)] leading-tight tracking-tight">
-                                        {{ $banner->sub_title }}</h1>
+                                        class="text-xl sm:text-2xl lg:text-[34px] font-bold text-[var(--teal-brand)] leading-tight tracking-tight">
+                                        {{ $activeBanner->sub_title }}</h1>
                                     <p id="hero-desc"
                                         class="text-xs sm:text-sm md:text-[17px] text-black font-medium leading-relaxed max-w-5xl">
-                                        {{ $banner->caption }}</p>
+                                        {{ $activeBanner->caption }}</p>
                                 </div>
-                                @if (!empty($banner->link))
-                                    <a href="{{ $banner->link }}" target="_blank"
-                                        class="hero-explore-btn shrink-0 md:w-auto justify-center md:justify-start"
-                                        aria-label="{{ $banner->sub_title }}">
-                                        <span class="hero-explore-icon" aria-hidden="true">
-                                            <i class="fa-solid fa-chevron-right"></i>
-                                        </span>
-                                        <span>EXPLORE MORE</span>
-                                    </a>
-                                @endif
+                                <a id="hero-link" href="{{ !empty($activeBanner->link) ? $activeBanner->link : '#' }}" target="_blank"
+                                    class="hero-explore-btn shrink-0 md:w-auto justify-center md:justify-start {{ empty($activeBanner->link) ? 'hidden' : '' }}"
+                                    aria-label="{{ $activeBanner->sub_title }}">
+                                    <span class="hero-explore-icon" aria-hidden="true">
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </span>
+                                    <span>EXPLORE MORE</span>
+                                </a>
                             </div>
                         </div>
                     </div>
                 </div>
-            @endforeach
-        </section>
+            </section>
+        @endif
 
         <!--  2. WELCOME TO SATORI ADVENTURES SECTION -->
         <section class="py-8 sm:py-10 md:py-12 lg:py-14 bg-white relative">
@@ -78,7 +98,7 @@
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-xs sm:text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-xs sm:text-[14px] lg:text-[16px] leading-snug font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     BEST
                                     <span class="text-[var(--teal-brand)]">PRICES</span>
                                 </span>
@@ -94,7 +114,7 @@
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-xs sm:text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-xs sm:text-[14px] lg:text-[16px] leading-snug font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     EXPERT
                                     <span class="text-[var(--teal-brand)]">TEAM</span>
                                 </span>
@@ -110,7 +130,7 @@
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-xs sm:text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-xs sm:text-[14px] lg:text-[16px] leading-snug font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     RECOMMEND
                                     <span class="text-[var(--teal-brand)]">ON</span>
                                 </span>
@@ -125,7 +145,7 @@
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-xs sm:text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-xs sm:text-[14px] lg:text-[16px] leading-snug font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     MEDIA
                                     <span class="text-[var(--teal-brand)]">COVERAGE</span>
                                 </span>
@@ -141,7 +161,7 @@
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-xs sm:text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-xs sm:text-[14px] lg:text-[16px] leading-snug font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     CLIENT
                                     <span class="text-[var(--teal-brand)]">SATISFACTION</span>
                                 </span>
@@ -157,7 +177,7 @@
                                         class="max-h-[68px] sm:max-h-[92px] w-auto max-w-full object-contain">
                                 </div>
                                 <span
-                                    class="block mt-3 text-xs sm:text-[14px] leading-none font-semibold text-[var(--primary)] uppercase tracking-tight">
+                                    class="block mt-3 text-xs sm:text-[14px] lg:text-[16px] leading-snug font-semibold text-[var(--primary)] uppercase tracking-tight">
                                     FEATURED
                                     <span class="text-[var(--teal-brand)]">ON</span>
                                 </span>
@@ -468,7 +488,7 @@
                             </div>
                         @endforeach
                     </div>
-                    <div class="flex justify-center pt-10">
+                        <div class="flex justify-center pt-10">
                         <a href="{{ route('expedition-list', $seveners->uri) }}" class="btn-join-group">
                             <span class="uppercase">
                                 VIEW MORE
@@ -595,7 +615,7 @@
                         </div>
                     </div>
                     <!-- View More -->
-                    <div class="flex justify-center pt-10">
+                        <div class="flex justify-center pt-10">
                         <a href="{{ route('expedition-list', $sixers->uri) }}" class="btn-join-group">
                             <span class="uppercase">
                                 VIEW MORE
@@ -756,6 +776,19 @@
                             </div>
                         @endforeach
                     </div>
+                    @if ($trekking->isNotEmpty())
+                        <div class="flex justify-center pt-10">
+                            <a href="{{ route('trekking-list', $trekking->first()->uri) }}" class="btn-join-group">
+                                <span class="uppercase">
+                                    VIEW ALL
+                                </span>
+                                <span
+                                    class="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center text-[16px]">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </span>
+                            </a>
+                        </div>
+                    @endif
                 </div>
             </section>
         @endif
@@ -889,7 +922,7 @@
                             Real Experience With Real Adventures
                         </p>
                     </div>
-                    {{-- <div class="flex items-center gap-3 self-start md:self-auto" role="group" aria-label="Filter reviews by platform">
+                    <div class="flex items-center gap-3 self-start md:self-auto" role="group" aria-label="Filter reviews by platform">
                         <button type="button"
                             class="review-toggle w-[55px] h-[55px] rounded-md bg-sky-100 ring-2 ring-[var(--teal-brand)] shadow-sm flex items-center justify-center transition-all duration-200"
                             data-review="google" aria-pressed="true" aria-label="Show Google reviews" title="Google Reviews">
@@ -909,13 +942,26 @@
                             data-review="tripadvisor" aria-pressed="false" aria-label="Show TripAdvisor reviews" title="TripAdvisor Reviews">
                             <img src="{{ asset('theme-assets/img/logo/icon-trip-advisor.webp') }}" alt="Trip Advisor Icon" loading="lazy" class="w-7 h-7 object-contain">
                         </button>
-                    </div> --}}
+                    </div>
                 </div>
                 <div id="googleReviews" class="review-content">
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                         @foreach ($trip_review as $rev)
                             <div
                                 class="relative bg-white rounded-[10px] p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between z-20">
+                                <div class="absolute right-3 top-3 z-10">
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" aria-label="Google review">
+                                        <path fill="#4285F4"
+                                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                        <path fill="#34A853"
+                                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                        <path fill="#FBBC05"
+                                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                                        <path fill="#EA4335"
+                                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                                    </svg>
+                                </div>
                                 <div class="space-y-3">
                                     <div class="flex items-center gap-3">
                                         <div class="w-12 h-12 rounded-full bg-slate-300 shrink-0 overflow-hidden">
@@ -959,6 +1005,67 @@
                                     data-reviewer-image="{{ $rev->image_url ?? '' }}"
                                     data-rating="{{ $rev->rating }}"
                                     data-platform="Google"
+                                    data-date="{{ $rev->created_at ? $rev->created_at->format('F d, Y') : '' }}"
+                                    data-review="{{ $rev->message }}"
+                                    data-images='@json($rev->images->pluck('image_url')->filter()->values())'>
+                                    Read full review
+                                </button>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+                <div id="tripadvisorReviews" class="review-content hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        @foreach ($trip_review->reverse() as $rev)
+                            <div
+                                class="relative bg-white rounded-[10px] p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between z-20">
+                                <div class="absolute right-3 top-3 z-10">
+                                    <img src="{{ asset('theme-assets/img/logo/icon-trip-advisor.webp') }}"
+                                        alt="TripAdvisor review" loading="lazy" class="h-5 w-5 object-contain">
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-full bg-slate-300 shrink-0 overflow-hidden">
+                                            @if ($rev->image_url)
+                                                <img class="h-12 w-12 rounded-full object-cover" src="{{ $rev->image_url }}"
+                                                    alt="{{ $rev->full_name }}" loading="lazy" decoding="async">
+                                            @else
+                                                <span
+                                                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d7ebf3] text-[var(--figma-blue)]">
+                                                    <i class="fa-solid fa-user text-2xl" aria-hidden="true"></i>
+                                                </span>
+                                            @endif
+                                        </div>
+                                        <div class="min-w-0">
+                                            <h3
+                                                class="truncate font-semibold text-lg sm:text-xl lg:text-[22px] text-[var(--teal-brand)] uppercase">
+                                                {{ $rev->full_name }}
+                                            </h3>
+                                            <div class="flex gap-1 text-amber-500 text-[13px]">
+                                                @for ($i = 1; $i <= 5; $i++)
+                                                    <i class="fa-{{ $i <= $rev->rating ? 'solid' : 'regular' }} fa-star"></i>
+                                                @endfor
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm sm:text-base lg:text-[16px] text-black font-normal leading-relaxed line-clamp-3">
+                                        {{ $rev->title }}
+                                    </p>
+                                </div>
+                                @if ($rev->images->count())
+                                    <div class="grid grid-cols-2 gap-2 pt-2">
+                                        @foreach ($rev->images->take(4) as $img)
+                                            <img src="{{ $img->image_url }}" alt="{{ $rev->full_name }}" loading="lazy"
+                                                decoding="async" class="w-full h-[75px] object-cover rounded-md">
+                                        @endforeach
+                                    </div>
+                                @endif
+                                <button type="button"
+                                    class="review-details-btn mt-2 text-left text-sm font-semibold text-[var(--teal-brand)] hover:underline"
+                                    data-reviewer="{{ $rev->full_name }}"
+                                    data-reviewer-image="{{ $rev->image_url ?? '' }}"
+                                    data-rating="{{ $rev->rating }}"
+                                    data-platform="TripAdvisor"
                                     data-date="{{ $rev->created_at ? $rev->created_at->format('F d, Y') : '' }}"
                                     data-review="{{ $rev->message }}"
                                     data-images='@json($rev->images->pluck('image_url')->filter()->values())'>
@@ -1133,7 +1240,7 @@
                         </div>
 
                     </div>
-                    <div class="flex justify-center pt-10">
+                        <div class="flex justify-center pt-10">
                         <a href="{{route('page.posttype_detail',$gallery->uri)}}" class="btn-join-group">
                             <span class="uppercase">
                                 VIEW MORE

@@ -404,39 +404,29 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
-    /* HERO MEDIA MODE - Hero Slider */
-    const showVideo = false;
-    /* HERO VIDEO */
-    const heroVideo = {
-        src: "assets/video/hero-video.mp4",
-    };
-    /* HERO SLIDER */
-    const heroSlides = [
-        {
-            title: "MERA PEAK CLIMBING",
-            tag: "TRENDING EXPEDITION",
-            desc: "Mera Peak climbing is one of the more comfortable and quickest mountains for Peak climbing in Nepal.",
-            bg: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80",
-        },
-        {
-            title: "EVEREST BASE CAMP TREK",
-            tag: "MOST POPULAR TREK",
-            desc: "Experience the majestic Himalayas and reach the base camp of the highest mountain in the world on a trekking adventure.",
-            bg: "https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1920&q=80",
-        },
-        {
-            title: "ANNAPURNA CIRCUIT TREK",
-            tag: "UNFORGETTABLE JOURNEY",
-            desc: "Cross Thorong La Pass and witness breathtaking mountain vistas across classic Nepalese landscapes.",
-            bg: "assets/img/background/bg-1.webp",
-        },
-    ];
-    let currentSlide = 0;
+    /* HERO SLIDER (Dynamic from Blade) */
+    const heroSection = document.getElementById("hero-section");
     const heroBg = document.getElementById("hero-bg");
     const heroVideoElement = document.getElementById("hero-video");
     const heroTag = document.getElementById("hero-tag");
     const heroTitle = document.getElementById("hero-title");
     const heroDesc = document.getElementById("hero-desc");
+    const heroLink = document.getElementById("hero-link");
+    const showVideo = Boolean(heroVideoElement);
+
+    let heroSlides = [];
+    if (heroSection && heroSection.dataset.heroSlides) {
+        try {
+            const parsed = JSON.parse(heroSection.dataset.heroSlides);
+            if (Array.isArray(parsed)) {
+                heroSlides = parsed;
+            }
+        } catch (error) {
+            heroSlides = [];
+        }
+    }
+
+    let currentSlide = 0;
 
     const updateHeroSlide = (index) => {
         if (showVideo || !heroBg || !heroSlides.length) {
@@ -448,18 +438,30 @@ document.addEventListener("DOMContentLoaded", () => {
         heroBg.style.opacity = "0.4";
 
         setTimeout(() => {
-            heroBg.style.backgroundImage = `url('${slide.bg}')`;
+            if (slide.bg) {
+                heroBg.style.backgroundImage = `url('${slide.bg}')`;
+            }
 
             if (heroTag) {
-                heroTag.textContent = slide.tag;
+                heroTag.textContent = slide.tag || "";
             }
 
             if (heroTitle) {
-                heroTitle.textContent = slide.title;
+                heroTitle.textContent = slide.title || "";
             }
 
             if (heroDesc) {
-                heroDesc.textContent = slide.desc;
+                heroDesc.textContent = slide.desc || "";
+            }
+
+            if (heroLink) {
+                if (slide.link) {
+                    heroLink.href = slide.link;
+                    heroLink.setAttribute("aria-label", slide.title || "Explore More");
+                    heroLink.classList.remove("hidden");
+                } else {
+                    heroLink.classList.add("hidden");
+                }
             }
 
             heroBg.style.opacity = "1";
@@ -467,36 +469,25 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     /* HERO VIDEO MODE */
-    if (showVideo) {
-        if (heroBg) {
-            heroBg.classList.add("hidden");
-        }
-
-        if (heroVideoElement) {
-            heroVideoElement.classList.remove("hidden");
-            if (typeof heroVideoElement.play === "function") {
-                heroVideoElement.muted = true;
-                heroVideoElement.loop = true;
-                heroVideoElement.autoplay = true;
-                heroVideoElement.playsInline = true;
-                heroVideoElement.play().catch(() => {});
+    if (showVideo && heroVideoElement) {
+        heroVideoElement.classList.remove("hidden");
+        if (heroVideoElement.tagName === "VIDEO" && typeof heroVideoElement.play === "function") {
+            if (heroBg) {
+                heroBg.classList.add("hidden");
             }
+            heroVideoElement.muted = true;
+            heroVideoElement.loop = true;
+            heroVideoElement.autoplay = true;
+            heroVideoElement.playsInline = true;
+            heroVideoElement.play().catch(() => {});
         }
     }
 
-    /* HERO IMAGE MODE */
-    if (!showVideo && heroBg) {
-        if (heroVideoElement) {
-            heroVideoElement.classList.add("hidden");
-        }
-
-        if (heroTitle) {
-            updateHeroSlide(0);
-
-            setInterval(() => {
-                updateHeroSlide(currentSlide + 1);
-            }, 5000);
-        }
+    /* HERO IMAGE SLIDER MODE */
+    if (!showVideo && heroBg && heroSlides.length > 1) {
+        setInterval(() => {
+            updateHeroSlide(currentSlide + 1);
+        }, 5000);
     }
     /* MOBILE DRAWER */
     const mobileToggle = document.getElementById("mobile-menu-toggle");
@@ -5396,10 +5387,7 @@ document.addEventListener("DOMContentLoaded", function () {
             activeSource = "all";
             visibleLimit = 6;
 
-            sourceButtons.forEach(button => {
-                button.setAttribute("aria-pressed", "false");
-            });
-
+            updateSourceButtons();
             updateReviews();
         });
     }

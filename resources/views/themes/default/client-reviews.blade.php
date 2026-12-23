@@ -201,8 +201,8 @@
                                     </svg>
                                 </button>
                                 <button type="button"
-                                    class="review-source-toggle flex h-11 w-11 items-center justify-center rounded-lg bg-[#D9D9D9] transition-colors hover:bg-slate-200"
-                                    data-review-source="other" aria-label="Show TripAdvisor reviews"
+                                    class="review-source-toggle flex h-11 w-11 items-center justify-center rounded-lg bg-[#D9D9D9] transition-all hover:bg-slate-200"
+                                    data-review-source="tripadvisor" aria-label="Show TripAdvisor reviews"
                                     aria-pressed="false" title="TripAdvisor reviews">
                                     <img src="{{asset('theme-assets/img/logo/icon-trip-advisor.webp')}}" alt="TripAdvisor" loading="lazy"
                                         class="h-5 w-5 object-contain">
@@ -246,14 +246,14 @@
                             data-review-id="{{ $index }}"
                             data-review-date="{{ $review->created_at->timestamp }}"
                             data-rating="{{ $review->rating }}"
-                            data-source="{{ $review->review_type }}"
+                            data-source="{{ strcasecmp((string) $review->review_type, 'Google') === 0 ? 'google' : 'tripadvisor' }}"
                             data-country="{{ $review->country }}"
                             data-name="{{ $review->full_name }}"
                             data-title="{{ $review->title }}"
                             data-text="{{ $review->message }}">
 
                             <div class="absolute right-3 top-3 z-10">
-                                @if ($review->review_type === 'Google')
+                                @if (strcasecmp((string) $review->review_type, 'Google') === 0)
                                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
                                         aria-label="Google review">
                                         <path fill="#4285F4"
