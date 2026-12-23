@@ -5,25 +5,24 @@
 @section('content')
 
     <main>
-
         <!--  1. BANNER SECTION -->
         <section class="relative min-h-[80svh] md:min-h-[85vh] lg:min-h-[85vh] overflow-hidden bg-slate-900">
-            <div id="hero-bg"
-                class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 z-0 opacity-100"
-                style="background-image: url('{{ $banner->picture ? asset('uploads/banners/' . $banner->picture) : asset('theme-assets/about-banner.jpg') }}');">
-            </div>
-            @if ($banner && !empty($banner->youtube_link))
-                <iframe id="hero-video" class="hero-youtube-bg"
-                    data-src="https://www.youtube-nocookie.com/embed/{{ $banner->youtube_link }}?autoplay=1&mute=1&loop=1&playlist={{ $banner->youtube_link }}&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3"
-                    title="Hero Background" frameborder="0" allow="autoplay; encrypted-media" loading="lazy">
-                </iframe>
-            @endif
-            <div class="hero-top-vignette absolute top-0 left-0 right-0 h-56 z-10 pointer-events-none"></div>
-            <div class="hero-bottom-vignette absolute bottom-0 left-0 right-0 h-80 z-10 pointer-events-none"></div>
-            <div class="relative z-10"></div>
-            <div class="absolute bottom-0 left-0 right-0 z-20 pb-4 sm:pb-6 lg:pb-8">
-                <div class="max-w-8xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
-                    @if ($banner)
+            @foreach ($banners as $banner)
+                <div id="hero-bg"
+                    class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 z-0 opacity-100"
+                    style="background-image: url('{{ $banner->picture ? asset('uploads/banners/' . $banner->picture) : asset('theme-assets/about-banner.jpg') }}');">
+                </div>
+                @if ($banner && !empty($banner->youtube_link))
+                    <iframe id="hero-video" class="hero-youtube-bg"
+                        data-src="https://www.youtube-nocookie.com/embed/{{ $banner->youtube_link }}?autoplay=1&mute=1&loop=1&playlist={{ $banner->youtube_link }}&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3"
+                        title="Hero Background" frameborder="0" allow="autoplay; encrypted-media" loading="lazy">
+                    </iframe>
+                @endif
+                <div class="hero-top-vignette absolute top-0 left-0 right-0 h-56 z-10 pointer-events-none"></div>
+                <div class="hero-bottom-vignette absolute bottom-0 left-0 right-0 h-80 z-10 pointer-events-none"></div>
+                <div class="relative z-10"></div>
+                <div class="absolute bottom-0 left-0 right-0 z-20 pb-4 sm:pb-6 lg:pb-8">
+                    <div class="max-w-8xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
                         <div
                             class="w-full bg-white/95 border border-white shadow-[0_15px_15px_-5px_rgba(0,0,0,0.20)]">
                             <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-0 md:gap-6">
@@ -37,19 +36,21 @@
                                         class="text-xs sm:text-sm md:text-[17px] text-black font-medium leading-relaxed max-w-5xl">
                                         {{ $banner->caption }}</p>
                                 </div>
-                                <a href="{{ $banner->link }}" target="_blank"
-                                    class="hero-explore-btn shrink-0 md:w-auto justify-center md:justify-start"
-                                    aria-label="{{ $banner->sub_title }}">
-                                    <span class="hero-explore-icon" aria-hidden="true">
-                                        <i class="fa-solid fa-chevron-right"></i>
-                                    </span>
-                                    <span>EXPLORE MORE</span>
-                                </a>
+                                @if (!empty($banner->link))
+                                    <a href="{{ $banner->link }}" target="_blank"
+                                        class="hero-explore-btn shrink-0 md:w-auto justify-center md:justify-start"
+                                        aria-label="{{ $banner->sub_title }}">
+                                        <span class="hero-explore-icon" aria-hidden="true">
+                                            <i class="fa-solid fa-chevron-right"></i>
+                                        </span>
+                                        <span>EXPLORE MORE</span>
+                                    </a>
+                                @endif
                             </div>
                         </div>
-                    @endif
+                    </div>
                 </div>
-            </div>
+            @endforeach
         </section>
 
         <!--  2. WELCOME TO SATORI ADVENTURES SECTION -->

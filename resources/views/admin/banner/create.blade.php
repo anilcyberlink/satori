@@ -24,11 +24,42 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="form-group">
+                        <label for="inputStandard" class="col-lg-2 control-label">Sub Title</label>
+                        <div class="col-lg-6">
+                            <div class="bs-component">
+                                <input type="text" id="inputStandard" name="sub_title" class="form-control" placeholder="" />
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="form-group">
                         <label for="inputStandard" class="col-lg-2 control-label">Caption</label>
                         <div class="col-lg-6">
                             <div class="bs-component">
-                                <input type="text" id="inputStandard" name="caption" class="form-control" placeholder="" />
+                                <textarea type="text" id="inputStandard" name="caption" class="form-control" placeholder=""></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="status" class="col-lg-2 control-label">Status</label>
+                        <div class="col-lg-6">
+                            <div class="bs-component">
+                                <select name="status" id="status" class="form-control" required>
+                                    <option value="1">Active</option>
+                                    <option value="0">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="inputStandard" class="col-lg-2 control-label">Ordering</label>
+                        <div class="col-lg-6">
+                            <div class="bs-component">
+                                <input type="number" id="inputStandard" min="1" name="ordering" class="form-control" value="{{ $ordering }}"/>
                             </div>
                         </div>
                     </div>
