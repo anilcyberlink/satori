@@ -523,3 +523,51 @@ body {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+.team-category-heading {
+    overflow: hidden !important;
+    padding: 0 5px;
+    background: #f5f7fa;
+}
+.team-category-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    white-space: nowrap;
+    border-bottom: 1px solid #ddd;
+    overflow: hidden !important;
+}
+.team-category-tabs > li {
+    float: none !important;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+}
+.team-category-tabs > li > a {
+    display: block;
+    padding: 12px 5px !important;
+    margin: 0 !important;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #555;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
+    transition: all 0.2s ease;
+}
+.team-category-tabs > li > a:hover {
+    background: #eaf2f8;
+    color: #0073a8;
+}
+.team-category-tabs > li.active > a,
+.team-category-tabs > li.active > a:hover,
+.team-category-tabs > li.active > a:focus {
+    background: #fff !important;
+    color: #0073a8 !important;
+    border-bottom: 3px solid #0073a8 !important;
+}

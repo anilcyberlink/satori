@@ -55,8 +55,8 @@ class PostImageController extends Controller
             $_file = explode('.', $_file);            
             $file_name = Str::slug($_file[0]) . '-' . Str::random(40) . '.' . $extension;
             $destinationPath_medium = public_path('uploads/medium');
-            $thumbanil_picture = Image::make($file->getRealPath());
-            $thumbanil_picture->save($destinationPath_medium .'/'. $file_name );           
+            $thumbnail_picture = Image::make($file->getRealPath());
+            $thumbnail_picture->save($destinationPath_medium .'/'. $file_name );           
         }
         
         $req['post_id'] = $request->post_id;

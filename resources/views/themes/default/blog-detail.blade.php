@@ -1,6 +1,6 @@
 @extends('themes.default.common.master')
-@section('title', 'MEET OUR TEAM')
-@section('meta_keyword', 'Meet Our Team | Satori Adventures')
+@section('title', $data->title )
+@section('meta_keyword', $data->title )
 @section('meta_description', '')
 @section('content')
 

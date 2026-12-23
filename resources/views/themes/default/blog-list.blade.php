@@ -73,6 +73,9 @@
                                         <time datetime="{{ $featured->blog_date }}">
                                             {{ $featured->blog_date }}
                                         </time>
+                                        <!-- Author -->
+                                        <i class="fa-regular fa-user ml-2 text-[16px] text-base" aria-hidden="true"></i>
+                                        {{ $featured->blog_writer }}
                                     </div>
                                     <h3
                                         class="mt-2 line-clamp-2 text-[20px] font-semibold capitalize leading-[1.15] text-white sm:text-[21px] lg:text-[22px]">
@@ -155,10 +158,12 @@
                                         <div class="mt-3">
                                             <time datetime="{{ $row->blog_date }}"
                                                 class="flex items-center gap-1 text-[17px] font-normal text-black">
-                                                <i class="fa-regular fa-calendar text-[var(--teal-brand)]"
-                                                    aria-hidden="true"></i>
+                                                <i class="fa-regular fa-calendar text-[var(--teal-brand)]" aria-hidden="true"></i>
                                                 {{ $row->blog_date }}
                                             </time>
+                                            <!-- Author -->
+                                            <i class="fa-regular fa-user text-[var(--teal-brand)] text-base" aria-hidden="true"></i>
+                                            {{ $row->blog_writer }}
                                             <h3
                                                 class="mt-1 line-clamp-2 min-h-[3em] text-lg font-semibold leading-[1.5] text-[var(--text-primary)] sm:text-xl">
                                                 <a href="{{ route('page.blogdetail', $row->uri) }}"
