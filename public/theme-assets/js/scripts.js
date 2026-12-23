@@ -6311,3 +6311,84 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 
 
+
+// AJAX FAQ Search
+(function () {
+    function initFaqSearch() {
+        const searchInput = document.querySelector("#faq-search");
+        const searchForm = searchInput ? searchInput.closest("form") : null;
+        const resultsContainer = document.querySelector("#faq-results-container");
+
+        if (!searchInput || !searchForm || !resultsContainer) return;
+
+        let searchTimer;
+        let controller;
+
+        function searchFaqs(value) {
+            if (controller) controller.abort();
+
+            controller = new AbortController();
+
+            const params = new URLSearchParams();
+            if (value.length >= 3) {
+                params.set("q", value);
+            }
+
+            resultsContainer.innerHTML =
+                '<p class="col-span-full py-8 text-center text-sm text-slate-500">Searching FAQs...</p>';
+
+            fetch(searchForm.action + "?" + params.toString(), {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest",
+                    "Accept": "application/json"
+                },
+                signal: controller.signal
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error("Search failed");
+                    return response.json();
+                })
+                .then(data => {
+                    resultsContainer.innerHTML = data.html;
+                })
+                .catch(error => {
+                    if (error.name !== "AbortError") {
+                        resultsContainer.innerHTML =
+                            '<p class="col-span-full py-8 text-center text-sm text-red-500">Unable to search FAQs. Please try again.</p>';
+                    }
+                });
+        }
+
+        searchInput.addEventListener("input", function () {
+            clearTimeout(searchTimer);
+
+            const value = this.value.trim();
+
+            if (value.length >= 3) {
+                searchTimer = setTimeout(() => searchFaqs(value), 500);
+            } else if (value.length === 0) {
+                searchTimer = setTimeout(() => searchFaqs(""), 300);
+            } else {
+                resultsContainer.innerHTML =
+                    '<p class="py-8 text-center text-sm text-slate-500">Type at least 3 characters to search.</p>';
+            }
+        });
+
+        searchForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const value = searchInput.value.trim();
+
+            if (value.length === 0 || value.length >= 3) {
+                clearTimeout(searchTimer);
+                searchFaqs(value);
+            }
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initFaqSearch);
+    } else {
+        initFaqSearch();
+    }
+})();

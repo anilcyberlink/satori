@@ -199,7 +199,7 @@ class ActivityController extends Controller
 
         $data = ActivityModel::findOrFail($id);
         $bannerPath = public_path('uploads/original');
-        $thumbnailPath = public_path('uploads/thumbanils');
+        $thumbnailPath = public_path('uploads/thumbnails');
 
         if (!file_exists($bannerPath)) {
             mkdir($bannerPath, 0755, true);
