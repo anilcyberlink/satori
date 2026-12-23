@@ -18,7 +18,8 @@ class BannerController extends Controller
      */
     public function index()
     {
-        $data = BannerModel::all();
+        $data = BannerModel::orderby('ordering','asc')->get();
+
         return view('admin.banner.index', compact('data'));
     }
 
@@ -29,7 +30,10 @@ class BannerController extends Controller
      */
     public function create()
     {
-        return view('admin.banner.create');
+        $ordering = BannerModel::max('ordering');
+        $ordering = $ordering + 1;
+
+        return view('admin.banner.create', compact('ordering'));
     }
 
     /**
@@ -93,6 +97,7 @@ class BannerController extends Controller
     public function edit(BannerModel $bannerModel, $id)
     {
         $data = BannerModel::find($id);
+        // dd($data);
         return view('admin.banner.edit', compact('data'));
     }
 
@@ -146,7 +151,9 @@ class BannerController extends Controller
         $data->sub_title = $request->sub_title;
         $data->picture_alt = $request->picture_alt;
         $data->caption = $request->caption;
+        $data->ordering = $request->ordering;
         $data->link = $request->link;
+        $data->status = $request->status;
         $data->youtube_link = $request->youtube_link;
         $data->save();
 

@@ -21,7 +21,7 @@
                         <label for="inputStandard" class="col-lg-2 control-label">Title</label>
                         <div class="col-lg-6">
                             <div class="bs-component">
-                                <input type="text" id="inputStandard" name="title" class="form-control" placeholder=""
+                                <input type="text" id="inputStandard" name="title" class="form-control" 
                                     value="{{ $data->title }}" />
                             </div>
                         </div>
@@ -30,7 +30,7 @@
                         <label for="inputStandard" class="col-lg-2 control-label">Sub Title</label>
                         <div class="col-lg-6">
                             <div class="bs-component">
-                                <input type="text" id="inputStandard" name="sub_title" class="form-control" placeholder=""
+                                <input type="text" id="inputStandard" name="sub_title" class="form-control" 
                                     value="{{ $data->sub_title }}" />
                             </div>
                         </div>
@@ -40,8 +40,27 @@
                         <label for="inputStandard" class="col-lg-2 control-label">Caption</label>
                         <div class="col-lg-6">
                             <div class="bs-component">
-                                <input type="text" id="inputStandard" name="caption" class="form-control" placeholder=""
-                                    value="{{$data->caption}}" />
+                                <textarea type="text" id="inputStandard" name="caption" class="form-control" >{{$data->caption}}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="status" class="col-lg-2 control-label">Status</label>
+                        <div class="col-lg-6">
+                            <div class="bs-component">
+                                <select name="status" id="status" class="form-control" required>
+                                    <option value="1" {{ $data->status == 1 ? 'selected' : '' }}>Active</option>
+                                    <option value="0" {{ $data->status == 0 ? 'selected' : '' }}>Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inputStandard" class="col-lg-2 control-label">Ordering</label>
+                        <div class="col-lg-6">
+                            <div class="bs-component">
+                                <input type="number" id="inputStandard" min="1" name="ordering" class="form-control" value="{{$data->ordering}}" />
                             </div>
                         </div>
                     </div>

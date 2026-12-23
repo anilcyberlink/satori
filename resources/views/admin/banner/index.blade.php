@@ -1,7 +1,7 @@
 @extends('admin.master')
 @section('title', 'Banner')
 @section('breadcrumb')
-    {{-- <a href="admin/banner/create" class="btn btn-primary btn-sm">Create</a> --}}
+    <a href="admin/banner/create" class="btn btn-primary btn-sm">Create</a>
 @endsection
 @section('content')
     <section id="" class="table-layout animated fadeIn">
@@ -20,6 +20,8 @@
                                             <th class="">SN</th>
                                             <th class="">Title</th>
                                             <th class="">Image/ Video</th>
+                                            <th class="">Order</th>
+                                            <th class="">Status</th>
                                             <th class="">Video link</th>
                                             <th class="text-center">Action</th>
                                         </tr>
@@ -43,6 +45,8 @@
                                                                 width="200" />
                                                         @endif
                                                     </td>
+                                                    <td>{{ $row->ordering }}</td>
+                                                    <td>{{ $row->status == 1 ? 'On' : 'Off' }}</td>
                                                     <td class="">
                                                         https://youtu.be/<strong>{{ $row->youtube_link }}</strong>
                                                     </td>

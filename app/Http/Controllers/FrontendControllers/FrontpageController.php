@@ -62,7 +62,7 @@ class FrontpageController extends Controller
 {
     public function index()
     {
-        $banner = BannerModel::first();
+        $banners = BannerModel::where('status',1)->get();
         $about = PostTypeModel::where('id', 1)->first();
         $expeditions = ActivityModel::with('trips')->where(['activity_parent' => 'expedition', 'status' => '1'])->orderBy('ordering', 'asc')->get();
         $eighters = $expeditions[0] ?? null;
@@ -99,10 +99,10 @@ class FrontpageController extends Controller
         $images = ImageModel::with('category')->whereNotNull('image')->where('image', '!=', '')->orderBy('ordering', 'desc')->get();
         $trip_review = TripReview::with('images')->where('status', 1)->take(4)->get();
 
-        // dd($trip_review);
+        // dd($banners);
 
 
-        return view('themes.default.frontpage', compact('banner', 'about', 'eighters', 'seveners', 'sixers', 'trekking', 'featured', 'destination', 'tours', 'events', 'all_events', 'blogs', 'faqs', 'all_faqs', 'gallery', 'experienceVideos', 'diaryVideos', 'images', 'trip_review'));
+        return view('themes.default.frontpage', compact('banners', 'about', 'eighters', 'seveners', 'sixers', 'trekking', 'featured', 'destination', 'tours', 'events', 'all_events', 'blogs', 'faqs', 'all_faqs', 'gallery', 'experienceVideos', 'diaryVideos', 'images', 'trip_review'));
 
 
         $trekking = ActivityModel::where(['activity_parent' => 'trekking', 'status' => '1'])->orderBy('ordering', 'asc')->get();
