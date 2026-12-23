@@ -53,8 +53,14 @@
                         <div class="form-group">
                             <label class="col-lg-3 control-label">Blog Type</label>
                             <div class="col-lg-8">
-                                <input type="text" name="blog_type" class="form-control" value="{{ old('blog_type') }}"
-                                    placeholder="e.g. Travel, Adventure, News">
+                                <select name="blog_type" class="form-control" required>
+                                    <option value="">Select Blog Type</option>
+                                    @foreach ($type as $row)
+                                        <option value="{{ $row->id }}" {{ old('blog_type') == $row->id ? 'selected' : '' }}>
+                                            {{ $row->title }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                         <div class="form-group">

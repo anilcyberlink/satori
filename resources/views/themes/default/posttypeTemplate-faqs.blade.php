@@ -6,6 +6,7 @@
 @section('content')
 
     <main id="main-content" class="satori-{{ $data->post_type }}-page bg-white">
+
         <section class="relative h-[220px] sm:h-[260px] lg:h-[285px] overflow-hidden"
             aria-labelledby="{{ $data->post_type }}-page-title">
             <img src="{{ $data->banner ? asset('uploads/original/' . $data->banner) : asset('theme-assets/about-banner.jpg') }}"
@@ -63,7 +64,7 @@
                             <!-- Sort -->
                             <label class="relative shrink-0">
                                 <span class="sr-only">Sort FAQs</span>
-                                <select name="sort" onchange="this.form.submit()" class="h-10 w-[125px] appearance-none rounded-full border bg-[#D6DEE8] pl-3 pr-8 text-sm font-semibold capitalize tracking-wide text-[var(--text-primary)] outline-none transition focus:border-[#8ab9ca] focus:bg-white sm:w-[140px] sm:pl-4 sm:pr-4 sm:text-base">
+                                <select name="sort" onchange="window.location.href='{{ url()->current() }}?sort='+this.value" class="h-10 w-[125px] appearance-none rounded-full border bg-[#D6DEE8] pl-3 pr-8 text-sm font-semibold capitalize tracking-wide text-[var(--text-primary)] outline-none transition focus:border-[#8ab9ca] focus:bg-white sm:w-[140px] sm:pl-4 sm:pr-4 sm:text-base">
                                     <option value="default" {{ $sort == 'default' ? 'selected' : '' }}>Sort By</option>
                                     <option value="newest" {{ $sort == 'newest' ? 'selected' : '' }}>Newest</option>
                                     <option value="oldest" {{ $sort == 'oldest' ? 'selected' : '' }}>Oldest</option>
@@ -77,69 +78,94 @@
                     </div>
                 </div>
 
-                <!-- RELATED FAQ CARDS -->
-                <div id="related-faq-grid"
-                    class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
-                    @foreach ($posts as $row)
-                        <article
-                            class="related-faq-card group overflow-hidden rounded-lg bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                            data-related-faq data-title="{{ $row->post_title }}" data-category="{{ $row->uri }}"
-                            data-date="{{ $row->created_at }}">
-                            <a href="{{ route('page.pagedetail', ['parentUri' => $data->uri, 'uri' => $row->uri]) }}" class="flex h-full flex-col" aria-label="Read {{ $row->post_title }}">
-                                <!-- Image -->
-                                <div class="relative h-[270px] shrink-0 overflow-hidden bg-slate-100">
-                                    <img src="{{ $row->page_thumbnail ? asset('uploads/medium/' . $row->page_thumbnail) : asset('theme-assets/document-placeholder.webp') }}"
-                                        alt="{{ $row->post_title }}" loading="lazy" decoding="async"
-                                        class="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105">
-                                    <div class="absolute inset-0 bg-white/30" aria-hidden="true"></div>
-                                    <!-- Category -->
-                                    @if($row->sub_title)
-                                        <span
-                                            class="absolute left-3 top-3 rounded-full bg-[var(--text-primary)] px-2 py-1 text-[13px] font-semibold capitalize tracking-wide text-white">
-                                            {{ $row->sub_title }}
-                                        </span>
-                                    @endif
-                                </div>
-                                <!-- Card footer -->
-                                <div class="flex-1 bg-white px-4 py-3.5">
-                                    <div class="flex items-center gap-3 text-sm font-normal text-black sm:text-[15px]">
-                                        <span class="flex items-center gap-1.5">
-                                            <i class="fa-regular fa-calendar text-[var(--teal-brand)]"
-                                                aria-hidden="true"></i>
-                                            {{ $row->created_at->format('Y-m-d') }}
-                                        </span>
-                                        <span class="h-1 w-1 rounded-full bg-slate-300" aria-hidden="true"></span>
-                                        {{-- <span class="flex items-center gap-1.5">
-                                        <i class="fa-regular fa-user text-[var(--teal-brand)]" aria-hidden="true"></i>
-                                        ADMIN
-                                    </span> --}}
-                                    </div>
-                                    <h3 class="mt-2 line-clamp-2 min-h-[2.5em] text-2xl font-semibold capitalize leading-tight tracking-wide text-[var(--teal-brand)] transition group-hover:text-[var(--figma-navy)] sm:text-[25px]">
-                                        {{ $row->post_title }}
-                                    </h3>
-                                </div>
-                            </a>
-                        </article>
-                    @endforeach
+                <div id="faq-results-container">
+                    @include('themes.default.layouts.faq-search-results', ['posts' => $posts, 'data' => $data])
                 </div>
-                @if ($posts->count())
-                    <div class="mt-8">
-                        {{ $posts->links('themes.default.common.pagination') }}
-                    </div>
-                @else
-                    <div class="mt-8 rounded-lg bg-white px-5 py-12 text-center shadow-sm">
-                        <i class="fa-regular fa-circle-question mb-3 text-3xl text-slate-400"></i>
-                        <h3 class="text-lg sm:text-xl font-semibold text-[var(--text-primary)]">No FAQs found</h3>
-                        <p class="mt-2 text-sm text-slate-500">Try searching with a different keyword.</p>
-                        @if (request()->filled('q'))
-                            <a href="{{ url()->current() }}" class="mt-4 inline-block font-semibold text-[var(--teal-brand)] hover:underline">Clear Search</a>
-                        @endif
-                    </div>
-                @endif
             </div>
         </section>
     </main>
+<script>
+// AJAX FAQ Search
+(function () {
+    function initFaqSearch() {
+        const searchInput = document.querySelector("#faq-search");
+        const searchForm = searchInput ? searchInput.closest("form") : null;
+        const resultsContainer = document.querySelector("#faq-results-container");
 
+        if (!searchInput || !searchForm || !resultsContainer) return;
+
+        let searchTimer;
+        let controller;
+
+        function searchFaqs(value) {
+            if (controller) controller.abort();
+
+            controller = new AbortController();
+
+            const params = new URLSearchParams();
+            if (value.length >= 3) {
+                params.set("q", value);
+            }
+
+            resultsContainer.innerHTML =
+                '<p class="col-span-full py-8 text-center text-sm text-slate-500">Searching FAQs...</p>';
+
+            fetch(searchForm.action + "?" + params.toString(), {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest",
+                    "Accept": "application/json"
+                },
+                signal: controller.signal
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error("Search failed");
+                    return response.json();
+                })
+                .then(data => {
+                    resultsContainer.innerHTML = data.html;
+                })
+                .catch(error => {
+                    if (error.name !== "AbortError") {
+                        resultsContainer.innerHTML =
+                            '<p class="col-span-full py-8 text-center text-sm text-red-500">Unable to search FAQs. Please try again.</p>';
+                    }
+                });
+        }
+
+        searchInput.addEventListener("input", function () {
+            clearTimeout(searchTimer);
+
+            const value = this.value.trim();
+
+            if (value.length >= 3) {
+                searchTimer = setTimeout(() => searchFaqs(value), 500);
+            } else if (value.length === 0) {
+                searchTimer = setTimeout(() => searchFaqs(""), 300);
+            } else {
+                resultsContainer.innerHTML =
+                    '<p class="py-8 text-center text-sm text-slate-500">Type at least 3 characters to search.</p>';
+            }
+        });
+
+        searchForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const value = searchInput.value.trim();
+
+            if (value.length === 0 || value.length >= 3) {
+                clearTimeout(searchTimer);
+                searchFaqs(value);
+            }
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initFaqSearch);
+    } else {
+        initFaqSearch();
+    }
+})();
+</script>
 @endsection
 
 @section('schema')
