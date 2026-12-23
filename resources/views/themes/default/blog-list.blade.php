@@ -45,13 +45,13 @@
         <!-- 02. NEWS & BLOGS CONTENT -->
         <section class="bg-white py-10 sm:py-12 lg:py-14" aria-labelledby="recent-news-title">
             <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+
                 <!-- FEATURED + RECENT-->
-                <div
-                    class="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(270px,1fr)] gap-6 lg:gap-7 lg:items-stretch">
+                <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(270px,1fr)] gap-6 lg:gap-7 lg:items-start">
                     <!-- FEATURED BLOG -->
                     @if ($featured)
                         <article
-                            class="group relative flex h-full min-h-0 flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[var(--primary)] shadow-md max-sm:aspect-[1.5]">
+                            class="group relative flex h-[350px] sm:h-[400px] lg:h-[428px] min-h-0 flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[var(--primary)] shadow-md">
                             <a href="{{ route('page.blogdetail', $featured->uri) }}"
                                 class="flex h-full min-h-0 w-full flex-col" aria-label="Read {{ $featured->title }}">
                                 <div class="relative min-h-0 flex-1 overflow-hidden">
@@ -62,7 +62,7 @@
                                     @if ($featured->blog_type)
                                         <span
                                             class="absolute top-4 left-4 bg-white text-[var(--text-primary)] px-3 py-1.5 rounded-md text-[13px] font-normal capitalize tracking-wide shadow-md">
-                                            {{ $featured->blog_type }}
+                                            {{ $featured->blogType->title ?? '' }}
                                         </span>
                                     @endif
                                 </div>
@@ -70,8 +70,7 @@
                                     <div
                                         class="flex items-center gap-2 text-[15px] font-normal leading-none text-white sm:text-[16px]">
                                         <i class="fa-regular fa-calendar text-[18px]" aria-hidden="true"></i>
-                                        <time
-                                            datetime="{{ $featured->blog_date }}">
+                                        <time datetime="{{ $featured->blog_date }}">
                                             {{ $featured->blog_date }}
                                         </time>
                                     </div>
@@ -84,11 +83,11 @@
                         </article>
                     @else
                         <div
-                            class="flex min-h-[300px] items-center justify-center rounded-[10px] border border-slate-200 bg-slate-50 p-6 text-center">
+                            class="flex h-[350px] sm:h-[400px] lg:h-[428px] items-center justify-center rounded-[10px] border border-slate-200 bg-slate-50 p-6 text-center">
                             <p class="text-lg font-medium text-slate-500">No featured blog available.</p>
                         </div>
                     @endif
-                    
+
                     <!-- RECENT NEWS -->
                     <div class="space-y-4" data-related-blogs-container>
                         <form action="{{ route('page.blogs') }}" method="GET"
@@ -107,12 +106,13 @@
                             <!-- Sort -->
                             <label class="relative shrink-0">
                                 <span class="sr-only">Sort blogs</span>
-                                <select name="sort" id="related-blogs" onchange="this.form.submit()"
+                                <select name="sort" id="related-blogs"
                                     class="h-10 w-[125px] appearance-none rounded-full border bg-[#D6DEE8] pl-3 pr-8 text-sm font-semibold capitalize tracking-wide text-[var(--text-primary)] outline-none transition focus:border-[#8ab9ca] focus:bg-white sm:w-[140px] sm:pl-4 sm:pr-4 sm:text-base">
                                     <option value="default" {{ $sort == 'default' ? 'selected' : '' }}>Sort By</option>
                                     <option value="newest" {{ $sort == 'newest' ? 'selected' : '' }}>Newest</option>
                                     <option value="oldest" {{ $sort == 'oldest' ? 'selected' : '' }}>Oldest</option>
                                     <option value="az" {{ $sort == 'az' ? 'selected' : '' }}>A - Z</option>
+                                    <option value="za" {{ $sort == 'za' ? 'selected' : '' }}>Z - A</option>
                                 </select>
                                 <span
                                     class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--teal-brand)]"
@@ -122,36 +122,12 @@
                             </label>
                         </form>
                         <!-- Recent News -->
-                        @forelse ($recent as $row)
-                            <article class="group">
-                                <a href="{{ route('page.blogdetail', $row->uri) }}" class="flex gap-3.5">
-                                    <div
-                                        class="relative h-[103px] w-[184px] shrink-0 overflow-hidden rounded-md bg-slate-200">
-                                        <img src="{{ $row->thumbnail ? asset('uploads/blogs/' . $row->thumbnail) : asset('theme-assets/default.jpg') }}"
-                                            alt="{{ $row->title }}" width="500" height="300" loading="lazy"
-                                            decoding="async"
-                                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
-                                    </div>
-                                    <div class="min-w-0">
-                                        <time
-                                            datetime="{{ $row->blog_date }}"
-                                            class="text-[17px] font-normal text-black">
-                                            <i class="fa-regular fa-calendar text-[var(--teal-brand)]"
-                                                aria-hidden="true"></i>
-                                            {{ $row->blog_date }}
-                                        </time>
-                                        <h3
-                                            class="mt-1 line-clamp-2 text-lg font-semibold leading-[1.45] text-[var(--text-primary)] transition-colors group-hover:text-[var(--teal-brand)] sm:text-xl">
-                                            {{ $row->title }}
-                                        </h3>
-                                    </div>
-                                </a>
-                            </article>
-                        @empty
-                            <p class="py-6 text-center text-sm text-slate-500">No recent blogs found.</p>
-                        @endforelse
+                        <div id="blog-search-results" class="space-y-4">
+                            @include('themes.default.layouts.blog-search-results', ['recent' => $recent])
+                        </div>
                     </div>
                 </div>
+
                 <!-- LOWER CONTENT -->
                 <div
                     class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_350px] gap-8 lg:gap-10 mt-10">
@@ -162,22 +138,22 @@
                                 @foreach ($blogs as $row)
                                     <article class="group">
                                         <a href="{{ route('page.blogdetail', $row->uri) }}" class="block">
-                                            <div class="relative h-[180px] overflow-hidden rounded-lg border border-slate-200 bg-slate-100 sm:h-[200px] lg:h-[203px]">
-                                                    <img src="{{ $row->thumbnail ? asset('uploads/blogs/' . $row->thumbnail) : asset('theme-assets/default.jpg') }}"
-                                                        alt="{{ $row->title }}" width="800" height="500"
-                                                        loading="lazy" decoding="async"
-                                                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                            <div
+                                                class="relative h-[180px] overflow-hidden rounded-lg border border-slate-200 bg-slate-100 sm:h-[200px] lg:h-[203px]">
+                                                <img src="{{ $row->thumbnail ? asset('uploads/blogs/' . $row->thumbnail) : asset('theme-assets/default.jpg') }}"
+                                                    alt="{{ $row->title }}" width="800" height="500" loading="lazy"
+                                                    decoding="async"
+                                                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
                                                 @if ($row->blog_type)
                                                     <span
                                                         class="absolute top-3 left-3 rounded-md bg-[var(--text-primary)] px-2.5 py-1 text-[13px] font-semibold capitalize text-white shadow-sm">
-                                                        {{ $row->blog_type }}
+                                                        {{ $row->blogType->title }}
                                                     </span>
                                                 @endif
                                             </div>
                                         </a>
                                         <div class="mt-3">
-                                            <time
-                                                datetime="{{ $row->blog_date }}"
+                                            <time datetime="{{ $row->blog_date }}"
                                                 class="flex items-center gap-1 text-[17px] font-normal text-black">
                                                 <i class="fa-regular fa-calendar text-[var(--teal-brand)]"
                                                     aria-hidden="true"></i>
@@ -190,49 +166,53 @@
                                                     {{ $row->title }}
                                                 </a>
                                             </h3>
-                                            @if ($row->brief)
-                                                <p class="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">
-                                                    {{ strip_tags($row->brief) }}
-                                                </p>
-                                            @endif
                                         </div>
                                     </article>
                                 @endforeach
                             </div>
                             <!-- PAGINATION -->
+                        @endif
+                        @if ($blogs->hasPages())
                             <div class="mt-10">
                                 {{ $blogs->links('themes.default.common.pagination') }}
                             </div>
                         @endif
                     </div>
 
-                    <!-- OTHER SIDEBAR -->
+                    <!-- BLOG TYPES SIDEBAR -->
                     <aside class="w-full overflow-hidden rounded-[10px] border border-slate-200 bg-[#E2E2E2] self-start"
                         aria-labelledby="blog-categories-title">
                         <!-- Header -->
                         <div class="rounded-t-sm bg-[var(--header)] px-4 py-3">
                             <h2 id="blog-categories-title"
                                 class="text-center text-lg sm:text-xl font-medium capitalize tracking-[0.08em] text-white">
-                                Company Informations
+                                Blog Categories
                             </h2>
                         </div>
+
                         <!-- Links -->
                         <nav aria-label="Blog categories" class="bg-[#E2E2E2]">
-                            @foreach ($related as $row)
-                                <a href="{{ route('page.posttype_detail', $row->uri) }}" aria-current="page"
+                            @foreach ($blogTypes as $row)
+                                <a href="{{ route('page.blogs', ['blog_type' => $row->title]) }}"
                                     class="group flex items-center justify-between border-b-2 border-slate-200 bg-white px-4 py-3 text-lg font-medium text-[var(--text-primary)] transition-all duration-200 hover:bg-[#f5f9fb] hover:text-[var(--teal-brand)]">
                                     <span class="flex items-center gap-2">
                                         <span
                                             class="flex h-4 w-4 items-center justify-center text-[var(--text-primary)] transition-all duration-200 group-hover:text-[var(--teal-brand)]">
                                             <i class="fa-solid fa-caret-right text-sm" aria-hidden="true"></i>
                                         </span>
-                                        {{ $row->post_type }}
+                                        {{ $row->title }}
+                                    </span>
+
+                                    <span class="min-w-7 h-7 px-2 rounded-lg bg-[var(--teal-brand)] text-white text-[14px] font-medium flex items-center justify-center">
+                                        {{ str_pad($row->blogs_count, 2, '0', STR_PAD_LEFT) }}
                                     </span>
                                 </a>
                             @endforeach
                         </nav>
                     </aside>
+                    
                 </div>
+
             </div>
         </section>
     </main>

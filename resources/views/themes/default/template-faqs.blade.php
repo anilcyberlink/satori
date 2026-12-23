@@ -43,100 +43,120 @@
             </div>
         </section>
 
-        <section class="relative bg-white py-8 sm:py-10 lg:py-12" aria-labelledby="faq-content-title">
-            <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
-                <div class="grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_350px] lg:gap-9">
-                    <div class="min-w-0">
-                        <!-- Section title -->
-                        <div class="mb-6 flex items-center justify-between gap-3">
-                            <h2 id="faq-content-title"
-                                class="text-[28px] font-semibold capitalize leading-none tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-[32px]">
-                                Trekking Related Question
-                            </h2>
-                            @if($associated_posts->isNotEmpty())
+        @if ($associated_posts->isNotEmpty())
+            <section class="relative bg-white py-8 sm:py-10 lg:py-12" aria-labelledby="faq-content-title">
+                <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
+                    <div
+                        class="grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_350px] lg:gap-9">
+                        <div class="min-w-0">
+                            <!-- Section title -->
+                            <div class="mb-6 flex items-center justify-between gap-3">
+                                <h2 id="faq-content-title"
+                                    class="text-[28px] font-semibold capitalize leading-none tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-[32px]">
+                                    Trekking Related Question
+                                </h2>
                                 <button type="button" id="faq-toggle-all"
                                     class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#c5e0eb] bg-[#f2f8fa] px-3 py-2 text-sm font-medium capitalize tracking-wide text-[var(--text-primary)] transition-all duration-200 hover:bg-[#d7ebf3] focus:outline-none focus:ring-2 focus:ring-[var(--teal-brand)]/30"
                                     aria-expanded="false" aria-controls="faq-accordion">
                                     <i class="fa-solid fa-angles-down text-xs" aria-hidden="true"></i>
                                     <span>Open All</span>
                                 </button>
-                            @endif
-                        </div>
-                        <div id="faq-accordion" class="mt-3 space-y-2">
-                            @forelse($associated_posts as $index => $row)
-                                <article id="faq-{{ $row->uri }}"
-                                    class="faq-item overflow-hidden rounded-[7px] bg-[#d7ebf3] shadow-sm"
-                                    data-faq-item>
-
-                                    <button type="button"
-                                        class="faq-question flex min-h-[50px] w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-[#cde5ef] sm:px-5"
-                                        aria-expanded="{{ $loop->first ? 'true' : 'false' }}"
-                                        aria-controls="faq-answer-{{ $row->uri }}">
-
-                                        <span class="shrink-0 text-lg font-semibold">
-                                            {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
-                                        </span>
-
-                                        <span class="min-w-0 flex-1 text-base font-medium capitalize sm:text-lg lg:text-xl">
-                                            {{ $row->title }}
-                                        </span>
-
-                                        <span class="faq-icon flex h-7 w-7 shrink-0 items-center justify-center transition-transform duration-300 {{ $loop->first ? 'rotate-180' : '' }}">
-                                            <i class="fa-solid fa-chevron-down text-xl"></i>
-                                        </span>
-                                    </button>
-
-                                    <div id="faq-answer-{{ $row->uri }}"
-                                        class="faq-answer {{ $loop->first ? '' : 'hidden' }}">
-
-                                        <div class="border-t border-white/70 px-4 pb-6 pt-4 sm:px-5">
-                                            <div class="text-justify text-sm leading-[1.8] text-black sm:text-base lg:text-[17px]">
-                                                {!! $row->content !!}
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </article>
-                            @endforeach
-                        </div>
-                    </div>
-                    <!--RIGHT — ON THIS PAGE-->
-
-
-                    <!-- LEFT: FAQ ON THIS PAGE -->
-                    <aside class="sticky top-6 hidden w-full overflow-hidden rounded-[10px] border border-slate-200 bg-[#E2E2E2] lg:mt-[64px] lg:block">
-                        <!-- Header -->
-                        <div class="flex items-center gap-3 rounded-t-sm bg-[var(--header)] px-5 py-3.5">
-                            <div
-                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[7px] bg-white/15 text-white">
-                                <i class="fa-solid fa-person-hiking text-lg" aria-hidden="true"></i>
                             </div>
-                            <h2 id="faq-toc-title" class="text-lg sm:text-xl font-medium capitalize tracking-[0.08em] text-white">
-                                ON THIS PAGE
-                            </h2>
+                            <div id="faq-accordion" class="mt-3 space-y-2">
+                                @forelse($associated_posts as $index => $row)
+                                    <article id="faq-{{ $row->uri }}"
+                                        class="faq-item overflow-hidden rounded-[7px] bg-[#d7ebf3] shadow-sm" data-faq-item>
+
+                                        <button type="button"
+                                            class="faq-question flex min-h-[50px] w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-[#cde5ef] sm:px-5"
+                                            aria-expanded="{{ $loop->first ? 'true' : 'false' }}"
+                                            aria-controls="faq-answer-{{ $row->uri }}">
+
+                                            <span class="shrink-0 text-lg font-semibold">
+                                                {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
+                                            </span>
+
+                                            <span
+                                                class="min-w-0 flex-1 text-base font-medium capitalize sm:text-lg lg:text-xl">
+                                                {{ $row->title }}
+                                            </span>
+
+                                            <span
+                                                class="faq-icon flex h-7 w-7 shrink-0 items-center justify-center transition-transform duration-300 {{ $loop->first ? 'rotate-180' : '' }}">
+                                                <i class="fa-solid fa-chevron-down text-xl"></i>
+                                            </span>
+                                        </button>
+
+                                        <div id="faq-answer-{{ $row->uri }}"
+                                            class="faq-answer {{ $loop->first ? '' : 'hidden' }}">
+
+                                            <div class="border-t border-white/70 px-4 pb-6 pt-4 sm:px-5">
+                                                <div
+                                                    class="text-justify text-sm leading-[1.8] text-black sm:text-base lg:text-[17px]">
+                                                    {!! $row->content !!}
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </article>
+                                @endforeach
+                            </div>
                         </div>
-                        <!-- Links -->
-                        <nav aria-label="FAQ questions" class="bg-[#E2E2E2]">
-                            @foreach ($associated_posts as $row)
-                                <a href="#faq-{{ $row->uri }}"
-                                    class="faq-toc-link group flex items-center justify-between border-b-2 border-slate-200 bg-[#F2F8FA] px-4 py-3 text-lg font-medium text-[var(--text-primary)] transition-all duration-200 hover:bg-white hover:text-[var(--teal-brand)]"
-                                    data-faq-target="faq-{{ $row->uri }}">
+                        <!--RIGHT — ON THIS PAGE-->
 
-                                    <span class="flex items-center gap-2">
-                                        <span class="faq-toc-icon flex h-4 w-4 shrink-0 items-center justify-center transition-all duration-200">
-                                            <i class="fa-solid fa-caret-right text-sm"></i>
+
+                        <!-- LEFT: FAQ ON THIS PAGE -->
+                        <aside
+                            class="sticky top-6 hidden w-full overflow-hidden rounded-[10px] border border-slate-200 bg-[#E2E2E2] lg:mt-[64px] lg:block">
+                            <!-- Header -->
+                            <div class="flex items-center gap-3 rounded-t-sm bg-[var(--header)] px-5 py-3.5">
+                                <div
+                                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[7px] bg-white/15 text-white">
+                                    <i class="fa-solid fa-person-hiking text-lg" aria-hidden="true"></i>
+                                </div>
+                                <h2 id="faq-toc-title"
+                                    class="text-lg sm:text-xl font-medium capitalize tracking-[0.08em] text-white">
+                                    ON THIS PAGE
+                                </h2>
+                            </div>
+                            <!-- Links -->
+                            <nav aria-label="FAQ questions" class="bg-[#E2E2E2]">
+                                @foreach ($associated_posts as $row)
+                                    <a href="#faq-{{ $row->uri }}"
+                                        class="faq-toc-link group flex items-center justify-between border-b-2 border-slate-200 bg-[#F2F8FA] px-4 py-3 text-lg font-medium text-[var(--text-primary)] transition-all duration-200 hover:bg-white hover:text-[var(--teal-brand)]"
+                                        data-faq-target="faq-{{ $row->uri }}">
+
+                                        <span class="flex items-center gap-2">
+                                            <span
+                                                class="faq-toc-icon flex h-4 w-4 shrink-0 items-center justify-center transition-all duration-200">
+                                                <i class="fa-solid fa-caret-right text-sm"></i>
+                                            </span>
+
+                                            <span>{{ $row->title }}</span>
                                         </span>
+                                    </a>
+                                @endforeach
+                            </nav>
+                        </aside>
 
-                                        <span>{{ $row->title }}</span>
-                                    </span>
-                                </a>
-                            @endforeach
-                        </nav>
-                    </aside>
-
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        @else
+            <section class="bg-white py-8 sm:py-10 lg:py-12">
+                <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
+                    <div class="rounded-lg bg-[#d7ebf3] px-5 py-10 text-center">
+                        <i class="fa-regular fa-circle-question mb-3 text-3xl text-[var(--teal-brand)]"></i>
+                        <h2 class="text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
+                            Not Currently Available
+                        </h2>
+                        <p class="mt-2 text-sm text-slate-600 sm:text-base">
+                            {{$data->post_title}} questions are currently unavailable.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        @endif
 
         <!-- RELATED FAQS -->
         <section id="related-faqs" class="relative overflow-hidden bg-[#d7ebf3] py-8 sm:py-10 lg:py-12"
@@ -161,8 +181,7 @@
                     </div>
                 </div>
                 <!-- RELATED FAQ CARDS -->
-                <div id="related-faq-grid"
-                    class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+                <div id="related-faq-grid" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
                     @foreach ($related as $row)
                         <article
                             class="related-faq-card group overflow-hidden rounded-lg bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
@@ -205,6 +224,7 @@
                 </div>
             </div>
         </section>
+
     </main>
 
 @endsection

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use App\Http\Controllers\Controller;
 use App\Models\Blogs\BlogModel;
+use App\Models\Blogs\BlogTypeModel;
 use App\Services\SeoService;
 
 class BlogController extends Controller
@@ -20,7 +21,8 @@ class BlogController extends Controller
 
     public function index()
     {
-        $data = BlogModel::orderBy('blog_order', 'desc')->get();
+        $data = BlogModel::with('blogType')->orderBy('blog_order', 'desc')->get();
+        // dd($data);
 
         return view('admin.blogs.index', compact('data'));
     }
@@ -28,8 +30,10 @@ class BlogController extends Controller
     public function create()
     {
         $ordering = BlogModel::max('blog_order') + 1;
+        $type = BlogTypeModel::all();
 
-        return view('admin.blogs.create', compact('ordering'));
+
+        return view('admin.blogs.create', compact('ordering', 'type'));
     }
 
     public function store(Request $request)
@@ -42,7 +46,7 @@ class BlogController extends Controller
             'brief' => 'nullable|string',
             'description' => 'nullable|string',
             'blog_writer' => 'nullable|string|max:191',
-            'blog_type' => 'nullable|string|max:100',
+            'blog_type' => 'nullable',
             'blog_date' => 'nullable|date',
             'status' => 'required|in:0,1',
             'blog_order' => 'nullable|integer|min:0',
@@ -71,8 +75,9 @@ class BlogController extends Controller
     public function edit($id)
     {
         $data = BlogModel::findOrFail($id);
+        $type = BlogTypeModel::all();
 
-        return view('admin.blogs.edit', compact('data'));
+        return view('admin.blogs.edit', compact('data', 'type'));
     }
 
     public function update(Request $request, $id)
@@ -84,7 +89,6 @@ class BlogController extends Controller
             'uri' => [
                 'required',
                 'string',
-                'max:191',
                 Rule::unique('cl_blogs', 'uri')->ignore($result->id),
             ],
             'sub_title' => 'nullable|string|max:255',
@@ -92,12 +96,13 @@ class BlogController extends Controller
             'brief' => 'nullable|string',
             'description' => 'nullable|string',
             'blog_writer' => 'nullable|string|max:191',
-            'blog_type' => 'nullable|string|max:100',
+            'blog_type' => 'nullable',
             'status' => 'required|in:0,1',
             'blog_order' => 'nullable|integer|min:0',
             'banner' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
+        // dd($request->all(), $validated);
 
         $result->update($validated);
 

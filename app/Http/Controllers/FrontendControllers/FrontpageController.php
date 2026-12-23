@@ -52,6 +52,7 @@ use Intervention\Image\Facades\Image;
 
 use App\Http\Controllers\HBLController;
 use App\Model\Contact;
+use App\Models\Blogs\BlogTypeModel;
 use App\Models\Images\ImageCategoryModel;
 use App\Models\Images\ImageModel;
 use App\Models\Inquiry\EnrollmentModel;
@@ -146,6 +147,7 @@ class FrontpageController extends Controller
         // $posts = PostModel::with('associated_posts')->where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0'])->orderBy('post_order', 'asc')->get();
 
         $postsQuery = PostModel::with('associated_posts')->where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0']);
+        
         $sort = $request->get('sort', 'default');
         if ($data->template === 'posttypeTemplate-faqs') {
             if ($request->filled('q')) {
@@ -169,6 +171,13 @@ class FrontpageController extends Controller
                     break;
             }
             $posts = $postsQuery->paginate(9)->withQueryString();
+
+            // AJAX search response
+            if ($request->ajax()) {
+                return response()->json([
+                    'html' => view('themes.default.layouts.faq-search-results', compact('posts', 'data'))->render()
+                ]);
+            }
         } else {
             $posts = $postsQuery->orderBy('post_order', 'asc')->get();
         }
@@ -177,7 +186,10 @@ class FrontpageController extends Controller
         $images = ImageModel::with('category')->whereNotNull('image')->where('image', '!=', '')->orderBy('ordering', 'desc')->get();
         $videos = ImageModel::with('category')->whereNotNull('video_link')->where('video_link', '!=', '')->orderBy('ordering', 'desc')->get();
 
-        // dd($categories,$images,$videos);
+        // dd($posts);
+
+        return view('themes.default.' . $tmpl['template'] . '', compact('data', 'posts', 'sort', 'related', 'categories', 'images', 'videos'));
+
 
         // $query = PostModel::where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0'])->orderBy('post_order', 'asc');
         // $posts = $query->paginate($data->uri === 'blogs' ? 10 : 6);
@@ -186,9 +198,6 @@ class FrontpageController extends Controller
         // $related_teams =  TeamModel::all()->groupBy('category');
         // $packages = ActivityModel::where('activity_parent', 'package')->orderBy('ordering', 'asc')->get();
         // $trips = TripModel::where('status', '1')->get();
-
-
-        return view('themes.default.' . $tmpl['template'] . '', compact('data', 'posts', 'sort', 'related', 'categories', 'images', 'videos'));
     }
 
     public function pagedetail($parentUri, $uri)
@@ -250,18 +259,48 @@ class FrontpageController extends Controller
 
     public function blog_page(Request $request)
     {
-        $query = BlogModel::where('status', 1);
-        // Search by title, brief or blog type
+        // Featured blog stays independent of pagination and sorting
+        $featured = BlogModel::with('blogType')
+            ->where('status', 1)
+            ->where('is_featured', 1)
+            ->first();
+
+        if (!$featured) {
+            $featured = BlogModel::with('blogType')
+                ->where('status', 1)
+                ->orderByDesc('blog_date')
+                ->orderByDesc('id')
+                ->first();
+        }
+
+        // Base query for all active blogs
+        $query = BlogModel::with('blogType')->where('status', 1);
+
+        // Search across all blogs
         if ($request->filled('q')) {
             $search = $request->q;
+
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'LIKE', "%{$search}%")
                     ->orWhere('brief', 'LIKE', "%{$search}%")
-                    ->orWhere('blog_type', 'LIKE', "%{$search}%");
+                    ->orWhereHas('blogType', function ($typeQuery) use ($search) {
+                        $typeQuery->where('title', 'LIKE', "%{$search}%");
+                    });
             });
         }
+        
+        // Filter by blog type title
+        if ($request->filled('blog_type')) {
+            $blogType = $request->blog_type;
+
+            $query->whereHas('blogType', function ($typeQuery) use ($blogType) {
+                $typeQuery->where('title', $blogType);
+            });
+        }
+
         // Sorting
         $sort = $request->get('sort', 'default');
+
         switch ($sort) {
             case 'newest':
                 $query->orderByDesc('blog_date')->orderByDesc('id');
@@ -272,47 +311,56 @@ class FrontpageController extends Controller
             case 'az':
                 $query->orderBy('title', 'asc');
                 break;
+            case 'za':
+                $query->orderBy('title', 'desc');
+                break;
             default:
                 $query->orderByDesc('blog_date')->orderByDesc('id');
                 break;
         }
-        // Featured blog
-        $featured = (clone $query)->where('is_featured', 1)->first();
 
-        if (!$featured) {
-            $featured = (clone $query)->reorder()->orderByDesc('blog_date')->first();
+        // Exclude featured blog from normal listing when not searching
+        if (!$request->filled('q') && $featured) {
+            $query->where('id', '!=', $featured->id);
         }
-        // Recent blogs: latest 3, excluding featured
-        $recentQuery = clone $query;
-        if ($featured) {
-            $recentQuery->where('id', '!=', $featured->id);
+
+        // Each page displays 6 blogs: 3 recent + 6 lower cards
+        $blogs = $query->paginate(9)->withQueryString();
+
+        // First 3 blogs go to the recent sidebar
+        $recent = $blogs->getCollection()->take(3);
+
+        // Remaining 3 blogs go to the lower card section
+        $blogs->setCollection($blogs->getCollection()->slice(3)->values());
+
+        // AJAX search response
+        if ($request->ajax()) {
+            return response()->json([
+                'html' => view('themes.default.layouts.blog-search-results', compact('recent'))->render()
+            ]);
         }
-        $recent = $recentQuery->take(3)->get();
 
-        $excludedIds = collect([$featured?->id])->merge($recent->pluck('id'))->filter()->values()->all();
-        $blogsQuery = clone $query;
-
-        if (!empty($excludedIds)) {
-            $blogsQuery->whereNotIn('id', $excludedIds);
-        }
-        $blogs = $blogsQuery->paginate(6)->withQueryString();
-
-        $related = PostTypeModel::where('status', 1)->take(7)->orderBy('ordering', 'asc')->get();
-
+        // Blog types with active blog counts
+        $blogTypes = BlogTypeModel::withCount([
+            'blogs' => function ($q) {
+                $q->where('status', 1);
+            }
+        ])->orderBy('title', 'asc')->get();
 
         return view('themes.default.blog-list', compact(
             'featured',
             'recent',
             'blogs',
-            'related',
+            'blogTypes',
             'sort'
         ));
     }
 
     public function blog_detail($uri)
     {
-        $data = BlogModel::where('uri', $uri)->where('status', 1)->firstOrFail();
+        $data = BlogModel::with('blogType')->where('uri', $uri)->where('status', 1)->firstOrFail();
         $related = BlogModel::where('status', 1)->where('uri', '!=', $uri)->orderByDesc('blog_date')->take(3)->get();
+        // dd($data);
 
         return view('themes.default.blog-detail', compact('data', 'related'));
     }

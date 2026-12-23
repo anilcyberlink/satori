@@ -221,7 +221,7 @@
                     </li>
 
                     <li class="">
-                        @if (Request::segment(2) == 'blogs')
+                        @if (Request::segment(2) == 'blogs' || Request::segment(2) == 'blog-types')
                             <a class="accordion-toggle menu-open">
                             @else
                                 <a class="accordion-toggle">
@@ -231,6 +231,12 @@
                         <span class="caret"></span>
                         </a>
                         <ul class="nav sub-nav">
+                            <li class="{{ Request::segment(2) == 'blog-types' ? 'active' : '' }}">
+                                <a href="{{ url('admin/blog-types') }}">
+                                    <span class="fa fa fa-arrows-h"></span>
+                                    Blog Types
+                                </a>
+                            </li>
                             <li class="{{ Request::segment(2) == 'blogs' ? 'active' : '' }}">
                                 <a href="{{ url('admin/blogs') }}">
                                     <span class="fa fa fa-arrows-h"></span>

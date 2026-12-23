@@ -6216,139 +6216,91 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 });
 
-//Blog search and sorting js
-/* RELATED BLOGS - SEARCH & SORT */
+// AJAX Blog Search and Sorting
 (function () {
     function initRelatedBlogs() {
-        const containers = document.querySelectorAll(
-            "[data-related-blogs-container]",
-        );
+        const container = document.querySelector("[data-related-blogs-container]");
+        if (!container) return;
 
-        if (!containers.length) {
-            return;
+        const searchInput = container.querySelector("#blog-search");
+        const sortSelect = container.querySelector("#related-blogs");
+        const searchForm = searchInput ? searchInput.closest("form") : null;
+        const resultsContainer = document.querySelector("#blog-search-results");
+
+        if (!searchForm || !resultsContainer) return;
+
+        let searchTimer;
+        let controller;
+
+        function searchBlogs(value) {
+            if (controller) controller.abort();
+
+            controller = new AbortController();
+
+            const params = new URLSearchParams();
+            params.set("q", value);
+            params.set("sort", sortSelect ? sortSelect.value : "default");
+
+            resultsContainer.innerHTML =
+                '<p class="py-6 text-center text-sm text-slate-500">Searching...</p>';
+
+            fetch(searchForm.action + "?" + params.toString(), {
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest",
+                    "Accept": "application/json"
+                },
+                signal: controller.signal
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error("Search failed");
+                    return response.json();
+                })
+                .then(data => {
+                    resultsContainer.innerHTML = data.html;
+                })
+                .catch(error => {
+                    if (error.name !== "AbortError") {
+                        resultsContainer.innerHTML =
+                            '<p class="py-6 text-center text-sm text-red-500">Unable to search blogs. Please try again.</p>';
+                    }
+                });
         }
 
-        containers.forEach(function (container) {
-            const searchInput = container.querySelector("#blog-search");
-            const sortSelect = container.querySelector("#related-blogs");
+        searchInput.addEventListener("input", function () {
+            clearTimeout(searchTimer);
 
-            if (!searchInput || !sortSelect) {
-                return;
+            const value = this.value.trim();
+
+            if (value.length >= 3) {
+                searchTimer = setTimeout(() => searchBlogs(value), 500);
+            } else if (value.length === 0) {
+                searchTimer = setTimeout(() => searchBlogs(""), 300);
+            } else {
+                resultsContainer.innerHTML =
+                    '<p class="py-6 text-center text-sm text-slate-500">Type at least 3 characters to search.</p>';
             }
-
-            function getBlogArticles() {
-                return Array.from(
-                    container.querySelectorAll(":scope > article"),
-                );
-            }
-
-            function getBlogTitle(article) {
-                const title = article.querySelector("h3");
-                return title ? title.textContent.trim() : "";
-            }
-
-            function getBlogDate(article) {
-                const time = article.querySelector("time");
-                return time ? time.getAttribute("datetime") || "" : "";
-            }
-
-            function getBlogSearchText(article) {
-                return article.textContent.trim().toLowerCase();
-            }
-
-            function getNoResultElement() {
-                let noResult = container.querySelector("[data-blog-no-result]");
-
-                if (!noResult) {
-                    noResult = document.createElement("div");
-                    noResult.setAttribute("data-blog-no-result", "");
-                    noResult.className =
-                        "hidden py-8 text-center text-base font-semibold text-[var(--text-primary)]";
-                    noResult.textContent = "No blogs found.";
-                    container.appendChild(noResult);
-                }
-
-                return noResult;
-            }
-
-            function filterBlogs() {
-                const searchValue = searchInput.value.trim().toLowerCase();
-                const articles = getBlogArticles();
-                let visibleCount = 0;
-
-                articles.forEach(function (article) {
-                    const searchText = getBlogSearchText(article);
-                    const matches =
-                        !searchValue || searchText.includes(searchValue);
-
-                    article.classList.toggle("hidden", !matches);
-
-                    if (matches) {
-                        visibleCount++;
-                    }
-                });
-
-                const noResult = getNoResultElement();
-
-                noResult.classList.toggle("hidden", visibleCount !== 0);
-            }
-
-            function sortBlogs() {
-                const articles = getBlogArticles();
-                const sortValue = sortSelect.value;
-
-                if (!articles.length) {
-                    return;
-                }
-
-                articles.sort(function (firstArticle, secondArticle) {
-                    const firstDate = getBlogDate(firstArticle);
-                    const secondDate = getBlogDate(secondArticle);
-                    const firstTitle = getBlogTitle(firstArticle).toLowerCase();
-                    const secondTitle =
-                        getBlogTitle(secondArticle).toLowerCase();
-
-                    switch (sortValue) {
-                        case "newest":
-                            return secondDate.localeCompare(firstDate);
-
-                        case "oldest":
-                            return firstDate.localeCompare(secondDate);
-
-                        case "az":
-                            return firstTitle.localeCompare(secondTitle);
-
-                        default:
-                            return 0;
-                    }
-                });
-
-                articles.forEach(function (article) {
-                    container.appendChild(article);
-                });
-
-                filterBlogs();
-            }
-
-            searchInput.addEventListener("input", function () {
-                filterBlogs();
-            });
-
-            sortSelect.addEventListener("change", function () {
-                sortBlogs();
-            });
-
-            const searchForm = searchInput.closest("form");
-
-            if (searchForm) {
-                searchForm.addEventListener("submit", function (event) {
-                    event.preventDefault();
-                    filterBlogs();
-                });
-            }
-
-            filterBlogs();
         });
+
+        // Prevent the normal full-page form submission
+        searchForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const value = searchInput.value.trim();
+
+            if (value.length === 0 || value.length >= 3) {
+                clearTimeout(searchTimer);
+                searchBlogs(value);
+            }
+        });
+
+        // Sorting: clear search and reload with sort only
+        if (sortSelect) {
+            sortSelect.addEventListener("change", function () {
+                const url = new URL(searchForm.action, window.location.origin);
+                url.searchParams.set("sort", sortSelect.value);
+                window.location.href = url.toString();
+            });
+        }
     }
 
     if (document.readyState === "loading") {
@@ -6357,3 +6309,5 @@ document.addEventListener("DOMContentLoaded", function () {
         initRelatedBlogs();
     }
 })();
+
+

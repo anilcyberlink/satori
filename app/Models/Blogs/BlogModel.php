@@ -27,4 +27,9 @@ class BlogModel extends Model
         'blog_type',
         'blog_date',
     ];
+
+    public function blogType()
+    {
+        return $this->belongsTo(\App\Models\Blogs\BlogTypeModel::class, 'blog_type', 'id');
+    }
 }

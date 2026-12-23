@@ -25,7 +25,8 @@
                             <tr class="bg-light">
                                 <th class="text-center">SN</th>
                                 <th>Blog Title</th>
-                                <th>Writer</th>
+                                <th>Writer/Type</th>
+                                <th class="text-center">Status</th>
                                 <th class="text-center">Order</th>
                                 <th class="text-center">Featured?</th>
                                 <th>Date</th>
@@ -55,7 +56,9 @@
                                             </span>
                                         </div>
                                     </td>
-                                    <td>{{ $row->blog_writer ?? '-' }} <br> {{ $row->blog_type ?? '-' }}</td>
+                                    <td>Writer: {{ $row->blog_writer ?? '-' }} <br> 
+                                        Type: {{ $row->blogType->title ?? '-' }}</td>
+                                    <td class="text-center">{{ $row->status == 1 ? 'Published' : 'Draft' }}</td>
                                     <td class="text-center">{{ $row->blog_order ?? '-' }}</td>
                                     <td class="text-center">
                                         <form action="{{ route('admin.blogfeatured', $row->id) }}" method="POST">

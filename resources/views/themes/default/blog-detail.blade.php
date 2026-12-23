@@ -41,7 +41,7 @@
                             </h1>
                             <!-- Optional Subline Text -->
                             <p class="mt-1 max-w-4xl text-base font-medium sm:text-lg text-black/80 leading-relaxed">
-                                {{ $data->associated_title }}
+                                {{ $data->sub_title }}
                             </p>
                             <!-- Article Meta -->
                             <div class="flex flex-wrap items-center gap-x-5 gap-y-3 mt-1">
@@ -59,20 +59,27 @@
                                 </span>
                             </div>
                         </header>
+
                         <!-- FEATURE IMAGE -->
                         <figure class="group relative rounded-lg shadow-md overflow-hidden">
                             <img src="{{ $data->banner ? asset('uploads/blogs/' . $data->banner) : asset('theme-assets/about-banner.jpg') }}"
                                 alt="{{ $data->title }}" width="1400"
                                 height="800" fetchpriority="high" decoding="async"
                                 class="w-full h-[300px] sm:h-[430px] lg:h-[430px] object-cover transition-transform duration-700 group-hover:scale-[1.015]">
-                            <span
-                                class="absolute top-3 left-3 bg-[var(--text-primary)] text-white px-2.5 py-1 rounded-md text-[13px] font-semibold capitalize shadow-sm">
-                                {{ $data->blog_type }}
-                            </span>
+                            @if($data->blog_type)
+                                <span
+                                    class="absolute top-3 left-3 bg-[var(--text-primary)] text-white px-2.5 py-1 rounded-md text-[13px] font-semibold capitalize shadow-sm">
+                                    {{ $data->blogType->title }}
+                                </span>
+                            @endif
                         </figure>
+
                         <!-- ARTICLE CONTENT -->
                         <div class="mt-7 sm:mt-8">
                             <!-- Paragraph 01 -->
+                            <p class="text-sm sm:text-base lg:text-[17px] text-black leading-[1.9] text-justify">
+                                {{ $data->associated_title }}
+                            </p>
                             <p class="text-sm sm:text-base lg:text-[17px] text-black leading-[1.9] text-justify">
                                 {{ $data->brief }}
                             </p>
@@ -81,6 +88,7 @@
                                 {!! $data->description !!}
                             </p>
                         </div>
+
                         <!-- SHARE -->
                         <div class="mt-9 pt-6 border-t border-slate-200">
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -120,6 +128,7 @@
                             </div>
                         </div>
                     </article>
+
                     <!-- RELATED PACKAGES -->
                     <aside class="lg:sticky lg:top-24" aria-labelledby="related-packages-title">
                         <div class="overflow-hidden">
@@ -160,6 +169,7 @@
                             </div>
                         </div>
                     </aside>
+
                 </div>
             </div>
         </section>

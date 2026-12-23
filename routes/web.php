@@ -133,6 +133,7 @@ Route::middleware(['auth'])->group(function () {
         'admin/user' => 'AdminControllers\Members\UserController',
         'admin/banner' => 'AdminControllers\Banners\BannerController',
         'admin/blogs' => 'AdminControllers\Blogs\BlogController',
+        'admin/blog-types' => 'AdminControllers\Blogs\BlogTypeController',
         'admin/postcategory' => 'AdminControllers\Posts\PostCategoryController',
         'admin/settings' => 'AdminControllers\Settings\SettingController',
         'admin/trip' => 'AdminControllers\Travels\TripController',
