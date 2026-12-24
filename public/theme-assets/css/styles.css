@@ -1436,7 +1436,7 @@ body.gallery-lightbox-open {
     animation-iteration-count: 1 !important;
   }
 } */
-/* .equipment-item {
+.equipment-item {
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -3338,27 +3338,29 @@ a.svg-link path[fill]:not([fill="none"]) {
     }
 }
 
-/* Trip details overview rich-text font normalization */
-.trip-rich-text,
-.trip-rich-text p,
-.trip-rich-text span,
-.trip-rich-text div,
-.trip-rich-text li {
-    font-family: "Anek Tamil", sans-serif !important;
-    font-size: inherit;
-    line-height: 1.7;
-    color: #000000;
+
+/* Hide Google Translate default UI */
+.goog-te-gadget {
+    font-size: 0 !important;
 }
 
-.trip-rich-text ul,
-.trip-rich-text ol {
-    padding-left: 1.25rem;
+.goog-te-gadget span {
+    display: none !important;
 }
 
-.trip-rich-text ul {
-    list-style-type: disc;
+.goog-te-banner-frame,
+.goog-te-balloon-frame {
+    display: none !important;
 }
 
-.trip-rich-text ol {
-    list-style-type: decimal;
+body {
+    top: 0 !important;
+}
+
+.skiptranslate {
+    display: none !important;
+}
+
+#google_translate_element {
+    display: none !important;
 }

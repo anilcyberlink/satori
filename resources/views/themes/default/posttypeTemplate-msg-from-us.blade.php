@@ -19,7 +19,7 @@
                         <div class="max-w-5xl">
                             <h1 id="founder-intro-title"
                                 class="max-w-full text-2xl font-black capitalize leading-[1.1] tracking-[-0.01em] text-[var(--figma-navy)] sm:text-3xl">
-                                Few Words From {{ $data->brief }}
+                                Few Words From {!! $data->brief !!}
                             </h1>
                             <div class="mb-3 flex items-center gap-3">
                                 <span class="relative top-[3px] h-px w-6 shrink-0 bg-[var(--figma-blue)]"></span>
@@ -50,7 +50,7 @@
                             </h2>
                             <p class="font-medium tracking-[0.02em] text-white"
                                 style="color:white !important; font-size:15px !important; margin-top:0 !important;">
-                                {{ $data->brief }}
+                                {!! $data->brief !!}
                             </p>
                         </div>
                     </div>

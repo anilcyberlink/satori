@@ -51,8 +51,8 @@
                                                     <a href="{{ url('type/posttype/' . $row->id . '/edit') }}">Edit</a>
 
                                                     @if (!is_empty_posttype($row->id))
-                                                        <!--|-->
-                                                        <!-- <a href="#{{ $row->id }}" class="btn-delete">Delete</a>	 -->
+                                                        |
+                                                        <a href="#{{ $row->id }}" class="btn-delete">Delete</a>
                                                     @endif
                                                 </td>
                                             </tr>

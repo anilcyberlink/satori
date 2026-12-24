@@ -122,6 +122,9 @@ class PostController extends Controller
         $request->validate([
             'post_title' => 'required',
             'uri' => 'required|unique:cl_posts',
+            'pdf_file' => 'required|file|mimes:pdf|max:10240', // Maximum 10MB
+            'page_thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,gif,bmp,webp',
+            'page_banner' => 'nullable|image|mimes:jpg,jpeg,png,gif,bmp,webp',
         ]);
 
         $medium_width = env('MEDIUM_WIDTH');
@@ -158,6 +161,14 @@ class PostController extends Controller
             })->encode('webp', 85)->save($destinationPath_medium . '/' . $page_thumbnail);
         }
 
+        if ($request->hasFile('pdf_file')) {
+            $file = $request->file('pdf_file');
+            $fileName = time() . '_' . uniqid() . '.pdf';
+            $file->move(public_path('uploads/pdf'), $fileName);
+            $pdfFile = $fileName;
+            $data['pdf_file'] = $pdfFile;
+        }
+
         $data['page_key'] = time() . rand(500, 999);
         $posttypeId = $this->getPostTypeId($request->post_type);
         $data['post_type'] = $posttypeId->id;
@@ -170,7 +181,7 @@ class PostController extends Controller
         $result = PostModel::create($data);
 
         // SEO
-        $this->seoService->save($result,$request);
+        $this->seoService->save($result, $request);
 
         $last_id = $result->id;
         if ($result) {
@@ -267,6 +278,8 @@ class PostController extends Controller
         $request->validate([
             'post_title' => 'required',
             'uri' => 'required|unique:cl_posts,uri,' . $id,
+            'page_thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,gif,bmp,webp',
+            'page_banner' => 'nullable|image|mimes:jpg,jpeg,png,gif,bmp,webp',
         ]);
 
         $medium_width = env('MEDIUM_WIDTH');
@@ -302,6 +315,18 @@ class PostController extends Controller
                     unlink(env('PUBLIC_PATH') . 'uploads/original/' . $data->page_thumbnail);
                 }
             }
+            if ($request->hasFile('pdf_file')) {
+                $file = $request->file('pdf_file');
+                $fileName = time() . '_' . uniqid() . '.pdf';
+                $file->move(public_path('uploads/pdf'), $fileName);
+
+                // Delete old file
+                if ($data->pdf_file && file_exists(public_path('uploads/pdf/' . $data->pdf_file))) {
+                    unlink(public_path('uploads/pdf/' . $data->pdf_file));
+                }
+
+                $data->pdf_file = $fileName;
+            }
             $product = $request->file('page_thumbnail')->getClientOriginalName();
             $product = explode('.', $product);
             $product_name = Str::slug($product[0]) . '-' . Str::random(5) . '.webp';
@@ -322,6 +347,7 @@ class PostController extends Controller
         $posttypeId = $this->getPostTypeId($request->post_type);
         $data->post_date = $request->post_date;
         $data->post_author = $request->post_author;
+        $data->author = $request->author;
         $data->template = $request->template;
         $data->template_child = $request->template_child;
         $data->post_title = $request->post_title;
@@ -345,7 +371,7 @@ class PostController extends Controller
 
         if ($data->save()) {
             // SEO
-            $this->seoService->save($data,$request);
+            $this->seoService->save($data, $request);
 
             return redirect()->back()->with('success', 'Update Sucessfully.');
         }
