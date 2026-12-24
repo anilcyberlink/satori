@@ -132,6 +132,7 @@ class AssociatedPostController extends Controller
     }
 
     $data->title = $request->title;
+    $data->icon_class = $request->icon_class;
     $data->brief = $request->brief;
     $data->content = $request->content;
     $data->ordering = $request->ordering;

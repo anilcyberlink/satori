@@ -5,7 +5,8 @@
 @endsection
 @section('content')
 
-    <form class="form-horizontal" role="form" action="{{ url('admin/' . Request::segment(2) . '/' . $data->id) }}" method="post" enctype="multipart/form-data">
+    <form class="form-horizontal" role="form" action="{{ url('admin/' . Request::segment(2) . '/' . $data->id) }}"
+        method="post" enctype="multipart/form-data">
         {{ csrf_field() }}
         <input type="hidden" name="_method" value="PUT" />
         <input type="hidden" name="post_type" value="{{ Request::segment(2) }}" />
@@ -233,7 +234,25 @@
                         <small>(width: 1600px height: 1200px)</small>
                     </div>
                 </div>
+                @if (Request::segment(2) == 'equipment-guide')
+                    <div class="sid_bvijay mb10">
+                        <h4>PDF File</h4>
+                        <div class="hd_show_con">
+                            <div id="xedit-demo">
+                                @if (!empty($data->pdf_file))
+                                    <div class="mb10">
+                                        <a href="{{ asset('uploads/pdf/' . $data->pdf_file) }}" target="_blank">
+                                            View Existing PDF
+                                        </a>
+                                    </div>
+                                @endif
 
+                                <input type="file" name="pdf_file" accept="application/pdf" />
+                            </div>
+                            <small>(Less than 10MB. Leave empty to keep the existing PDF.)</small>
+                        </div>
+                    </div>
+                @endif
                 <!-- <div class="sid_bvijay mb10">-->
                 <!--   <h4> Video </h4>-->
                 <!--   <div class="hd_show_con">-->

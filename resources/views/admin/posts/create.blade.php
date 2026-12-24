@@ -198,7 +198,17 @@
                         <small>(width: 1600px height: 1200px)</small>
                     </div>
                 </div>
-
+             @if(Request::segment(2) == 'equipment-guide')
+                <div class="sid_bvijay mb10">
+                    <h4> PDF File </h4>
+                    <div class="hd_show_con">
+                        <div id="xedit-demo">
+                       <input type="file" name="pdf_file" accept="application/pdf">
+                        </div>
+                        <small>(Less than 10MB)</small>
+                    </div>
+                </div>
+                @endif
                 <!--  <div class="sid_bvijay mb10">-->
                 <!--   <h4> Video </h4>-->
                 <!--   <div class="hd_show_con">-->

@@ -95,7 +95,53 @@
     <!-- Page Specific Schema -->
     @yield('schema')
 </head>
+<div id="google_translate_element" class="hidden"></div>
 
+<script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,fr,de,it,es',
+            autoDisplay: false
+        }, 'google_translate_element');
+    }
+</script>
+
+<script>
+function changeLanguage(lang) {
+    const select = document.querySelector('.goog-te-combo');
+
+    if (!select) return;
+
+    select.value = lang;
+    select.dispatchEvent(new Event('change'));
+
+    // Update button language
+    document.getElementById('active-language').textContent = lang;
+
+    // Update dropdown check icon
+    document.querySelectorAll('#language-dropdown a').forEach(link => {
+        const icon = link.querySelector('i');
+        if (icon) icon.remove();
+    });
+
+    const activeLink = document.querySelector(
+        `#language-dropdown a[data-lang="${lang}"]`
+    );
+
+    if (activeLink) {
+        activeLink.insertAdjacentHTML(
+            'beforeend',
+            '<i class="fa-solid fa-check text-[var(--primary)] text-xs"></i>'
+        );
+    }
+}
+</script>
+
+
+<script type="text/javascript"
+    src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+</script>
 <body class="bg-white text-slate-800 antialiased selection:bg-[var(--primary)] selection:text-white">
     @include('themes.default.common.response')
     <!-- Top Info Bar -->

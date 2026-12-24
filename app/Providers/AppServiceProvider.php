@@ -9,6 +9,7 @@ use App\Models\Settings\SettingModel;
 use App\Models\Travels\RegionModel;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use App\Models\Posts\PostTypeModel;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -36,10 +37,10 @@ class AppServiceProvider extends ServiceProvider
         }
 
         $setting = SettingModel::where('id', 1)->first();
-        $company = PostModel::where([
-            'post_type' => 1,
-            'post_parent' => 0
-        ])->get();
+        $related_posttype = PostTypeModel::where(['is_footer' => '0', 'status' => 1])
+            ->where('id', '!=', 13)
+            ->orderBy('ordering', 'asc')
+            ->get();
 
         $expeditions = DestinationModel::get();
         $regions = RegionModel::get();
@@ -53,7 +54,7 @@ class AppServiceProvider extends ServiceProvider
 
         View::share([
             'setting' => $setting,
-            'company' => $company,
+            'related_posttype' => $related_posttype,
             'expeditions' => $expeditions,
             'regions' => $regions,
             'partners' => $partners,
@@ -61,5 +62,4 @@ class AppServiceProvider extends ServiceProvider
             'popular' => $popular,
         ]);
     }
-
 }

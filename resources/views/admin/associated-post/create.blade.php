@@ -28,6 +28,15 @@
                     </div>
 
                     <div class="form-group">
+                        <label for="icon_class" class="col-lg-2 control-label">Icon Class</label>
+                        <div class="col-lg-9">
+                            <div class="bs-component">
+                                <input type="text" id="icon_class" name="icon_class" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
                         <label for="inputStandard" class="col-lg-2 control-label">Brief</label>
                         <div class="col-lg-9">
                             <div class="bs-component">

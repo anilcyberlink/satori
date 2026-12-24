@@ -42,6 +42,7 @@ class PostModel extends Model
         'is_password_protected',
         'is_commentable',
         'lang',
+        'pdf_file',
     ];
 
     public function associated_posts()
