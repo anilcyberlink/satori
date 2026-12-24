@@ -50,7 +50,7 @@
                     <div class="min-w-0">
 
                         <!-- DOCUMENT GRID -->
-                        <div class="grid grid-cols-2 gap-3 sm:gap-10 xl:grid-cols-3">
+                        <div class="grid grid-cols-2 gap-3 sm:gap-6 md:gap-8 xl:grid-cols-3">
                             @foreach ($posts as $row)
                                 <article
                                     class="group flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
@@ -58,14 +58,13 @@
                                         class="document-lightbox-trigger flex h-full w-full flex-col cursor-pointer text-left"
                                         data-index="{{ $row->uri }}"
                                         data-image="{{ $row->page_thumbnail ? asset('uploads/medium/' . $row->page_thumbnail) : asset('theme-assets/document-placeholder.webp') }}"
-                                        alt="{{ $row->post_title }}" data-title="{{ $row->post_title }}"
+                                        data-title="{{ $row->post_title }}"
                                         data-description="{{ $row->sub_title }}" aria-label="View {{ $row->post_title }}">
-                                        <div class="relative aspect-[1/1] overflow-hidden bg-[#edf2f5] sm:aspect-[1.25/1]">
+                                        <div class="relative w-full aspect-[1/1] shrink-0 overflow-hidden bg-[#edf2f5] p-2 sm:aspect-[1.25/1]">
                                             <img src="{{ $row->page_thumbnail ? asset('uploads/medium/' . $row->page_thumbnail) : asset('theme-assets/document-placeholder.webp') }}"
-                                                alt="{{ $row->post_title }}"
                                                 alt="Satori Adventures {{ $row->post_title }}" width="700"
                                                 height="560" loading="lazy" decoding="async"
-                                                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.025]">
+                                                class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.025]">
 
                                             <span
                                                 class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/95 text-[var(--figma-navy)] opacity-0 shadow-sm transition-opacity duration-300 group-hover:opacity-100 sm:right-3 sm:top-3 sm:h-8 sm:w-8">
@@ -74,8 +73,8 @@
                                         </div>
 
                                         <div
-                                            class="flex h-[72px] w-full flex-none items-center justify-center bg-[#4397B6] px-2 text-center text-white transition-colors duration-300 group-hover:bg-[var(--teal-dark)] sm:h-[76px] sm:px-3">
-                                            <span class="text-base font-medium tracking-wide sm:text-lg">
+                                            class="flex min-h-[64px] w-full flex-1 items-center justify-center bg-[#4397B6] px-2.5 py-2 text-center text-white transition-colors duration-300 group-hover:bg-[var(--teal-dark)] sm:min-h-[72px] sm:px-3">
+                                            <span class="line-clamp-2 text-sm font-medium leading-snug tracking-wide sm:text-base lg:text-lg">
                                                 {{ $row->post_title }}
                                             </span>
                                         </div>
@@ -87,7 +86,7 @@
                     </div>
                     <!-- RIGHT SIDEBAR -->
                     <aside
-                        class="lg:self-start w-full overflow-hidden rounded-[10px] border border-slate-200 bg-[#E2E2E2] rounded-[10px]"
+                        class="lg:self-start w-full overflow-hidden rounded-[10px] border border-slate-200 bg-[#E2E2E2]"
                         aria-labelledby="company-information-title">
                         <!-- Sidebar Heading -->
                         <div class="rounded-t-sm bg-[var(--header)] px-4 py-3">
@@ -135,7 +134,7 @@
             </button>
             <!-- IMAGE CONTAINER -->
             <div id="documentLightboxContent"
-                class="relative aspect-[1055/585] w-full overflow-hidden rounded-lg bg-black shadow-2xl">
+                class="relative h-[65vh] w-full overflow-hidden rounded-lg bg-black shadow-2xl sm:h-[75vh] lg:h-[80vh]">
                 <!-- IMAGE -->
                 <img id="documentLightboxImage" src="" alt=""
                     class="absolute inset-0 h-full w-full object-contain">

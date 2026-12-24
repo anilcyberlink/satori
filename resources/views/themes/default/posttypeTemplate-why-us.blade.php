@@ -93,9 +93,9 @@
                     @if ($loop->odd)
                         <!-- REASON 01 -->
                         <article class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12">
-                            <figure class="relative overflow-hidden rounded-[4px] border border-slate-200">
+                            <figure class="relative h-[240px] w-full self-start overflow-hidden rounded-[4px] border border-slate-200 sm:h-[300px] md:h-[340px] lg:h-[380px]">
                                 <img src="{{ $row->page_thumbnail ? asset('uploads/medium/' . $row->page_thumbnail) : asset('theme-assets/img/why-us/reason-01.webp')}}" alt="{{$row->post_title}}"
-                                    loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
+                                    loading="lazy" decoding="async" class="h-full w-full object-cover object-center">
                             </figure>
                             <div>
                                 <div class="flex items-center gap-3">
@@ -133,9 +133,9 @@
                                 </p>
                             </div>
                             <!-- Image -->
-                            <figure class="order-2 md:order-1 relative overflow-hidden rounded-[4px] border border-slate-200">
+                            <figure class="order-2 md:order-1 relative h-[240px] w-full self-start overflow-hidden rounded-[4px] border border-slate-200 sm:h-[300px] md:h-[340px] lg:h-[380px]">
                                 <img src="{{ $row->page_thumbnail ? asset('uploads/medium/' . $row->page_thumbnail) : asset('theme-assets/img/why-us/reason-01.webp')}}" alt="{{$row->post_title}}"
-                                    loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
+                                    loading="lazy" decoding="async" class="h-full w-full object-cover object-center">
                             </figure>
                         </article>
                     @endif
