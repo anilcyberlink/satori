@@ -166,16 +166,16 @@
                     </div>
                     <!-- CLOSE -->
                     <button type="button" id="globalGalleryClose"
-                        class="flex-shrink-0 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white hover:text-[#0b263d] transition-all duration-300 hover:rotate-90"
+                        class="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white hover:text-[#0b263d] transition-all duration-300 hover:rotate-90"
                         aria-label="Close gallery">
-                        <i class="fa-solid fa-xmark text-lg"></i>
+                        <i class="fa-solid fa-xmark text-base sm:text-lg"></i>
                     </button>
                 </div>
 
                 <!-- IMAGE AREA -->
                 <div class="relative flex-1 min-h-0 flex items-center justify-center p-4 sm:p-8">
                     <button type="button" id="globalGalleryPrev"
-                        class="absolute left-3 sm:left-6 md:left-10 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white hover:text-[#0b263d] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+                        class="absolute left-2 sm:left-6 md:left-10 z-20 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white hover:text-[#0b263d] text-white backdrop-blur-md border border-white/20 flex items-center justify-center text-sm sm:text-base transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
                         aria-label="Previous item">
                         <i class="fa-solid fa-chevron-left"></i>
                     </button>
@@ -188,7 +188,7 @@
                             allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
                     </div>
                     <button type="button" id="globalGalleryNext"
-                        class="absolute right-3 sm:right-6 md:right-10 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white hover:text-[#0b263d] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+                        class="absolute right-2 sm:right-6 md:right-10 z-20 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white hover:text-[#0b263d] text-white backdrop-blur-md border border-white/20 flex items-center justify-center text-sm sm:text-base transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
                         aria-label="Next item">
                         <i class="fa-solid fa-chevron-right"></i>
                     </button>

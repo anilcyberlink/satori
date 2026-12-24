@@ -98,8 +98,8 @@
 
         <!-- 02. NEPAL OVERVIEW -->
         <section class="relative bg-white overflow-hidden" aria-labelledby="nepal-overview-title">
-            <div class="tour-nepal-flags-nepal-page"></div>
-            <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-10 sm:py-12 lg:py-14">
+            <div class="tour-nepal-flags-nepal-page" aria-hidden="true"></div>
+            <div class="relative z-10 max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 pt-20 pb-10 sm:pt-24 sm:pb-12 lg:pt-28 lg:pb-14">
                 <div
                     class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_350px] gap-10 lg:gap-14 items-start">
                     <!-- LEFT: OVERVIEW -->

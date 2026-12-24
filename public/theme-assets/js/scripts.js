@@ -3635,20 +3635,26 @@ document.addEventListener("DOMContentLoaded", function () {
         const data = getItemData(item);
         const isVideo = data.type === "videos";
 
-        galleryImage.classList.toggle("hidden", isVideo);
-        galleryVideo.classList.toggle("hidden", !isVideo);
-
-        if (isVideo) {
-            galleryImage.src = "";
-            galleryVideo.src = data.video;
-        } else {
-            galleryVideo.src = "";
-            galleryImage.src = data.image;
-            galleryImage.alt = data.title;
+        if (galleryImage) {
+            galleryImage.classList.toggle("hidden", isVideo);
+        }
+        if (galleryVideo) {
+            galleryVideo.classList.toggle("hidden", !isVideo);
         }
 
-        galleryTitle.textContent = data.title;
-        galleryCounter.textContent = `${galleryIndex + 1} / ${galleryItems.length}`;
+        if (isVideo) {
+            if (galleryImage) galleryImage.src = "";
+            if (galleryVideo) galleryVideo.src = data.video;
+        } else {
+            if (galleryVideo) galleryVideo.src = "";
+            if (galleryImage) {
+                galleryImage.src = data.image;
+                galleryImage.alt = data.title;
+            }
+        }
+
+        if (galleryTitle) galleryTitle.textContent = data.title;
+        if (galleryCounter) galleryCounter.textContent = `${galleryIndex + 1} / ${galleryItems.length}`;
         updateNavigation();
     }
 
@@ -3688,11 +3694,15 @@ document.addEventListener("DOMContentLoaded", function () {
             galleryModal.classList.remove("flex");
             galleryModal.classList.add("hidden");
             galleryModal.setAttribute("aria-hidden", "true");
-            galleryImage.src = "";
-            galleryImage.alt = "";
-            galleryVideo.src = "";
-            galleryTitle.textContent = "";
-            galleryCounter.textContent = "";
+            if (galleryImage) {
+                galleryImage.src = "";
+                galleryImage.alt = "";
+            }
+            if (galleryVideo) {
+                galleryVideo.src = "";
+            }
+            if (galleryTitle) galleryTitle.textContent = "";
+            if (galleryCounter) galleryCounter.textContent = "";
             galleryItems = [];
             galleryIndex = 0;
             galleryGroup = null;

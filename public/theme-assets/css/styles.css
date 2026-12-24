@@ -2701,33 +2701,33 @@ a.svg-link:focus-visible {
 
 /* Hover effect on mountain artwork:
    Changes all stroked elements (paths, connector lines, polylines, polygons)
-   to var(--primary) without collapsing stroke widths */
+   to #C5C5C5 without collapsing stroke widths */
 a.svg-link:hover path[stroke],
 a.svg-link:hover line,
 a.svg-link:hover polyline,
 a.svg-link:hover polygon,
 a.svg-link:hover path[fill="none"] {
-  stroke: var(--primary) !important;
+  stroke: #C5C5C5 !important;
 }
 
 /* Hover effect on text glyphs (SVG text paths):
-   Changes fill to var(--primary) and ensures no stroke outline distorts the font glyphs */
+   Changes fill to #C5C5C5 and ensures no stroke outline distorts the font glyphs */
 a.svg-link:hover path:not([stroke]),
 a.svg-link:hover path[fill]:not([fill="none"]) {
-  fill: var(--primary) !important;
+  fill: #C5C5C5 !important;
   stroke: none !important;
 }
 
 /* Hover effect on standard SVG text elements (like in footer_mountain-old) */
 a.svg-link:hover text {
-  fill: var(--primary) !important;
+  fill: #C5C5C5 !important;
 }
 
 /* Paired hover: hovering a mountain illustration also highlights its corresponding text label */
 a.svg-link:hover + a.svg-link path:not([stroke]),
 a.svg-link:hover + a.svg-link path[fill]:not([fill="none"]),
 a.svg-link:hover + a.svg-link text {
-  fill: var(--primary) !important;
+  fill: #C5C5C5 !important;
   stroke: none !important;
 }
 
@@ -2737,7 +2737,7 @@ a.svg-link:has(+ a.svg-link:hover) line,
 a.svg-link:has(+ a.svg-link:hover) polyline,
 a.svg-link:has(+ a.svg-link:hover) polygon,
 a.svg-link:has(+ a.svg-link:hover) path[fill="none"] {
-  stroke: var(--primary) !important;
+  stroke: #C5C5C5 !important;
 }
 
 /* Individual mountain outline hover */
@@ -2746,14 +2746,14 @@ a.svg-link:hover > g[id] line,
 a.svg-link:hover > g[id] polyline,
 a.svg-link:hover > g[id] polygon,
 a.svg-link:hover > g[id] path[fill="none"] {
-  stroke: var(--primary) !important;
+  stroke: #C5C5C5 !important;
 }
 
 /* Individual mountain label hover */
 a.svg-link:hover > g path:not([stroke]),
 a.svg-link:hover > g path[fill]:not([fill="none"]),
 a.svg-link:hover > g text {
-  fill: var(--primary) !important;
+  fill: #C5C5C5 !important;
   stroke: none !important;
 }
 

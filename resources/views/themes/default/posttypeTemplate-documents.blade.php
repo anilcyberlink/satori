@@ -117,28 +117,28 @@
         <div class="relative w-full max-w-[1055px]">
             <!-- CLOSE BUTTON -->
             <button type="button" id="documentLightboxClose"
-                class="absolute right-[-10px] top-[-18px] z-30 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--figma-navy)] text-white shadow-xl transition-all duration-300 hover:rotate-90 hover:scale-105 hover:bg-[#0d2b49] sm:right-[-40px] sm:top-[-48px]"
+                class="absolute right-2 top-2 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--figma-navy)] text-white shadow-xl transition-all duration-300 hover:rotate-90 hover:scale-105 hover:bg-[#0d2b49] sm:h-10 sm:w-10 xl:right-[-40px] xl:top-[-48px] xl:h-12 xl:w-12"
                 aria-label="Close document viewer">
-                <i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i>
+                <i class="fa-solid fa-xmark text-base sm:text-lg xl:text-xl" aria-hidden="true"></i>
             </button>
             <!-- PREVIOUS BUTTON -->
             <button type="button" id="documentLightboxPrev"
-                class="absolute left-[-18px] top-1/2 z-30 flex h-12 w-12 -translate-x-full -translate-y-1/2 items-center justify-center rounded-full bg-[var(--figma-navy)] text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#0d2b49] sm:left-[-44px]"
+                class="absolute left-2 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--figma-navy)] text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#0d2b49] sm:left-3 sm:h-11 sm:w-11 xl:left-[-44px] xl:h-12 xl:w-12 xl:-translate-x-full"
                 aria-label="Previous document">
-                <i class="fa-solid fa-chevron-left text-lg" aria-hidden="true"></i>
+                <i class="fa-solid fa-chevron-left text-sm sm:text-base xl:text-lg" aria-hidden="true"></i>
             </button>
             <!-- NEXT BUTTON -->
             <button type="button" id="documentLightboxNext"
-                class="absolute right-[-18px] top-1/2 z-30 flex h-12 w-12 translate-x-full -translate-y-1/2 items-center justify-center rounded-full bg-[var(--figma-navy)] text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#0d2b49] sm:right-[-44px]"
+                class="absolute right-2 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--figma-navy)] text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#0d2b49] sm:right-3 sm:h-11 sm:w-11 xl:right-[-44px] xl:h-12 xl:w-12 xl:translate-x-full"
                 aria-label="Next document">
-                <i class="fa-solid fa-chevron-right text-lg" aria-hidden="true"></i>
+                <i class="fa-solid fa-chevron-right text-sm sm:text-base xl:text-lg" aria-hidden="true"></i>
             </button>
             <!-- IMAGE CONTAINER -->
             <div id="documentLightboxContent"
                 class="relative aspect-[1055/585] w-full overflow-hidden rounded-lg bg-black shadow-2xl">
                 <!-- IMAGE -->
                 <img id="documentLightboxImage" src="" alt=""
-                    class="absolute inset-0 h-full w-full object-cover">
+                    class="absolute inset-0 h-full w-full object-contain">
                 <!-- BOTTOM CAPTION -->
                 <div
                     class="absolute bottom-0 left-0 right-0 z-10 bg-black/65 px-4 py-1 sm:px-8 sm:py-1 md:px-10 md:py-1.5 lg:px-12 lg:py-2">
@@ -149,104 +149,6 @@
             </div>
         </div>
     </div>
-    <script>
-        (function() {
-            const lightbox = document.getElementById('documentLightbox');
-            const lightboxImage = document.getElementById('documentLightboxImage');
-            const lightboxTitle = document.getElementById('documentLightboxTitle');
-            const lightboxDescription = document.getElementById('documentLightboxDescription');
-            const closeButton = document.getElementById('documentLightboxClose');
-            const prevButton = document.getElementById('documentLightboxPrev');
-            const nextButton = document.getElementById('documentLightboxNext');
-            const triggers = Array.from(document.querySelectorAll('.document-lightbox-trigger'));
-            let currentIndex = 0;
-
-            if (!lightbox || !lightboxImage || !closeButton) {
-                return;
-            }
-
-            function openLightbox(index) {
-                const trigger = triggers[index];
-
-                if (!trigger) {
-                    return;
-                }
-
-                currentIndex = index;
-
-                const image = trigger.dataset.image;
-                const title = trigger.dataset.title || 'DOCUMENT';
-                const description = trigger.dataset.description || '';
-
-                lightboxImage.src = image;
-                lightboxImage.alt = title;
-                lightboxTitle.textContent = title;
-                lightboxDescription.textContent = description;
-
-                lightbox.classList.remove('hidden');
-                lightbox.classList.add('flex');
-                lightbox.setAttribute('aria-hidden', 'false');
-                document.body.classList.add('overflow-hidden');
-            }
-
-            function closeLightbox() {
-                lightbox.classList.add('hidden');
-                lightbox.classList.remove('flex');
-                lightbox.setAttribute('aria-hidden', 'true');
-                lightboxImage.src = '';
-                document.body.classList.remove('overflow-hidden');
-            }
-
-            function showPrevious() {
-                if (triggers.length === 0) {
-                    return;
-                }
-
-                currentIndex = (currentIndex - 1 + triggers.length) % triggers.length;
-                openLightbox(currentIndex);
-            }
-
-            function showNext() {
-                if (triggers.length === 0) {
-                    return;
-                }
-
-                currentIndex = (currentIndex + 1) % triggers.length;
-                openLightbox(currentIndex);
-            }
-
-            triggers.forEach(function(trigger, index) {
-                trigger.addEventListener('click', function(event) {
-                    event.preventDefault();
-                    openLightbox(index);
-                });
-            });
-
-            closeButton.addEventListener('click', closeLightbox);
-            prevButton.addEventListener('click', showPrevious);
-            nextButton.addEventListener('click', showNext);
-
-            lightbox.addEventListener('click', function(event) {
-                if (event.target === lightbox) {
-                    closeLightbox();
-                }
-            });
-
-            document.addEventListener('keydown', function(event) {
-                if (lightbox.classList.contains('hidden')) {
-                    return;
-                }
-
-                if (event.key === 'Escape') {
-                    closeLightbox();
-                } else if (event.key === 'ArrowLeft') {
-                    showPrevious();
-                } else if (event.key === 'ArrowRight') {
-                    showNext();
-                }
-            });
-        })();
-    </script>
 
 @endsection
 
