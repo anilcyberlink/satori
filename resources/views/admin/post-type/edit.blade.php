@@ -80,7 +80,7 @@
                         <label for="inputStandard" class="col-lg-3 control-label"> Brief</label>
                         <div class="col-lg-8">
                             <div class="bs-component">
-                                <textarea type="text" name="brief" class="form-control" placeholder="" >{{ $data->brief }}</textarea>
+                                <textarea type="text" name="brief" class="form-control my-editor" placeholder="" >{{ $data->brief }}</textarea>
                             </div>
                         </div>
                     </div>
@@ -122,6 +122,7 @@
                 </div>
 
                 <div class="sid_bvijay mb10">
+                    <h5>For normal pages no need to select template</h5>
                     <label class="field select">
                         <select id="template" name="template">
                             @foreach ($templates as $key => $template)

@@ -98,12 +98,14 @@ class FrontpageController extends Controller
         $experienceVideos = ImageModel::with('category')->where('types', 'experience')->whereNotNull('video_link')->where('video_link', '!=', '')->orderBy('ordering', 'desc')->get();
         $diaryVideos = ImageModel::with('category')->where('types', 'diaries')->whereNotNull('video_link')->where('video_link', '!=', '')->orderBy('ordering', 'desc')->get();
         $images = ImageModel::with('category')->whereNotNull('image')->where('image', '!=', '')->orderBy('ordering', 'desc')->get();
-        $trip_review = TripReview::with('images')->where('status', 1)->take(4)->get();
+        // $trip_review = TripReview::with('images')->where('status', 1)->take(4)->get();
+        $google_reviews = TripReview::with('images')->where('status', 1)->where('review_type', 'Google')->latest()->take(4)->get();
+        $tripadvisor_reviews = TripReview::with('images')->where('status', 1)->where('review_type', '!=', 'Google')->latest()->take(4)->get();
 
-        // dd($banners);
+        // dd($all_events);
 
 
-        return view('themes.default.frontpage', compact('banners', 'about', 'eighters', 'seveners', 'sixers', 'trekking', 'featured', 'destination', 'tours', 'events', 'all_events', 'blogs', 'faqs', 'all_faqs', 'gallery', 'experienceVideos', 'diaryVideos', 'images', 'trip_review'));
+        return view('themes.default.frontpage', compact('banners', 'about', 'eighters', 'seveners', 'sixers', 'trekking', 'featured', 'destination', 'tours', 'events', 'all_events', 'blogs', 'faqs', 'all_faqs', 'gallery', 'experienceVideos', 'diaryVideos', 'images', 'google_reviews', 'tripadvisor_reviews'));
 
 
         $trekking = ActivityModel::where(['activity_parent' => 'trekking', 'status' => '1'])->orderBy('ordering', 'asc')->get();
@@ -935,6 +937,7 @@ class FrontpageController extends Controller
             return view('themes.default.customize-trip', compact('destination'));
         }
 
+        // dd($request->all());
         $v = $request->validate([
             'destination'      => 'required|string|max:255',
             'destinationOther' => 'required_if:destination,Other|nullable|string|max:255',

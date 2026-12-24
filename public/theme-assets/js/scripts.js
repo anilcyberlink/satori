@@ -714,7 +714,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             const title = slide.dataset.eventTitle || "";
             const date = slide.dataset.eventDate || "";
-            const status = slide.dataset.eventStatus || "UPCOMING EVENT";
+            const status = slide.dataset.eventStatus || "";
             const description = slide.dataset.eventDescription || "";
             const image = slide.dataset.eventImage || "";
             eventModalTitle.textContent = title;

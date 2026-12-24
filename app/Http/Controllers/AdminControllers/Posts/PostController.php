@@ -122,6 +122,8 @@ class PostController extends Controller
         $request->validate([
             'post_title' => 'required',
             'uri' => 'required|unique:cl_posts',
+            'page_thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,gif,bmp,webp',
+            'page_banner' => 'nullable|image|mimes:jpg,jpeg,png,gif,bmp,webp',
         ]);
 
         $medium_width = env('MEDIUM_WIDTH');
@@ -267,6 +269,8 @@ class PostController extends Controller
         $request->validate([
             'post_title' => 'required',
             'uri' => 'required|unique:cl_posts,uri,' . $id,
+            'page_thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,gif,bmp,webp',
+            'page_banner' => 'nullable|image|mimes:jpg,jpeg,png,gif,bmp,webp',
         ]);
 
         $medium_width = env('MEDIUM_WIDTH');
@@ -322,6 +326,7 @@ class PostController extends Controller
         $posttypeId = $this->getPostTypeId($request->post_type);
         $data->post_date = $request->post_date;
         $data->post_author = $request->post_author;
+        $data->author = $request->author;
         $data->template = $request->template;
         $data->template_child = $request->template_child;
         $data->post_title = $request->post_title;
