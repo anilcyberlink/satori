@@ -3058,9 +3058,14 @@ document.addEventListener("DOMContentLoaded", function () {
         const seasonPanel = itinerary.querySelector(
             `.season-panel[data-season-panel="${season}"]`,
         );
-        if (!seasonPanel) return;
+        if (!seasonPanel) {
+            itineraryTabsContainer.innerHTML = "";
+            itineraryTabsContainer.classList.add("hidden");
+            return;
+        }
         const panels = seasonPanel.querySelectorAll(".itinerary-panel");
         itineraryTabsContainer.innerHTML = "";
+        itineraryTabsContainer.classList.toggle("hidden", panels.length === 0);
         panels.forEach(function (panel, index) {
             const itineraryNumber = panel.getAttribute("data-itinerary-panel");
             const button = document.createElement("button");
@@ -3231,7 +3236,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     /* Initialize */
     initializeAccordion();
-    createItineraryTabs("summer");
+    const activeSeasonTab = itinerary.querySelector('.season-tab[aria-selected="true"]') || seasonTabs[0];
+    const activeSeasonPanel = itinerary.querySelector(".season-panel:not(.hidden)") || itinerary.querySelector(".season-panel");
+    const initialSeason =
+        activeSeasonTab?.getAttribute("data-season") ||
+        activeSeasonPanel?.getAttribute("data-season-panel") ||
+        "summer";
+    createItineraryTabs(initialSeason);
 });
 
 // JOin a group

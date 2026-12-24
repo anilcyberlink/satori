@@ -44,8 +44,12 @@
                         class="print-logo">
                     <div class="print-company-info">
                         <strong>{{ $setting->site_name }}</strong>
-                        <span>P. O. Box-{{ $setting->po_box }}, {{ $setting->address }}</span>
-                        <span>Govt. Regd. No: {{ $setting->reg_no }} | Tourism Lic. No: {{ $setting->license_no }}</span>
+                        @if (!empty($setting->po_box) || !empty($setting->address))
+                            <span>{{ !empty($setting->po_box) ? 'P. O. Box-' . $setting->po_box : '' }}{{ !empty($setting->po_box) && !empty($setting->address) ? ', ' : '' }}{{ $setting->address }}</span>
+                        @endif
+                        @if (!empty($setting->reg_no) || !empty($setting->license_no))
+                            <span>{{ !empty($setting->reg_no) ? 'Govt. Regd. No: ' . $setting->reg_no : '' }}{{ !empty($setting->reg_no) && !empty($setting->license_no) ? ' | ' : '' }}{{ !empty($setting->license_no) ? 'Tourism Lic. No: ' . $setting->license_no : '' }}</span>
+                        @endif
                         <span>Tel: {{ $setting->phone }} | {{ $setting->email_primary }}</span>
                     </div>
                 </div>
@@ -705,20 +709,16 @@
                             </div>
                             <article class="rounded-[5px] bg-[#F2F8FA] p-5 sm:p-6">
                                 <!-- Visible content -->
-                                <div class="space-y-4">
-                                    <p class="text-base font-normal text-justify text-black sm:text-[17px]">
-                                        {!! $data->trip_content !!}
-                                    </p>
+                                <div class="trip-rich-text space-y-4 text-base font-normal text-justify text-black sm:text-[17px]">
+                                    {!! $data->trip_content !!}
                                 </div>
                                 @if (!empty(strip_tags($data->trip_excerpt ?? '')))
                                     <!-- Hidden content -->
                                     <div id="overview-more-content"
                                         class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out">
                                         <div class="min-h-0 overflow-hidden">
-                                            <div class="space-y-4 -mt-2">
-                                                <p class="text-base font-normal text-justify text-black sm:text-[17px]">
-                                                    {!! $data->trip_excerpt !!}
-                                                </p>
+                                            <div class="trip-rich-text space-y-4 pt-3 text-base font-normal text-justify text-black sm:text-[17px]">
+                                                {!! $data->trip_excerpt !!}
                                             </div>
                                         </div>
                                     </div>
@@ -826,7 +826,7 @@
 
                             <!-- ITINERARY & SEASON SELECTORS -->
                             <div
-                                class="mb-4 flex w-full flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+                                class="mb-4 flex w-full flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6 no-print">
                                 <!-- ITINERARY TABS -->
                                 <div id="itinerary-tabs"
                                     class="flex w-full min-w-0 items-center gap-1.5 overflow-x-auto rounded-[10px] bg-[#2D628F] p-2 sm:w-fit sm:gap-2 sm:px-[10px] sm:py-[10px]"
@@ -854,10 +854,18 @@
                                 </div>
                             </div>
 
+                            @php
+                                $seasonLabels = [
+                                    'summer' => 'Summer',
+                                    'winter' => 'Spring',
+                                    'autumn' => 'Autumn',
+                                ];
+                            @endphp
                             @foreach ($multi_itinerary as $season => $seasonItineraries)
                                 @if (count($seasonItineraries))
                                     <div class="season-panel {{ $season !== $activeSeason ? 'hidden' : '' }}"
-                                        data-season-panel="{{ $season }}">
+                                        data-season-panel="{{ $season }}"
+                                        data-season-label="{{ $seasonLabels[$season] ?? ucfirst($season) }}">
                                         @foreach ($seasonItineraries as $itineraryNumber => $itinerary)
                                             <div id="{{ $season }}-itinerary-panel-{{ $itineraryNumber + 1 }}"
                                                 class="itinerary-panel {{ $itineraryNumber !== 0 ? 'hidden' : '' }}"
@@ -991,7 +999,7 @@
                             </p>
 
                             <!-- PACKAGE SERVICE TABS -->
-                            <div class="mb-5 flex w-fit max-w-full shrink-0 items-center gap-2 overflow-x-auto rounded-[10px] bg-[#2D628F] p-[6px]"
+                            <div class="mb-5 flex w-fit max-w-full shrink-0 items-center gap-2 overflow-x-auto rounded-[10px] bg-[#2D628F] p-[6px] no-print"
                                 role="tablist" aria-label="Package service options">
                                 <!-- FULL BOARD -->
                                 @if ($hasFullBoardData)
@@ -1019,6 +1027,9 @@
                                 <div id="package-panel-full-board" class="package-service-panel"
                                     data-package-panel="full-board" role="tabpanel"
                                     aria-labelledby="package-tab-full-board">
+                                    <h3 class="print-only mb-2 text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
+                                        Full Board Service
+                                    </h3>
                                     <div class="rounded-[5px] bg-[#edf5f8] p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
                                         <!-- PRICE HEADER -->
                                         <div id="costs"
@@ -1143,6 +1154,9 @@
                                 <div id="package-panel-base-camp" class="package-service-panel hidden"
                                     data-package-panel="base-camp" role="tabpanel"
                                     aria-labelledby="package-tab-base-camp">
+                                    <h3 class="print-only mb-2 mt-4 text-base font-bold uppercase tracking-wide text-[var(--figma-navy)]">
+                                        Base Camp Service
+                                    </h3>
                                     <div class="rounded-[5px] bg-[#edf5f8] p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
                                         <!-- PRICE HEADER -->
                                         <div
@@ -2066,8 +2080,12 @@
                     class="print-footer-logo">
                 <div class="print-footer-brand">
                     <strong>{{ $setting->site_name }}</strong>
-                    <p>P. O. Box-{{ $setting->po_box }}, {{ $setting->address }}</p>
-                    <span>Govt. Regd. No: {{ $setting->reg_no }} | Tourism Lic. No: {{ $setting->license_no }}</span>
+                    @if (!empty($setting->po_box) || !empty($setting->address))
+                        <p>{{ !empty($setting->po_box) ? 'P. O. Box-' . $setting->po_box : '' }}{{ !empty($setting->po_box) && !empty($setting->address) ? ', ' : '' }}{{ $setting->address }}</p>
+                    @endif
+                    @if (!empty($setting->reg_no) || !empty($setting->license_no))
+                        <span>{{ !empty($setting->reg_no) ? 'Govt. Regd. No: ' . $setting->reg_no : '' }}{{ !empty($setting->reg_no) && !empty($setting->license_no) ? ' | ' : '' }}{{ !empty($setting->license_no) ? 'Tourism Lic. No: ' . $setting->license_no : '' }}</span>
+                    @endif
                 </div>
             </div>
             <div class="print-footer-contacts">

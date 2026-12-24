@@ -81,13 +81,13 @@
                                     </div>
                                 </div>
 
-                                <a class="hero-explore-btn shrink-0 md:w-auto justify-center md:justify-start md:absolute md:right-[-0px] md:top-1/2 md:-translate-y-1/2"
+                                {{-- <a class="hero-explore-btn shrink-0 md:w-auto justify-center md:justify-start md:absolute md:right-[-0px] md:top-1/2 md:-translate-y-1/2"
                                     aria-label="Explore {{ $data->title }}">
                                     <span class="hero-explore-icon" aria-hidden="true">
                                         <i class="fa-solid fa-chevron-right"></i>
                                     </span>
                                     <span>VIEW DETAILS</span>
-                                </a>
+                                </a> --}}
                             </div>
                         </div>
                     </div>
