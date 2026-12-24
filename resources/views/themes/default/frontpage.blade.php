@@ -196,7 +196,7 @@
                             </div>
                             <div
                                 class="about-preview text-black font-normal text-base md:text-base leading-relaxed text-justify">
-                                {{ $about->brief }}
+                                {!! $about->brief !!}
                             </div>
                             <div class="pt-1 pb-4">
                                 <a href="{{ route('page.posttype_detail', $about->uri) }}" class="btn-view-more">
@@ -946,7 +946,7 @@
                 </div>
                 <div id="googleReviews" class="review-content">
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        @foreach ($trip_review as $rev)
+                        @foreach ($google_reviews as $rev)
                             <div
                                 class="relative bg-white rounded-[10px] p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between z-20">
                                 <div class="absolute right-3 top-3 z-10">
@@ -1014,9 +1014,10 @@
                         @endforeach
                     </div>
                 </div>
+
                 <div id="tripadvisorReviews" class="review-content hidden">
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        @foreach ($trip_review->reverse() as $rev)
+                        @foreach ($tripadvisor_reviews as $rev)
                             <div
                                 class="relative bg-white rounded-[10px] p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between z-20">
                                 <div class="absolute right-3 top-3 z-10">
@@ -1075,6 +1076,7 @@
                         @endforeach
                     </div>
                 </div>
+
                 <div class="flex justify-center pt-10">
                     <a href="{{ route('review.get') }}" class="btn-join-group">
                         <span class="uppercase">
@@ -1089,7 +1091,6 @@
                 </div>
             </div>
         </section>
-
         @include('themes.default.layouts.review_modal')
 
         <!-- 10. SATORI EXPERIENCE SECTION -->
@@ -1284,6 +1285,7 @@
                 </div>
             </div>
         </div>
+
         <!--  IMAGE MODAL  -->
         <div id="globalGalleryModal" class="fixed inset-0 z-[99999] hidden items-center justify-center bg-[#06111c]/95 backdrop-blur-sm" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="globalGalleryTitle">
             <div id="globalGalleryContent"
@@ -1365,7 +1367,7 @@
                                 <div class="swiper-slide event-slide"
                                     data-event-title="{{ $event->post_title }}"
                                     data-event-date="{{ $event->sub_title ?: ($event->created_at ? $event->created_at->format('Y-m-d') : '') }}"
-                                    data-event-status="UPCOMING EVENT"
+                                    data-event-status="{{ $event->author }}"
                                     data-event-description="{{ trim(strip_tags($event->post_content)) }}"
                                     data-event-image="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) : asset('theme-assets/img/background/submit-events.webp') }}">
                                     <div class="group relative flex min-h-[360px] h-full cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
@@ -1373,11 +1375,13 @@
                                         <div class="relative h-[240px] sm:h-[260px] shrink-0 overflow-hidden">
                                             <img src="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) : asset('theme-assets/img/background/submit-events.webp') }}" alt="{{ $event->post_title }}" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                             <!-- UPCOMING -->
-                                            <div class="absolute left-6 top-5 z-10">
-                                                <span class="rounded-md bg-white/90 px-3 py-1.5 text-[13px] font-normal uppercase text-slate-900 shadow-sm">
-                                                    UPCOMING
-                                                </span>
-                                            </div>
+                                            @if($event->author)
+                                                <div class="absolute left-6 top-5 z-10">
+                                                    <span class="rounded-md bg-white/90 px-3 py-1.5 text-[13px] font-normal uppercase text-slate-900 shadow-sm">
+                                                        {{ $event->author }}
+                                                    </span>
+                                                </div>
+                                            @endif
                                         </div>
                                         <!-- FOOTER -->
                                         <div class="flex flex-1 flex-col justify-center bg-[#0B3853] px-6 py-3 text-white">
@@ -1400,6 +1404,7 @@
                 </div>
             </section>
         @endif
+
         <!-- SATORI EVENT DETAILS MODAL -->
         <div id="eventDetailsModal" class="event-modal fixed inset-0 z-[9999] hidden" aria-hidden="true" role="dialog"
             aria-modal="true" aria-labelledby="eventModalHeading">
@@ -1437,12 +1442,12 @@
                                 <!-- Status -->
                                 <span id="eventModalStatus"
                                     class="inline-flex items-center bg-[#3b82b6] text-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium uppercase">
-                                    UPCOMING EVENT
+                                    
                                 </span>
                                 <!-- Title -->
                                 <h3 id="eventModalTitle"
                                     class="mt-2.5 text-lg sm:text-2xl lg:text-[22px] font-bold text-[#102f49] uppercase leading-tight break-words">
-                                    EVEREST EXPEDITION ON 2026 EVENT
+                                    
                                 </h3>
                                 <!-- Date -->
                                 <div class="mt-2 flex items-center gap-2.5 sm:gap-3">
@@ -1450,14 +1455,13 @@
                                         <i class="fa-solid fa-calendar-days"></i>
                                     </span>
                                     <span id="eventModalDate" class="text-sm sm:text-base text-slate-800 font-medium">
-                                        2027-03-18
+                                        
                                     </span>
                                 </div>
                                 <!-- Description -->
                                 <p id="eventModalDescription"
                                     class="mt-3 sm:mt-4 text-sm sm:text-base text-slate-900 leading-relaxed break-words">
-                                    Satori Adventures (P) Ltd specializes in guiding and logistics for mountaineering,
-                                    trekking, hiking and adventure holidays in Nepal, Tibet, Bhutan
+                                    
                                 </p>
                             </div>
                         </div>

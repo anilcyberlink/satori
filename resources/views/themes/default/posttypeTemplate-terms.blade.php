@@ -76,7 +76,7 @@
                     </aside>
 
                     <article class="order-2 min-w-0">
-                        <p>{{ $data->brief }}</p>
+                        <p>{!! $data->brief !!}</p>
                         <div class="terms-callout-title">Online payment option:</div>
                         <p>
                             {!! $data->content !!}

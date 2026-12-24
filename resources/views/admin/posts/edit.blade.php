@@ -30,7 +30,7 @@
                     </div>
 
                     <div class="form-group">
-                        @if (Request::segment(2) == 'blogs')
+                        @if (Request::segment(2) == 'satori-summit-events')
                             <label for="inputStandard" class="col-lg-2 control-label">Date</label>
                         @else
                             <label for="inputStandard" class="col-lg-2 control-label">Sub Title</label>
@@ -42,9 +42,9 @@
                             </div>
                         </div>
                     </div>
-                    @if (Request::segment(2) == 'blogs')
+                    @if (Request::segment(2) == 'satori-summit-events' || Request::segment(2) == 'faqs')
                         <div class="form-group">
-                            <label for="inputStandard" class="col-lg-2 control-label">Author </label>
+                            <label for="inputStandard" class="col-lg-2 control-label">Type / Author </label>
                             <div class="col-lg-9">
                                 <div class="bs-component">
                                     <input type="text" id="inputStandard" name="author" class="form-control"

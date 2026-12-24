@@ -30,6 +30,11 @@
                             {{ $row->created_at->format('Y-m-d') }}
                         </span>
                         <span class="h-1 w-1 rounded-full bg-slate-300" aria-hidden="true"></span>
+                        @if($row->author)
+                            <!-- Author -->
+                            <i class="fa-regular fa-user text-[var(--teal-brand)] text-base" aria-hidden="true"></i>
+                            {{ $row->author }}
+                        @endif
                     </div>
 
                     <h3 class="mt-2 line-clamp-2 min-h-[2.5em] text-2xl font-semibold capitalize leading-tight tracking-wide text-[var(--teal-brand)] transition group-hover:text-[var(--figma-navy)] sm:text-[25px]">

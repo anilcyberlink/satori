@@ -56,7 +56,7 @@
                             </h2>
                         </div>
                         <p class="text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify">
-                            {{ $data->brief }}
+                            {!! $data->brief !!}
                         </p>
                         <p class="text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify">
                             {!! $data->content !!}
