@@ -1436,7 +1436,7 @@ body.gallery-lightbox-open {
     animation-iteration-count: 1 !important;
   }
 } */
-/* .equipment-item {
+.equipment-item {
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -3331,4 +3331,31 @@ a.svg-link path[fill]:not([fill="none"]) {
         width: calc(100vw - 30px);
         margin: 10px 15px;
     }
+}
+
+
+/* Hide Google Translate default UI */
+.goog-te-gadget {
+    font-size: 0 !important;
+}
+
+.goog-te-gadget span {
+    display: none !important;
+}
+
+.goog-te-banner-frame,
+.goog-te-balloon-frame {
+    display: none !important;
+}
+
+body {
+    top: 0 !important;
+}
+
+.skiptranslate {
+    display: none !important;
+}
+
+#google_translate_element {
+    display: none !important;
 }
