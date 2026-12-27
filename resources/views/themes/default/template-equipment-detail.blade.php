@@ -278,46 +278,53 @@
                                 </div>
                             </section>
                             <!-- SHAREa -->
+
+                            <!-- SHARE THIS GUIDE -->
                             <div class="rounded-[10px] border border-slate-200 bg-white p-5 shadow-sm">
                                 <p class="text-xl font-bold text-[--text-primary]">
                                     Share this guide
                                 </p>
-                                <?php
-                                $shareUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
-                                $shareText = $data['post_title'] ?? 'Essential Personal Climbing Gear';
-                                ?>
+
                                 <div class="mt-4 flex gap-2">
                                     <!-- Copy Link -->
                                     <button type="button" class="share-button" title="Copy link"
-                                        onclick="copyBlogLink(this)"><i class="fa-solid fa-link"></i></button>
+                                        onclick="copyBlogLink(this)">
+                                        <i class="fa-solid fa-link"></i>
+                                    </button>
+
                                     <!-- Facebook -->
-                                    <a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo urlencode($shareUrl); ?>"
+                                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}"
                                         target="_blank" rel="noopener noreferrer" class="share-button" aria-label="Facebook"
                                         title="Share on Facebook">
                                         <i class="fa-brands fa-facebook-f"></i>
                                     </a>
+
                                     <!-- X -->
-                                    <a href="https://twitter.com/intent/tweet?url=<?php echo urlencode($shareUrl); ?>&text=<?php echo urlencode($shareText); ?>"
+                                    <a href="https://twitter.com/intent/tweet?url={{ urlencode(url()->current()) }}&text={{ urlencode($data->post_title ?? '') }}"
                                         target="_blank" rel="noopener noreferrer" class="share-button" aria-label="X"
                                         title="Share on X">
                                         <i class="fa-brands fa-x-twitter"></i>
                                     </a>
+
                                     <!-- WhatsApp -->
-                                    <a href="https://wa.me/?text=<?php echo urlencode($shareText . ' ' . $shareUrl); ?>" target="_blank"
-                                        rel="noopener noreferrer" class="share-button" aria-label="WhatsApp"
-                                        title="Share on WhatsApp">
+                                    <a href="https://wa.me/?text={{ urlencode(($data->post_title ?? '') . ' ' . url()->current()) }}"
+                                        target="_blank" rel="noopener noreferrer" class="share-button"
+                                        aria-label="WhatsApp" title="Share on WhatsApp">
                                         <i class="fa-brands fa-whatsapp"></i>
                                     </a>
-                                    <!-- Download PDF -->
                                 </div>
-                                @if($data->pdf_file)
-                                <a href="{{ asset('uploads/pdf/' . $data->pdf_file) }}" download
-                                    class="mt-4 flex h-9 w-full items-center justify-center gap-2 rounded-[4px] border border-[var(--primary)] bg-white text-base font-medium uppercase text-[var(--primary)] transition hover:bg-[var(--teal-brand)] hover:text-white hover:border-[var(--teal-brand)]"
-                                    aria-label="Download PDF" title="Download PDF">
-                                    <i class="fa-solid fa-download text-[17px]"></i> DOWNLOAD PDF
-                                </a>
+
+                                <!-- Download PDF -->
+                                @if ($data->pdf_file)
+                                    <a href="{{ asset('uploads/pdf/' . $data->pdf_file) }}" download
+                                        class="mt-4 flex h-9 w-full items-center justify-center gap-2 rounded-[4px] border border-[var(--primary)] bg-white text-base font-medium uppercase text-[var(--primary)] transition hover:bg-[var(--teal-brand)] hover:text-white hover:border-[var(--teal-brand)]"
+                                        aria-label="Download PDF" title="Download PDF">
+                                        <i class="fa-solid fa-download text-[17px]"></i>
+                                        DOWNLOAD PDF
+                                    </a>
                                 @endif
                             </div>
+
                         </aside>
                     @endif
                 </div>
@@ -420,19 +427,23 @@
             </div>
         </section>
         <!-- Remove this with proper PHP/laravel code for copy link -->
+
+        <!-- COPY LINK SCRIPT -->
         <script>
             function copyBlogLink(button) {
-                const url = <?php echo json_encode($shareUrl); ?>;
+                const url = window.location.href;
                 const originalIcon = button.innerHTML;
 
                 function showSuccess() {
                     button.innerHTML = '<i class="fa-solid fa-check"></i>';
                     button.title = 'Link copied';
+
                     setTimeout(function() {
                         button.innerHTML = originalIcon;
                         button.title = 'Copy link';
                     }, 1800);
                 }
+
                 if (navigator.clipboard && window.isSecureContext) {
                     navigator.clipboard.writeText(url)
                         .then(showSuccess)
@@ -450,11 +461,14 @@
                 textarea.style.position = 'fixed';
                 textarea.style.left = '-9999px';
                 textarea.style.top = '0';
+
                 document.body.appendChild(textarea);
                 textarea.focus();
                 textarea.select();
+
                 try {
                     const successful = document.execCommand('copy');
+
                     if (successful && callback) {
                         callback();
                     } else {
@@ -463,6 +477,7 @@
                 } catch (error) {
                     console.log('Unable to copy link.', error);
                 }
+
                 document.body.removeChild(textarea);
             }
         </script>
