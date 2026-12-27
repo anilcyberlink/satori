@@ -122,7 +122,7 @@ class PostController extends Controller
         $request->validate([
             'post_title' => 'required',
             'uri' => 'required|unique:cl_posts',
-            'pdf_file' => 'required|file|mimes:pdf|max:10240', // Maximum 10MB
+            'pdf_file' => 'nullable|file|mimes:pdf|max:10240', // Maximum 10MB
             'page_thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,gif,bmp,webp',
             'page_banner' => 'nullable|image|mimes:jpg,jpeg,png,gif,bmp,webp',
         ]);

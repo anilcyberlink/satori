@@ -47,7 +47,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="form-group">
+                    
+                    {{-- <div class="form-group">
                         <label for="external_link" class="col-lg-2 control-label">External Link</label>
                         <div class="col-lg-9">
                             <div class="bs-component">
@@ -55,7 +56,7 @@
                                     placeholder="External Link" />
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
 
                 </div>
             </div>

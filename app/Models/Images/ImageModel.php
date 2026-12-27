@@ -2,10 +2,13 @@
 
 namespace App\Models\Images;
 
+use App\Models\Traits\HasSeo;
 use Illuminate\Database\Eloquent\Model;
 
 class ImageModel extends Model
 {
+    use HasSeo;
+
     protected $table = 'cl_images';
 
     protected $fillable = [

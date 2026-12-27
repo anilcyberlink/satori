@@ -110,9 +110,11 @@
                         @if (Request::segment(2) == 'posttype' ||
                                 Request::segment(2) == 'postcategory' ||
                                 Request::segment(2) == 'faqs' ||
+                                Request::segment(2) == 'contact-us' ||
                                 Request::segment(2) == 'terms-conditions' ||
                                 Request::segment(2) == 'satori-summit-events' ||
                                 Request::segment(2) == 'about-us' ||
+                                Request::segment(3) == 'about-us' ||
                                 Request::segment(2) == 'legal-documents' ||
                                 Request::segment(2) == 'news-blogs' ||
                                 Request::segment(2) == 'our-team' ||
@@ -164,6 +166,7 @@
                                 Request::segment(2) == 'destination-category' ||
                                 Request::segment(2) == 'tour-trip' ||
                                 Request::segment(2) == 'region' ||
+                                Request::segment(2) == 'activity' ||
                                 Request::segment(2) == 'trip-region' ||
                                 Request::segment(2) == 'trip' ||
                                 Request::segment(2) == 'trip-facts' ||

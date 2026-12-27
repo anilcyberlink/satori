@@ -42,6 +42,7 @@ class SettingController extends Controller
         ]);
         $data = SettingModel::findOrFail($id);
 
+        
         if ($request->hasFile('logo')) {
             $file = $request->file('logo');
             if ($data->logo && file_exists(public_path('uploads/original/' . $data->logo))) {

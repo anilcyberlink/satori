@@ -107,19 +107,12 @@
                         {{$posts[0]->post_title}}
                     </h2>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-8">
-                        @php
-                            $icons = [
-                                'fa-bullseye',
-                                'fa-eye',
-                                'fa-scale-balanced'
-                            ];
-                        @endphp
                         @foreach ($posts[0]->associated_posts as $index => $row)
                             <article
                                 class="bg-white rounded-[10px] shadow-md border border-slate-200 p-4 sm:p-5 text-center hover:shadow-xl transition-all duration-300">
                                 <div
                                     class="mx-auto w-[65px] h-[65px] flex items-center justify-center text-[var(--teal-brand)] mb-2">
-                                    <i class="fa-solid {{ $icons[$index] ?? 'fa-circle-info' }} text-2xl sm:text-2xl md:text-3xl" aria-hidden="true"></i>
+                                    <i class="fa-solid {{ $row->icon_class ?? 'fa-circle-info' }} text-2xl sm:text-2xl md:text-3xl" aria-hidden="true"></i>
                                 </div>
                                 <h3 class="text-[var(--teal-brand)] text-[24px] sm:text-[26px] font-bold uppercase tracking-tight">
                                     {{$row->title}}
