@@ -81,6 +81,14 @@
                                         </svg>
                                         Team Member
                                     </a>
+                                    <a href="{{ route('review.get') }}"
+                                        class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-50 capitalize hover:text-[var(--primary)] font-meduim text-lg transition-all {{ request()->routeIs('page.team', 'page.teamdetail') ? 'bg-slate-100 text-[var(--teal-brand)] font-semibold' : 'text-[var(--text-primary)]' }}">
+                                        <svg class="w-4 h-4 text-[var(--primary)]" fill="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2L7.75 10 2 18h20L14 6z" />
+                                        </svg>
+                                        Client Review
+                                    </a>
                                 </div>
                             </div>
                             @include('themes.default.layouts.features_banner')
