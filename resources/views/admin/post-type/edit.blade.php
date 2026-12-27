@@ -46,7 +46,7 @@
                         <label for="inputStandard" class="col-lg-3 control-label"> Ordering </label>
                         <div class="col-lg-8">
                             <div class="bs-component">
-                                <input type="text" id="ordering" name="ordering" class="form-control"
+                                <input type="number" id="ordering" min="1" name="ordering" class="form-control"
                                     value="{{ $data->ordering }}" />
                             </div>
                         </div>

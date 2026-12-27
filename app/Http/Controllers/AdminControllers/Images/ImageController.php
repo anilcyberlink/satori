@@ -79,7 +79,7 @@ class ImageController extends Controller
 
         if ($result) {
             // SEO
-            // $this->seoService->save($result, $request);
+            $this->seoService->save($result, $request);
 
             return redirect()->back()->with('success', 'Stored Successfully.');
         }
@@ -156,7 +156,7 @@ class ImageController extends Controller
                 $oldImagePath = public_path('uploads/images/' . $oldImage);
                 if (File::exists($oldImagePath)) File::delete($oldImagePath);
             }
-            // $this->seoService->save($image, $request);
+            $this->seoService->save($image, $request);
 
             return redirect()->back()->with('success', 'Updated Successfully.');
         }

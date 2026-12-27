@@ -73,7 +73,7 @@ class ImagecategoryController extends Controller
 
         if ($result) {
             // SEO
-            // $this->seoService->save($result, $request);
+            $this->seoService->save($result, $request);
 
             return redirect()->back()->with('success', 'Stored Successfully.');
         }
@@ -161,7 +161,7 @@ class ImagecategoryController extends Controller
             }
 
             // SEO
-            // $this->seoService->save($category, $request);
+            $this->seoService->save($category, $request);
 
             return redirect()->back()->with('success', 'Updated Successfully.');
         }

@@ -1,11 +1,15 @@
 <?php
 
+
 namespace App\Models\Images;
 
+use App\Models\Traits\HasSeo;
 use Illuminate\Database\Eloquent\Model;
 
 class ImageCategoryModel extends Model
 {
+    use HasSeo;
+
     protected $table = 'cl_image_categories';
 
     protected $fillable = [
