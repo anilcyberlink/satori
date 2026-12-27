@@ -47,6 +47,6 @@ class PostModel extends Model
 
     public function associated_posts()
     {
-        return $this->hasMany('App\Models\Posts\AssociatedPostModel', 'post_id');
+        return $this->hasMany('App\Models\Posts\AssociatedPostModel', 'post_id')->orderBy('ordering', 'asc');
     }
 }

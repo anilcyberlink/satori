@@ -53,20 +53,13 @@
                     <!-- Reason Cards -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-7">
                         <!-- SAFETY FRAMEWORK -->
-                        @php
-                            $icons = [
-                                'fa-shield-halved',
-                                'fa-route',
-                                'fa-people-group',
-                                'fa-person-hiking'
-                            ];
-                        @endphp
+                        
                         @foreach ($posts[0]->associated_posts as $index => $row)
                             <article
                                 class="bg-white rounded-[10px] shadow-md border border-slate-200 p-4 sm:p-5 text-center hover:shadow-xl transition-all duration-300">
                                 <div
                                     class="mx-auto mx-auto w-[65px] h-[65px] flex items-center justify-center text-[var(--teal-brand)] mb-2">
-                                    <i class="fa-solid {{ $icons[$index] ?? 'fa-shield-halved' }} text-2xl sm:text-2xl md:text-3xl" aria-hidden="true"></i>
+                                    <i class="fa-solid {{ $row->icon_class ?? 'fa-shield-halved' }} text-2xl sm:text-2xl md:text-3xl" aria-hidden="true"></i>
                                 </div>
                                 <h3 class="text-[var(--teal-brand)] text-[24px] sm:text-[26px] font-bold uppercase tracking-tight">
                                     {{$row->title}}

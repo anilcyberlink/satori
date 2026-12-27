@@ -33,6 +33,13 @@
                             <div class="bs-component">
                                 <input type="text" id="icon_class" name="icon_class" class="form-control" />
                             </div>
+                            
+                            <div class="text-muted">
+                                Enter only the icon class names (e.g. <code>fa-sharp fa-solid fa-camera</code>). Do not
+                                include the <code>&lt;i&gt;</code> HTML tag.
+                                (Visit <a href="https://fontawesome.com/search?s=solid" target="_blank">Font Awesome</a> for
+                                reference.)
+                            </div>
                         </div>
                     </div>
 

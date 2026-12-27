@@ -118,6 +118,7 @@
                                 Request::segment(2) == 'our-team' ||
                                 Request::segment(2) == 'message-from-us' ||
                                 Request::segment(2) == 'climbing-information' ||
+                                Request::segment(3) == 'why-us' ||
                                 Request::segment(2) == 'why-us')
                             <a class="accordion-toggle menu-open">
                             @else
@@ -143,7 +144,7 @@
                             <!-- Post Type List -->
                             @if ($posttype)
                                 @foreach ($posttype as $row)
-                                    <li class="{{ Request::segment(2) == $row->uri ? 'active' : '' }}">
+                                    <li class="{{ Request::segment(2) == $row->uri || Request::segment(3) == $row->uri ? 'active' : '' }}">
                                         @if (has_posts($row->id))
                                             <a href="{{ url('admin/' . $row->uri) }}">
                                             @else
