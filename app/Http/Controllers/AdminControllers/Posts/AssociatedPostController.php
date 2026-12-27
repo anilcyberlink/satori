@@ -22,7 +22,7 @@ class AssociatedPostController extends Controller
 
   public function associated_post($type, $id)
   {
-    $data = AssociatedPostModel::where('post_id', $id)->get();
+    $data = AssociatedPostModel::where('post_id', $id)->orderby('ordering','asc')->get();
     return view('admin.associated-post.index', compact('data'));
   }
 

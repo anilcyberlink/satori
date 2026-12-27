@@ -269,14 +269,12 @@
                                                         <span class="shrink-0 text-[var(--teal-brand)]">
                                                             <i class="fa-solid fa-mountain"></i>
                                                         </span>
-                                                        <span class="min-w-0 break-words">{{ $row->max_altitude }}m</span>
+                                                        <span class="min-w-0 break-words">{{ $row->max_altitude }}</span>
                                                     </div>
-                                                    <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500"
-                                                        aria-label="4 out of 5 stars">
-                                                        <i class="fa-solid fa-star"></i>
-                                                        <i class="fa-solid fa-star"></i>
-                                                        <i class="fa-solid fa-star"></i>
-                                                        <i class="fa-solid fa-star"></i>
+                                                    <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500" aria-label="4 out of 5 stars">
+                                                        @for ($i = 1; $i <= $row->rating; $i++)
+                                                            <i class="fa-solid fa-star"></i>
+                                                        @endfor
                                                     </div>
                                                 </div>
                                                 <div
@@ -287,28 +285,34 @@
                                                         </span>
                                                         <span class="whitespace-nowrap">{{ $row->duration }} Days</span>
                                                     </div>
-                                                    <div class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
-                                                        <span
-                                                            class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">$
-                                                            {{ $row->starting_price }}</span>
-                                                        <span>
-                                                            <span
-                                                                class="text-[var(--text-red)]">{{ $row->price }}</span>
-                                                            <span class="text-[var(--primary-dark)]"> per person</span>
-                                                        </span>
-                                                    </div>
+                                                    @if($row->starting_price || $row->price)
+                                                        <div class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
+                                                            @if (!empty($row->starting_price) && $row->starting_price > $row->price)
+                                                                <span class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ $row->starting_price }}</span>
+                                                            @endif
+                                                            <span>
+                                                                <span
+                                                                    class="text-[var(--text-red)]">${{ $row->price }}</span>
+                                                                <span class="text-[var(--primary-dark)]"> per person</span>
+                                                            </span>
+                                                        </div>
+                                                    @endif
                                                 </div>
                                                 <div
                                                     class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
                                                     <div class="flex min-w-0 items-center gap-[0.8cqw]">
-                                                        <span class="shrink-0 text-[var(--teal-brand)]">
-                                                            <i class="fa-solid fa-calendar-days"></i>
-                                                        </span>
-                                                        <span class="whitespace-nowrap">2027-03-18</span>
+                                                        @if($row->start_date )
+                                                            <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                <i class="fa-solid fa-calendar-days"></i>
+                                                            </span>
+                                                        @endif
+                                                        <span class="whitespace-nowrap">{{ $row->start_date }}</span>
                                                     </div>
-                                                    {{-- <span class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
-                                                        Confirmed: 4 | Remaining: 2
-                                                    </span> --}}
+                                                    @if($row->confirmed_seats || $row->remaining_seats )
+                                                        <span class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
+                                                            Confirmed: {{ $row->confirmed_seats }} | Remaining: {{ $row->remaining_seats }}
+                                                        </span>
+                                                    @endif
                                                 </div>
                                             </div>
                                         </div>
@@ -349,14 +353,13 @@
                                                                 <i class="fa-solid fa-mountain"></i>
                                                             </span>
                                                             <span
-                                                                class="min-w-0 break-words">{{ $row->max_altitude }}m</span>
+                                                                class="min-w-0 break-words">{{ $row->max_altitude }}</span>
                                                         </div>
                                                         <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500"
                                                             aria-label="4 out of 5 stars">
-                                                            <i class="fa-solid fa-star"></i>
-                                                            <i class="fa-solid fa-star"></i>
-                                                            <i class="fa-solid fa-star"></i>
-                                                            <i class="fa-solid fa-star"></i>
+                                                            @for ($i = 1; $i <= $row->rating; $i++)
+                                                                <i class="fa-solid fa-star"></i>
+                                                            @endfor
                                                         </div>
                                                     </div>
                                                     <div
@@ -368,29 +371,33 @@
                                                             <span class="whitespace-nowrap">{{ $row->duration }}
                                                                 Days</span>
                                                         </div>
-                                                        <div
-                                                            class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
-                                                            <span
-                                                                class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">$
-                                                                {{ $row->starting_price }}</span>
-                                                            <span>
-                                                                <span
-                                                                    class="text-[var(--text-red)]">{{ $row->price }}</span>
-                                                                <span class="text-[var(--primary-dark)]"> per person</span>
-                                                            </span>
-                                                        </div>
+                                                        @if($row->starting_price || $row->price)
+                                                            <div class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
+                                                                @if (!empty($row->starting_price) && $row->starting_price > $row->price)
+                                                                    <span class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ $row->starting_price }}</span>
+                                                                @endif
+                                                                    <span
+                                                                        class="text-[var(--text-red)]">${{ $row->price }}</span>
+                                                                    <span class="text-[var(--primary-dark)]"> per person</span>
+                                                                </span>
+                                                            </div>
+                                                        @endif
                                                     </div>
                                                     <div
                                                         class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
                                                         <div class="flex min-w-0 items-center gap-[0.8cqw]">
-                                                            <span class="shrink-0 text-[var(--teal-brand)]">
-                                                                <i class="fa-solid fa-calendar-days"></i>
-                                                            </span>
-                                                            <span class="whitespace-nowrap">2027-03-18</span>
+                                                            @if($row->start_date )
+                                                                <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                    <i class="fa-solid fa-calendar-days"></i>
+                                                                </span>
+                                                            @endif
+                                                            <span class="whitespace-nowrap">{{ $row->start_date }}</span>
                                                         </div>
-                                                        {{-- <span class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
-                                                            Confirmed: 4 | Remaining: 2
-                                                        </span> --}}
+                                                        @if($row->confirmed_seats || $row->remaining_seats )
+                                                            <span class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
+                                                                Confirmed: {{ $row->confirmed_seats }} | Remaining: {{ $row->remaining_seats }}
+                                                            </span>
+                                                        @endif
                                                     </div>
                                                 </div>
                                             </div>
@@ -442,14 +449,12 @@
                                                     <span class="shrink-0 text-[var(--teal-brand)]">
                                                         <i class="fa-solid fa-mountain"></i>
                                                     </span>
-                                                    <span class="min-w-0 break-words">{{ $row->max_altitude }}m</span>
+                                                    <span class="min-w-0 break-words">{{ $row->max_altitude }}</span>
                                                 </div>
-                                                <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500"
-                                                    aria-label="4 out of 5 stars">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
+                                                <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500" aria-label="4 out of 5 stars">
+                                                    @for ($i = 1; $i <= $row->rating; $i++)
+                                                        <i class="fa-solid fa-star"></i>
+                                                    @endfor
                                                 </div>
                                             </div>
                                             <div
@@ -460,27 +465,34 @@
                                                     </span>
                                                     <span class="whitespace-nowrap">{{ $row->duration }} Days</span>
                                                 </div>
-                                                <div class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
-                                                    <span
-                                                        class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">$
-                                                        {{ $row->starting_price }}</span>
-                                                    <span>
-                                                        <span class="text-[var(--text-red)]">{{ $row->price }}</span>
-                                                        <span class="text-[var(--primary-dark)]"> per person</span>
-                                                    </span>
-                                                </div>
+                                                
+                                                @if($row->starting_price || $row->price)
+                                                    <div class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
+                                                        @if (!empty($row->starting_price) && $row->starting_price > $row->price)
+                                                            <span class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ $row->starting_price }}</span>
+                                                        @endif
+                                                            <span
+                                                                class="text-[var(--text-red)]">${{ $row->price }}</span>
+                                                            <span class="text-[var(--primary-dark)]"> per person</span>
+                                                        </span>
+                                                    </div>
+                                                @endif
                                             </div>
                                             <div
                                                 class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
                                                 <div class="flex min-w-0 items-center gap-[0.8cqw]">
-                                                    <span class="shrink-0 text-[var(--teal-brand)]">
-                                                        <i class="fa-solid fa-calendar-days"></i>
-                                                    </span>
-                                                    <span class="whitespace-nowrap">2027-03-18</span>
+                                                    @if($row->start_date)
+                                                        <span class="shrink-0 text-[var(--teal-brand)]">
+                                                            <i class="fa-solid fa-calendar-days"></i>
+                                                        </span>
+                                                    @endif
+                                                    <span class="whitespace-nowrap">{{ $row->start_date }}</span>
                                                 </div>
-                                                {{-- <span class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
-                                                    Confirmed: 4 | Remaining: 2
-                                                </span> --}}
+                                                @if($row->confirmed_seats || $row->remaining_seats )
+                                                    <span class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
+                                                        Confirmed: {{ $row->confirmed_seats }} | Remaining: {{ $row->remaining_seats }}
+                                                    </span>
+                                                @endif
                                             </div>
                                         </div>
                                     </div>
@@ -563,14 +575,12 @@
                                                                 <i class="fa-solid fa-mountain"></i>
                                                             </span>
                                                             <span
-                                                                class="min-w-0 break-words">{{ $row->max_altitude }}m</span>
+                                                                class="min-w-0 break-words">{{ $row->max_altitude }}</span>
                                                         </div>
-                                                        <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500"
-                                                            aria-label="4 out of 5 stars">
-                                                            <i class="fa-solid fa-star"></i>
-                                                            <i class="fa-solid fa-star"></i>
-                                                            <i class="fa-solid fa-star"></i>
-                                                            <i class="fa-solid fa-star"></i>
+                                                        <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500" aria-label="4 out of 5 stars">
+                                                            @for ($i = 1; $i <= $row->rating; $i++)
+                                                                <i class="fa-solid fa-star"></i>
+                                                            @endfor
                                                         </div>
                                                     </div>
                                                     <div
@@ -582,29 +592,33 @@
                                                             <span class="whitespace-nowrap">{{ $row->duration }}
                                                                 Days</span>
                                                         </div>
-                                                        <div
-                                                            class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
-                                                            <span
-                                                                class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">$
-                                                                {{ $row->starting_price }}</span>
-                                                            <span>
-                                                                <span
-                                                                    class="text-[var(--text-red)]">{{ $row->price }}</span>
-                                                                <span class="text-[var(--primary-dark)]"> per person</span>
-                                                            </span>
-                                                        </div>
+                                                        @if($row->starting_price || $row->price)
+                                                            <div class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
+                                                                @if (!empty($row->starting_price) && $row->starting_price > $row->price)
+                                                                    <span class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ $row->starting_price }}</span>
+                                                                @endif
+                                                                    <span
+                                                                        class="text-[var(--text-red)]">${{ $row->price }}</span>
+                                                                    <span class="text-[var(--primary-dark)]"> per person</span>
+                                                                </span>
+                                                            </div>
+                                                        @endif
                                                     </div>
                                                     <div
                                                         class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
                                                         <div class="flex min-w-0 items-center gap-[0.8cqw]">
-                                                            <span class="shrink-0 text-[var(--teal-brand)]">
-                                                                <i class="fa-solid fa-calendar-days"></i>
-                                                            </span>
-                                                            <span class="whitespace-nowrap">2027-03-18</span>
+                                                            @if($row->start_date)
+                                                                <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                    <i class="fa-solid fa-calendar-days"></i>
+                                                                </span>
+                                                            @endif
+                                                            <span class="whitespace-nowrap">{{ $row->start_date }}</span>
                                                         </div>
-                                                        {{-- <span class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
-                                                    Confirmed: 4 | Remaining: 2
-                                                </span> --}}
+                                                        @if($row->confirmed_seats || $row->remaining_seats )
+                                                            <span class="w-fit max-w-full shrink-0 whitespace-nowrap rounded-[0.55cqw] bg-[var(--green)] px-[1.25cqw] py-[0.45cqw] text-center text-[clamp(9px,5cqw,15px)] font-normal leading-none text-white">
+                                                                Confirmed: {{ $row->confirmed_seats }} | Remaining: {{ $row->remaining_seats }}
+                                                            </span>
+                                                        @endif
                                                     </div>
                                                 </div>
                                             </div>
@@ -729,14 +743,13 @@
                                                             <i class="fa-solid fa-mountain"></i>
                                                         </span>
                                                         <span
-                                                            class="min-w-0 break-words">{{ $row->max_altitude }}m</span>
+                                                            class="min-w-0 break-words">{{ $row->max_altitude }}</span>
                                                     </div>
                                                     <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500"
                                                         aria-label="4 out of 5 stars">
-                                                        <i class="fa-solid fa-star"></i>
-                                                        <i class="fa-solid fa-star"></i>
-                                                        <i class="fa-solid fa-star"></i>
-                                                        <i class="fa-solid fa-star"></i>
+                                                        @for ($i = 1; $i <= $row->rating; $i++)
+                                                            <i class="fa-solid fa-star"></i>
+                                                        @endfor
                                                     </div>
                                                 </div>
                                                 <div
@@ -748,25 +761,28 @@
                                                         <span class="whitespace-nowrap">{{ $row->duration }}
                                                             Days</span>
                                                     </div>
-                                                    <div
-                                                        class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
-                                                        <span
-                                                            class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">$
-                                                            {{ $row->starting_price }}</span>
-                                                        <span>
-                                                            <span
-                                                                class="text-[var(--text-red)]">{{ $row->price }}</span>
-                                                            <span class="text-[var(--primary-dark)]"> per person</span>
-                                                        </span>
-                                                    </div>
+                                                    @if($row->starting_price || $row->price)
+                                                        <div class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
+                                                            @if (!empty($row->starting_price) && $row->starting_price > $row->price)
+                                                                <span class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ $row->starting_price }}</span>
+                                                            @endif
+                                                            <span>
+                                                                <span
+                                                                    class="text-[var(--text-red)]">${{ $row->price }}</span>
+                                                                <span class="text-[var(--primary-dark)]"> per person</span>
+                                                            </span>
+                                                        </div>
+                                                    @endif
                                                 </div>
                                                 <div
                                                     class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
                                                     <div class="flex min-w-0 items-center gap-[0.8cqw]">
-                                                        <span class="shrink-0 text-[var(--teal-brand)]">
-                                                            <i class="fa-solid fa-calendar-days"></i>
-                                                        </span>
-                                                        <span class="whitespace-nowrap">2027-03-18</span>
+                                                        @if($row->start_date)
+                                                            <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                <i class="fa-solid fa-calendar-days"></i>
+                                                            </span>
+                                                        @endif
+                                                        <span class="whitespace-nowrap">{{ $row->start_date }}</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -857,15 +873,13 @@
                                                             <span class="shrink-0 text-[var(--teal-brand)]">
                                                                 <i class="fa-solid fa-mountain"></i>
                                                             </span>
-                                                            <span
-                                                                class="min-w-0 break-words">{{ $row->max_altitude }}m</span>
+                                                            <span class="min-w-0 break-words">{{ $row->max_altitude }}</span>
                                                         </div>
                                                         <div class="flex shrink-0 items-center gap-[0.2cqw] text-[clamp(10px,4.7cqw,14px)] text-amber-500"
                                                             aria-label="4 out of 5 stars">
-                                                            <i class="fa-solid fa-star"></i>
-                                                            <i class="fa-solid fa-star"></i>
-                                                            <i class="fa-solid fa-star"></i>
-                                                            <i class="fa-solid fa-star"></i>
+                                                            @for ($i = 1; $i <= $row->rating; $i++)
+                                                                <i class="fa-solid fa-star"></i>
+                                                            @endfor
                                                         </div>
                                                     </div>
                                                     <div
@@ -877,25 +891,28 @@
                                                             <span class="whitespace-nowrap">{{ $row->duration }}
                                                                 Days</span>
                                                         </div>
-                                                        <div
-                                                            class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
-                                                            <span
-                                                                class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">$
-                                                                {{ $row->starting_price }}</span>
-                                                            <span>
-                                                                <span
-                                                                    class="text-[var(--text-red)]">{{ $row->price }}</span>
-                                                                <span class="text-[var(--primary-dark)]"> per person</span>
-                                                            </span>
-                                                        </div>
+                                                        @if($row->starting_price || $row->price)
+                                                            <div class="flex min-w-0 items-center gap-[0.35cqw] whitespace-nowrap">
+                                                                @if (!empty($row->starting_price) && $row->starting_price > $row->price)
+                                                                    <span class="font-bold text-[var(--primary-dark)] line-through decoration-[var(--text-red)]">${{ $row->starting_price }}</span>
+                                                                @endif
+                                                                <span>
+                                                                    <span
+                                                                        class="text-[var(--text-red)]">${{ $row->price }}</span>
+                                                                    <span class="text-[var(--primary-dark)]"> per person</span>
+                                                                </span>
+                                                            </div>
+                                                        @endif
                                                     </div>
                                                     <div
                                                         class="mt-[0.4cqw] flex min-w-0 items-center justify-between gap-[1.5cqw]">
                                                         <div class="flex min-w-0 items-center gap-[0.8cqw]">
-                                                            <span class="shrink-0 text-[var(--teal-brand)]">
-                                                                <i class="fa-solid fa-calendar-days"></i>
-                                                            </span>
-                                                            <span class="whitespace-nowrap">2027-03-18</span>
+                                                            @if($row->start_date)
+                                                                <span class="shrink-0 text-[var(--teal-brand)]">
+                                                                    <i class="fa-solid fa-calendar-days"></i>
+                                                                </span>
+                                                            @endif
+                                                            <span class="whitespace-nowrap">{{ $row->start_date }}</span>
                                                         </div>
                                                     </div>
                                                 </div>
