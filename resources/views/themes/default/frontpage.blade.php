@@ -426,7 +426,7 @@
         <!-- WHITE CARD AREA BELOW WAVE -->
         @if ($seveners)
             <section class="expedition-7000-cards">
-                <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+                <div class="relative z-10 max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         @foreach ($seveners->trips->take(6) as $row)
                             <div
@@ -500,7 +500,7 @@
                             </div>
                         @endforeach
                     </div>
-                        <div class="flex justify-center pt-10">
+                        <div class="relative z-10 flex justify-center pt-10">
                         <a href="{{ route('expedition-list', $seveners->uri) }}" class="btn-join-group">
                             <span class="uppercase">
                                 VIEW MORE
@@ -519,8 +519,15 @@
         <!-- MOUNTAIN TRANSITION -->
         @if ($sixers)
             <!-- 5. 6000M MOUNTAIN EXPEDITION SECTION -->
-            <section class="relative bg-white py-8 sm:py-10 md:py-12 lg:py-14">
-                <div class="mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
+            <section class="relative overflow-x-clip bg-white py-8 sm:py-10 md:py-12 lg:py-14">
+                <img src="{{ asset('theme-assets/img/background/mountain-bg.svg') }}"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    class="pointer-events-none absolute inset-x-0 -top-32 z-0 h-[400px] w-full select-none object-cover object-top sm:-top-40 sm:h-[500px] md:-top-48 md:h-[600px] lg:-top-56 lg:h-[720px]"
+                    style="transform: scaleX(-1); filter: contrast(1.4) brightness(0.92); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.55) 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);">
+                <div class="relative z-10 mx-auto max-w-8xl px-5 sm:px-8 lg:px-12 xl:px-16">
                     <!-- SECTION HEADER -->
                     <div class="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
                         <!-- Navigation Buttons -->
@@ -629,7 +636,7 @@
                         </div>
                     </div>
                     <!-- View More -->
-                        <div class="flex justify-center pt-10">
+                        <div class="relative z-10 flex justify-center pt-10">
                         <a href="{{ route('expedition-list', $sixers->uri) }}" class="btn-join-group">
                             <span class="uppercase">
                                 VIEW MORE
@@ -793,7 +800,7 @@
                         @endforeach
                     </div>
                     @if ($trekking->isNotEmpty())
-                        <div class="flex justify-center pt-10">
+                        <div class="relative z-10 flex justify-center pt-10">
                             <a href="{{ route('trekking-list', $trekking->first()->uri) }}" class="btn-join-group">
                                 <span class="uppercase">
                                     VIEW ALL
@@ -1258,7 +1265,7 @@
                         </div>
 
                     </div>
-                        <div class="flex justify-center pt-10">
+                        <div class="relative z-10 flex justify-center pt-10">
                         <a href="{{route('page.posttype_detail',$gallery->uri)}}" class="btn-join-group">
                             <span class="uppercase">
                                 VIEW MORE
