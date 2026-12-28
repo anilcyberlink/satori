@@ -50,12 +50,12 @@ Route::get('page/{parentUri}/{uri}', 'FrontendControllers\FrontpageController@pa
 
 // Booking 
 Route::get('customize-trip', 'FrontendControllers\FrontpageController@customize_trip')->name('customize-trip');
-Route::post('customize-trip', 'FrontendControllers\FrontpageController@customize_trip')->name('customize-trip.submit');
+Route::post('customize-trip', 'FrontendControllers\FrontpageController@customize_trip')->middleware('throttle:5,1')->name('customize-trip.submit');
 Route::get('join-group', 'FrontendControllers\FrontpageController@join_group')->name('page.join-group');
 Route::get('book-trip', 'FrontendControllers\FrontpageController@book_trip')->name('page.book-now');
 Route::post('book-trip-success', 'FrontendControllers\FrontpageController@post_tripbooking')->name('book-trip-success');
-Route::post('subscribe-now', 'FrontendControllers\FrontpageController@subscribe')->name('subscribe-newsletter');
-Route::post('contact-us', 'FrontendControllers\FrontpageController@contact_us')->name('post.contact');
+Route::post('subscribe-now', 'FrontendControllers\FrontpageController@subscribe')->middleware('throttle:5,1')->name('subscribe-newsletter');
+Route::post('contact-us', 'FrontendControllers\FrontpageController@contact_us')->middleware('throttle:5,1')->name('post.contact');
 
 // other
 Route::get('search/trips', 'FrontendControllers\FrontpageController@searchTrips')->name('trip.search');

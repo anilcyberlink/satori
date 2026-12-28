@@ -294,7 +294,7 @@
                                             <li>
                                                 <label class="option">
                                                     <input type="radio" name="activity[]"
-                                                        value="{{ $row->id }}" required>
+                                                        value="{{ $row->id }}" >
                                                     <span class="checkbox"></span> {{ $row->title }}
                                                 </label>
                                             </li>
@@ -322,7 +322,7 @@
                                             <li>
                                                 <label class="option">
                                                     <input type="radio" name="activity[]"
-                                                        value="{{ $row->id }}">
+                                                        value="{{ $row->id }}" >
                                                     <span class="checkbox"></span> {{ $row->title }}
                                                 </label>
                                             </li>

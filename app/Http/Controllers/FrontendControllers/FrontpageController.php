@@ -667,37 +667,39 @@ class FrontpageController extends Controller
     public function contact_us(Request $request)
     {
         $g_recaptcha_response = $request->input('g_recaptcha_response');
-        $result = $this->getCaptcha($g_recaptcha_response);
-        if ($result->success == true) {
-            $request->validate([
-                'full_name' => 'required|string|max:255',
-                'email' => 'required|email|max:255',
-                'country' => 'required|string|max:100',
-                'phone' => 'required|string|max:20',
-                'question' => 'required|string|max:5000',
-                'preferred_contact_method' => 'required|in:WhatsApp,Viber,Phone Call,Email',
-            ]);
 
-            $contact = Contact::create([
-                'full_name' => $request->full_name,
-                'email' => $request->email,
-                'number' => $request->phone,
-                'country' => $request->country,
-                'message' => $request->question,
-                'title' => $request->preferred_contact_method,
-            ]);
-            $setting = SettingModel::where('id', 1)->first();
-
-            // return new AdminContactMail($contact);
-            // Mail::to($setting->email_primary)->send(new AdminContactMail($contact));
-
-            return back()->with('success', 'Your message has been sent successfully. Thank you for contacting us!');
-        } else {
+        // Verify reCAPTCHA
+        if (!$this->getCaptcha($g_recaptcha_response, 'contact')) {
             return back()->with([
                 'error' => true,
-                'message' => 'Please Try Again'
+                'message' => 'Please try again.',
             ]);
         }
+        // dd('test');
+        $request->validate([
+            'full_name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'country' => 'required|string|max:100',
+            'phone' => 'required|string|max:20',
+            'question' => 'required|string|max:5000',
+            'preferred_contact_method' => 'required|in:WhatsApp,Viber,Phone Call,Email',
+        ]);
+
+        $contact = Contact::create([
+            'full_name' => $request->full_name,
+            'email' => $request->email,
+            'number' => $request->phone,
+            'country' => $request->country,
+            'message' => $request->question,
+            'title' => $request->preferred_contact_method,
+        ]);
+        $setting = SettingModel::where('id', 1)->first();
+
+        // return new AdminContactMail($contact);
+        // Mail::to($setting->email_primary)->send(new AdminContactMail($contact));
+
+        return back()->with('success', 'Your message has been sent successfully. Thank you for contacting us!');
+    
     }
 
     public function all_reviews()
@@ -937,7 +939,6 @@ class FrontpageController extends Controller
             return view('themes.default.customize-trip', compact('destination'));
         }
 
-        // dd($request->all());
         $v = $request->validate([
             'destination'      => 'required|string|max:255',
             'destinationOther' => 'required_if:destination,Other|nullable|string|max:255',
@@ -972,7 +973,6 @@ class FrontpageController extends Controller
             'emailAddress'     => 'required|email|max:255',
             'phoneWhatsApp'    => ['required', 'string', 'max:30'],
             'country'          => 'required|string|max:100',
-            'captcha_check'    => 'accepted',
         ], [
             'tripType.required' => 'Please select at least one trip type.',
             'matters.required'  => 'Please select at least one option under "What matters to you?".',
@@ -981,6 +981,17 @@ class FrontpageController extends Controller
         $isOtherDest = $v['destination'] === 'Other';
         $isFamily    = $v['travelParty'] === 'Family';
         $opt         = $v['timeOption'];
+
+        $g_recaptcha_response = $request->input('g_recaptcha_response');
+
+        // Verify reCAPTCHA
+        if (!$this->getCaptcha($g_recaptcha_response, 'customize')) {
+            return back()->with([
+                'error' => true,
+                'message' => 'Please try again.',
+            ]);
+        }
+        // dd($request->all());
 
         $customize = CustomizeModel::create([
             'destination'       => $isOtherDest ? ($v['destinationOther'] ?? 'Other') : $v['destination'],
@@ -1018,16 +1029,19 @@ class FrontpageController extends Controller
 
         $setting = SettingModel::where('id', 1)->first();
 
-        // return new UserCustomizeTrip($customize);
-        // Mail::to($setting->email_primary)->send(new AdminCustomizeTrip($customize));
         try {
+            // return new UserCustomizeTrip($customize);
+            // Mail::to($setting->email_primary)->send(new AdminCustomizeTrip($customize));
             return new UserCustomizeTrip($customize);
             // Mail::to($customize->email)->send(new UserCustomizeTrip($customize));
         } catch (\Exception $e) {
             Log::warning('User email failed: ' . $e->getMessage());
         }
 
-        return redirect()->route('customize-trip')->with('success', 'Request received!');
+        return back()->with([
+            'success' => true,
+            'message' => 'Customized Trip Booking form submitted successfully'
+        ]);
     }
 
     public function join_group()
@@ -1044,6 +1058,7 @@ class FrontpageController extends Controller
         return view('themes.default.join-group', compact('schedules'));
     }
 
+    // booking page
     public function book_trip(Request $request)
     {
         $request->validate([
@@ -1069,8 +1084,19 @@ class FrontpageController extends Controller
         return view('themes.default.booking', compact('schedule', 'trip', 'terms', 'bookingType'));
     }
 
+    // booking submit
     public function post_tripbooking(Request $request)
     {
+        $g_recaptcha_response = $request->input('g_recaptcha_response');
+
+        // Verify reCAPTCHA
+        if (!$this->getCaptcha($g_recaptcha_response, 'booking')) {
+            return back()->with([
+                'error' => true,
+                'message' => 'Please try again.',
+            ]);
+        }
+
         if ($request->isMethod('post')) {
             $validator = Validator::make($request->all(), [
                 // Trip
@@ -1149,10 +1175,11 @@ class FrontpageController extends Controller
                 'status' => 'pending',
             ]);
 
-            // return new AdminBookingMail($data);
-            // Mail::to('test@test.com')->send(new AdminBookingMail($data));
-
+            
             try {
+                // return new AdminBookingMail($data);
+                // Mail::to('test@test.com')->send(new AdminBookingMail($data));
+                
                 // return new UserBookingMail($data);
                 // Mail::to($data->email)->send(new UserBookingMail($data));
             } catch (\Exception $e) {
@@ -1175,30 +1202,30 @@ class FrontpageController extends Controller
 
     public function subscribe(Request $request)
     {
-        $g_recaptcha_response = $request->input('g_recaptcha_response3');
-        $result = $this->getCaptcha($g_recaptcha_response);
-        if ($result->success == true) {
-            $request->validate([
-                'email' => 'required|email',
-            ]);
+        $g_recaptcha_response = $request->input('g_recaptcha_response');
 
-            if ($request->isMethod('post')) {
-                // dd($request->all());
-                Subscriber::create([
-                    'email' => $request->email
-                ]);
-
-                return back()->with([
-                    'success' => true,
-                    'message' => 'Newsletter Subscribed Successfully!'
-                ]);
-            }
-        } else {
+        // Verify reCAPTCHA
+        if (!$this->getCaptcha($g_recaptcha_response, 'subscribe')) {
             return back()->with([
                 'error' => true,
-                'message' => 'Something went wrong. Please Try Again!'
+                'message' => 'Please try again.',
             ]);
         }
+
+        $request->validate([
+            'email' => 'required|email',
+        ]);
+
+        // dd($request->all());
+        Subscriber::create([
+            'email' => $request->email
+        ]);
+
+        return back()->with([
+            'success' => true,
+            'message' => 'Newsletter Subscribed Successfully!'
+        ]);
+        
     }
 
     public function verifyUser($token)
@@ -1221,12 +1248,43 @@ class FrontpageController extends Controller
     }
 
     // Extra
-    private function getCaptcha($secretKey)
+    private function getCaptcha__($secretKey)
     {
         $secret_key = env('SECRET_KEY');
         $response = file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret=" . $secret_key . "&response={$secretKey}");
         $result = json_decode($response);
         return $result;
+    }
+
+    private function getCaptcha($token, $expectedAction = 'contact')
+    {
+        if (empty($token)) {
+            return false;
+        }
+
+        try {
+            $response = \Illuminate\Support\Facades\Http::asForm()
+                ->timeout(10)
+                ->post('https://www.google.com/recaptcha/api/siteverify', [
+                    'secret' => env('SECRET_KEY'),
+                    'response' => $token,
+                    'remoteip' => request()->ip(),
+                ]);
+            // dd($response->json());
+            if (!$response->successful()) {
+                return false;
+            }
+
+            $result = $response->json();
+
+            return ($result['success'] ?? false) === true
+                && ($result['action'] ?? '') === $expectedAction
+                && ($result['score'] ?? 0) >= 0.5;
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('reCAPTCHA verification failed: ' . $e->getMessage());
+
+            return false;
+        }
     }
 
     public function sitemap()

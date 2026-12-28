@@ -111,8 +111,9 @@
                             </ul>
                         </div>
                     @endif
-                    <form id="tripForm" class="space-y-3.5" action="{{ route('customize-trip.submit') }}" method="POST">
+                    <form id="tripForm" class="space-y-3.5" action="{{ route('customize-trip.submit') }}" method="POST" data-recaptcha data-recaptcha-action="customize" >
                         @csrf
+                        <input type="hidden" name="g_recaptcha_response" />
 
                         <section class="border border-slate-200 rounded-md p-3 bg-slate-50/50">
                             <div class="flex items-center justify-between pb-1.5 border-b border-slate-200 mb-2">
@@ -714,26 +715,6 @@
 
                             <!-- Google reCAPTCHA v2 Checkbox Container -->
                             <div class="mb-3 flex justify-start">
-                                {{-- <div class="g-recaptcha"  data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div> --}}
-                                <div>
-                                    <div
-                                        class="flex min-h-[38px] w-fit items-center gap-2 rounded-[2px] border border-slate-200 bg-white px-2.5 py-1.5">
-                                        <input id="captcha-check" name="captcha_check" type="checkbox"
-                                            aria-describedby="captcha-error" class="h-3.5 w-3.5 rounded border-slate-300"
-                                            required>
-                                        <label for="captcha-check" class="text-[17px] text-black">
-                                            I'm not a robot
-                                        </label>
-                                        <div
-                                            class="ml-2 flex flex-col items-center justify-center border-l border-slate-200 pl-2">
-                                            <i class="fa-solid fa-rotate text-[17px] text-[#4285f4]"
-                                                aria-hidden="true"></i>
-                                            <span class="mt-0.5 text-[15px] text-slate-400">
-                                                reCAPTCHA
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
 
                             <!-- Submit Button -->

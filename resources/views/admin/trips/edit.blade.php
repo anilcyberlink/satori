@@ -801,6 +801,44 @@
                 showDestinationCategories(selectedDestination);
             }
 
+            function toggleTripActivities() {
+
+                let selectedType = $('.onchange-select').val();
+
+                $('.onchange').each(function () {
+
+                    let section = $(this);
+                    let isActive = section.hasClass(String(selectedType));
+
+                    section.toggle(isActive);
+
+                    section.find('input[type="radio"]').each(function () {
+
+                        if (isActive) {
+                            $(this).prop('disabled', false);
+                            $(this).attr('name', 'activity[]');
+                            $(this).prop('required', true);
+                        } else {
+                            $(this).prop('checked', false);
+                            $(this).prop('required', false);
+                            $(this).prop('disabled', true);
+                            $(this).attr('name', 'inactive_activity[]');
+                        }
+
+                    });
+
+                });
+
+            }
+
+            // When Trip Type changes
+            $('.onchange-select').on('change', function () {
+                toggleTripActivities();
+            });
+
+            // Initialize on page load
+            toggleTripActivities();
+
         });
 
     </script>

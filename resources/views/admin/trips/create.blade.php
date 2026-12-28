@@ -500,6 +500,45 @@
                 // Restore old activity selection
                 $('input[name="dest_cat_id"][value="{{ old('dest_cat_id') }}"]').prop('checked', true);
             }
+            
+
+            function toggleTripActivities() {
+
+                let selectedType = $('.onchange-select').val();
+
+                $('.onchange').each(function () {
+
+                    let section = $(this);
+                    let isActive = section.hasClass(String(selectedType));
+
+                    section.toggle(isActive);
+
+                    section.find('input[type="radio"]').each(function () {
+
+                        if (isActive) {
+                            $(this).prop('disabled', false);
+                            $(this).attr('name', 'activity[]');
+                            $(this).prop('required', true);
+                        } else {
+                            $(this).prop('checked', false);
+                            $(this).prop('required', false);
+                            $(this).prop('disabled', true);
+                            $(this).attr('name', 'inactive_activity[]');
+                        }
+
+                    });
+
+                });
+
+            }
+
+            // When trip type changes
+            $('.onchange-select').on('change', function () {
+                toggleTripActivities();
+            });
+
+            // Initialize on page load
+            toggleTripActivities();
 
         });
     </script>

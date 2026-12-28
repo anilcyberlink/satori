@@ -254,8 +254,7 @@
                 <h4> Trip Type </h4>
                 <div class="hd_show_con">
                     <select class="form-control onchange-select" name="trip_type" required>
-                        <option value="" disabled> Select Trip Type </option>
-                        @if ($trip_type->count(0 > 0))
+                        @if ($trip_type->count() > 0)
                             @foreach ($trip_type as $row)
                                 @if ($row->id != 3)
                                     <option value="{{ $row->id }}"
@@ -289,9 +288,7 @@
                                     @foreach ($trekking as $row)
                                         <li>
                                             <label class="option">
-                                                <input type="radio" name="activity[]" value="{{ $row->id }}"
-                                                    {{ in_array($row->id, $checked_activities) ? 'checked' : '' }}
-                                                    required>
+                                                <input type="radio" name="activity[]" value="{{ $row->id }}" {{ in_array($row->id, $checked_activities) ? 'checked' : '' }}>
                                                 <span class="checkbox"></span> {{ $row->title }}
                                             </label>
                                         </li>
@@ -316,8 +313,7 @@
                                     @foreach ($expeditions as $row)
                                         <li>
                                             <label class="option">
-                                                <input type="radio" name="activity[]" value="{{ $row->id }}"
-                                                    {{ in_array($row->id, $checked_activities) ? 'checked' : '' }}>
+                                                <input type="radio" name="activity[]" value="{{ $row->id }}" {{ in_array($row->id, $checked_activities) ? 'checked' : '' }}>
                                                 <span class="checkbox"></span> {{ $row->title }}
                                             </label>
                                         </li>

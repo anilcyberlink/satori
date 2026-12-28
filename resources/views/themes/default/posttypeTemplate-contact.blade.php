@@ -275,10 +275,9 @@
                                     </h2>
                                 </div>
                                 <!-- CONTACT FORM -->
-                                <form action="{{ route('post.contact') }}" method="POST"
-                                    class="rounded-[4px] bg-[#dceef5] p-4 sm:p-5 lg:p-6">
+                                <form action="{{ route('post.contact') }}" method="POST" data-recaptcha data-recaptcha-action="contact" class="rounded-[4px] bg-[#dceef5] p-4 sm:p-5 lg:p-6">
                                     @csrf
-                                    <input type="hidden" id="g_recaptcha_response" name="g_recaptcha_response" />
+                                    <input type="hidden" name="g_recaptcha_response" />
 
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <!-- FULL NAME -->
@@ -420,24 +419,6 @@
         </section>
     </main>
 
-    <script src="https://www.google.com/recaptcha/api.js?render={{ env('SITE_KEY') }}"></script>
-    <script>
-        grecaptcha.ready(function() {
-            function executeRecaptcha() {
-                grecaptcha.execute('<?php echo env('SITE_KEY'); ?>', {
-                    action: 'homepage'
-                }).then(function(token) {
-                    document.getElementById('g_recaptcha_response').value = token;
-                });
-            }
-
-            // Initial execution of reCAPTCHA
-            executeRecaptcha();
-
-            // Refresh the reCAPTCHA token every 100 seconds (less than 2 minutes)
-            setInterval(executeRecaptcha, 900000);
-        });
-    </script>
 @endsection
 
 @section('schema')

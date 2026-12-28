@@ -185,9 +185,9 @@
             <div class="flex flex-col sm:flex-row items-center gap-4 w-full lg:w-auto">
                 <span class="text-[16px] sm:text-[18px] lg:text-[20px] font-semibold uppercase text-white tracking-wider text-center sm:text-left whitespace-wrap">SUBSCRIBE TO OUR <br>
                     NEWSLETTER</span>
-                <form action="{{ route('subscribe-newsletter') }}" method="POST" class="relative flex items-center w-full sm:w-[350px] h-[40px]">
+                <form action="{{ route('subscribe-newsletter') }}" method="POST" data-recaptcha data-recaptcha-action="subscribe" class="relative flex items-center w-full sm:w-[350px] h-[40px]">
                     @csrf
-                    <input type="hidden" id="g_recaptcha_response3" name="g_recaptcha_response3"/>
+                    <input type="hidden" name="g_recaptcha_response"/>
                     <input type="email" name="email" placeholder="Enter your email" required class="w-full h-full border border-white text-[14px] sm:text-[15px] py-0 pl-4 pr-[95px] rounded-full text-white placeholder:text-white/90 bg-transparent outline-none focus:bg-white/10 transition-all">
                     <button type="submit" class="absolute right-0 top-0 h-full text-[var(--primary)] bg-white font-medium text-[13px] sm:text-[14px] uppercase px-4 rounded-full shadow-md hover:bg-slate-100 transition-all">SUBSCRIBE</button>
                 </form>
@@ -240,70 +240,39 @@
         visibility: hidden !important;
     }
 </style>
-<script>
-    (function () {
-        const recaptchaInput = document.getElementById('g_recaptcha_response3');
-        const newsletterForm = recaptchaInput ? recaptchaInput.closest('form') : null;
-        if (!recaptchaInput || !newsletterForm) return;
-
-        const siteKey = @json(env('SITE_KEY'));
-        let scriptPromise = null;
-
-        function loadRecaptchaScript() {
-            if (window.grecaptcha && typeof window.grecaptcha.ready === 'function') {
-                return Promise.resolve();
-            }
-            if (scriptPromise) return scriptPromise;
-
-            scriptPromise = new Promise(function (resolve, reject) {
-                const script = document.createElement('script');
-                script.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(siteKey || '');
-                script.async = true;
-                script.defer = true;
-                script.onload = resolve;
-                script.onerror = reject;
-                document.head.appendChild(script);
-            });
-            return scriptPromise;
-        }
-
-        function refreshToken() {
-            return loadRecaptchaScript().then(function () {
-                return new Promise(function (resolve) {
-                    window.grecaptcha.ready(function () {
-                        window.grecaptcha.execute(siteKey, { action: 'homepage' }).then(function (token) {
-                            recaptchaInput.value = token;
-                            resolve(token);
-                        });
-                    });
-                });
-            });
-        }
-
-        newsletterForm.addEventListener('focusin', function () {
-            loadRecaptchaScript().catch(function () {});
-        }, { once: true });
-
-        let isSubmitting = false;
-        newsletterForm.addEventListener('submit', function (event) {
-            if (isSubmitting || recaptchaInput.value) return;
-            event.preventDefault();
-            refreshToken()
-                .then(function () {
-                    isSubmitting = true;
-                    newsletterForm.submit();
-                })
-                .catch(function () {
-                    isSubmitting = true;
-                    newsletterForm.submit();
-                });
-        });
-    })();
-</script>
 
 <!-- External JavaScript File -->
 <!-- jQuery -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
+<script src="https://www.google.com/recaptcha/api.js?render={{ env('SITE_KEY') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('form[data-recaptcha]').forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                if (form.dataset.submitting === 'true') return;
+                form.dataset.submitting = 'true';
+                const button = form.querySelector('[type="submit"]');
+                if (button) button.disabled = true;
+                const action = form.dataset.recaptchaAction;
+
+                grecaptcha.ready(function () {
+                    grecaptcha.execute('{{ env('SITE_KEY') }}', {
+                        action: action
+                    }).then(function (token) {
+                        form.querySelector('[name="g_recaptcha_response"]').value = token;
+                        HTMLFormElement.prototype.submit.call(form);
+                    }).catch(function (error) {
+                        console.error('reCAPTCHA error:', error);
+                        form.dataset.submitting = 'false';
+                        if (button) button.disabled = false;
+                        alert('Security verification failed. Please try again.');
+                    });
+                });
+            });
+        });
+    });
+</script>
 <!-- Toastr JS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
