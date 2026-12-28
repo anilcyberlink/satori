@@ -257,8 +257,11 @@ class ActivityController extends Controller
         $data->status = $request->has('status') ? 1 : 0;
 
         if ($data->save()) {
+            
             // Save New Multiple Banners
-            $this->modelImageService->save($data, $request->file('multi_banners', []));
+            if ($request->hasFile('multi_banners')) {
+                $this->modelImageService->save($data, $request->file('multi_banners'));
+            }
 
             // SEO
             $this->seoService->save($data, $request);
@@ -287,10 +290,6 @@ class ActivityController extends Controller
             if (file_exists(env('PUBLIC_PATH') . 'uploads/thumbnails/' . $data->thumbnail)) {
                 unlink(env('PUBLIC_PATH') . 'uploads/thumbnails/' . $data->thumbnail);
             }
-        }
-        // Delete all associated multiple banners
-        foreach ($data->multiBanners as $multiBanner) {
-            $this->modelImageService->delete($multiBanner);
         }
 
         $data->delete();

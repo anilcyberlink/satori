@@ -571,3 +571,47 @@ body {
     color: #0073a8 !important;
     border-bottom: 3px solid #0073a8 !important;
 }
+
+/* Multiple Banner Component */
+.multi-banner-selected-list,
+.multi-banner-existing-list {
+    margin-top: 12px;
+}
+
+.multi-banner-selected-item,
+.multi-banner-existing-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    margin-bottom: 5px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.multi-banner-existing-item span {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.multi-banner-remove-btn,
+.multi-banner-delete-existing {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: #dc3545;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 2px 8px;
+    margin-left: 10px;
+}
+
+.multi-banner-remove-btn:hover,
+.multi-banner-delete-existing:hover {
+    color: #a71d2a;
+}

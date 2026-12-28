@@ -182,7 +182,12 @@ class DestinationCategoryController extends Controller
         $result->save();
 
         // Save New Multiple Banners
-        $this->modelImageService->save($result, $request->file('multi_banners', []));
+        if ($request->hasFile('multi_banners')) {
+            $this->modelImageService->save(
+                $result,
+                $request->file('multi_banners')
+            );
+        }
 
         // SEO
         $this->seoService->save($result, $request);

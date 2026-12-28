@@ -64,6 +64,7 @@ class DestinationController extends Controller
             'multi_banners.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
+        // dd($request->all());
         $destinationOriginal = public_path('uploads/original');
         $thumbnailPath = public_path('uploads/thumbnails');
 
@@ -172,6 +173,7 @@ class DestinationController extends Controller
             'multi_banners.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
+        // dd($request->all());
         $data = DestinationModel::findOrFail($id);
         $destinationPath = public_path('uploads/original');
         $thumbnailPath = public_path('uploads/thumbnails');
@@ -229,7 +231,12 @@ class DestinationController extends Controller
         if ($data->save()) {
 
             // Save New Multiple Banners
-            $this->modelImageService->save($data, $request->file('multi_banners', []));
+            if ($request->hasFile('multi_banners')) {
+                $this->modelImageService->save(
+                    $data,
+                    $request->file('multi_banners')
+                );
+            }
 
             // SEO
             $this->seoService->save($data, $request);
@@ -263,10 +270,7 @@ class DestinationController extends Controller
                 unlink(env('PUBLIC_PATH') . 'uploads/original/' . $data->banner);
             }
         }
-        // Delete all associated multiple banners
-        foreach ($data->multiBanners as $multiBanner) {
-            $this->modelImageService->delete($multiBanner);
-        }
+        
         $data->delete();
 
         return "Delete Success";

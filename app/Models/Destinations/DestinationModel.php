@@ -3,14 +3,15 @@
 namespace App\Models\Destinations;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Traits\HasSeo;
-use App\Models\Banners\MultiBannerModel;
 use App\Models\Destinations\DestinationCategoryModel;
+use App\Models\Traits\HasSeo;
+use App\Models\Traits\HasMultiBanners;
 use App\Models\Travels\TripModel;
 
 class DestinationModel extends Model
 {
-    use HasSeo;
+    use HasSeo, HasMultiBanners;
+    
     protected $table = 'cl_trip_destinations';
     protected $fillable = ['title', 'uri', 'content', 'thumbnail', 'ordering', 'status', 'banner', 'video', 'brief'];
 
@@ -33,8 +34,5 @@ class DestinationModel extends Model
     {
         return $this->hasMany(DestinationCategoryModel::class, 'destination_id', 'id');
     }
-    public function multiBanners()
-    {
-        return $this->morphMany(MultiBannerModel::class, 'bannerable');
-    }
+    
 }
