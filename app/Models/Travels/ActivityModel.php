@@ -2,13 +2,14 @@
 
 namespace App\Models\Travels;
 
+use App\Models\Traits\HasMultiBanners;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Traits\HasSeo;
-use App\Models\Banners\MultiBannerModel;
 
 class ActivityModel extends Model
 {
-    use HasSeo;
+    use HasSeo, HasMultiBanners;
+    
     protected $table = 'cl_trip_activities';
     protected $fillable = ['activity_parent', 'title', 'sub_title', 'template', 'uri', 'thumbnail', 'banner', 'excerpt', 'content', 'external_link', 'meta_keyword', 'meta_description', 'ordering', 'status', 'isdefault', 'category_video', 'thumbnail_alt', 'banner_alt'];
 
@@ -24,9 +25,5 @@ class ActivityModel extends Model
     public function relatedActivities()
     {
         return $this->belongsToMany('App\Models\Travels\ActivityModel', 'cl_trip_activity_rel', 'activity_id', 'trip_id');
-    }
-    public function multiBanners()
-    {
-        return $this->morphMany(MultiBannerModel::class, 'bannerable');
     }
 }

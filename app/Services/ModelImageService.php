@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Banners\MultiBannerModel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
@@ -41,12 +42,9 @@ class ModelImageService
             ]);
         }
     }
-    public function delete(Model $image)
+    
+    public function delete(MultiBannerModel $image)
     {
-        $path = $this->uploadPath . '/' . $image->image;
-        if (file_exists($path)) {
-            unlink($path);
-        }
         $image->delete();
     }
 }

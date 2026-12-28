@@ -127,22 +127,7 @@
                     </div>
                 </div>
 
-                <div class="sid_bvijay mb10">
-                    <h4>Multiple Banners</h4>
-                    <div class="hd_show_con">
-                        <div class="bs-component">
-                            <input type="file" name="multi_banners[]" multiple accept="image/*">
-                        </div>
-                        @foreach ($data->multiBanners as $multiBanner)
-                            <span class="multi-banner-id{{ $multiBanner->id }}" style="display:inline-block; margin:10px 5px;">
-                                <a href="javascript:void(0);" data-id="{{ $multiBanner->id }}" class="delete_multi_banner">X</a>
-                                <br>
-                                <img src="{{ asset('uploads/original/' . $multiBanner->image) }}" width="100%">
-                                <small>{{ $multiBanner->title }}</small>
-                            </span>
-                        @endforeach
-                    </div>
-                </div>
+                @include('admin.banners-multiple.edit')
 
             </div>
         </div>
@@ -208,6 +193,8 @@
             });
         });
         $('.related-activity').select2();
+
+        @include('admin.banners-multiple.edit-script')
     </script>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
@@ -222,27 +209,6 @@
 
                 toggleBtn.textContent = newText;
                 hiddenInput.value = newValue;
-            });
-        });
-    </script>
-    <script>
-        $(document).on('click', '.delete_multi_banner', function(e) {
-            e.preventDefault();
-            if (!confirm('Are you sure to delete this banner?')) return;
-            var id = $(this).data('id');
-            var url = "{{ route('multi-banner.destroy', ':id') }}".replace(':id', id);
-            $.ajax({
-                type: 'DELETE',
-                url: url,
-                data: {
-                    _token: $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function() {
-                    $('.multi-banner-id' + id).remove();
-                },
-                error: function() {
-                    alert('Error deleting banner!');
-                }
             });
         });
     </script>

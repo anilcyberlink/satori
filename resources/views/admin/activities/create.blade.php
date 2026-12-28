@@ -175,12 +175,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="sid_bvijay mb10">
-                    <h4>Multiple Banners</h4>
-                    <div class="hd_show_con">
-                        <input type="file" name="multi_banners[]" multiple accept="image/*">
-                    </div>
-                </div>
+                {{-- Multiple Banners --}}
+                @include('admin.banners-multiple.create')
 
             </div>
 
@@ -204,5 +200,7 @@
             var url = '<?= url()->previous() ?>';
             window.location = url;
         });
+        
+        @include('admin.banners-multiple.create-script')
     </script>
 @endsection
