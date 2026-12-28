@@ -260,19 +260,15 @@
                 </div>
 
                 <!-- VIEW MORE -->
-                <div id="relatedFaqViewMoreWrapper" class="mt-9 flex justify-center">
-
-                    <button type="button" id="relatedFaqViewMore"
-                        class="group inline-flex items-center justify-center gap-2 rounded-full border-2 border-[var(--region-heading)] bg-transparent px-7 py-3 text-xs font-black uppercase tracking-[0.08em] text-[var(--region-heading)] transition-all duration-300 hover:bg-[var(--region-heading)] hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[var(--region-heading)]/30">
-
-                        <span>VIEW MORE</span>
-
-                        <i
-                            class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300 group-hover:translate-y-0.5"></i>
-
-                    </button>
-
-                </div>
+                @if($posts->count()>3)
+                    <div id="relatedFaqViewMoreWrapper" class="mt-9 flex justify-center">
+                        <button type="button" id="relatedFaqViewMore"
+                            class="group inline-flex items-center justify-center gap-2 rounded-full border-2 border-[var(--region-heading)] bg-transparent px-7 py-3 text-xs font-black uppercase tracking-[0.08em] text-[var(--region-heading)] transition-all duration-300 hover:bg-[var(--region-heading)] hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[var(--region-heading)]/30">
+                            <span>VIEW MORE</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300 group-hover:translate-y-0.5"></i>
+                        </button>
+                    </div>
+                @endif
 
             </div>
         </section>

@@ -141,9 +141,9 @@
                             </div>
 
                             <!-- Form -->
-                            <form id="trip-booking-form" action="{{ route('book-trip-success') }}" method="POST"
-                                class="px-5 pb-4 sm:px-6 sm:pb-5">
+                            <form id="trip-booking-form" action="{{ route('book-trip-success') }}" method="POST" data-recaptcha data-recaptcha-action="booking" class="px-5 pb-4 sm:px-6 sm:pb-5">
                                 @csrf
+                                <input type="hidden" name="g_recaptcha_response" />
                                 <input type="hidden" name="booking_type" value="{{ $bookingType ?? '' }}">
 
                                 @if($schedule)
