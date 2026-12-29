@@ -15,6 +15,8 @@ class BlogModel extends Model
         'title',
         'uri',
         'is_featured',
+        'show_in_home',
+        'home_selected_at',
         'status',
         'sub_title',
         'associated_title',

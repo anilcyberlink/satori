@@ -83,12 +83,11 @@ class FrontpageController extends Controller
                     $query->where('activity_parent', 'expedition')->where('status', 1);
                 })->orderBy('ordering', 'asc')->take(6)->get();
         }
-        $events = PostTypeModel::with('posts')->where('id', 8)->first();
-        $all_events = collect();
-        if ($events) {
-            $all_events = $events->posts;
-        }
-        $blogs = BlogModel::where('status', 1)->orderBy('blog_order', 'desc')->get()->take(2);
+        $events = PostTypeModel::with(['posts' => function ($query) {
+            $query->where('status', 1);
+        }])->where('id', 8)->first();
+        $all_events = $events?->posts ?? collect();
+        $blogs = BlogModel::where('status', 1)->orderByRaw('show_in_home DESC')->orderBy('blog_order', 'desc')->take(2)->get();
         $faqs = PostTypeModel::with('posts')->where('id', 6)->first();
         $all_faqs = collect();
         if ($faqs) {
@@ -99,8 +98,8 @@ class FrontpageController extends Controller
         $diaryVideos = ImageModel::with('category')->where('types', 'diaries')->whereNotNull('video_link')->where('video_link', '!=', '')->orderBy('ordering', 'desc')->get();
         $images = ImageModel::with('category')->whereNotNull('image')->where('image', '!=', '')->orderBy('ordering', 'desc')->get();
         // $trip_review = TripReview::with('images')->where('status', 1)->take(4)->get();
-        $google_reviews = TripReview::with('images')->where('status', 1)->where('review_type', 'Google')->latest()->take(4)->get();
-        $tripadvisor_reviews = TripReview::with('images')->where('status', 1)->where('review_type', '!=', 'Google')->latest()->take(4)->get();
+        $google_reviews = TripReview::with('images')->where('status', 1)->where('review_type', 'Google')->orderBy('usefulness', 'desc')->take(4)->get();
+        $tripadvisor_reviews = TripReview::with('images')->where('status', 1)->where('review_type', '!=', 'Google')->orderBy('usefulness', 'desc')->take(4)->get();
 
         // dd($all_events);
 
@@ -704,7 +703,7 @@ class FrontpageController extends Controller
 
     public function all_reviews()
     {
-        $reviews = TripReview::with('images')->where('status', 1)->get();
+        $reviews = TripReview::with('images')->orderBy('usefulness', 'desc')->where('status', 1)->get();
         $trips = TripModel::where('status', 1)->get();
         $countries = TripReview::where('status', 1)
             ->whereNotNull('country')

@@ -98,9 +98,8 @@
                             <!-- Search -->
                             <div class="relative min-w-0 flex-1 sm:flex-none">
                                 <label for="blog-search" class="sr-only">Search blogs</label>
-                                <input id="blog-search" name="q" type="search" value="{{ request('q') }}"
-                                    placeholder="Search Here" autocomplete="off"
-                                    class="h-10 w-full min-w-0 rounded-full border border-transparent bg-[#E2EBF5] px-4 pr-10 text-sm font-semibold capitalize tracking-wide text-black outline-none transition placeholder:text-[var(--text-primary)] focus:border-[#8ab9ca] focus:bg-white sm:w-[200px] sm:pl-6 sm:pr-10 sm:text-base">
+                                <input id="blog-search" name="q" type="search" value="{{ request('q') }}" placeholder="Search Here" autocomplete="off"
+                                    class="h-10 w-full min-w-0 rounded-full border border-transparent bg-[#E2EBF5] px-4 pr-9 text-sm font-semibold capitalize tracking-wide text-black outline-none transition placeholder:text-[var(--text-primary)] focus:border-[#8ab9ca] focus:bg-white sm:w-[200px] sm:px-8 sm:pr-6 sm:text-base">
                                 <button type="submit" aria-label="Search blogs"
                                     class="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-primary)] transition-colors hover:text-[var(--teal-brand)]">
                                     <i class="fa-solid fa-magnifying-glass text-sm sm:text-base" aria-hidden="true"></i>

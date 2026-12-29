@@ -1168,7 +1168,7 @@
                         </div>
                         <!-- Description -->
                         <div class="rich-text mt-7 text-base sm:text-[17px] md:text-[18px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
-                            {!! $gallery->content !!}
+                            Unfiltered views and emotions from the summits, shared by the climbers and Sherpas who made it possible. And understands the true nature of the universe and of reality itself.
                         </div>
                     </div>
                     <!-- CONTENT CONTAINER  -->
@@ -1372,7 +1372,7 @@
         </div>
 
         <!-- 11. SATORI SUMMITS EVENTS SECTION -->
-        @if ($events)
+        @if ($events && $all_events->count()>0 )
             <section class="py-8 sm:py-10 md:py-12 lg:py-14 bg-white relative overflow-hidden">
                 <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
                     <!-- SECTION HEADER -->
@@ -1387,7 +1387,7 @@
                             </p>
                         </div>
                         <!-- VIEW MORE -->
-                        <a href="{{ route('page.join-group') }}" class="btn-join-group self-start md:self-auto">
+                        <a href="{{ route('page.posttype_detail', $events->uri) }}" class="btn-join-group self-start md:self-auto">
                             <span>
                                 VIEW MORE
                             </span>
@@ -1405,11 +1405,11 @@
                                     data-event-date="{{ $event->sub_title ?: ($event->created_at ? $event->created_at->format('Y-m-d') : '') }}"
                                     data-event-status="{{ $event->author }}"
                                     data-event-description="{{ trim(strip_tags($event->post_content)) }}"
-                                    data-event-image="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) : asset('theme-assets/img/background/submit-events.webp') }}">
+                                    data-event-image="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) : asset('theme-assets/document-placeholder.webp') }}">
                                     <div class="group relative flex min-h-[360px] h-full cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
                                         <!-- IMAGE -->
                                         <div class="relative h-[240px] sm:h-[260px] shrink-0 overflow-hidden">
-                                            <img src="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) : asset('theme-assets/img/background/submit-events.webp') }}" alt="{{ $event->post_title }}" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                            <img src="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) : asset('theme-assets/document-placeholder.webp') }}" alt="{{ $event->post_title }}" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                             <!-- UPCOMING -->
                                             @if($event->author)
                                                 <div class="absolute left-6 top-5 z-10">
@@ -1539,7 +1539,7 @@
                                                     class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
                                                 <span
                                                     class="absolute left-2 top-2 rounded-[4px] bg-blog-blue px-2 py-0.5 text-[10px] capitalize text-white sm:text-[11px]">
-                                                    {{ $blog->blog_type }}
+                                                    {{ $blog->blogType->title }}
                                                 </span>
                                             </div>
                                             <!-- CONTENT -->

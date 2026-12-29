@@ -125,6 +125,14 @@
                     </footer>
                     <div class="clearfix"></div>
                 </div>
+                
+                <div class="sid_bvijay mb10">
+                    <h4>Ordering</h4>
+                    <label class="field text">
+                        <input type="number" id="inputStandard" min="1" name="ordering" class="form-control" value="{{ $ordering }}" />
+                    </label>
+                </div>
+                
                 <div class="sid_bvijay mb10">
                     <h4>Profile Image</h4>
                     <div class="hd_show_con">
