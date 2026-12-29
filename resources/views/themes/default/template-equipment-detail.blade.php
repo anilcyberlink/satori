@@ -58,7 +58,7 @@
                                     </span>
                                 </div>
                             </div>
-                            <div class="p-5 sm:p-7">
+                            <div class="rich-text p-5 sm:p-7 text-base sm:text-lg text-justify leading-7 text-black">
                                 {!! $data->post_content !!}
 
                             </div>
@@ -84,7 +84,7 @@
                                                 class="mt-1 text-xl sm:text-2xl font-black tracking-tight text-[var(--text-primary)]">
                                                 {{ $section->title }}
                                             </h2>
-                                            <div class="mt-2 text-base sm:text-lg text-justify leading-7 text-black/90">
+                                            <div class="rich-text mt-2 text-base sm:text-lg text-justify leading-7 text-black/90">
                                                 {!! $section->content !!}
                                             </div>
                                         </div>
@@ -108,7 +108,7 @@
                                                 </h3>
                                             </div>
                                         </div>
-                                        <div class="mt-5 flex flex-col gap-3">
+                                        <div class="rich-text mt-5 flex flex-col gap-3">
                                             {!! $section->content !!}
                                         </div>
                                     </section>

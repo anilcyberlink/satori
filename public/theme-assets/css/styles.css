@@ -3364,3 +3364,127 @@ body {
 #google_translate_element {
     display: none !important;
 }
+
+/* Rich Text / TinyMCE Content Styling */
+.rich-text {
+    font-family: "Anek Tamil", sans-serif;
+    word-break: break-word;
+}
+
+.rich-text > *:first-child {
+    margin-top: 0;
+}
+
+.rich-text > *:last-child {
+    margin-bottom: 0;
+}
+
+.rich-text h1,
+.rich-text h2,
+.rich-text h3,
+.rich-text h4,
+.rich-text h5,
+.rich-text h6 {
+    color: var(--text-primary);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.rich-text h1 {
+    font-size: 2rem;
+}
+
+.rich-text h2 {
+    font-size: 1.625rem;
+}
+
+.rich-text h3 {
+    font-size: 1.375rem;
+}
+
+.rich-text h4 {
+    font-size: 1.15rem;
+}
+
+.rich-text h5 {
+    font-size: 1.05rem;
+}
+
+.rich-text h6 {
+    font-size: 1rem;
+}
+
+.rich-text p {
+    margin-bottom: 1rem;
+}
+
+.rich-text ul,
+.rich-text ol {
+    margin: 0.75rem 0 1rem;
+    padding-left: 1.5rem;
+}
+
+.rich-text ul {
+    list-style-type: disc;
+}
+
+.rich-text ol {
+    list-style-type: decimal;
+}
+
+.rich-text li {
+    margin-bottom: 0.35rem;
+}
+
+.rich-text strong,
+.rich-text b {
+    font-weight: 700;
+}
+
+.rich-text em {
+    font-style: italic;
+}
+
+.rich-text a {
+    color: var(--teal-brand);
+    text-decoration: underline;
+}
+
+.rich-text a:hover {
+    color: var(--figma-navy);
+}
+
+.rich-text blockquote {
+    border-left: 4px solid var(--teal-brand);
+    padding-left: 1rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: #334155;
+}
+
+.rich-text table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.rich-text th,
+.rich-text td {
+    border: 1px solid #cbd5e1;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+}
+
+.rich-text th {
+    background-color: #f1f5f9;
+    font-weight: 600;
+}
+
+.rich-text img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+}

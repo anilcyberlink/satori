@@ -19,7 +19,7 @@
                         <div class="max-w-5xl">
                             <h1 id="founder-intro-title"
                                 class="max-w-full text-2xl font-black capitalize leading-[1.1] tracking-[-0.01em] text-[var(--figma-navy)] sm:text-3xl">
-                                Few Words From {!! $data->brief !!}
+                                Few Words From {!! strip_tags($data->brief, '<strong><em><span>') !!}
                             </h1>
                             <div class="mb-3 flex items-center gap-3">
                                 <span class="relative top-[3px] h-px w-6 shrink-0 bg-[var(--figma-blue)]"></span>
@@ -29,11 +29,11 @@
                                 </p>
                             </div>
                             <div class="mt-6 h-px w-full bg-slate-200"></div>
-                            <p
-                                class="mt-6 max-w-full text-sm leading-[1.85] font-normal text-black text-justify sm:text-[15px] lg:text-base">
+                            <div
+                                class="rich-text mt-6 max-w-full text-sm leading-[1.85] font-normal text-black text-justify sm:text-[15px] lg:text-base">
                                 
                                 {!! $data->content !!}
-                            </p>
+                            </div>
                         </div>
                     </div>
                     <!-- Founder profile -->
@@ -48,10 +48,10 @@
                                 style="color:white !important; font-size:28px !important;">
                                 {{ $data->associated_title }}
                             </h2>
-                            <p class="font-medium tracking-[0.02em] text-white"
+                            <div class="font-medium tracking-[0.02em] text-white [&_p]:!text-white [&_p]:!m-0 [&_p]:!text-[15px]"
                                 style="color:white !important; font-size:15px !important; margin-top:0 !important;">
                                 {!! $data->brief !!}
-                            </p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -103,8 +103,8 @@
                                         </span>
                                         <div class="min-w-0 flex-1">
                                             <h2 id="{{ $row->post_title }}-title" class="text-[var(--text-primary)] text-xl sm:text-2xl font-semibold uppercase">{{ $row->post_title }}</h2>
-                                            <div class="mt-2 space-y-4 text-black text-sm sm:text-base leading-7">
-                                                <p>{!! $row->post_content !!}</p>
+                                            <div class="rich-text mt-2 text-black text-sm sm:text-base leading-7">
+                                                {!! $row->post_content !!}
                                             </div>
                                             <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
                                                 @foreach ($row->associated_posts as $ass)

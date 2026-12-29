@@ -125,10 +125,8 @@
                                     </h2>
                                 </div>
                                 <div
-                                    class="max-w-5xl space-y-4 text-justify text-sm leading-5 text-black font-normal sm:text-base sm:leading-7 lg:text-lg">
-                                    <p>
-                                        {!! $data->description !!}
-                                    </p>
+                                    class="rich-text max-w-5xl text-justify text-sm leading-5 text-black font-normal sm:text-base sm:leading-7 lg:text-lg">
+                                    {!! $data->description !!}
                                 </div>
                             </div>
                         @endif
@@ -166,7 +164,7 @@
         <section class="relative overflow-hidden bg-[#D4E8F0]">
             <div class="pointer-events-none absolute -top-1 left-0 right-0 z-10 h-[10px] sm:h-[20px] lg:h-[30px]"
                 aria-hidden="true">
-                <img src="{{ asset('theme-assets/img/background/decorative-design.webp') }}"
+                <img src="{{ asset('theme-assets/img/background/decorative-design.webp') }}" alt="" aria-hidden="true"
                     class="absolute bottom-0 left-0 h-full w-full object-cover object-bottom">
             </div>
             <div class="mx-auto w-full max-w-8xl px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-14 xl:px-16">

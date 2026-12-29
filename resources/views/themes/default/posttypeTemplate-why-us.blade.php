@@ -64,9 +64,9 @@
                                 <h3 class="text-[var(--teal-brand)] text-[24px] sm:text-[26px] font-bold uppercase tracking-tight">
                                     {{$row->title}}
                                 </h3>
-                                <p class="mt-2 text-black text-base sm:text-[17px] leading-[1.65] text-justify">
+                                <div class="rich-text mt-2 text-black text-base sm:text-[17px] leading-[1.65] text-justify">
                                     {!! $row->content !!}
-                                </p>
+                                </div>
                             </article>
                         @endforeach
                     </div>
@@ -101,9 +101,9 @@
                                         {{$row->post_title}}
                                     </h2>
                                 </div>
-                                <p class="mt-3 text-justify text-base font-normal leading-[1.75] text-black sm:text-[17px]">
+                                <div class="rich-text mt-3 text-justify text-base font-normal leading-[1.75] text-black sm:text-[17px]">
                                     {!! $row->post_content !!}
-                                </p>
+                                </div>
                             </div>
                         </article>
                     @else
@@ -121,9 +121,9 @@
                                         {{$row->post_title}}
                                     </h2>
                                 </div>
-                                <p class="mt-3 text-justify text-base font-normal leading-[1.75] text-black sm:text-[17px]">
+                                <div class="rich-text mt-3 text-justify text-base font-normal leading-[1.75] text-black sm:text-[17px]">
                                     {!! $row->post_content !!}
-                                </p>
+                                </div>
                             </div>
                             <!-- Image -->
                             <figure class="order-2 md:order-1 relative h-[240px] w-full self-start overflow-hidden rounded-[4px] border border-slate-200 sm:h-[300px] md:h-[340px] lg:h-[380px]">

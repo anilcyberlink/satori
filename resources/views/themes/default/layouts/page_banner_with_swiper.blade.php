@@ -20,16 +20,18 @@
             @endforelse
         </div>
     </div>
-    <button type="button"
-        class="hero-swiper-prev pointer-events-auto absolute left-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:left-5 sm:opacity-0 sm:group-hover:opacity-100 md:left-8 lg:left-16"
-        aria-label="Previous image">
-        <i class="fa-solid fa-caret-left pointer-events-none text-xl"></i>
-    </button>
-    <button type="button"
-        class="hero-swiper-next pointer-events-auto absolute right-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:right-5 sm:opacity-0 sm:group-hover:opacity-100 md:right-8 lg:right-16"
-        aria-label="Next image">
-        <i class="fa-solid fa-caret-right pointer-events-none text-xl"></i>
-    </button>
+    @if($banners->count() > 1)
+        <button type="button"
+            class="hero-swiper-prev pointer-events-auto absolute left-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:left-5 sm:opacity-0 sm:group-hover:opacity-100 md:left-8 lg:left-16"
+            aria-label="Previous image">
+            <i class="fa-solid fa-caret-left pointer-events-none text-xl"></i>
+        </button>
+        <button type="button"
+            class="hero-swiper-next pointer-events-auto absolute right-3 top-1/2 z-50 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white opacity-100 transition-opacity duration-200 hover:bg-[#061d30]/90 sm:right-5 sm:opacity-0 sm:group-hover:opacity-100 md:right-8 lg:right-16"
+            aria-label="Next image">
+            <i class="fa-solid fa-caret-right pointer-events-none text-xl"></i>
+        </button>
+    @endif
     
     <div class="absolute inset-x-0 bottom-0 z-30 px-4 pb-4 sm:px-8 sm:pb-5 lg:px-12 lg:pb-6 xl:px-16">
         <div class="mx-auto max-w-8xl">

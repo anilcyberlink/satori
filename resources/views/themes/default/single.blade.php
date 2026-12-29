@@ -67,9 +67,9 @@
                                 </div>
                             </div>
                             <div class="p-5 sm:p-7">
-                                <p class="text-base sm:text-lg text-justify leading-7 text-black">
+                                <div class="rich-text text-base sm:text-lg text-justify leading-7 text-black">
                                     {!! $data->post_content !!}
-                                </p>
+                                </div>
                             </div>
                         </div>
                         <!-- QUICK FACTS -->

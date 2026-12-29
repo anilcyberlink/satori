@@ -7,7 +7,7 @@
     <main id="main-content" class="bg-[#f6f9fb] text-slate-800" aria-label="Traveler reviews">
 
         <section class="relative h-[220px] sm:h-[260px] lg:h-[285px] overflow-hidden" aria-labelledby="Review -page-title">
-            <img src="{{ asset('theme-assets/about-banner.jpg') }}" alt="Review LIST " width="1920" height="600"
+            <img src="{{ asset('theme-assets/about-banner.jpg') }}" alt="Satori Adventures Client Reviews" width="1920" height="600"
                 fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">
             <div class="absolute inset-0 bg-gradient-to-t from-[#071c2d]/95 via-[#071c2d]/45 to-[#071c2d]/10"
                 aria-hidden="true"></div>

@@ -412,6 +412,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const heroTitle = document.getElementById("hero-title");
     const heroDesc = document.getElementById("hero-desc");
     const heroLink = document.getElementById("hero-link");
+    const heroPrev = document.getElementById("hero-prev");
+    const heroNext = document.getElementById("hero-next");
     const showVideo = Boolean(heroVideoElement);
 
     let heroSlides = [];
@@ -427,6 +429,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let currentSlide = 0;
+    let heroSlideTimeout = null;
+    let heroAutoplayTimer = null;
 
     const updateHeroSlide = (index) => {
         if (showVideo || !heroBg || !heroSlides.length) {
@@ -437,7 +441,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const slide = heroSlides[currentSlide];
         heroBg.style.opacity = "0.4";
 
-        setTimeout(() => {
+        if (heroSlideTimeout) {
+            clearTimeout(heroSlideTimeout);
+        }
+
+        heroSlideTimeout = setTimeout(() => {
             if (slide.bg) {
                 heroBg.style.backgroundImage = `url('${slide.bg}')`;
             }
@@ -485,9 +493,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* HERO IMAGE SLIDER MODE */
     if (!showVideo && heroBg && heroSlides.length > 1) {
-        setInterval(() => {
-            updateHeroSlide(currentSlide + 1);
-        }, 5000);
+        const startHeroAutoplay = () => {
+            if (heroAutoplayTimer) {
+                clearInterval(heroAutoplayTimer);
+            }
+            heroAutoplayTimer = setInterval(() => {
+                updateHeroSlide(currentSlide + 1);
+            }, 5000);
+        };
+
+        startHeroAutoplay();
+
+        if (heroPrev) {
+            heroPrev.addEventListener("click", () => {
+                updateHeroSlide(currentSlide - 1);
+                startHeroAutoplay();
+            });
+        }
+
+        if (heroNext) {
+            heroNext.addEventListener("click", () => {
+                updateHeroSlide(currentSlide + 1);
+                startHeroAutoplay();
+            });
+        }
     }
     /* MOBILE DRAWER */
     const mobileToggle = document.getElementById("mobile-menu-toggle");
@@ -3596,6 +3625,7 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", function () {
     const galleryModal = document.getElementById("globalGalleryModal");
     const galleryContent = document.getElementById("globalGalleryContent");
+    const galleryViewport = document.getElementById("globalGalleryViewport");
     const galleryImage = document.getElementById("globalGalleryImage");
     const galleryVideo = document.getElementById("globalGalleryVideo");
     const galleryTitle = document.getElementById("globalGalleryTitle");
@@ -3603,9 +3633,89 @@ document.addEventListener("DOMContentLoaded", function () {
     const galleryClose = document.getElementById("globalGalleryClose");
     const galleryPrev = document.getElementById("globalGalleryPrev");
     const galleryNext = document.getElementById("globalGalleryNext");
+    const galleryZoomControls = document.getElementById("globalGalleryZoomControls");
+    const galleryZoomIn = document.getElementById("globalGalleryZoomIn");
+    const galleryZoomOut = document.getElementById("globalGalleryZoomOut");
+    const galleryZoomReset = document.getElementById("globalGalleryZoomReset");
     let galleryItems = [];
     let galleryIndex = 0;
     let galleryGroup = null;
+    let galleryZoomScale = 1;
+    let galleryPanX = 0;
+    let galleryPanY = 0;
+    let isGalleryDragging = false;
+    let galleryDragMoved = false;
+    let galleryDragStartX = 0;
+    let galleryDragStartY = 0;
+    let galleryDragOriginX = 0;
+    let galleryDragOriginY = 0;
+    const GALLERY_MIN_ZOOM = 1;
+    const GALLERY_MAX_ZOOM = 3;
+    const GALLERY_ZOOM_STEP = 0.5;
+
+    function clampGalleryPan(x, y, scale) {
+        if (!galleryViewport || scale <= 1) {
+            return { x: 0, y: 0 };
+        }
+        const rect = galleryViewport.getBoundingClientRect();
+        const maxX = ((scale - 1) * rect.width) / 2;
+        const maxY = ((scale - 1) * rect.height) / 2;
+        return {
+            x: Math.max(-maxX, Math.min(maxX, x)),
+            y: Math.max(-maxY, Math.min(maxY, y)),
+        };
+    }
+
+    function applyGalleryZoomTransform(animate = true) {
+        if (!galleryImage) return;
+        const clamped = clampGalleryPan(galleryPanX, galleryPanY, galleryZoomScale);
+        galleryPanX = clamped.x;
+        galleryPanY = clamped.y;
+
+        galleryImage.style.transition = animate ? "transform 200ms ease-out" : "none";
+        galleryImage.style.transform = `translate3d(${galleryPanX}px, ${galleryPanY}px, 0) scale(${galleryZoomScale})`;
+
+        if (galleryZoomScale > 1) {
+            galleryImage.classList.remove("cursor-zoom-in");
+            galleryImage.classList.add(isGalleryDragging ? "cursor-grabbing" : "cursor-grab");
+            if (isGalleryDragging) {
+                galleryImage.classList.remove("cursor-grab");
+            }
+        } else {
+            galleryImage.classList.remove("cursor-grab", "cursor-grabbing");
+            galleryImage.classList.add("cursor-zoom-in");
+        }
+
+        if (galleryZoomReset) {
+            galleryZoomReset.textContent = `${Math.round(galleryZoomScale * 100)}%`;
+        }
+        if (galleryZoomOut) {
+            galleryZoomOut.disabled = galleryZoomScale <= GALLERY_MIN_ZOOM;
+        }
+        if (galleryZoomIn) {
+            galleryZoomIn.disabled = galleryZoomScale >= GALLERY_MAX_ZOOM;
+        }
+    }
+
+    function resetGalleryZoom(animate = false) {
+        galleryZoomScale = 1;
+        galleryPanX = 0;
+        galleryPanY = 0;
+        isGalleryDragging = false;
+        applyGalleryZoomTransform(animate);
+    }
+
+    function setGalleryZoom(nextScale, animate = true) {
+        galleryZoomScale = Math.max(
+            GALLERY_MIN_ZOOM,
+            Math.min(GALLERY_MAX_ZOOM, Math.round(nextScale * 100) / 100),
+        );
+        if (galleryZoomScale <= 1) {
+            galleryPanX = 0;
+            galleryPanY = 0;
+        }
+        applyGalleryZoomTransform(animate);
+    }
 
     // function getGalleryItems(group) {
     //     if (!group) return [];
@@ -3652,6 +3762,10 @@ document.addEventListener("DOMContentLoaded", function () {
         if (galleryVideo) {
             galleryVideo.classList.toggle("hidden", !isVideo);
         }
+        if (galleryZoomControls) {
+            galleryZoomControls.classList.toggle("hidden", isVideo);
+        }
+        resetGalleryZoom(false);
 
         if (isVideo) {
             if (galleryImage) galleryImage.src = "";
@@ -3709,6 +3823,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 galleryImage.src = "";
                 galleryImage.alt = "";
             }
+            resetGalleryZoom(false);
             if (galleryVideo) {
                 galleryVideo.src = "";
             }
@@ -3750,6 +3865,82 @@ document.addEventListener("DOMContentLoaded", function () {
         showNext();
     });
 
+    galleryZoomIn?.addEventListener("click", function () {
+        setGalleryZoom(galleryZoomScale + GALLERY_ZOOM_STEP);
+    });
+    galleryZoomOut?.addEventListener("click", function () {
+        setGalleryZoom(galleryZoomScale - GALLERY_ZOOM_STEP);
+    });
+    galleryZoomReset?.addEventListener("click", function () {
+        resetGalleryZoom(true);
+    });
+
+    galleryViewport?.addEventListener(
+        "wheel",
+        function (event) {
+            if (!galleryModal || galleryModal.classList.contains("hidden")) return;
+            if (galleryImage?.classList.contains("hidden")) return;
+            event.preventDefault();
+            const delta = event.deltaY < 0 ? 0.25 : -0.25;
+            setGalleryZoom(galleryZoomScale + delta, true);
+        },
+        { passive: false },
+    );
+
+    galleryImage?.addEventListener("pointerdown", function (event) {
+        if (event.button !== 0) return;
+        galleryDragMoved = false;
+        galleryDragStartX = event.clientX;
+        galleryDragStartY = event.clientY;
+        galleryDragOriginX = galleryPanX;
+        galleryDragOriginY = galleryPanY;
+        if (galleryZoomScale > 1) {
+            isGalleryDragging = true;
+            galleryImage.setPointerCapture(event.pointerId);
+            applyGalleryZoomTransform(false);
+        }
+    });
+
+    galleryImage?.addEventListener("pointermove", function (event) {
+        if (!isGalleryDragging) return;
+        const dx = event.clientX - galleryDragStartX;
+        const dy = event.clientY - galleryDragStartY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+            galleryDragMoved = true;
+        }
+        galleryPanX = galleryDragOriginX + dx;
+        galleryPanY = galleryDragOriginY + dy;
+        applyGalleryZoomTransform(false);
+    });
+
+    const endGalleryDrag = function (event) {
+        if (isGalleryDragging) {
+            isGalleryDragging = false;
+            if (
+                event.pointerId !== undefined &&
+                galleryImage?.hasPointerCapture(event.pointerId)
+            ) {
+                galleryImage.releasePointerCapture(event.pointerId);
+            }
+            applyGalleryZoomTransform(false);
+        }
+    };
+
+    galleryImage?.addEventListener("pointerup", endGalleryDrag);
+    galleryImage?.addEventListener("pointercancel", endGalleryDrag);
+
+    galleryImage?.addEventListener("click", function () {
+        if (galleryDragMoved) {
+            galleryDragMoved = false;
+            return;
+        }
+        if (galleryZoomScale <= 1) {
+            setGalleryZoom(2, true);
+        } else {
+            resetGalleryZoom(true);
+        }
+    });
+
     galleryModal?.addEventListener("click", function (event) {
         if (event.target === galleryModal) closeGallery();
     });
@@ -3765,6 +3956,15 @@ document.addEventListener("DOMContentLoaded", function () {
         } else if (event.key === "ArrowRight") {
             event.preventDefault();
             showNext();
+        } else if (event.key === "+" || event.key === "=") {
+            event.preventDefault();
+            setGalleryZoom(galleryZoomScale + GALLERY_ZOOM_STEP);
+        } else if (event.key === "-" || event.key === "_") {
+            event.preventDefault();
+            setGalleryZoom(galleryZoomScale - GALLERY_ZOOM_STEP);
+        } else if (event.key === "0") {
+            event.preventDefault();
+            resetGalleryZoom(true);
         }
     });
 });
@@ -5976,6 +6176,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
     const lightbox = document.getElementById("documentLightbox");
+    const lightboxContent = document.getElementById("documentLightboxContent");
     const lightboxImage = document.getElementById("documentLightboxImage");
     const lightboxTitle = document.getElementById("documentLightboxTitle");
     const lightboxDescription = document.getElementById(
@@ -5986,10 +6187,102 @@ document.addEventListener("DOMContentLoaded", function () {
     );
     const documentPrevButton = document.getElementById("documentLightboxPrev");
     const documentNextButton = document.getElementById("documentLightboxNext");
+    const documentZoomInButton = document.getElementById(
+        "documentLightboxZoomIn",
+    );
+    const documentZoomOutButton = document.getElementById(
+        "documentLightboxZoomOut",
+    );
+    const documentZoomResetButton = document.getElementById(
+        "documentLightboxZoomReset",
+    );
     const triggers = Array.from(
         document.querySelectorAll(".document-lightbox-trigger"),
     );
     let currentDocumentIndex = 0;
+    let docZoomScale = 1;
+    let docPanX = 0;
+    let docPanY = 0;
+    let isDocDragging = false;
+    let docDragMoved = false;
+    let docDragStartX = 0;
+    let docDragStartY = 0;
+    let docDragOriginX = 0;
+    let docDragOriginY = 0;
+    const DOC_MIN_ZOOM = 1;
+    const DOC_MAX_ZOOM = 3;
+    const DOC_ZOOM_STEP = 0.5;
+
+    function clampDocPan(x, y, scale) {
+        if (!lightboxContent || scale <= 1) {
+            return { x: 0, y: 0 };
+        }
+        const rect = lightboxContent.getBoundingClientRect();
+        const maxX = ((scale - 1) * rect.width) / 2;
+        const maxY = ((scale - 1) * rect.height) / 2;
+        return {
+            x: Math.max(-maxX, Math.min(maxX, x)),
+            y: Math.max(-maxY, Math.min(maxY, y)),
+        };
+    }
+
+    function applyDocumentZoomTransform(animate = true) {
+        if (!lightboxImage) {
+            return;
+        }
+        const clamped = clampDocPan(docPanX, docPanY, docZoomScale);
+        docPanX = clamped.x;
+        docPanY = clamped.y;
+
+        lightboxImage.style.transition = animate
+            ? "transform 200ms ease-out"
+            : "none";
+        lightboxImage.style.transform = `translate3d(${docPanX}px, ${docPanY}px, 0) scale(${docZoomScale})`;
+
+        if (docZoomScale > 1) {
+            lightboxImage.classList.remove("cursor-zoom-in");
+            lightboxImage.classList.add(
+                isDocDragging ? "cursor-grabbing" : "cursor-grab",
+            );
+            if (isDocDragging) {
+                lightboxImage.classList.remove("cursor-grab");
+            }
+        } else {
+            lightboxImage.classList.remove("cursor-grab", "cursor-grabbing");
+            lightboxImage.classList.add("cursor-zoom-in");
+        }
+
+        if (documentZoomResetButton) {
+            documentZoomResetButton.textContent = `${Math.round(docZoomScale * 100)}%`;
+        }
+        if (documentZoomOutButton) {
+            documentZoomOutButton.disabled = docZoomScale <= DOC_MIN_ZOOM;
+        }
+        if (documentZoomInButton) {
+            documentZoomInButton.disabled = docZoomScale >= DOC_MAX_ZOOM;
+        }
+    }
+
+    function resetDocumentZoom(animate = false) {
+        docZoomScale = 1;
+        docPanX = 0;
+        docPanY = 0;
+        isDocDragging = false;
+        applyDocumentZoomTransform(animate);
+    }
+
+    function setDocumentZoom(nextScale, animate = true) {
+        docZoomScale = Math.max(
+            DOC_MIN_ZOOM,
+            Math.min(DOC_MAX_ZOOM, Math.round(nextScale * 100) / 100),
+        );
+        if (docZoomScale <= 1) {
+            docPanX = 0;
+            docPanY = 0;
+        }
+        applyDocumentZoomTransform(animate);
+    }
+
     function openDocumentLightbox(index) {
         const trigger = triggers[index];
         if (!trigger) {
@@ -5999,6 +6292,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const image = trigger.dataset.image;
         const title = trigger.dataset.title || "DOCUMENT";
         const description = trigger.dataset.description || "";
+        resetDocumentZoom(false);
         lightboxImage.src = image;
         lightboxImage.alt = title;
         lightboxTitle.textContent = title;
@@ -6013,6 +6307,7 @@ document.addEventListener("DOMContentLoaded", function () {
         lightbox.classList.remove("flex");
         lightbox.setAttribute("aria-hidden", "true");
         lightboxImage.src = "";
+        resetDocumentZoom(false);
         document.body.classList.remove("overflow-hidden");
     }
     function showPreviousDocument() {
@@ -6051,6 +6346,95 @@ document.addEventListener("DOMContentLoaded", function () {
                 closeDocumentLightbox();
             }
         });
+
+        if (documentZoomInButton) {
+            documentZoomInButton.addEventListener("click", function () {
+                setDocumentZoom(docZoomScale + DOC_ZOOM_STEP);
+            });
+        }
+        if (documentZoomOutButton) {
+            documentZoomOutButton.addEventListener("click", function () {
+                setDocumentZoom(docZoomScale - DOC_ZOOM_STEP);
+            });
+        }
+        if (documentZoomResetButton) {
+            documentZoomResetButton.addEventListener("click", function () {
+                resetDocumentZoom(true);
+            });
+        }
+
+        if (lightboxContent) {
+            lightboxContent.addEventListener(
+                "wheel",
+                function (event) {
+                    if (lightbox.classList.contains("hidden")) {
+                        return;
+                    }
+                    event.preventDefault();
+                    const delta = event.deltaY < 0 ? 0.25 : -0.25;
+                    setDocumentZoom(docZoomScale + delta, true);
+                },
+                { passive: false },
+            );
+        }
+
+        lightboxImage.addEventListener("pointerdown", function (event) {
+            if (event.button !== 0) {
+                return;
+            }
+            docDragMoved = false;
+            docDragStartX = event.clientX;
+            docDragStartY = event.clientY;
+            docDragOriginX = docPanX;
+            docDragOriginY = docPanY;
+            if (docZoomScale > 1) {
+                isDocDragging = true;
+                lightboxImage.setPointerCapture(event.pointerId);
+                applyDocumentZoomTransform(false);
+            }
+        });
+
+        lightboxImage.addEventListener("pointermove", function (event) {
+            if (!isDocDragging) {
+                return;
+            }
+            const dx = event.clientX - docDragStartX;
+            const dy = event.clientY - docDragStartY;
+            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+                docDragMoved = true;
+            }
+            docPanX = docDragOriginX + dx;
+            docPanY = docDragOriginY + dy;
+            applyDocumentZoomTransform(false);
+        });
+
+        const endDocDrag = function (event) {
+            if (isDocDragging) {
+                isDocDragging = false;
+                if (
+                    event.pointerId !== undefined &&
+                    lightboxImage.hasPointerCapture(event.pointerId)
+                ) {
+                    lightboxImage.releasePointerCapture(event.pointerId);
+                }
+                applyDocumentZoomTransform(false);
+            }
+        };
+
+        lightboxImage.addEventListener("pointerup", endDocDrag);
+        lightboxImage.addEventListener("pointercancel", endDocDrag);
+
+        lightboxImage.addEventListener("click", function () {
+            if (docDragMoved) {
+                docDragMoved = false;
+                return;
+            }
+            if (docZoomScale <= 1) {
+                setDocumentZoom(2, true);
+            } else {
+                resetDocumentZoom(true);
+            }
+        });
     }
     document.addEventListener("keydown", function (event) {
         const galleryOpen = modal && !modal.classList.contains("hidden");
@@ -6073,6 +6457,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 showPreviousDocument();
             } else if (event.key === "ArrowRight") {
                 showNextDocument();
+            } else if (event.key === "+" || event.key === "=") {
+                event.preventDefault();
+                setDocumentZoom(docZoomScale + DOC_ZOOM_STEP);
+            } else if (event.key === "-" || event.key === "_") {
+                event.preventDefault();
+                setDocumentZoom(docZoomScale - DOC_ZOOM_STEP);
+            } else if (event.key === "0") {
+                event.preventDefault();
+                resetDocumentZoom(true);
             }
         }
     });
@@ -6094,32 +6487,7 @@ function initializeToc(pageSelector, linkSelector, sectionSelector) {
     function setActiveLink(id) {
         tocLinks.forEach(function (link) {
             const targetId = link.getAttribute("href").substring(1);
-
-            const isActive =
-                targetId === id ||
-                (targetId === "section-5" &&
-                    [
-                        "section-5",
-                        "section-6",
-                        "section-7",
-                        "section-8",
-                        "section-9",
-                        "section-10",
-                    ].includes(id)) ||
-                (targetId === "section-11" &&
-                    [
-                        "section-11",
-                        "section-12",
-                        "section-13",
-                        "section-14",
-                    ].includes(id)) ||
-                (targetId === "section-15" &&
-                    [
-                        "section-15",
-                        "section-16",
-                        "section-17",
-                        "section-18",
-                    ].includes(id));
+            const isActive = targetId === id;
 
             link.classList.toggle("active", isActive);
             link.classList.toggle("bg-[var(--teal-brand)]", isActive);

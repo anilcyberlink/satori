@@ -64,13 +64,13 @@
                             </div>
                             <div id="faq-accordion" class="mt-3 space-y-2">
                                 @forelse($associated_posts as $index => $row)
-                                    <article id="faq-{{ $row->uri }}"
+                                    <article id="faq-{{ $loop->iteration }}-{{ $row->uri }}"
                                         class="faq-item overflow-hidden rounded-[7px] bg-[#d7ebf3] shadow-sm" data-faq-item>
 
                                         <button type="button"
                                             class="faq-question flex min-h-[50px] w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-[#cde5ef] sm:px-5"
                                             aria-expanded="{{ $loop->first ? 'true' : 'false' }}"
-                                            aria-controls="faq-answer-{{ $row->uri }}">
+                                            aria-controls="faq-answer-{{ $loop->iteration }}-{{ $row->uri }}">
 
                                             <span class="shrink-0 text-lg font-semibold">
                                                 {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
@@ -87,12 +87,12 @@
                                             </span>
                                         </button>
 
-                                        <div id="faq-answer-{{ $row->uri }}"
+                                        <div id="faq-answer-{{ $loop->iteration }}-{{ $row->uri }}"
                                             class="faq-answer {{ $loop->first ? '' : 'hidden' }}">
 
                                             <div class="border-t border-white/70 px-4 pb-6 pt-4 sm:px-5">
                                                 <div
-                                                    class="text-justify text-sm leading-[1.8] text-black sm:text-base lg:text-[17px]">
+                                                    class="rich-text text-justify text-sm leading-[1.8] text-black sm:text-base lg:text-[17px]">
                                                     {!! $row->content !!}
                                                 </div>
                                             </div>
@@ -122,9 +122,9 @@
                             <!-- Links -->
                             <nav aria-label="FAQ questions" class="bg-[#E2E2E2]">
                                 @foreach ($associated_posts as $row)
-                                    <a href="#faq-{{ $row->uri }}"
+                                    <a href="#faq-{{ $loop->iteration }}-{{ $row->uri }}"
                                         class="faq-toc-link group flex items-center justify-between border-b-2 border-slate-200 bg-[#F2F8FA] px-4 py-3 text-lg font-medium text-[var(--text-primary)] transition-all duration-200 hover:bg-white hover:text-[var(--teal-brand)]"
-                                        data-faq-target="faq-{{ $row->uri }}">
+                                        data-faq-target="faq-{{ $loop->iteration }}-{{ $row->uri }}">
 
                                         <span class="flex items-center gap-2">
                                             <span

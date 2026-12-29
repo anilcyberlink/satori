@@ -8,7 +8,7 @@
     <main id="main-content" class="bg-white" aria-label="Satori Adventures BLOG LIST">
 
         <section class="relative h-[220px] sm:h-[260px] lg:h-[285px] overflow-hidden" aria-labelledby="BLOG LIST-page-title">
-            <img src="{{ asset('theme-assets/about-banner.jpg') }}" alt="BLOG LIST " width="1920" height="600"
+            <img src="{{ asset('theme-assets/about-banner.jpg') }}" alt="Satori Adventures News and Blogs" width="1920" height="600"
                 fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">
             <div class="absolute inset-0 bg-gradient-to-t from-[#071c2d]/95 via-[#071c2d]/45 to-[#071c2d]/10"
                 aria-hidden="true"></div>
@@ -96,11 +96,11 @@
                         <form action="{{ route('page.blogs') }}" method="GET"
                             class="flex w-full items-center gap-2 sm:gap-3">
                             <!-- Search -->
-                            <div class="relative min-w-0 flex-1">
+                            <div class="relative min-w-0 flex-1 sm:flex-none">
                                 <label for="blog-search" class="sr-only">Search blogs</label>
                                 <input id="blog-search" name="q" type="search" value="{{ request('q') }}"
                                     placeholder="Search Here" autocomplete="off"
-                                    class="h-10 w-full min-w-0 rounded-full border border-transparent bg-[#E2EBF5] px-4 pr-9 text-sm font-semibold capitalize tracking-wide text-black outline-none transition placeholder:text-[var(--text-primary)] focus:border-[#8ab9ca] focus:bg-white sm:w-[200px] sm:px-8 sm:pr-6 sm:text-base">
+                                    class="h-10 w-full min-w-0 rounded-full border border-transparent bg-[#E2EBF5] px-4 pr-10 text-sm font-semibold capitalize tracking-wide text-black outline-none transition placeholder:text-[var(--text-primary)] focus:border-[#8ab9ca] focus:bg-white sm:w-[200px] sm:pl-6 sm:pr-10 sm:text-base">
                                 <button type="submit" aria-label="Search blogs"
                                     class="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-primary)] transition-colors hover:text-[var(--teal-brand)]">
                                     <i class="fa-solid fa-magnifying-glass text-sm sm:text-base" aria-hidden="true"></i>

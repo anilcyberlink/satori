@@ -57,11 +57,11 @@
                                     <button type="button"
                                         class="document-lightbox-trigger flex h-full w-full flex-col cursor-pointer text-left"
                                         data-index="{{ $row->uri }}"
-                                        data-image="{{ $row->page_thumbnail ? asset('uploads/medium/' . $row->page_thumbnail) : asset('theme-assets/document-placeholder.webp') }}"
+                                        data-image="{{ $row->page_thumbnail ? asset('uploads/original/' . $row->page_thumbnail) : asset('theme-assets/document-placeholder.webp') }}"
                                         data-title="{{ $row->post_title }}"
                                         data-description="{{ $row->sub_title }}" aria-label="View {{ $row->post_title }}">
                                         <div class="relative w-full aspect-[1/1] shrink-0 overflow-hidden bg-[#edf2f5] p-2 sm:aspect-[1.25/1]">
-                                            <img src="{{ $row->page_thumbnail ? asset('uploads/medium/' . $row->page_thumbnail) : asset('theme-assets/document-placeholder.webp') }}"
+                                            <img src="{{ $row->page_thumbnail ? asset('uploads/original/' . $row->page_thumbnail) : asset('theme-assets/document-placeholder.webp') }}"
                                                 alt="Satori Adventures {{ $row->post_title }}" width="700"
                                                 height="560" loading="lazy" decoding="async"
                                                 class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.025]">
@@ -135,12 +135,32 @@
             <!-- IMAGE CONTAINER -->
             <div id="documentLightboxContent"
                 class="relative h-[65vh] w-full overflow-hidden rounded-lg bg-black shadow-2xl sm:h-[75vh] lg:h-[80vh]">
+                <!-- ZOOM CONTROLS -->
+                <div
+                    class="absolute left-2 top-2 z-30 flex items-center gap-1 rounded-full bg-[var(--figma-navy)]/90 px-2 py-1 text-white shadow-lg backdrop-blur-sm sm:left-3 sm:top-3">
+                    <button type="button" id="documentLightboxZoomOut"
+                        class="flex h-7 w-7 items-center justify-center rounded-full transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40 sm:h-8 sm:w-8"
+                        aria-label="Zoom out" title="Zoom out (-)">
+                        <i class="fa-solid fa-magnifying-glass-minus text-xs sm:text-sm" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" id="documentLightboxZoomReset"
+                        class="min-w-[44px] rounded-full px-1.5 py-1 text-center text-xs font-semibold tabular-nums transition hover:bg-white/15 sm:text-sm"
+                        aria-label="Reset zoom" title="Reset zoom (0)">
+                        100%
+                    </button>
+                    <button type="button" id="documentLightboxZoomIn"
+                        class="flex h-7 w-7 items-center justify-center rounded-full transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40 sm:h-8 sm:w-8"
+                        aria-label="Zoom in" title="Zoom in (+)">
+                        <i class="fa-solid fa-magnifying-glass-plus text-xs sm:text-sm" aria-hidden="true"></i>
+                    </button>
+                </div>
                 <!-- IMAGE -->
-                <img id="documentLightboxImage" src="" alt=""
-                    class="absolute inset-0 h-full w-full object-contain">
+                <img id="documentLightboxImage" src="" alt="" draggable="false"
+                    class="absolute inset-0 h-full w-full select-none object-contain cursor-zoom-in transition-transform duration-200 ease-out"
+                    style="touch-action: none; transform-origin: center center;">
                 <!-- BOTTOM CAPTION -->
                 <div
-                    class="absolute bottom-0 left-0 right-0 z-10 bg-black/65 px-4 py-1 sm:px-8 sm:py-1 md:px-10 md:py-1.5 lg:px-12 lg:py-2">
+                    class="pointer-events-none absolute bottom-0 left-0 right-0 z-10 bg-black/65 px-4 py-1 sm:px-8 sm:py-1 md:px-10 md:py-1.5 lg:px-12 lg:py-2">
                     <h2 id="documentLightboxTitle"
                         class="text-[clamp(12px,2.1vw,22px)] font-semibold uppercase leading-tight text-white"></h2>
                     <p id="documentLightboxDescription" class="text-[clamp(10px,1.6vw,17px)] leading-snug text-white"></p>

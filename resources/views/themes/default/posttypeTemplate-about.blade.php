@@ -55,12 +55,12 @@
                                 SATORI ADVENTURES
                             </h2>
                         </div>
-                        <p class="text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify">
+                        <div class="rich-text text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify">
                             {!! $data->brief !!}
-                        </p>
-                        <p class="text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify">
+                        </div>
+                        <div class="rich-text text-sm sm:text-[15px] lg:text-[17px] text-black font-normal leading-7 text-justify">
                             {!! $data->content !!}
-                        </p>
+                        </div>
                     </article>
                     <!-- RIGHT: OTHER DESTINATION -->
                     <aside class="w-full overflow-hidden rounded-[10px] border border-slate-200 bg-[#E2E2E2]"
@@ -117,9 +117,9 @@
                                 <h3 class="text-[var(--teal-brand)] text-[24px] sm:text-[26px] font-bold uppercase tracking-tight">
                                     {{$row->title}}
                                 </h3>
-                                <p class="mt-3 text-base sm:text-[17px] text-black text-justify font-normal leading-7">
+                                <div class="rich-text mt-3 text-base sm:text-[17px] text-black text-justify font-normal leading-7">
                                     {!! $row->content !!}
-                                </p>
+                                </div>
                             </article>
                         @endforeach
                     </div>
@@ -136,9 +136,9 @@
                                 class="text-[var(--teal-brand)] text-4xl sm:text-[42px] font-bold uppercase tracking-tight leading-tight">
                                 {{$posts[1]->post_title}}
                             </h2>
-                            <p class="mt-4 text-base sm:text-[17px] font-normal text-justify leading-7">
+                            <div class="rich-text mt-4 text-base sm:text-[17px] font-normal text-justify leading-7">
                                 {!! $posts[1]->post_content !!}
-                            </p>
+                            </div>
                         </div>
                         <div class="space-y-3">
                             @foreach ($posts[1]->associated_posts as  $row)
@@ -146,9 +146,9 @@
                                     <h3 class="text-[var(--text-primary)] text-2xl sm:text-[25px] font-black uppercase">
                                         {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}. {{ $row->title }}
                                     </h3>
-                                    <p class="mt-2 text-base sm:text-[17px] font-normal text-black text-justify leading-6">
+                                    <div class="rich-text mt-2 text-base sm:text-[17px] font-normal text-black text-justify leading-6">
                                         {!! $row->content !!}
-                                    </p>
+                                    </div>
                                 </article>
                             @endforeach
                         </div>
@@ -192,9 +192,9 @@
                             <h2 class="text-[var(--teal-brand)] text-2xl sm:text-3xl font-black uppercase tracking-tight">
                                 {{$posts[2]->post_title}}
                             </h2>
-                            <p class="mt-3 max-w-xl text-base sm:text-lg text-black font-semibold leading-7">
+                            <div class="rich-text mt-3 max-w-xl text-base sm:text-lg text-black font-semibold leading-7">
                                 {!! $posts[2]->post_content !!}
-                            </p>
+                            </div>
                         </div>
                     </div>
                 </div>

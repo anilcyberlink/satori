@@ -220,9 +220,9 @@
                     <i class="fa-solid fa-caret-right pointer-events-none text-xl"></i>
                 </button>
             @endif
-            <div class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#061d30]/85 via-[#061d30]/50 to-[#061d30]/20"
-                aria-hidden="true"></div>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-gradient-to-t from-[#061d30]/75 to-transparent"
+            <!-- <div class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#061d30]/85 via-[#061d30]/50 to-[#061d30]/20"
+                aria-hidden="true"></div> -->
+            <div class="pointer-events-none absolute inset-0 z-10 bg-[#061d30]/20 bg-gradient-to-t from-[#061d30]/55 via-transparent to-transparent"
                 aria-hidden="true"></div>
             <div class="relative z-20 mx-auto flex h-full max-w-8xl items-end px-5 pb-7 sm:px-8 sm:pb-10 lg:px-12 xl:px-16">
                 <div class="relative w-full">
@@ -230,13 +230,13 @@
                         <span class="hidden h-px w-16 shrink-0 bg-white/80 sm:block sm:w-20 lg:w-24"
                             aria-hidden="true"></span>
                         <h1 id="package-title"
-                            class="min-w-0 text-[28px] font-semibold uppercase leading-tight tracking-tight text-white sm:text-[38px] lg:text-[48px]">
+                            class="min-w-0 text-[28px] font-semibold uppercase leading-tight tracking-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)] sm:text-[38px] lg:text-[48px]">
                             {{ $data->trip_title }}
                         </h1>
                         <span class="hidden h-px flex-1 bg-white/80 sm:block" aria-hidden="true"></span>
                     </div>
                     <div class="mt-4 flex flex-col gap-3 sm:mt-3 sm:flex-row sm:items-end sm:justify-between sm:gap-5">
-                        <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex flex-wrap items-center gap-3 drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]">
                             <div class="flex shrink-0 items-center gap-1 text-amber-500" aria-label="5 star rating">
                                 <i class="fa-solid fa-star text-lg"></i>
                                 <i class="fa-solid fa-star text-lg"></i>
@@ -364,7 +364,7 @@
                             class="relative min-h-[174px] overflow-hidden rounded-lg bg-[var(--text-primary)] px-6 py-5 shadow-[0_12px_6px_-3px_rgba(0,111,162,0.35)] sm:px-8 sm:py-6">
                             <!-- Left image -->
                             <img src="{{ asset('theme-assets/img/background/package-details-quote.webp') }}"
-                                aria-hidden="true"
+                                alt="" aria-hidden="true"
                                 class="absolute left-0 top-1/2 -translate-y-1/2 -scale-x-100 -scale-y-100 object-cover">
                             <!-- Right image -->
                             <img src="{{ asset('theme-assets/img/background/package-details-quote.webp') }}"
@@ -709,7 +709,7 @@
                             </div>
                             <article class="rounded-[5px] bg-[#F2F8FA] p-5 sm:p-6">
                                 <!-- Visible content -->
-                                <div class="trip-rich-text space-y-4 text-base font-normal text-justify text-black sm:text-[17px]">
+                                <div class="rich-text trip-rich-text text-base font-normal text-justify text-black sm:text-[17px]">
                                     {!! $data->trip_content !!}
                                 </div>
                                 @if (!empty(strip_tags($data->trip_excerpt ?? '')))
@@ -717,7 +717,7 @@
                                     <div id="overview-more-content"
                                         class="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out">
                                         <div class="min-h-0 overflow-hidden">
-                                            <div class="trip-rich-text space-y-4 pt-3 text-base font-normal text-justify text-black sm:text-[17px]">
+                                            <div class="rich-text trip-rich-text pt-3 text-base font-normal text-justify text-black sm:text-[17px]">
                                                 {!! $data->trip_excerpt !!}
                                             </div>
                                         </div>
@@ -1068,9 +1068,9 @@
                                         </div>
                                         <!-- INTRODUCTION -->
                                         <div class="space-y-3">
-                                            <p class="mt-4 text-base leading-[1.8] text-black sm:text-[17px]">
+                                            <div class="rich-text mt-4 text-base leading-[1.8] text-black sm:text-[17px]">
                                                 {!! $full_board_services?->description !!}
-                                            </p>
+                                            </div>
                                         </div>
                                         <!-- PACKAGE DETAILS -->
                                         @if (
@@ -1502,10 +1502,10 @@
                                             <div class="min-h-0 overflow-hidden">
                                                 <div class="border-t border-slate-300 bg-white px-4 py-4">
                                                     <div>
-                                                        <p
-                                                            class="text-[15px] leading-6 text-black text-justify font-medium">
+                                                        <div
+                                                            class="rich-text text-[15px] leading-6 text-black text-justify font-medium">
                                                             {!! $milestone->content !!}
-                                                        </p>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1777,10 +1777,10 @@
                                         role="region">
                                         <div class="min-h-0 overflow-hidden">
                                             <div class="border-t border-white/70 px-4 pb-5 pt-4 sm:px-5">
-                                                <p
-                                                    class="text-sm font-normal leading-[1.85] text-black sm:text-[15px] lg:text-base text-justify">
+                                                <div
+                                                    class="rich-text text-sm font-normal leading-[1.85] text-black sm:text-[15px] lg:text-base text-justify">
                                                     {!! $faq->content !!}
-                                                </p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -1910,7 +1910,7 @@
             <!-- TOP DECORATIVE DESIGN -->
             <div class="pointer-events-none absolute -top-1 left-0 right-0 z-10 h-[10px] sm:h-[18px] lg:h-[28px]"
                 aria-hidden="true">
-                <img src="{{ asset('theme-assets/img/background/decorative-design.webp') }}"
+                <img src="{{ asset('theme-assets/img/background/decorative-design.webp') }}" alt="" aria-hidden="true"
                     class="absolute bottom-0 left-0 h-full w-full object-cover object-bottom">
             </div>
 

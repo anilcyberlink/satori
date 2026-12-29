@@ -94,7 +94,7 @@
                     <div>
                         <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Tailored Journey
                             Planner</span>
-                        <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Plan Your Custom Trip</h1>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Plan Your Custom Trip</h2>
                     </div>
                     <p class="text-[11px] text-slate-500 hidden sm:block text-right">Fill out your travel preferences below.
                     </p>

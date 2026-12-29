@@ -97,10 +97,8 @@
                     </div>
 
                     <!-- BIOGRAPHY -->
-                    <div class="mt-5 space-y-3 text-black text-base sm:text-[17px] font-medium leading-[1.5] text-justify">
-                        <p>
-                            {!! $data->description !!}
-                        </p>
+                    <div class="rich-text mt-5 text-black text-base sm:text-[17px] font-medium leading-[1.5] text-justify">
+                        {!! $data->description !!}
                     </div>
 
                     <!-- MOUNTAIN SUMMITS  -->

@@ -113,10 +113,8 @@
                             </h2>
                         </div>
                         <div
-                            class="max-w-5xl space-y-4 text-justify text-sm leading-5 text-black font-normal sm:text-base sm:leading-7 lg:text-lg">
-                            <p>
-                                {!! $data->content !!}
-                            </p>
+                            class="rich-text max-w-5xl text-justify text-sm leading-5 text-black font-normal sm:text-base sm:leading-7 lg:text-lg">
+                            {!! $data->content !!}
                         </div>
                     </article>
 

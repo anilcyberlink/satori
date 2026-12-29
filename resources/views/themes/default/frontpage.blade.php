@@ -43,6 +43,18 @@
                 @endif
                 <div class="hero-top-vignette absolute top-0 left-0 right-0 h-56 z-10 pointer-events-none"></div>
                 <div class="hero-bottom-vignette absolute bottom-0 left-0 right-0 h-80 z-10 pointer-events-none"></div>
+                @if (!$videoBanner && count($heroSlidesData) > 1)
+                    <button type="button" id="hero-prev"
+                        class="pointer-events-auto absolute left-3 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white transition hover:bg-[#061d30]/90 sm:left-5 md:left-8 lg:left-16"
+                        aria-label="Previous banner">
+                        <i class="fa-solid fa-caret-left pointer-events-none text-xl"></i>
+                    </button>
+                    <button type="button" id="hero-next"
+                        class="pointer-events-auto absolute right-3 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white transition hover:bg-[#061d30]/90 sm:right-5 md:right-8 lg:right-16"
+                        aria-label="Next banner">
+                        <i class="fa-solid fa-caret-right pointer-events-none text-xl"></i>
+                    </button>
+                @endif
                 <div class="relative z-10"></div>
                 <div class="absolute bottom-0 left-0 right-0 z-20 pb-4 sm:pb-6 lg:pb-8">
                     <div class="max-w-8xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
@@ -195,7 +207,7 @@
                                 </h2>
                             </div>
                             <div
-                                class="about-preview text-black font-normal text-base md:text-base leading-relaxed text-justify">
+                                class="rich-text about-preview text-black font-normal text-base md:text-base leading-relaxed text-justify">
                                 {!! $about->brief !!}
                             </div>
                             <div class="pt-1 pb-4">
@@ -1155,9 +1167,9 @@
                             @endif
                         </div>
                         <!-- Description -->
-                        <p class="mt-7 text-base sm:text-[17px] md:text-[18px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
+                        <div class="rich-text mt-7 text-base sm:text-[17px] md:text-[18px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
                             {!! $gallery->content !!}
-                        </p>
+                        </div>
                     </div>
                     <!-- CONTENT CONTAINER  -->
                     <div id="experienceContent">
@@ -1602,7 +1614,7 @@
                                                 <div
                                                     class="faq-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
                                                     <div class="min-h-0 overflow-hidden">
-                                                        <div class="pb-4 text-[12px] font-normal leading-relaxed text-[#f1f1f2] sm:text-[13px] lg:text-[14px]">
+                                                        <div class="rich-text pb-4 text-[12px] font-normal leading-relaxed text-[#f1f1f2] sm:text-[13px] lg:text-[14px] [&_h1]:!text-white [&_h2]:!text-white [&_h3]:!text-white [&_h4]:!text-white [&_h5]:!text-white [&_h6]:!text-white [&_a]:!text-[#7dd3fc] [&_blockquote]:!text-white/90">
                                                             {!! $faq->post_content !!}
                                                         </div>
                                                     </div>

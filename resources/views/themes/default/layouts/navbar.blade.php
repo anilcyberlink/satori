@@ -26,7 +26,7 @@
         <div class="flex items-center justify-between h-24">
             <!-- Brand Logo -->
             <a href="{{ url('/') }}" class="flex items-center group min-w-0">
-                <img src="{{ asset('theme-assets/img/logo/logo.webp') }}" alt="SATzORI ADVENTURES" loading="lazy"
+                <img src="{{ asset('theme-assets/img/logo/logo.webp') }}" alt="Satori Adventures" loading="lazy"
                     class="h-24 w-auto max-w-full object-contain">
             </a>
             <!-- Desktop Navigation Links -->

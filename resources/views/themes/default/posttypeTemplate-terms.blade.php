@@ -76,11 +76,11 @@
                     </aside>
 
                     <article class="order-2 min-w-0">
-                        <p>{!! $data->brief !!}</p>
+                        <div class="rich-text">{!! $data->brief !!}</div>
                         <div class="terms-callout-title">Online payment option:</div>
-                        <p>
+                        <div class="rich-text">
                             {!! $data->content !!}
-                        </p>
+                        </div>
                         
                         @foreach ($posts as $index => $row)
                             <section id="section-{{$loop->iteration}}" class="terms-section scroll-mt-24" aria-labelledby="section-{{$loop->iteration}}-title">
@@ -96,9 +96,9 @@
                                         <p>
                                             {{ $row->post_excerpt }}
                                         </p>
-                                        <p>
+                                        <div class="rich-text">
                                             {!! $row->post_content !!}
-                                        </p>
+                                        </div>
                                     </div>
                                 </div>
                             </section>
