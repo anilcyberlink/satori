@@ -26,7 +26,10 @@ class TripReviewController extends Controller
     {
         if ($request->isMethod('get')) {
             $trip = TripModel::all();
-            return view('admin.trip-reviews.create', compact('trip'));
+            $ord = TripReview::max('ordering');
+            $ordering = ($ord + 1);
+
+            return view('admin.trip-reviews.create', compact('trip', 'ordering'));
         }
         
         $request->validate([
@@ -67,6 +70,7 @@ class TripReviewController extends Controller
                 $review->contact = $request->contact;
                 $review->title = $request->title;
                 $review->rating = $request->rating;
+                $review->ordering = $request->ordering;
                 $review->message = $request->message;
                 $review->status = 0;
                 $review->consent = 1;
@@ -147,7 +151,11 @@ class TripReviewController extends Controller
         if ($request->isMethod('get')) {
             $trip = TripModel::all();
             $data = TripReview::with('images')->findOrFail($id);
-            return view('admin.trip-reviews.edit', compact('trip', 'data'));
+            $ord = TripReview::max('ordering');
+            $ordering = $data->ordering ?? ($ord + 1);
+
+            // dd($ordering);
+            return view('admin.trip-reviews.edit', compact('trip', 'data', 'ordering'));
         }
 
         $review = TripReview::with('images')->findOrFail($id);
@@ -191,6 +199,7 @@ class TripReviewController extends Controller
                 $review->rating = $request->rating;
                 $review->usefulness = $request->usefulness;
                 $review->message = $request->message;
+                $review->ordering = $request->ordering;
 
                 if ($request->hasFile('photo')) {
                     $filename = $this->storeReviewImage($request->file('photo'), $destinationPath);

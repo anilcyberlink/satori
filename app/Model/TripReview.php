@@ -19,6 +19,7 @@ class TripReview extends Model
         'image',
         'message',
         'status',
+        'ordering',
         'contact',
         'consent',
         'usefulness',

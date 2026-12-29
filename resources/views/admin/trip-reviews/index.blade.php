@@ -23,6 +23,7 @@
                                         <th>SN</th>
                                         <th>Trip</th>
                                         <th>Full Name</th>
+                                        <th>Order</th>
                                         <th class="text-center">Status</th>
                                         <th class="text-center">Action</th>
                                     </tr>
@@ -33,13 +34,14 @@
                                             <td>{{ $key + 1 }}</td>
                                             <td>{{ $row->trips ? $row->trips->trip_title : $row->trip_title }}</td>
                                             <td>
-                                                <strong>{{ ucfirst($row->full_name) }}</strong>
+                                                <strong>{{ ucfirst($row->full_name) }}</strong> ({{ $row->usefulness }})<br>
                                                 @if ($row->review_type === 'Google')
                                                     (Google)
                                                 @else
                                                     (Trip Advisor)
                                                 @endif
                                             </td>
+                                            <td>{{ $row->ordering }}</td>
                                             <td class="text-center">
                                                 <input type="checkbox" class="CheckStatus"
                                                     data-rowid="{{ $row->id }}"
@@ -112,7 +114,7 @@
                     "sNext": "Next"
                 }
             },
-            "iDisplayLength": 20,
+            "iDisplayLength": 10,
             "aLengthMenu": [
                 [5, 10, 25, 50, -1],
                 [5, 10, 25, 50, "All"]

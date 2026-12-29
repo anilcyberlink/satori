@@ -218,6 +218,7 @@
 
                                 <select id="review-sort"
                                     class="h-11 rounded-lg border border-slate-200 bg-white px-4 text-sm sm:text-base font-medium text-[var(--text-primary)] outline-none transition focus:border-[var(--region-heading)] focus:ring-2 focus:ring-[var(--region-heading)]/10">
+                                    <option value="default">Default</option>
                                     <option value="newest">Newest first</option>
                                     <option value="highest">Highest rated</option>
                                     <option value="lowest">Lowest rated</option>

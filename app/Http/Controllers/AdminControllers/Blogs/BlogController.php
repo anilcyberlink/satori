@@ -151,6 +151,38 @@ class BlogController extends Controller
         return redirect()->back()->with('success', 'Blog featured successfully.');
     }
 
+    public function inHome($id)
+    {
+        $data = BlogModel::findOrFail($id);
+
+        if ($data->show_in_home == 1) {
+            $data->update([
+                'show_in_home' => 0,
+                'home_selected_at' => null
+            ]);
+
+            return redirect()->back()->with('success', 'Status Changed successfully.');
+        }
+
+        $selectedBlogs = BlogModel::where('show_in_home', 1)
+            ->orderBy('home_selected_at', 'asc')
+            ->get();
+
+        if ($selectedBlogs->count() >= 2) {
+            $selectedBlogs->first()->update([
+                'show_in_home' => 0,
+                'home_selected_at' => null
+            ]);
+        }
+
+        $data->update([
+            'show_in_home' => 1,
+            'home_selected_at' => now()
+        ]);
+
+        return redirect()->back()->with('success', 'Status Changed successfully.');
+    }
+
     public function destroy($id)
     {
         $result = BlogModel::findOrFail($id);

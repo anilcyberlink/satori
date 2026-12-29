@@ -5603,7 +5603,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (searchInput) searchInput.value = "";
             if (countrySelect) countrySelect.value = "all";
             if (ratingSelect) ratingSelect.value = "all";
-            if (sortSelect) sortSelect.value = "newest";
+            if (sortSelect) sortSelect.value = "default";
 
             activeSource = "all";
             visibleLimit = 6;

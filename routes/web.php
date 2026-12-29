@@ -174,6 +174,7 @@ Route::middleware(['auth'])->group(function () {
         'removeImage'
     ])->name('blogs.image.delete');
     Route::put('admin/blogs/featured/{id}', [\App\Http\Controllers\AdminControllers\Blogs\BlogController::class, 'featured'])->name('admin.blogfeatured');
+    Route::put('admin/blogs/inHome/{id}', [\App\Http\Controllers\AdminControllers\Blogs\BlogController::class, 'inHome'])->name('admin.inHome');
 
     // For all trips Only for Developer
     Route::get('admin/alltrips', 'AdminControllers\Travels\TripController@alltrips')->name('admin.trip.all');

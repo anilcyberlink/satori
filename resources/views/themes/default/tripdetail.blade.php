@@ -1162,27 +1162,33 @@
                                         <div
                                             class="flex flex-col gap-4 border-b border-slate-300 pb-4 sm:flex-row sm:items-center sm:justify-between">
                                             <div>
-                                                <p
-                                                    class="text-xl font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-[22px]">
-                                                    CURRENT EXCLUSIVE RATE
-                                                </p>
-
-                                                <div class="mt-1 flex flex-wrap items-end gap-2">
-                                                    <span class="text-2xl font-medium text-black line-through sm:text-3xl">
-                                                        ${{ $base_camp_services?->price_1 }}
-                                                    </span>
-
-                                                    <strong
-                                                        class="text-2xl font-medium text-[var(--teal-brand)] sm:text-3xl">
-                                                        ${{ $base_camp_services?->price_2 }}
-                                                    </strong>
-                                                    <span
-                                                        class="mb-1 text-base font-normal text-[var(--teal-brand)] sm:text-[17px]">
-                                                        <span class="text-[var(--primary-dark)]">
-                                                            Per Person
+                                                @if ($base_camp_services?->price_1 || $base_camp_services?->price_2)
+                                                    <p
+                                                        class="text-xl font-semibold uppercase tracking-wide text-[var(--teal-brand)] sm:text-[22px]">
+                                                        CURRENT EXCLUSIVE RATE
+                                                    </p>
+    
+                                                    <div class="mt-1 flex flex-wrap items-end gap-2">
+                                                        @if ($base_camp_services?->price_1)
+                                                            <span class="text-2xl font-medium text-black line-through sm:text-3xl">
+                                                                ${{ $base_camp_services?->price_1 }}
+                                                            </span>
+                                                        @endif
+    
+                                                        @if ($base_camp_services?->price_2)
+                                                            <strong
+                                                                class="text-2xl font-medium text-[var(--teal-brand)] sm:text-3xl">
+                                                                ${{ $base_camp_services?->price_2 }}
+                                                            </strong>
+                                                        @endif
+                                                        <span
+                                                            class="mb-1 text-base font-normal text-[var(--teal-brand)] sm:text-[17px]">
+                                                            <span class="text-[var(--primary-dark)]">
+                                                                Per Person
+                                                            </span>
                                                         </span>
-                                                    </span>
-                                                </div>
+                                                    </div>
+                                                @endif
                                             </div>
 
                                             <!-- ACTIONS -->
@@ -1202,7 +1208,7 @@
                                         <!-- INTRODUCTION -->
                                         <div class="space-y-3">
                                             <p class="mt-4 text-base leading-[1.8] text-black sm:text-[17px]">
-                                                {{ $base_camp_services?->description }}
+                                                {!! $base_camp_services?->description !!}
                                             </p>
                                         </div>
                                         <!-- PACKAGE DETAILS -->
