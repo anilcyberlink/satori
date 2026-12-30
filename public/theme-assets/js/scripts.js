@@ -6781,3 +6781,68 @@ document.addEventListener("DOMContentLoaded", function () {
         initFaqSearch();
     }
 })();
+
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('event-search-form');
+    const searchInput = document.getElementById('event-search');
+    const sortSelect = document.getElementById('event-sort');
+    const resultsContainer = document.getElementById('event-results-container');
+
+    if (!form || !searchInput || !sortSelect || !resultsContainer) return;
+
+    let searchTimeout;
+    let controller;
+
+    function loadEvents() {
+        clearTimeout(searchTimeout);
+
+        searchTimeout = setTimeout(async function () {
+            if (controller) controller.abort();
+
+            controller = new AbortController();
+
+            const params = new URLSearchParams(new FormData(form));
+            const url = form.action + '?' + params.toString();
+
+            resultsContainer.style.opacity = '0.5';
+
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json'
+                    },
+                    signal: controller.signal
+                });
+
+                if (!response.ok) throw new Error('Unable to load events');
+
+                const data = await response.json();
+
+                resultsContainer.innerHTML = data.html;
+                resultsContainer.style.opacity = '1';
+
+                window.history.replaceState({}, '', url);
+
+            } catch (error) {
+                if (error.name !== 'AbortError') {
+                    console.error('Event search error:', error);
+                    resultsContainer.style.opacity = '1';
+                }
+            }
+        }, 400);
+    }
+
+    // Search while typing
+    searchInput.addEventListener('input', loadEvents);
+
+    // Sort events
+    sortSelect.addEventListener('change', loadEvents);
+
+    // Prevent normal form submission
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        loadEvents();
+    });
+});

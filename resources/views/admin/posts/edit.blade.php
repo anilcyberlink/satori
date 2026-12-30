@@ -43,13 +43,27 @@
                             </div>
                         </div>
                     </div>
-                    @if (Request::segment(2) == 'satori-summit-events' || Request::segment(2) == 'faqs')
+                    @if (Request::segment(2) == 'faqs')
                         <div class="form-group">
-                            <label for="inputStandard" class="col-lg-2 control-label">Type / Author </label>
+                            <label for="inputStandard" class="col-lg-2 control-label">Author </label>
                             <div class="col-lg-9">
                                 <div class="bs-component">
                                     <input type="text" id="inputStandard" name="author" class="form-control"
                                         value="{{ $data->author }}" />
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+                    
+                    @if (Request::segment(2) == 'satori-summit-events' )
+                        <div class="form-group">
+                            <label for="inputStandard" class="col-lg-2 control-label">Type </label>
+                            <div class="col-lg-9">
+                                <div class="bs-component">
+                                    <select name="author" id="author" class="form-control">
+                                        <option value="Ongoing" {{ old('author', $data->author ?? '') == 'Ongoing' ? 'selected' : '' }}>Ongoing</option>
+                                        <option value="Completed" {{ old('author', $data->author ?? '') == 'Completed' ? 'selected' : '' }}>Completed</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
