@@ -85,7 +85,8 @@ class FrontpageController extends Controller
                 })->orderBy('ordering', 'asc')->take(6)->get();
         }
         $events = PostTypeModel::with(['posts' => function ($query) {
-            $query->where('status', 1);
+            $query->where('status', 1)
+                ->whereRaw("LOWER(TRIM(author)) = ?", ['ongoing']);
         }])->where('id', 8)->first();
         $all_events = $events?->posts ?? collect();
         $blogs = BlogModel::where('status', 1)->orderByRaw('show_in_home DESC')->orderBy('blog_order', 'desc')->take(2)->get();
@@ -140,6 +141,7 @@ class FrontpageController extends Controller
         return view('themes.default.frontpage', compact('banner', 'about', 'expedition'));
     }
 
+
     public function posttype(Request $request, $uri)
     {
         $data = PostTypeModel::where('uri', $uri)->firstOrFail();
@@ -151,13 +153,29 @@ class FrontpageController extends Controller
         $postsQuery = PostModel::with('associated_posts')->where(['post_type' => $data->id, 'status' => '1', 'post_parent' => '0']);
         
         $sort = $request->get('sort', 'default');
-        if ($data->template === 'posttypeTemplate-faqs') {
+
+        // Identify page type
+        $isFaqPage = $data->template === 'posttypeTemplate-faqs';
+        $isEventPage = $data->template === 'posttypeTemplate-events';
+
+        // FAQ AND EVENT SEARCH / SORT
+        if ($isFaqPage || $isEventPage) {
+
+            // SEARCH
             if ($request->filled('q')) {
-                $search = $request->q;
+                $search = trim($request->q);
+
                 $postsQuery->where(function ($q) use ($search) {
-                    $q->where('post_title', 'LIKE', "%{$search}%")->orWhere('sub_title', 'LIKE', "%{$search}%")->orWhere('uri', 'LIKE', "%{$search}%");
+                    $q->where('post_title', 'LIKE', "%{$search}%")
+                        ->orWhere('sub_title', 'LIKE', "%{$search}%")
+                        ->orWhere('uri', 'LIKE', "%{$search}%");
+
+                    // Search event status as well
+                    $q->orWhere('author', 'LIKE', "%{$search}%");
                 });
             }
+
+            // SORT
             switch ($sort) {
                 case 'newest':
                     $postsQuery->orderByDesc('created_at')->orderByDesc('id');
@@ -174,10 +192,15 @@ class FrontpageController extends Controller
             }
             $posts = $postsQuery->paginate(9)->withQueryString();
 
-            // AJAX search response
+            // AJAX SEARCH RESPONSE: USE SEPARATE PARTIALS
             if ($request->ajax()) {
+
+                $view = $isEventPage
+                    ? 'themes.default.layouts.event-search-results'
+                    : 'themes.default.layouts.faq-search-results';
+
                 return response()->json([
-                    'html' => view('themes.default.layouts.faq-search-results', compact('posts', 'data'))->render()
+                    'html' => view($view, compact('posts', 'data'))->render()
                 ]);
             }
         } else {
