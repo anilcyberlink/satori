@@ -91,7 +91,7 @@
                 </div>
                 <div class="col-lg-6">
                     <div class="bs-component">
-                        <label>Price</label>
+                        <label>Actual Price</label>
                         <input type="text" name="price" class="form-control" value="{{ $data->price }}" />
                     </div>
                 </div>

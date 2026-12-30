@@ -47,6 +47,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Intervention\Image\Facades\Image;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 /******************* Sangam starts *****************/
 
@@ -101,7 +102,7 @@ class FrontpageController extends Controller
         $google_reviews = TripReview::with('images')->where('status', 1)->where('review_type', 'Google')->orderBy('usefulness', 'desc')->take(4)->get();
         $tripadvisor_reviews = TripReview::with('images')->where('status', 1)->where('review_type', '!=', 'Google')->orderBy('usefulness', 'desc')->take(4)->get();
 
-        // dd($all_events);
+        // dd($events,$all_events);
 
 
         return view('themes.default.frontpage', compact('banners', 'about', 'eighters', 'seveners', 'sixers', 'trekking', 'featured', 'destination', 'tours', 'events', 'all_events', 'blogs', 'faqs', 'all_faqs', 'gallery', 'experienceVideos', 'diaryVideos', 'images', 'google_reviews', 'tripadvisor_reviews'));
@@ -645,22 +646,182 @@ class FrontpageController extends Controller
     {
         $keyword = trim($request->get('q', ''));
 
-        if (strlen($keyword) < 3) {
+        if (mb_strlen($keyword) < 3 || mb_strlen($keyword) > 100) {
             return response()->json([]);
         }
 
-        $trips = TripModel::where('status', 1)->where('trip_title', 'LIKE', '%' . $keyword . '%')
+        // SEARCH TRIPS
+        $trips = TripModel::where('status', 1)
+            ->where('trip_title', 'LIKE', '%' . $keyword . '%')
             ->select('trip_title', 'uri')
             ->limit(8)
             ->get()
             ->map(function ($trip) {
                 return [
+                    'type' => 'trip',
                     'title' => $trip->trip_title,
-                    'url' => route('trip.tripdetail', $trip->uri)
+                    'url' => route('trip.tripdetail', $trip->uri),
                 ];
             });
 
-        return response()->json($trips);
+        // SEARCH BLOGS
+        $blogs = BlogModel::where('status', 1)
+            ->where(function ($query) use ($keyword) {
+                $query->where('title', 'LIKE', '%' . $keyword . '%')
+                    ->orWhere('brief', 'LIKE', '%' . $keyword . '%')
+                    ->orWhereHas('blogType', function ($typeQuery) use ($keyword) {
+                        $typeQuery->where('title', 'LIKE', '%' . $keyword . '%');
+                    });
+            })
+            ->latest('id')
+            ->limit(8)
+            ->get()
+            ->map(function ($blog) {
+                return [
+                    'type' => 'blog',
+                    'title' => $blog->title,
+                    'url' => route('page.blogdetail', $blog->uri),
+                ];
+            });
+
+        // IDENTIFY FAQ POST TYPE
+        $faqType = PostTypeModel::where('template', 'posttypeTemplate-faqs')
+            ->where('status', 1)
+            ->first();
+
+        // SEARCH FAQS
+        $faqs = collect();
+
+        if ($faqType) {
+            $faqs = PostModel::where('post_type', $faqType->id)
+                ->where('status', 1)
+                ->where('post_parent', 0)
+                ->where(function ($query) use ($keyword) {
+                    $query->where('post_title', 'LIKE', '%' . $keyword . '%')
+                        ->orWhere('sub_title', 'LIKE', '%' . $keyword . '%')
+                        ->orWhere('uri', 'LIKE', '%' . $keyword . '%');
+                })
+                ->orderBy('post_order', 'asc')
+                ->limit(8)
+                ->get()
+                ->map(function ($faq) use ($faqType) {
+                    return [
+                        'type' => 'faq',
+                        'title' => $faq->post_title,
+                        'url' => route('page.pagedetail', [
+                            $faqType->uri,
+                            $faq->uri,
+                        ]),
+                    ];
+                });
+        }
+
+        // COMBINE RESULTS
+        return response()->json(
+            $trips->concat($blogs)->concat($faqs)->values()
+        );
+    }
+
+    public function searchResults(Request $request)
+    {
+        $request->validate([
+            'q' => ['required', 'string', 'min:3', 'max:100'],
+        ]);
+
+        $keyword = trim($request->input('q'));
+
+        // SEARCH TRIPS
+        $trips = TripModel::where('status', 1)
+            ->where('trip_title', 'LIKE', '%' . $keyword . '%')
+            ->select('trip_title', 'uri', 'thumbnail')
+            ->get()
+            ->map(function ($trip) {
+                return [
+                    'type' => 'trip',
+                    'title' => $trip->trip_title,
+                    'url' => route('trip.tripdetail', $trip->uri),
+                    'image' => $trip->thumbnail,
+                    'date' => null,
+                    'writer' => null,
+                ];
+            });
+
+        // SEARCH BLOGS
+        $blogs = BlogModel::where('status', 1)
+            ->where(function ($query) use ($keyword) {
+                $query->where('title', 'LIKE', '%' . $keyword . '%')
+                    ->orWhere('brief', 'LIKE', '%' . $keyword . '%')
+                    ->orWhereHas('blogType', function ($typeQuery) use ($keyword) {
+                        $typeQuery->where('title', 'LIKE', '%' . $keyword . '%');
+                    });
+            })
+            ->get()
+            ->map(function ($blog) {
+                return [
+                    'type' => 'blog',
+                    'title' => $blog->title,
+                    'url' => route('page.blogdetail', $blog->uri),
+                    'image' => $blog->thumbnail,
+                    'date' => $blog->blog_date,
+                    'writer' => $blog->blog_writer,
+                ];
+            });
+
+        // IDENTIFY FAQ POST TYPE
+        $faqType = PostTypeModel::where('template', 'posttypeTemplate-faqs')
+            ->where('status', 1)
+            ->first();
+
+        // SEARCH FAQS
+        $faqs = collect();
+
+        if ($faqType) {
+            $faqs = PostModel::where('post_type', $faqType->id)
+                ->where('status', 1)
+                ->where('post_parent', 0)
+                ->where(function ($query) use ($keyword) {
+                    $query->where('post_title', 'LIKE', '%' . $keyword . '%')
+                        ->orWhere('sub_title', 'LIKE', '%' . $keyword . '%')
+                        ->orWhere('uri', 'LIKE', '%' . $keyword . '%');
+                })
+                ->get()
+                ->map(function ($faq) use ($faqType) {
+                    return [
+                        'type' => 'faq',
+                        'title' => $faq->post_title,
+                        'url' => route('page.pagedetail', [
+                            $faqType->uri,
+                            $faq->uri,
+                        ]),
+                        'image' => $faq->page_thumbnail,
+                        'date' => null,
+                        'writer' => null,
+                    ];
+                });
+        }
+
+        // COMBINE ALL RESULTS
+        $allResults = $trips->concat($blogs)->concat($faqs)->values();
+
+        // PAGINATION
+        $perPage = 9;
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+
+        $results = new LengthAwarePaginator(
+            $allResults->forPage($currentPage, $perPage)->values(),
+            $allResults->count(),
+            $perPage,
+            $currentPage,
+            [
+                'path' => $request->url(),
+                'query' => $request->query(),
+            ]
+        );
+
+        return view('themes.default.search-result', compact(
+            'results',
+            'keyword'
+        ));
     }
 
     public function contact_us(Request $request)

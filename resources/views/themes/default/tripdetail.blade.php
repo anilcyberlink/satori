@@ -238,14 +238,14 @@
                     <div class="mt-4 flex flex-col gap-3 sm:mt-3 sm:flex-row sm:items-end sm:justify-between sm:gap-5">
                         <div class="flex flex-wrap items-center gap-3 drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]">
                             <div class="flex shrink-0 items-center gap-1 text-amber-500" aria-label="5 star rating">
-                                <i class="fa-solid fa-star text-lg"></i>
-                                <i class="fa-solid fa-star text-lg"></i>
-                                <i class="fa-solid fa-star text-lg"></i>
-                                <i class="fa-solid fa-star text-lg"></i>
-                                <i class="fa-solid fa-star text-lg"></i>
+                                @for ($i = 1; $i <= $data->rating; $i++)
+                                    <i class="fa-solid fa-star text-lg"></i>
+                                @endfor
                             </div>
                             <span class="text-lg sm:text-[22px] font-semibold text-white">
-                                ({{ $trip_review->count() > 0 ? number_format($trip_review->count()) . ' ' . \Illuminate\Support\Str::plural('Review', $trip_review->count()) : '1,789 Reviews' }})
+                                @if ($trip_review->count() > 0)
+                                    ({{ number_format($trip_review->count()) }} {{ \Illuminate\Support\Str::plural('Review', $trip_review->count()) }})
+                                @endif
                             </span>
                         </div>
                         <nav aria-label="Breadcrumb" class="w-fit max-w-full rounded-[4px] bg-[var(--text-primary)]">
