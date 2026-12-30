@@ -1166,13 +1166,6 @@
                                 </button>
                             @endif
                         </div>
-<<<<<<< Updated upstream
-                        <!-- Description -->
-                        <div class="rich-text mt-7 text-base sm:text-[17px] md:text-[18px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
-                            Unfiltered views and emotions from the summits, shared by the climbers and Sherpas who made it possible. And understands the true nature of the universe and of reality itself.
-                        </div>
-=======
->>>>>>> Stashed changes
                     </div>
                     <!-- CONTENT CONTAINER  -->
                     <div id="experienceContent">
