@@ -361,22 +361,22 @@
                     <!-- INTRODUCTION QUOTE -->
                     @if ($data->sub_title)
                         <div
-                            class="relative min-h-[174px] overflow-hidden rounded-lg bg-[var(--text-primary)] px-6 py-5 shadow-[0_12px_6px_-3px_rgba(0,111,162,0.35)] sm:px-8 sm:py-6">
+                            class="relative flex items-center overflow-hidden rounded-lg bg-[var(--text-primary)] px-5 py-6 shadow-[0_12px_6px_-3px_rgba(0,111,162,0.35)] sm:px-8 sm:py-7 lg:px-10 lg:py-8">
                             <!-- Left image -->
                             <img src="{{ asset('theme-assets/img/background/package-details-quote.webp') }}"
                                 alt="" aria-hidden="true"
-                                class="absolute left-0 top-1/2 -translate-y-1/2 -scale-x-100 -scale-y-100 object-cover">
+                                class="pointer-events-none absolute left-0 top-1/2 z-0 -translate-y-1/2 -scale-x-100 -scale-y-100 select-none object-cover">
                             <!-- Right image -->
                             <img src="{{ asset('theme-assets/img/background/package-details-quote.webp') }}"
                                 alt="" aria-hidden="true"
-                                class="absolute right-1 top-1/2 -translate-y-1/2 object-cover sm:right-1">
+                                class="pointer-events-none absolute right-1 top-1/2 z-0 -translate-y-1/2 select-none object-cover sm:right-1">
                             <!-- Quote icon -->
-                            <div class="absolute right-3 top-3 text-white sm:right-5 sm:top-4" aria-hidden="true">
+                            <div class="pointer-events-none absolute right-3 top-3 z-10 text-white sm:right-5 sm:top-4" aria-hidden="true">
                                 <i class="fa-solid fa-quote-right text-3xl sm:text-4xl"></i>
                             </div>
                             <!-- Quote text -->
                             <p
-                                class="absolute left-4 top-1/2 max-w-4xl -translate-y-1/2 pr-8 text-left text-sm font-medium leading-6 text-white sm:left-6 sm:pr-10 sm:text-lg sm:leading-7 lg:left-8 lg:pr-12">
+                                class="relative z-10 max-w-4xl pr-10 text-left text-sm font-medium leading-6 text-white sm:pr-12 sm:text-lg sm:leading-7 lg:pr-14">
                                 {{ $data->sub_title }}
                             </p>
                         </div>

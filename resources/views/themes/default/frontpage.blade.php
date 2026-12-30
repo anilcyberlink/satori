@@ -1140,7 +1140,7 @@
                 </div>
                 <!-- Main Content -->
                 <div class="relative z-10 max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-                    <div class="text-center max-w-4xl mx-auto mb-10 md:mb-12">
+                    <div class="text-center max-w-4xl mx-auto mb-7">
                         <h2
                             class="text-2xl sm:text-3xl md:text-[42px] font-bold text-[var(--teal-brand)] uppercase tracking-tight leading-none">
                             SATORI EXPERIENCE
@@ -1166,15 +1166,22 @@
                                 </button>
                             @endif
                         </div>
+<<<<<<< Updated upstream
                         <!-- Description -->
                         <div class="rich-text mt-7 text-base sm:text-[17px] md:text-[18px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
                             Unfiltered views and emotions from the summits, shared by the climbers and Sherpas who made it possible. And understands the true nature of the universe and of reality itself.
                         </div>
+=======
+>>>>>>> Stashed changes
                     </div>
                     <!-- CONTENT CONTAINER  -->
                     <div id="experienceContent">
                         <!--  SATORI EXPERIENCE -->
                         <div class="experience-panel" data-panel="experience">
+                            {{-- anil dai u can make it dynamic for experiece and diaties as well in same way --}}
+                            <div class="rich-text mb-8 md:mb-10 text-center text-base sm:text-[17px] md:text-[18px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
+                                Experience authentic Himalayan expeditions, expert Sherpa leadership, and unforgettable mountain journeys with Satori Adventures.
+                            </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
                                 <!-- VIDEO 1 -->
                                 @foreach ($experienceVideos->take(3) as $vid)
@@ -1215,6 +1222,10 @@
 
                         <!-- SUMMIT DIARIES -->
                         <div class="experience-panel hidden" data-panel="diaries">
+                            {{-- anil dai u can make it dynamic for experiece and diaties as well in same way --}}
+                            <div class="rich-text mb-8 md:mb-10 text-center text-base sm:text-[17px] md:text-[18px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
+                                Follow real summit stories, climbers' diaries, and milestone moments from the world's highest peaks.
+                            </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
                                 @foreach ($diaryVideos->take(3) as $vid)
                                     <div class="flex flex-col">
@@ -1250,6 +1261,9 @@
                         </div>
                         
                         <div class="experience-panel hidden" data-panel="gallery">
+                            <div class="rich-text mb-8 md:mb-10 text-center text-base sm:text-[17px] md:text-[18px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
+                                {!! $gallery->content !!}
+                            </div>
                             <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
                                 <!-- IMAGE 1 -->
                                 @foreach ($images->take(3) as $vid)
