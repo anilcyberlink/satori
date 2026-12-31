@@ -432,7 +432,7 @@
                     </li>
 
                     <li class="{{ Request::segment(2) == 'settings' ? 'active' : '' }}">
-                        <a href="{{ url('/laravel-filemanager?type=Images') }}">
+                        <a href="{{ url('/laravel-filemanager?type=Images') }}" target="_blank">
                             <span class="fa fa-folder-open text-info"></span>
                             <span class="sidebar-title">Image Manager</span>
                         </a>
