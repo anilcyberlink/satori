@@ -39,7 +39,7 @@ return [
 
     'shared_folder_name'       => 'shares',
 
-    
+
     // The url to this package. Change it if necessary.
     // 'url_prefix' => 'laravel-filemanager',
 
@@ -49,17 +49,12 @@ return [
     |--------------------------------------------------------------------------
      */
 
-    'folder_categories'        => [
-        'file'  => [
+    'folder_categories' => [
+        'file' => [
             'folder_name'  => 'files',
             'startup_view' => 'list',
-            'max_size'     => 50000, // size in KB
+            'max_size'     => 50000,
             'valid_mime'   => [
-                'image/jpeg',
-                'image/pjpeg',
-                'image/png',
-                'image/gif',
-                'image/svg+xml',
                 'application/pdf',
                 'text/plain',
             ],
@@ -67,13 +62,13 @@ return [
         'image' => [
             'folder_name'  => 'photos',
             'startup_view' => 'grid',
-            'max_size'     => 50000, // size in KB
+            'max_size'     => 50000,
             'valid_mime'   => [
                 'image/jpeg',
                 'image/pjpeg',
                 'image/png',
                 'image/gif',
-                'image/svg+xml',
+                'image/webp',
             ],
         ],
     ],
@@ -125,10 +120,12 @@ return [
     'thumb_folder_name'        => 'thumbs',
 
     // Create thumbnails automatically only for listed types.
-    'raster_mimetypes'         => [
+    'raster_mimetypes' => [
         'image/jpeg',
         'image/pjpeg',
         'image/png',
+        'image/gif',
+        'image/webp',
     ],
 
     'thumb_img_width'          => 200, // px
@@ -141,7 +138,7 @@ return [
     |--------------------------------------------------------------------------
      */
 
-    'file_type_array'          => [
+    'file_type_array' => [
         'pdf'  => 'Adobe Acrobat',
         'doc'  => 'Microsoft Word',
         'docx' => 'Microsoft Word',
@@ -152,6 +149,7 @@ return [
         'jpg'  => 'JPEG Image',
         'jpeg' => 'JPEG Image',
         'png'  => 'PNG Image',
+        'webp' => 'WebP Image',
         'ppt'  => 'Microsoft PowerPoint',
         'pptx' => 'Microsoft PowerPoint',
     ],
