@@ -5,6 +5,9 @@ use App\Http\Controllers\HBLController;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminControllers\Banners\MultiBannerController;
+use App\Http\Controllers\AdminControllers\MediaMetadataController;
+use App\Http\Controllers\AdminControllers\MediaController;
+
 
 
 Route::get('/sitemap.xml', 'FrontendControllers\FrontpageController@sitemap');
@@ -125,6 +128,12 @@ Route::group(['prefix' => 'laravel-filemanager', 'middleware' => ['web', 'auth']
 //================================= Backend Routes ============================//
 Route::middleware(['auth'])->group(function () {
 
+Route::get('/media/metadata', [MediaController::class, 'metadata'])
+    ->name('admin.media.metadata');
+Route::prefix('admin/media')->name('admin.media.')->group(function () {
+    Route::get('/', [MediaMetadataController::class, 'index'])->name('index');
+    Route::put('/{mediaMetadata}', [MediaMetadataController::class, 'update'])->name('update');
+});
     Route::get('admin/dashboard', 'DashboardController@index')->name('dashboard');
     Route::get('admin/userprofile', 'AdminControllers\Members\UserController@userprofile')->name('admin.userprofile');
     Route::put('admin/update_password', 'AdminControllers\Members\UserController@update_password')->name('admin.update_password');

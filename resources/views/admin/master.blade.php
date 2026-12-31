@@ -16,8 +16,8 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/skin/default_skin/css/additional.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/admin-tools/admin-forms/css/admin-forms.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.css"
-    integrity="sha512-3pIirOrwegjM6erE5gPSwkUzO+3cTjpnV9lexlNZqvupR64iZBnOOTiiLPb9M36zpMScbmUNIcHUqKD47M719g=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+        integrity="sha512-3pIirOrwegjM6erE5gPSwkUzO+3cTjpnV9lexlNZqvupR64iZBnOOTiiLPb9M36zpMScbmUNIcHUqKD47M719g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     @yield('additional-css')
     <!---------------- Fav icon starts --------------------->
@@ -51,9 +51,10 @@
 
             <ul class="nav navbar-nav navbar-right">
                 <li class="dropdown">
-                    <a href="avoid:javascript;" class="dropdown-toggle fw600 p15" data-toggle="dropdown"> <img src="{{ asset(env('PUBLIC_PATH') . 'assets/img/avatars/1.png') }}" alt="avatar"
-                        class="mw30 br64 mr15">{{ Auth::user()->name }}<span
-                        class="caret caret-tp hidden-xs"></span></a>
+                    <a href="avoid:javascript;" class="dropdown-toggle fw600 p15" data-toggle="dropdown"> <img
+                            src="{{ asset(env('PUBLIC_PATH') . 'assets/img/avatars/1.png') }}" alt="avatar"
+                            class="mw30 br64 mr15">{{ Auth::user()->name }}<span
+                            class="caret caret-tp hidden-xs"></span></a>
                     <ul class="dropdown-menu list-group dropdown-persist w250" role="menu">
                         <!-- <li><a class="nav-link" href="{{ route('admin.userprofile') }}">User Profile</a></li> -->
                         <!-- <li><a class="nav-link" href="{{ route('admin.changepassword') }}">Change Password </a></li> -->
@@ -146,7 +147,8 @@
                             <!-- Post Type List -->
                             @if ($posttype)
                                 @foreach ($posttype as $row)
-                                    <li class="{{ Request::segment(2) == $row->uri || Request::segment(3) == $row->uri ? 'active' : '' }}">
+                                    <li
+                                        class="{{ Request::segment(2) == $row->uri || Request::segment(3) == $row->uri ? 'active' : '' }}">
                                         @if (has_posts($row->id))
                                             <a href="{{ url('admin/' . $row->uri) }}">
                                             @else
@@ -190,8 +192,7 @@
                                     Destinations
                                 </a>
                             </li>
-                            <li
-                                class="{{ Request::segment(2) == 'destination-category' ? 'active' : '' }}">
+                            <li class="{{ Request::segment(2) == 'destination-category' ? 'active' : '' }}">
                                 <a href="{{ route('destination-category.index') }}">
                                     <span class="fa fa fa-arrows-h"></span>
                                     Destinations Activities
@@ -429,6 +430,25 @@
                             <span class="sidebar-title"> Settings </span>
                         </a>
                     </li>
+
+                    <li class="{{ Request::segment(2) == 'settings' ? 'active' : '' }}">
+                        <a href="{{ url('/laravel-filemanager?type=Images') }}">
+                            <span class="fa fa-folder-open text-info"></span>
+                            <span class="sidebar-title">Image Manager</span>
+                        </a>
+                    </li>
+                    <li class="{{ Request::is('admin/media*') ? 'active' : '' }}">
+                        <a href="{{ route('admin.media.index') }}">
+                            <span class="fa fa-image text-info"></span>
+                            <span class="sidebar-title">Image Captions</span>
+                        </a>
+                    </li>
+                    {{-- <li class="{{ (Request::segment(2) == 'settings')?'active':'' }}">
+                        <a href="{{ url('/laravel-filemanager?type=pdf') }}">
+                            <span class="fa fa-cog text-info"></span>
+                            <span class="sidebar-title"> PDF Manager </span>
+                        </a>
+                    </li> --}}
             </div>
         </aside>
         <div id="sidebar_mobile_overlay"></div>
