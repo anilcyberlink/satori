@@ -615,3 +615,44 @@ body {
 .multi-banner-delete-existing:hover {
     color: #a71d2a;
 }
+/* =====================================
+   ADMIN LAYOUT - SINGLE SCROLLBAR
+===================================== */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden !important;
+}
+
+#main {
+    height: 100vh;
+    min-height: 0;
+}
+
+#content_wrapper {
+    position: fixed !important;
+    top: 60px !important;
+    left: 230px !important;
+    right: 0 !important;
+    bottom: 0 !important;
+
+    margin: 0 !important;
+    padding-top: 0 !important;
+
+    width: auto !important;
+    height: auto !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Main content should use available width */
+#content {
+    width: 100%;
+    min-height: 100%;
+}
