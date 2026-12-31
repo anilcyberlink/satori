@@ -1412,8 +1412,9 @@
                                 <div class="swiper-slide event-slide"
                                     data-event-title="{{ $event->post_title }}"
                                     data-event-date="{{ $event->sub_title ?: ($event->created_at ? $event->created_at->format('Y-m-d') : '') }}"
+                                    data-event-url="{{ route('page.pagedetail', ['parentUri' => $events->uri, 'uri' => $event->uri]) }}"
                                     data-event-status="{{ $event->author }}"
-                                    data-event-description="{{ trim(strip_tags($event->post_content)) }}"
+                                    data-event-description="{{ trim(strip_tags($event->post_excerpt)) }}"
                                     data-event-image="{{ $event->page_thumbnail ? asset('uploads/medium/' . $event->page_thumbnail) : asset('theme-assets/document-placeholder.webp') }}">
                                     <div class="group relative flex min-h-[360px] h-full cursor-pointer flex-col overflow-hidden rounded-[10px] border border-slate-200 bg-[#0B3853] shadow-xl">
                                         <!-- IMAGE -->
@@ -1506,8 +1507,13 @@
                                 <!-- Description -->
                                 <p id="eventModalDescription"
                                     class="mt-3 sm:mt-4 text-sm sm:text-base text-slate-900 leading-relaxed break-words">
-                                    
                                 </p>
+                                <a id="eventModalViewDetails"
+                                    href="#"
+                                    class="mt-6 inline-flex items-center gap-3 rounded-md bg-[#0B3853] px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition-all duration-300 hover:bg-[#164f70]">
+                                    View Details
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
                             </div>
                         </div>
                     </div>

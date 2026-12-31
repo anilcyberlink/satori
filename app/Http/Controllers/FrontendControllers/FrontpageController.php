@@ -86,7 +86,7 @@ class FrontpageController extends Controller
         }
         $events = PostTypeModel::with(['posts' => function ($query) {
             $query->where('status', 1)
-                ->whereRaw("LOWER(TRIM(author)) = ?", ['ongoing']);
+            ->whereRaw("LOWER(TRIM(author)) = ?", ['ongoing']);
         }])->where('id', 8)->first();
         $all_events = $events?->posts ?? collect();
         $blogs = BlogModel::where('status', 1)->orderByRaw('show_in_home DESC')->orderBy('blog_order', 'desc')->take(2)->get();
@@ -211,7 +211,7 @@ class FrontpageController extends Controller
         $images = ImageModel::with('category')->whereNotNull('image')->where('image', '!=', '')->orderBy('ordering', 'desc')->get();
         $videos = ImageModel::with('category')->whereNotNull('video_link')->where('video_link', '!=', '')->orderBy('ordering', 'desc')->get();
 
-        // dd($posts);
+        // dd($data);
 
         return view('themes.default.' . $tmpl['template'] . '', compact('data', 'posts', 'sort', 'related', 'categories', 'images', 'videos'));
 

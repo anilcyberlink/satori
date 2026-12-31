@@ -724,9 +724,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const eventModalStatus = document.getElementById("eventModalStatus");
     const eventModalTitle = document.getElementById("eventModalTitle");
     const eventModalDate = document.getElementById("eventModalDate");
-    const eventModalDescription = document.getElementById(
-        "eventModalDescription",
-    );
+    const viewDetailsBtn = document.getElementById("eventModalViewDetails");
+    const eventModalDescription = document.getElementById("eventModalDescription");
     if (
         eventModal &&
         eventModalBackdrop &&
@@ -735,7 +734,8 @@ document.addEventListener("DOMContentLoaded", () => {
         eventModalStatus &&
         eventModalTitle &&
         eventModalDate &&
-        eventModalDescription
+        eventModalDescription &&
+        viewDetailsBtn
     ) {
         const openEventModal = (slide) => {
             if (!slide) {
@@ -746,12 +746,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const status = slide.dataset.eventStatus || "";
             const description = slide.dataset.eventDescription || "";
             const image = slide.dataset.eventImage || "";
+            const detailUrl = slide.dataset.eventUrl || "#";
             eventModalTitle.textContent = title;
             eventModalDate.textContent = date;
             eventModalStatus.textContent = status;
             eventModalDescription.textContent = description;
             eventModalImage.src = image;
             eventModalImage.alt = title;
+            viewDetailsBtn.href = detailUrl;
             eventModal.classList.remove("hidden");
             requestAnimationFrame(() => {
                 eventModal.classList.add("is-open");
@@ -767,6 +769,7 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(() => {
                 eventModal.classList.add("hidden");
                 eventModalImage.src = "";
+                viewDetailsBtn.href = "#";
             }, 300);
         };
         const syncEventSlideA11y = () => {
