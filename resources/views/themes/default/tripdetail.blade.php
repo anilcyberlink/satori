@@ -87,7 +87,7 @@
                     @empty
                         <div class="swiper-slide !h-full !w-full">
                             <img src="{{ $data->banner ? asset('uploads/banners/' . $data->banner) : asset('theme-assets/about-banner.jpg') }}"
-                                alt="{{ $data->banner_alt }}" width="1920" height="700" fetchpriority="high"
+                                alt="{{ $data->banner_alt ?: $data->trip_title }}" width="1920" height="700" fetchpriority="high"
                                 decoding="async" class="h-full w-full object-cover object-center">
                         </div>
                     @endforelse
@@ -202,7 +202,7 @@
                     @empty
                         <div class="swiper-slide !h-full !w-full">
                             <img src="{{ $data->banner ? asset('uploads/banners/' . $data->banner) : asset('theme-assets/about-banner.jpg') }}"
-                                alt="{{ $data->banner_alt }}" width="1920" height="700" fetchpriority="high"
+                                alt="{{ $data->banner_alt ?: $data->trip_title }}" width="1920" height="700" fetchpriority="high"
                                 decoding="async" class="h-full w-full object-cover object-center">
                         </div>
                     @endforelse

@@ -26,7 +26,7 @@
         <div class="flex items-center justify-between h-24">
             <!-- Brand Logo -->
             <a href="{{ url('/') }}" class="flex items-center group min-w-0">
-                <img src="{{ asset('theme-assets/img/logo/logo.webp') }}" alt="Satori Adventures" loading="lazy"
+                <img src="{{ asset('theme-assets/img/logo/logo.png') }}" alt="Satori Adventures" loading="lazy"
                     class="h-24 w-auto max-w-full object-contain">
             </a>
             <!-- Desktop Navigation Links -->
@@ -412,7 +412,7 @@
         <div class="flex items-center justify-between border-b border-slate-200 px-5">
             <a href="{{ url('/') }}" class="flex flex-1 min-w-0 items-center lg:ml-0">
                 <!-- make here width auto i.e w-auto to keep the image in it's original aspect ratio but as per the client request it is made w-full for now -->
-                <img src="{{ asset('theme-assets/img/logo/logo.webp') }}" alt="{{ $setting->site_name }}"
+                <img src="{{ asset('theme-assets/img/logo/logo.png') }}" alt="{{ $setting->site_name }}"
                     class="h-18 w-full max-w-full">
             </a>
             <button id="mobile-menu-close" type="button"

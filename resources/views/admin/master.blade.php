@@ -41,9 +41,9 @@
         <header class="navbar navbar-fixed-top">
             <div class="navbar-branding">
                 <a class="navbar-brand" href="{{ url('/') }}" target="_blank">
-                    <img src="{{ file_exists(public_path('site-logo/logo.webp'))
-                        ? asset('site-logo/logo.webp')
-                        : asset('site-logo/cbrlink.webp') }}"
+                    <img src="{{ file_exists(public_path('site-logo/logo.png'))
+                        ? asset('site-logo/logo.png')
+                        : asset('site-logo/cbrlink.png') }}"
                         alt="{{ config('app.name') }}" width="100">
                 </a>
                 <span id="toggle_sidemenu_l" class="ad ad-lines"></span>

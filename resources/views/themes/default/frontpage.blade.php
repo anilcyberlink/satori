@@ -41,8 +41,11 @@
                         title="Hero Background" frameborder="0" allow="autoplay; encrypted-media" loading="lazy">
                     </iframe>
                 @endif
-                <div class="hero-top-vignette absolute top-0 left-0 right-0 h-56 z-10 pointer-events-none"></div>
-                <div class="hero-bottom-vignette absolute bottom-0 left-0 right-0 h-80 z-10 pointer-events-none"></div>
+                {{-- Old hero vignettes (kept for quick rollback) --}}
+                {{-- <div class="hero-top-vignette absolute top-0 left-0 right-0 h-56 z-10 pointer-events-none"></div>
+                <div class="hero-bottom-vignette absolute bottom-0 left-0 right-0 h-80 z-10 pointer-events-none"></div> --}}
+                <div class="hero-top-vignette absolute top-0 left-0 right-0 h-20 sm:h-24 md:h-28 z-10 pointer-events-none"></div>
+                <div class="hero-bottom-vignette absolute bottom-0 left-0 right-0 h-32 sm:h-40 md:h-44 z-10 pointer-events-none"></div>
                 @if (!$videoBanner && count($heroSlidesData) > 1)
                     <button type="button" id="hero-prev"
                         class="pointer-events-auto absolute left-3 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 cursor-pointer select-none items-center justify-center rounded-full bg-[#061d30] text-white transition hover:bg-[#061d30]/90 sm:left-5 md:left-8 lg:left-16"
@@ -266,7 +269,7 @@
                                     <a href="{{ route('trip.tripdetail', $row->uri) }}" class="flex h-full flex-col">
                                         <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                                             <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
-                                                alt="{{ $row->thumbnail_alt }}" loading="lazy" decoding="async"
+                                                alt="{{ $row->thumbnail_alt ?: $row->trip_title }}" loading="lazy" decoding="async"
                                                 class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                         </div>
                                         <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
@@ -349,7 +352,7 @@
                                         <a href="{{ route('trip.tripdetail', $row->uri) }}" class="flex h-full flex-col">
                                             <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                                                 <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
-                                                    alt="{{ $row->thumbnail_alt }}"
+                                                    alt="{{ $row->thumbnail_alt ?: $row->trip_title }}"
                                                     class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                             </div>
                                             <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
@@ -446,7 +449,7 @@
                                 <a href="{{ route('trip.tripdetail', $row->uri) }}" class="flex h-full flex-col">
                                     <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                                         <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
-                                            alt="{{ $row->thumbnail_alt }}"
+                                            alt="{{ $row->thumbnail_alt ?: $row->trip_title }}"
                                             class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                     </div>
                                     <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
@@ -578,7 +581,7 @@
                                         <a href="{{ route('trip.tripdetail', $row->uri) }}" class="flex h-full flex-col">
                                             <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                                                 <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
-                                                    alt="{{ $row->thumbnail_alt }}"
+                                                    alt="{{ $row->thumbnail_alt ?: $row->trip_title }}"
                                                     class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                             </div>
                                             <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
@@ -746,7 +749,7 @@
                                     <a href="{{ route('trip.tripdetail', $row->uri) }}" class="flex h-full flex-col">
                                         <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                                             <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
-                                                alt="{{ $row->thumbnail_alt }}" loading="lazy" decoding="async"
+                                                alt="{{ $row->thumbnail_alt ?: $row->trip_title }}" loading="lazy" decoding="async"
                                                 class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                         </div>
                                         <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
@@ -831,12 +834,12 @@
         <!-- 8. TOUR IN NEPAL SECTION -->
         @if($destination)
             <section class="py-10 sm:py-12 lg:py-16 relative overflow-hidden tour-nepal-section">
-                <div class="absolute inset-0 bg-cover bg-center pointer-events-none"
+                <!-- <div class="absolute inset-0 bg-cover bg-center pointer-events-none"
                     style="background-image: url('{{ asset('theme-assets/img/background/bg-tours.webp') }}');">
-                </div>
-                <div class="tour-nepal-flags" aria-hidden="true"></div>
-                <!-- <div class="absolute inset-0 -top-32 bg-cover bg-center pointer-events-none opacity-[0.4]"
-                    style="background-image: url('{{ asset('theme-assets/img/background/tour-in-nepal-new.jpg')}}');"></div> -->
+                </div> -->
+                <!-- <div class="tour-nepal-flags" aria-hidden="true"></div> -->
+                <div class="absolute inset-0 -top-32 bg-cover bg-no-repeat bg-center pointer-events-none opacity-[0.4]"
+                    style="background-image: url('{{ asset('theme-assets/img/background/tour-in-nepal-latest.jpg')}}');"></div>
                 <div class="max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 relative z-10">
                     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
                         <div class="hidden md:block">
@@ -877,7 +880,7 @@
                                         <a href="{{ route('trip.tripdetail', $row->uri) }}" class="flex h-full flex-col">
                                             <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                                                 <img src="{{ $row->thumbnail ? asset('uploads/thumbnails/' . $row->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
-                                                    alt="{{ $row->thumbnail_alt }}"
+                                                    alt="{{ $row->thumbnail_alt ?: $row->trip_title }}"
                                                     class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                                             </div>
                                             <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">
@@ -1131,12 +1134,10 @@
 
         <!-- 10. SATORI EXPERIENCE SECTION -->
         @if($gallery)
-            <section id="satori-experience" class="relative py-10 sm:py-12 lg:py-16">
+            <section id="satori-experience" class="relative overflow-hidden pt-12 pb-10 sm:pt-16 sm:pb-12 lg:pt-20 lg:pb-16">
                 <!-- Background Image -->
-                <div class="absolute inset-0">
-                    <img src="{{ asset('theme-assets/img/background/bg-tours.webp') }}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover">
-                    <!-- Screenshot-style white overlay -->
-                    <div class="absolute inset-0 bg-white/30"></div>
+                <div class="pointer-events-none absolute inset-x-0 top-0 z-0">
+                    <img src="{{ asset('theme-assets/img/background/bg-tours-9.1.jpg') }}" alt="" aria-hidden="true" loading="lazy" decoding="async" class="h-[280px] w-full select-none object-cover object-top sm:h-[380px] md:h-auto">
                 </div>
                 <!-- Main Content -->
                 <div class="relative z-10 max-w-8xl mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
@@ -1173,7 +1174,7 @@
                         <div class="experience-panel" data-panel="experience">
                             {{-- anil dai u can make it dynamic for experiece and diaties as well in same way --}}
                             <div class="rich-text mb-8 md:mb-10 text-center text-base sm:text-[17px] md:text-[18px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
-                                Experience authentic Himalayan expeditions, expert Sherpa leadership, and unforgettable mountain journeys with Satori Adventures.
+                                Sharing firsthand experiences, personal reflections, and memorable insights from our clients’ Himalayan journeys, including their experiences with the services offered by Satori.
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
                                 <!-- VIDEO 1 -->
@@ -1217,7 +1218,7 @@
                         <div class="experience-panel hidden" data-panel="diaries">
                             {{-- anil dai u can make it dynamic for experiece and diaties as well in same way --}}
                             <div class="rich-text mb-8 md:mb-10 text-center text-base sm:text-[17px] md:text-[18px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
-                                Follow real summit stories, climbers' diaries, and milestone moments from the world's highest peaks.
+                                Unfiltered emotions and life-defining moments shared by climbers who, through their dedication, determination and endurance, achieved the extraordinary.
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
                                 @foreach ($diaryVideos->take(3) as $vid)
@@ -1254,8 +1255,9 @@
                         </div>
                         
                         <div class="experience-panel hidden" data-panel="gallery">
+                            {{-- anil dai u can make it dynamic for experiece, diaries, and gallery in same way --}}
                             <div class="rich-text mb-8 md:mb-10 text-center text-base sm:text-[17px] md:text-[18px] text-black max-w-4xl mx-auto leading-relaxed font-medium">
-                                {!! $gallery->content !!}
+                                Every journey has a story, leaves an impression, and offers a different perspective. Here is what our clients have seen and experienced through their own eyes.
                             </div>
                             <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
                                 <!-- IMAGE 1 -->

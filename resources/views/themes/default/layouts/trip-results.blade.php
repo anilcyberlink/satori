@@ -5,7 +5,7 @@
             <a href="{{ route('trip.tripdetail', $trip->uri) }}" class="flex h-full flex-col">
                 <div class="relative aspect-[1.78/1] w-full shrink-0 overflow-hidden">
                     <img src="{{ $trip->thumbnail ? asset('uploads/thumbnails/' . $trip->thumbnail) : asset('theme-assets/thumbnail.jpg') }}"
-                        alt="{{ $trip->thumbnail_alt }}"
+                        alt="{{ $trip->thumbnail_alt ?: $trip->trip_title }}"
                         class="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                 </div>
                 <div class="flex flex-1 flex-col justify-between space-y-[0.55cqw] p-[clamp(10px,1.7cqw,26px)]">

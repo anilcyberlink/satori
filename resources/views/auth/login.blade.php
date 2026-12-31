@@ -31,9 +31,9 @@
                     <div class="col-md-6">
                         <div class="card-body">
                             <div class="brand-wrapper">
-                                <img src="{{ file_exists(public_path('site-logo/logo.webp'))
-                                    ? asset('site-logo/logo.webp')
-                                    : asset('site-logo/cbrlink.webp') }}"
+                                <img src="{{ file_exists(public_path('site-logo/logo.png'))
+                                    ? asset('site-logo/logo.png')
+                                    : asset('site-logo/cbrlink.png') }}"
                                     alt="{{ $setting->site_name }}"
                                     width="200">
                             </div>

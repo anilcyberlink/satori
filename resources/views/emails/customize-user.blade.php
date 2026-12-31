@@ -13,7 +13,7 @@
         {{-- Header --}}
         <tr>
             <td style="padding:25px 30px; text-align:center; border-bottom:1px solid #eeeeee;">
-                <img src="{{ asset('theme-assets/img/logo/logo.webp') }}"
+                <img src="{{ asset('theme-assets/img/logo/logo.png') }}"
                      alt="{{ $setting->site_name ?? 'Satori' }}"
                      style="width:150px; max-width:100%; height:auto;">
             </td>

@@ -10,7 +10,7 @@
     <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:700px; margin:0 auto; background:#ffffff; border:1px solid #e5e7eb;">
         <tr>
             <td style="padding:25px 30px; text-align:center; border-bottom:1px solid #eeeeee;">
-                <img src="{{ asset('theme-assets/img/logo/logo.webp') }}" alt="{{ $setting->site_name ?? 'Satori' }}" style="width:150px; max-width:100%; height:auto;">
+                <img src="{{ asset('theme-assets/img/logo/logo.png') }}" alt="{{ $setting->site_name ?? 'Satori' }}" style="width:150px; max-width:100%; height:auto;">
             </td>
         </tr>
 

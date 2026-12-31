@@ -13,34 +13,39 @@
                         RECOMMENDED ON
                     </h3>
                     <div class="grid grid-cols-3 gap-2 sm:gap-3">
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
                             <a href="https://nepal.gov.np/" target="_blank" rel="noopener noreferrer" aria-label="Nepal Government" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
-                                <img src="{{ asset('theme-assets/img/logo/nepal-government.webp') }}" alt="Nepal Government" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
+                                <img src="{{ asset('theme-assets/img/logo/nepal-government.png') }}" alt="Nepal Government" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
                         </div>
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
                             <a href="https://ntb.gov.np/" target="_blank" rel="noopener noreferrer" aria-label="Nepal Tourism Board" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
-                                <img src="{{ asset('theme-assets/img/logo/ntb.webp') }}" alt="Nepal Tourism Board" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
+                                <img src="{{ asset('theme-assets/img/logo/ntb-new.png') }}" alt="Nepal Tourism Board" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
                         </div>
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
                             <a href="https://www.nepalmountaineering.org/" target="_blank" rel="noopener noreferrer" aria-label="Nepal Mountaineering Association" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
-                                <img src="{{ asset('theme-assets/img/logo/nma.webp') }}" alt="Nepal Mountaineering Association" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
+                                <img src="{{ asset('theme-assets/img/logo/nma-new.png') }}" alt="Nepal Mountaineering Association" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
                         </div>
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
-                            <a href="#" aria-label="Explore Nepal" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
-                                <img src="{{ asset('theme-assets/img/logo/explore-nepal.webp') }}" alt="Explore Nepal" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
+                            <a href="https://eoanepal.org/" target="_blank" rel="noopener noreferrer" aria-label="Expedition Operators Association Nepal (EOA Nepal)" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
+                                <img src="{{ asset('theme-assets/img/logo/eoa-new.png') }}" alt="Expedition Operators Association Nepal (EOA Nepal)" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
                         </div>
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
                             <a href="https://www.taan.org.np/" target="_blank" rel="noopener noreferrer" aria-label="Trekking Agencies Association of Nepal (TAAN)" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
-                                <img src="{{ asset('theme-assets/img/logo/taan.webp') }}" alt="Trekking Agencies Association of Nepal (TAAN)" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
+                                <img src="{{ asset('theme-assets/img/logo/taan-new.png') }}" alt="Trekking Agencies Association of Nepal (TAAN)" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
                         </div>
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                        <!-- <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
                             <a href="https://www.theuiaa.org/" target="_blank" rel="noopener noreferrer" aria-label="International Climbing and Mountaineering Federation (UIAA)" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
                                 <img src="{{ asset('theme-assets/img/logo/uiaa.webp') }}" alt="International Climbing and Mountaineering Federation (UIAA)" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
+                            </a>
+                        </div> -->
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
+                            <a href="https://keepnepal.org/" target="_blank" rel="noopener noreferrer" aria-label="Kathmandu Environmental Education Project (KEEP)" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
+                                <img src="{{ asset('theme-assets/img/logo/keep-new.png') }}" alt="Kathmandu Environmental Education Project (KEEP)" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
                         </div>
                     </div>
@@ -51,27 +56,27 @@
                         FEATURED ON
                     </h3>
                     <div class="grid grid-cols-3 sm:flex sm:items-center sm:justify-center sm:flex-wrap gap-2">
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
-                            <a href="https://nepal.gov.np/" target="_blank" rel="noopener noreferrer" aria-label="Nepal Government" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
-                                <img src="{{ asset('theme-assets/img/logo/nepal-government.webp') }}" alt="Nepal Government" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
+                            <a href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer" aria-label="BBC News" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
+                                <img src="{{ asset('theme-assets/img/logo/bbc-news-new.png') }}" alt="BBC News" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
                         </div>
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
-                            <a href="https://ntb.gov.np/" target="_blank" rel="noopener noreferrer" aria-label="Nepal Tourism Board" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
-                                <img src="{{ asset('theme-assets/img/logo/ntb.webp') }}" alt="Nepal Tourism Board" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
+                            <a href="https://www.reuters.com/" target="_blank" rel="noopener noreferrer" aria-label="Reuters" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
+                                <img src="{{ asset('theme-assets/img/logo/reuters.png') }}" alt="Reuters" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
                         </div>
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
                             <a href="https://www.nepalmountaineering.org/" target="_blank" rel="noopener noreferrer" aria-label="Nepal Mountaineering Association" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
                                 <img src="{{ asset('theme-assets/img/logo/nma.webp') }}" alt="Nepal Mountaineering Association" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
                         </div>
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
                             <a href="#" aria-label="Explore Nepal" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
                                 <img src="{{ asset('theme-assets/img/logo/explore-nepal.webp') }}" alt="Explore Nepal" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
                         </div>
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
                             <a href="https://www.theuiaa.org/" target="_blank" rel="noopener noreferrer" aria-label="International Climbing and Mountaineering Federation (UIAA)" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
                                 <img src="{{ asset('theme-assets/img/logo/uiaa.webp') }}" alt="International Climbing and Mountaineering Federation (UIAA)" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
@@ -83,20 +88,25 @@
                     <h3 class="mb-3 text-center text-[20px] font-bold text-[var(--text-primary)] sm:text-[22px] md:text-[24px] lg:text-[25px]">
                         AFFILIATED WITH
                     </h3>
-                    <div class="grid grid-cols-3 sm:flex sm:items-center sm:justify-center sm:flex-wrap gap-2">
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
                             <a href="https://www.petitfute.com/" target="_blank" rel="noopener noreferrer" aria-label="Petit Futé" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
-                                <img src="{{ asset('theme-assets/img/logo/petit-fute.webp') }}" alt="Petit Futé" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
+                                <img src="{{ asset('theme-assets/img/logo/petitfute.png') }}" alt="Petit Futé" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
                         </div>
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
                             <a href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer" aria-label="TripAdvisor" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
-                                <img src="{{ asset('theme-assets/img/logo/tripadvisor.webp') }}" alt="TripAdvisor" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
+                                <img src="{{ asset('theme-assets/img/logo/trip_advisor.png') }}" alt="TripAdvisor" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
                         </div>
-                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-md p-1.5 flex items-center justify-center">
-                            <a href="#" aria-label="Hero" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
-                                <img src="{{ asset('theme-assets/img/logo/hero.webp') }}" alt="Hero" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
+                            <a href="#" aria-label="Rise and Shield" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
+                                <img src="{{ asset('theme-assets/img/logo/rise_and_shield.png') }}" alt="Rise and Shield" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
+                            </a>
+                        </div>
+                        <div class="h-[74px] sm:h-[96px] md:h-[110px] rounded-lg bg-white p-2 sm:p-2.5 flex items-center justify-center shadow-[0_1px_6px_rgba(6,29,48,0.05)] transition-shadow duration-200 hover:shadow-md">
+                            <a href="#" aria-label="Tourist Friendly 2026 Verified Partner" class="flex h-full w-full items-center justify-center transition-transform duration-200 hover:scale-105">
+                                <img src="{{ asset('theme-assets/img/logo/tour_partner.png') }}" alt="Tourist Friendly 2026 Verified Partner" loading="lazy" decoding="async" class="w-full max-w-[84px] sm:max-w-[110px] h-[58px] sm:h-[78px] md:h-[90px] object-contain">
                             </a>
                         </div>
                     </div>
