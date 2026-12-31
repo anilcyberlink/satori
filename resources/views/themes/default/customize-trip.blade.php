@@ -13,6 +13,7 @@
 
     <main id="main-content" class="bg-white" aria-label="Customize Your Trip">
 
+        {{-- Old banner (kept for quick rollback)
         <section class="relative h-[220px] sm:h-[260px] lg:h-[285px] overflow-hidden" aria-labelledby="about-page-title">
             <img src="{{ asset('theme-assets/about-banner.jpg') }}" alt="Satori Adventures trekking team in the Himalayas"
                 width="1920" height="600" fetchpriority="high" decoding="async"
@@ -22,6 +23,40 @@
             <div
                 class="relative z-10 h-full max-w-8xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 flex items-end pb-6 sm:pb-8 lg:pb-10">
                 <div class="w-full flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 sm:gap-6">
+                    <!-- Page Title & Description -->
+                    <div class="min-w-0 max-w-6xl">
+                        <h1 id="about-page-title"
+                            class="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[54px] font-bold uppercase tracking-tight leading-none break-words">
+                            Plan Your Custom Trip </h1>
+                        <p class="mt-2 text-white text-xs sm:text-sm md:text-[15px] lg:text-[17px] font-semibold capitalize tracking-wide leading-snug break-words"
+                            style="color:white !important;">SATORI ADVENTURES FIRMLY BELIEVES IN PROVIDING THE HIGHEST
+                            QUALITY OF SERVICE IN TREKKING</p>
+                    </div>
+                    <!-- Breadcrumb -->
+                    <nav aria-label="Breadcrumb"
+                        class="flex shrink-0 items-center gap-2 bg-[var(--text-primary)] text-sm md:text-[16px] lg:text-[17px] capitalize font-medium text-white backdrop-blur-sm px-3 sm:px-4 py-2 rounded-md whitespace-nowrap max-w-fit overflow-hidden">
+                        <a href="{{ url('/') }}" class="transition-colors hover:text-white/80 shrink-0">
+                            Home
+                        </a>
+                        <span class="shrink-0">/</span>
+                        <span class="hover:text-white/80 truncate">
+                            Plan Your Custom Trip
+                        </span>
+                    </nav>
+                </div>
+            </div>
+        </section>
+        --}}
+        {{-- New responsive banner (uncropped on mobile, identical overlay on sm+/desktop) --}}
+        <section class="relative bg-[#071c2d] sm:bg-transparent sm:h-[260px] lg:h-[285px] overflow-hidden" aria-labelledby="about-page-title">
+            <img src="{{ asset('theme-assets/about-banner.jpg') }}" alt="Satori Adventures trekking team in the Himalayas"
+                width="1920" height="600" fetchpriority="high" decoding="async"
+                class="block w-full h-auto sm:absolute sm:inset-0 sm:h-full sm:object-cover sm:object-center">
+            <div class="hidden sm:block sm:absolute sm:inset-0 bg-gradient-to-t from-[#071c2d]/95 via-[#071c2d]/45 to-[#071c2d]/10"
+                aria-hidden="true"></div>
+            <div
+                class="relative z-10 sm:h-full max-w-8xl mx-auto px-4 py-4 sm:py-0 sm:px-6 md:px-8 lg:px-12 xl:px-16 sm:flex sm:items-end sm:pb-8 lg:pb-10">
+                <div class="w-full flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 sm:gap-6">
                     <!-- Page Title & Description -->
                     <div class="min-w-0 max-w-6xl">
                         <h1 id="about-page-title"

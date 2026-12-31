@@ -9,6 +9,7 @@
     <main id="main-content" class="bg-white">
 
         <!-- PAGE BANNER -->
+        {{-- Old banner (kept for quick rollback)
         <section class="relative h-[220px] overflow-hidden sm:h-[260px] lg:h-[285px]">
             <img src="{{ $data->banner ? asset('uploads/original/' . $data->banner) : asset('theme-assets/about-banner.jpg') }}"
                 alt="{{ $data->post_type }}" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high">
@@ -22,6 +23,27 @@
                     </h1>
                     @if ($data->associated_title)
                         <p class="mt-2 text-sm font-semibold text-white sm:text-base">
+                            {{ $data->associated_title }}
+                        </p>
+                    @endif
+                </div>
+            </div>
+        </section>
+        --}}
+        {{-- New responsive banner (uncropped on mobile, identical overlay on sm+/desktop) --}}
+        <section class="relative bg-[#071c2d] sm:bg-transparent overflow-hidden sm:h-[260px] lg:h-[285px]">
+            <img src="{{ $data->banner ? asset('uploads/original/' . $data->banner) : asset('theme-assets/about-banner.jpg') }}"
+                alt="{{ $data->post_type }}" class="block h-auto w-full sm:absolute sm:inset-0 sm:h-full sm:object-cover sm:object-center" fetchpriority="high">
+
+            <div class="hidden sm:block sm:absolute sm:inset-0 bg-gradient-to-t from-[#071c2d]/95 via-[#071c2d]/45 to-[#071c2d]/10"></div>
+
+            <div class="relative z-10 mx-auto max-w-8xl px-4 py-4 sm:py-0 sm:flex sm:h-full sm:items-end sm:px-8 sm:pb-8 lg:px-12 xl:px-16">
+                <div>
+                    <h1 class="text-2xl font-bold uppercase tracking-tight text-white sm:text-4xl lg:text-[54px]">
+                        {{ $data->post_type }}
+                    </h1>
+                    @if ($data->associated_title)
+                        <p class="mt-2 text-xs sm:text-sm font-semibold text-white md:text-base">
                             {{ $data->associated_title }}
                         </p>
                     @endif
