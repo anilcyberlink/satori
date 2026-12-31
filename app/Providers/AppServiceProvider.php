@@ -10,6 +10,12 @@ use App\Models\Travels\RegionModel;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use App\Models\Posts\PostTypeModel;
+use App\Listeners\SaveImageMetadata;
+use Illuminate\Support\Facades\Event;
+use UniSharp\LaravelFilemanager\Events\ImageWasUploaded;
+use UniSharp\LaravelFilemanager\Events\ImageWasDeleted;
+use App\Listeners\DeleteImageMetadata;
+
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -35,6 +41,12 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole() && $this->app->runningUnitTests()) {
             return;
         }
+
+        Event::listen(ImageWasUploaded::class, SaveImageMetadata::class);
+        Event::listen(
+            ImageWasDeleted::class,
+            DeleteImageMetadata::class
+        );
 
         $setting = SettingModel::where('id', 1)->first();
         $related_posttype = PostTypeModel::where(['is_footer' => '0', 'status' => 1])

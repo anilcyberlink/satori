@@ -3365,6 +3365,53 @@ body {
     display: none !important;
 }
 
+.blog-content figure.image {
+    position: relative !important;
+    display: block !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 25px auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    line-height: normal !important;
+}
+
+.blog-content figure.image img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+}
+
+.blog-content figure.image figcaption {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 15px !important;
+    transform: translateX(-50%) !important;
+    width: max-content !important;
+    max-width: 90% !important;
+    padding: 8px 18px !important;
+    margin: 0 !important;
+    background: rgba(0, 0, 0, 0.7) !important;
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+    font-style: normal !important;
+    border-radius: 4px !important;
+    box-sizing: border-box !important;
+    z-index: 5 !important;
+}
+
+@media (max-width: 576px) {
+    .blog-content figure.image figcaption {
+        bottom: 8px !important;
+        padding: 5px 10px !important;
+        font-size: 11px !important;
+    }
+}
 /* Rich Text / TinyMCE Content Styling */
 .rich-text {
     font-family: "Anek Tamil", sans-serif;

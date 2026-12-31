@@ -385,7 +385,6 @@ class FrontpageController extends Controller
     {
         $data = BlogModel::with('blogType')->where('uri', $uri)->where('status', 1)->firstOrFail();
         $related = BlogModel::where('status', 1)->where('uri', '!=', $uri)->orderByDesc('blog_date')->take(3)->get();
-        // dd($data);
 
         return view('themes.default.blog-detail', compact('data', 'related'));
     }

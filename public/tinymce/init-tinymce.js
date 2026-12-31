@@ -1,3 +1,19 @@
+var pendingImageMetadata = {};
+
+function getImageFilePath(imageUrl) {
+    try {
+        var url = new URL(imageUrl, window.location.origin);
+        var path = decodeURIComponent(url.pathname);
+
+        if (path.startsWith('/storage/')) {
+            return path.replace(/^\/storage\//, '');
+        }
+
+        return null;
+    } catch (error) {
+        return null;
+    }
+}
 
 var editor_config = {
     license_key: 'gpl',
@@ -44,10 +60,78 @@ var editor_config = {
 
     forced_root_block: 'p',
     entity_encoding: 'raw',
-
     valid_elements: '*[*]',
 
+    // Enable TinyMCE figure/caption support
+    image_caption: true,
+
     file_picker_types: 'file image media',
+
+    setup: function(editor) {
+
+        editor.on('NodeChange', function(e) {
+
+            // Wait until TinyMCE finishes inserting the selected image
+            setTimeout(function() {
+
+                var images = editor.getBody().querySelectorAll('img');
+
+                images.forEach(function(img) {
+
+                    var filePath = getImageFilePath(img.src);
+
+                    if (!filePath || !pendingImageMetadata[filePath]) {
+                        return;
+                    }
+
+                    var metadata = pendingImageMetadata[filePath];
+
+                    // Apply the saved alternative description
+                    img.setAttribute('alt', metadata.alt_text || '');
+
+                    // Don't insert an empty caption
+                    if (!metadata.caption) {
+                        delete pendingImageMetadata[filePath];
+                        return;
+                    }
+
+                    // Don't wrap an image that already has a figure
+                    if (img.parentElement && img.parentElement.tagName === 'FIGURE') {
+                        delete pendingImageMetadata[filePath];
+                        return;
+                    }
+
+                    var figure = editor.getDoc().createElement('figure');
+                    var caption = editor.getDoc().createElement('figcaption');
+
+                    caption.textContent = metadata.caption;
+
+                    img.parentNode.insertBefore(figure, img);
+
+                    figure.appendChild(img);
+                    figure.appendChild(caption);
+
+                    // If the image was inside an otherwise empty paragraph,
+                    // replace that paragraph with the figure.
+                    var parent = figure.parentNode;
+
+                    if (
+                        parent &&
+                        parent.tagName === 'P' &&
+                        parent.textContent.trim() === '' &&
+                        parent.children.length === 1
+                    ) {
+                        parent.parentNode.replaceChild(figure, parent);
+                    }
+
+                    delete pendingImageMetadata[filePath];
+
+                    editor.nodeChanged();
+                });
+
+            }, 100);
+        });
+    },
 
     file_picker_callback: function(callback, value, meta) {
 
@@ -77,8 +161,54 @@ var editor_config = {
             resizable: true,
             close_previous: false,
 
-            onMessage: function(api, message) {
-                callback(message.content);
+            onMessage: async function(api, message) {
+
+                var imageUrl = message.content;
+
+                // Keep existing behavior for files and videos
+                if (meta.filetype !== 'image') {
+                    callback(imageUrl);
+                    return;
+                }
+
+                var filePath = getImageFilePath(imageUrl);
+
+                if (!filePath) {
+                    callback(imageUrl);
+                    return;
+                }
+
+                try {
+
+                    var response = await fetch(
+                        '/media/metadata?file_path=' + encodeURIComponent(filePath),
+                        {
+                            headers: {
+                                'Accept': 'application/json'
+                            }
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error('Unable to retrieve image metadata.');
+                    }
+
+                    var metadata = await response.json();
+
+                    pendingImageMetadata[filePath] = metadata;
+
+                    // Populate TinyMCE's Alternative description field
+                    callback(imageUrl, {
+                        alt: metadata.alt_text || ''
+                    });
+
+                } catch (error) {
+
+                    console.error('Image metadata error:', error);
+
+                    // Still allow image insertion if metadata lookup fails
+                    callback(imageUrl);
+                }
             }
         });
     }

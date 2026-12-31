@@ -84,9 +84,9 @@
                                 {{ $data->brief }}
                             </p>
                             <!-- Paragraph 02 -->
-                            <div class="rich-text mt-5 text-sm sm:text-base lg:text-[17px] text-black leading-[1.9] text-justify">
+                            <p class="mt-5 text-sm sm:text-base lg:text-[17px] text-black leading-[1.9] text-justify">
                                 {!! $data->description !!}
-                            </div>
+                            </p>
                         </div>
 
                         <!-- SHARE -->
