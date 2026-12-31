@@ -1144,11 +1144,14 @@
                     <div class="text-center max-w-4xl mx-auto mb-7">
                         <h2
                             class="text-2xl sm:text-3xl md:text-[42px] font-bold text-[var(--teal-brand)] uppercase tracking-tight leading-none">
-                            SATORI EXPERIENCE
+                            SHARING MOMENTS & STORIES
                         </h2>
                         <!-- Subtitle -->
-                        <p class="mt-2 text-sm sm:text-base md:text-[17px] text-black font-normal">
-                            {{ $gallery->associated_title }}
+                        <p class="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm sm:text-base md:text-[17px] text-black font-normal">
+                            <span>&bull; Real Stories</span>
+                            <span>&bull; Unfiltered Moments</span>
+                            <span>&bull; Authentic Himalayan Experiences</span>
+                            <span>&bull; Lasting Memories</span>
                         </p>
                         <div class="mt-8 inline-flex max-w-full flex-nowrap items-center justify-center gap-1 rounded-full p-1 text-[11px] font-semibold uppercase sm:gap-1.5 sm:p-1.5 sm:text-sm md:text-sm lg:text-[16px]">
                             @if($experienceVideos->count() > 0)
